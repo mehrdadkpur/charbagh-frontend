@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { AdminProfileAvatar, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
 import { useParams } from "next/navigation";
 import Swal from "sweetalert2";
 import {
@@ -67,7 +67,6 @@ export default function UserDetailsPage() {
   const [loading,setLoading] = useState(true);
   const [error,setError] = useState<string|null>(null);
   const [retry,setRetry] = useState(0);
-  const [imageError,setImageError] = useState(false);
   const [busy,setBusy] = useState(false);
   const { can } = useCurrentPermissions();
 
@@ -109,12 +108,11 @@ export default function UserDetailsPage() {
 
   const user = details.user;
   const fullName = `${user.firstName??""} ${user.lastName??""}`.trim() || "کاربر بدون نام";
-  const photo = !imageError && user.profileImageUrl ? user.profileImageUrl : "/images/avatar.png";
   const availableActions = user.status===0 ? ["activate","block"] as const : user.status===1 ? ["suspend","block"] as const : user.status===2 ? ["activate","block"] as const : ["unblock"] as const;
   const actionLabels = {activate:"فعال‌سازی",suspend:"تعلیق",block:"غیرفعال‌سازی",unblock:"رفع مسدودی"};
 
-  return <main dir="rtl" className="min-h-screen bg-gray-50 px-3 py-6 dark:bg-gray-950 sm:px-6 lg:px-8">
-    <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-6">
+  return <main dir="rtl" className="px-3 py-6 sm:px-5 lg:px-8">
+    <div className={adminPageContainerClassName}>
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div><div className="mb-2 flex items-center gap-2 text-sm text-gray-500"><Link href="/dashboard/users" className="hover:text-elf">کاربران</Link><span>/</span><span className="text-gray-800 dark:text-gray-200">جزئیات کاربر</span></div><h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">پرونده کاربر</h1><p className="mt-1 text-sm text-gray-500">اطلاعات هویتی، پروفایل‌های سازمانی و دسترسی‌های کاربر</p></div>
         <div className="flex flex-wrap gap-2">
@@ -126,7 +124,7 @@ export default function UserDetailsPage() {
       <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
         <div className="h-24 bg-linear-to-l from-elf-900 via-elf-700 to-elf-300"/>
         <div className="px-5 pb-6 sm:px-8"><div className="-mt-12 flex flex-col items-center gap-4 sm:flex-row sm:items-end">
-          <div className="relative size-24 shrink-0 overflow-hidden rounded-2xl border-4 border-white bg-gray-100 shadow-md dark:border-gray-900"><Image src={photo} alt={fullName} fill sizes="96px" onError={()=>setImageError(true)} className="object-cover"/></div>
+          <div className="-mt-1 rounded-2xl border-4 border-white shadow-md dark:border-gray-900"><AdminProfileAvatar firstName={user.firstName} lastName={user.lastName} imageUrl={user.profileImageUrl} size="xl" shape="rounded" priority /></div>
           <div className="min-w-0 flex-1 text-center sm:pb-1 sm:text-right"><h2 className="text-xl font-bold text-gray-900 dark:text-white">{fullName}</h2><div className="mt-2 flex flex-wrap justify-center gap-3 text-sm text-gray-500 sm:justify-start"><span dir="ltr" className="inline-flex items-center gap-1"><Phone size={14}/>{user.mobile||EMPTY}</span><span dir="ltr" className="inline-flex items-center gap-1"><Mail size={14}/>{user.email||EMPTY}</span></div></div>
           <div className="sm:pb-2"><StatusBadge status={user.status}/></div>
         </div>
