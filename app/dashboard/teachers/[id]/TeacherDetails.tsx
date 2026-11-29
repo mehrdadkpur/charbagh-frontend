@@ -4,7 +4,6 @@ import { ShamsiDateOnly } from "@/lib/shamsiDate";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
-import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
 import Swal from "sweetalert2";
 import {
   AlertCircle,
