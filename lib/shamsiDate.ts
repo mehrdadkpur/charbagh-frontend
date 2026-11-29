@@ -35,7 +35,7 @@ export function ShamsiDateOnly(value?: string | null): string {
 export function ShamsiDateTime(value?: string | null, timeZone = DEFAULT_TIME_ZONE): string {
   if (!value) return "—";
   const dateOnly = parseDateOnly(value);
-  if (dateOnly) return formatPersianDate(dateOnly, "UTC", true);
+  if (dateOnly) return formatPersianDate(dateOnly, "UTC", false);
   const instant = new Date(value);
   return Number.isNaN(instant.getTime()) ? "—" : formatPersianDate(instant, timeZone, true);
 }
