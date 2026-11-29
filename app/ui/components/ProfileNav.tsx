@@ -245,33 +245,17 @@ export default function ProfileNav() {
     >
       {/* Profile menu */}
       <div ref={menuRef} className="relative">
-        <button
-          type="button"
-          onClick={() => setIsOpen((previous) => !previous)}
-          aria-expanded={isOpen}
-          aria-haspopup="menu"
-          aria-label="منوی کاربر"
-          className="
-            group flex min-h-10 items-center gap-2
-            rounded-xl px-2 py-1.5
-            transition-colors hover:bg-gray-50
-            focus-visible:outline-none focus-visible:ring-2
-            focus-visible:ring-elf/50
-            dark:hover:bg-gray-900
-          "
-        >
-          <span
-            className="
-              relative flex size-9 shrink-0 items-center
-              justify-center overflow-hidden rounded-xl
-              bg-elf/10 text-elf ring-1 ring-elf/15
-              dark:bg-elf/15
-            "
+        <div className="flex items-center gap-1">
+          <Link
+            href="/dashboard"
+            aria-label="ورود به داشبورد"
+            title="داشبورد"
+            className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-elf/10 text-elf ring-1 ring-elf/15 transition hover:ring-2 hover:ring-elf/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:bg-elf/15"
           >
             {showProfileImage ? (
               <Image
-                width={36}
-                height={36}
+                width={40}
+                height={40}
                 src={profileImageUrl!}
                 alt={displayName}
                 unoptimized
@@ -281,26 +265,30 @@ export default function ProfileNav() {
             ) : (
               <CircleUserRound size={23} strokeWidth={1.8} />
             )}
-          </span>
+          </Link>
 
-          <span className="hidden min-w-0 text-right sm:block sm:max-w-32 lg:max-w-40">
-            <span className="block truncate text-sm font-bold text-gray-800 dark:text-gray-100">
-              {displayName}
+          <button
+            type="button"
+            onClick={() => setIsOpen((previous) => !previous)}
+            aria-expanded={isOpen}
+            aria-haspopup="menu"
+            aria-label="گزینه خروج از حساب"
+            className="group flex min-h-10 items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:hover:bg-gray-900"
+          >
+            <span className="hidden min-w-0 text-right sm:block sm:max-w-32 lg:max-w-40">
+              <span className="block truncate text-sm font-bold text-gray-800 dark:text-gray-100">
+                {displayName}
+              </span>
+              <span className="mt-0.5 block text-[11px] text-gray-500 dark:text-gray-400">
+                حساب کاربری
+              </span>
             </span>
-            <span className="mt-0.5 block text-[11px] text-gray-500 dark:text-gray-400">
-              حساب کاربری
-            </span>
-          </span>
-
-          <ChevronDown
-            size={15}
-            className={`
-              hidden shrink-0 text-gray-400
-              transition-transform duration-200 sm:block
-              ${isOpen ? "rotate-180" : ""}
-            `}
-          />
-        </button>
+            <ChevronDown
+              size={15}
+              className={isOpen ? "shrink-0 rotate-180 text-gray-400 transition-transform duration-200" : "shrink-0 text-gray-400 transition-transform duration-200"}
+            />
+          </button>
+        </div>/button>
 
         {isOpen && (
           <div
