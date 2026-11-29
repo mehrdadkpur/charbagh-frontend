@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { AdminProfileAvatar, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminStatusBadge, adminPageContainerClassName, adminSecondaryButtonClassName, adminActionButtonBaseClassName, adminPrimaryButtonClassName } from "@/app/ui/components/AdminUI";
 import { useParams } from "next/navigation";
 import Swal from "sweetalert2";
 import {
@@ -113,8 +113,8 @@ export default function UserDetailsPage() {
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div><div className="mb-2 flex items-center gap-2 text-sm text-gray-500"><Link href="/dashboard/users" className="hover:text-elf">کاربران</Link><span>/</span><span className="text-gray-800 dark:text-gray-200">جزئیات کاربر</span></div><h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">پرونده کاربر</h1><p className="mt-1 text-sm text-gray-500 dark:text-gray-400">اطلاعات هویتی، پروفایل‌های سازمانی و دسترسی‌های کاربر</p></div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/dashboard/users" className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"><ArrowRight size={16}/>بازگشت</Link>
-          {can("Users", ["Update"]) && <Link href={`/dashboard/users/${user.id}/edit`} className="inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white"><Edit3 size={16}/>ویرایش کاربر</Link>}
+          <Link href="/dashboard/users" className={adminSecondaryButtonClassName}><ArrowRight size={16}/>بازگشت</Link>
+          {can("Users", ["Update"]) && <Link href={`/dashboard/users/${user.id}/edit`} className={adminPrimaryButtonClassName}><Edit3 size={16}/>ویرایش کاربر</Link>}
         </div>
       </header>
 
@@ -131,7 +131,7 @@ export default function UserDetailsPage() {
           <div className="flex justify-center sm:justify-start"><StatusBadge status={user.status}/></div>
         </div>
         <div className="mt-5 flex flex-wrap gap-2 border-t border-gray-100 pt-4 dark:border-gray-800">
-          {can("Users", ["Manage"]) && availableActions.map(action=><button key={action} type="button" disabled={busy} onClick={()=>void changeStatus(action)} className="inline-flex h-10 items-center justify-center rounded-xl border border-gray-200 px-4 text-sm font-medium text-gray-700 transition hover:border-elf/40 hover:bg-elf/5 disabled:opacity-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-elf/10">{actionLabels[action]}</button>)}
+          {can("Users", ["Manage"]) && availableActions.map(action=><button key={action} type="button" disabled={busy} onClick={()=>void changeStatus(action)} className={`${adminActionButtonBaseClassName} border-gray-200 text-gray-700 hover:border-elf/40 hover:bg-elf/5 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-elf/10`}>{actionLabels[action]}</button>)}
         </div>
       </section>
 
