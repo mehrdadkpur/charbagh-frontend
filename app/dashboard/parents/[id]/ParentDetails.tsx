@@ -168,19 +168,7 @@ function ChildCard({ child }: { child: IParentStudentDetails }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          {child.profileImageUrl ? (
-            <Image
-              src={child.profileImageUrl}
-              alt={`${child.firstName} ${child.lastName}`}
-              width={52}
-              height={52}
-              className="size-13 shrink-0 rounded-xl object-cover"
-            />
-          ) : (
-            <div className="flex size-13 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-lg font-bold text-elf dark:text-emerald-300">
-              {child.firstName?.[0] ?? ""}{child.lastName?.[0] ?? ""}
-            </div>
-          )}
+          <AdminProfileAvatar firstName={child.firstName} lastName={child.lastName} imageUrl={child.profileImageUrl} size="2xl" shape="rounded" />
           <div className="min-w-0">
             <h3 className="truncate font-semibold text-gray-900 group-hover:text-elf dark:text-white">
               {child.firstName} {child.lastName}
