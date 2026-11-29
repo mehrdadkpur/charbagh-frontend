@@ -1,9 +1,71 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { LayoutDashboard } from "lucide-react";
 import Profile from "./ProfileNav";
 
+const PAGE_TITLES: Array<[string, string]> = [
+  ["/dashboard/profile/security", "امنیت حساب"],
+  ["/dashboard/profile", "پروفایل من"],
+  ["/dashboard/users", "مدیریت کاربران"],
+  ["/dashboard/teachers", "مدیریت مدرسان"],
+  ["/dashboard/students", "مدیریت هنرجویان"],
+  ["/dashboard/parents", "مدیریت والدین"],
+  ["/dashboard/staffs", "مدیریت کارکنان"],
+  ["/dashboard/roles", "مدیریت نقش‌ها"],
+  ["/dashboard/permissions", "مدیریت مجوزها"],
+  ["/dashboard/branches", "مدیریت شعبه‌ها"],
+  ["/dashboard/banners", "بنرهای اطلاع‌رسانی"],
+  ["/dashboard/blogs", "مدیریت مقالات"],
+  ["/dashboard/galleries", "مدیریت گالری‌ها"],
+  ["/dashboard/invoices", "مدیریت فاکتورها"],
+  ["/dashboard/payments", "مدیریت پرداخت‌ها"],
+  ["/dashboard/transactions", "مدیریت تراکنش‌ها"],
+  ["/dashboard/attendance", "حضور و غیاب"],
+  ["/dashboard/lesson-sessions", "جلسات آموزشی"],
+  ["/dashboard/teaching-plans", "برنامه‌های آموزشی"],
+  ["/dashboard/classrooms", "کلاس‌های آموزشی"],
+  ["/dashboard/books", "کتاب‌های آموزشی"],
+  ["/dashboard/instruments", "سازهای موسیقی"],
+  ["/dashboard/reset-password", "بازیابی رمز عبور"],
+];
+
+function getPageTitle(pathname: string): string {
+  if (pathname === "/dashboard") return "نمای کلی";
+
+  const match = PAGE_TITLES.find(([path]) =>
+    pathname === path || pathname.startsWith(`${path}/`),
+  );
+
+  return match?.[1] ?? "مدیریت سامانه";
+}
+
 const DashboardHeader = () => {
+  const pathname = usePathname();
+  const pageTitle = getPageTitle(pathname);
+
   return (
-    <section className="flex w-full min-w-0 items-center justify-end py-2 md:py-5 md:pl-10 z-0 bg-transparent dark:bg-gray-900 dark:text-gray-50">
-      <Profile />
+    <section
+      aria-label="سربرگ داشبورد"
+      className="flex w-full min-w-0 items-center justify-between gap-4 py-2 md:py-3"
+    >
+      <div className="hidden min-w-0 items-center gap-3 md:flex">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-elf/15 bg-elf/5 text-elf dark:border-elf/20 dark:bg-elf/10">
+          <LayoutDashboard size={19} strokeWidth={1.9} />
+        </span>
+        <div className="min-w-0">
+          <p className="text-[11px] font-medium text-gray-500 dark:text-gray-400">
+            فضای مدیریت چهارباغ
+          </p>
+          <h1 className="mt-0.5 truncate text-base font-extrabold tracking-tight text-gray-900 dark:text-white lg:text-lg">
+            {pageTitle}
+          </h1>
+        </div>
+      </div>
+
+      <div className="min-w-0 shrink-0">
+        <Profile />
+      </div>
     </section>
   );
 };
