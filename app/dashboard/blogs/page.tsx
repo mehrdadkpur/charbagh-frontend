@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { apiFetch } from "@/lib/apiFetch";
 import type { CmsBlog } from "@/lib/contentTypes";
+import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 const statusLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "منتشرشده", 3: "بایگانی‌شده" };
 
@@ -54,7 +55,7 @@ export default function BlogsPage() {
                 </div>
                 <div className="mt-3 grid grid-cols-1 gap-2 text-xs text-gray-500 dark:text-gray-400">
                   <p className="break-words">نویسنده: {blog.firstName} {blog.lastName}</p>
-                  <p>تاریخ ایجاد: {new Date(blog.createdAt).toLocaleDateString("fa-IR")}</p>
+                  <p>تاریخ ایجاد: {ShamsiDateOnly(blog.createdAt)}</p>
                 </div>
                 <Link
                   className="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
@@ -83,7 +84,7 @@ export default function BlogsPage() {
                   <tr key={blog.id} className="border-t border-gray-200 dark:border-gray-700">
                     <td className="max-w-[320px] break-words p-3 font-semibold">{blog.title}</td>
                     <td className="p-3">{blog.firstName} {blog.lastName}</td>
-                    <td className="whitespace-nowrap p-3">{new Date(blog.createdAt).toLocaleDateString("fa-IR")}</td>
+                    <td className="whitespace-nowrap p-3">{ShamsiDateOnly(blog.createdAt)}</td>
                     <td className="whitespace-nowrap p-3">{statusLabels[blog.status] ?? "نامشخص"}</td>
                     <td className="p-3 text-center">
                       <Link className="inline-flex min-h-9 items-center rounded-lg bg-emerald-700 px-3 py-2 text-white" href={`/dashboard/blogs/${blog.id}`}>
