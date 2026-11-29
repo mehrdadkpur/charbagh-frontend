@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { adminPageContainerClassName } from "@/app/ui/components/AdminUI";
 import { AlertCircle, Plus, Search, UsersRound, X, RefreshCw } from "lucide-react";
 import { fetchUsers } from "@/lib/requests";
 import type { IUser } from "@/lib/types";
@@ -68,7 +69,7 @@ export default function UsersPage() {
   const resetFilters = () => { setQuery(""); setStatus("all"); setPage(1); };
 
   return (
-    <main dir="rtl" className="mx-auto w-full max-w-[1600px] space-y-6 px-3 pb-8 sm:px-5 lg:px-8">
+    <main dir="rtl" className={adminPageContainerClassName}>
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
