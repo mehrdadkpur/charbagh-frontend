@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/apiFetch";
-import { ShamsiDate } from "@/lib/shamsiDate";
+import { ShamsiDateTime } from "@/lib/shamsiDate";
 import { Clock3, Laptop, MapPin, RefreshCw, ShieldCheck, ShieldAlert } from "lucide-react";
 
 type LoginHistory = {
@@ -21,7 +21,7 @@ type LoginHistory = {
 
 function dateText(value: string | null) {
   if (!value) return "—";
-  try { return ShamsiDate(value); } catch { return new Date(value).toLocaleString("fa-IR"); }
+  return ShamsiDateTime(value);
 }
 
 export default function LoginHistoryPanel({ userId }: { userId?: string }) {
