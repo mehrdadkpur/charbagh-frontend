@@ -86,7 +86,7 @@ function formatDate(value?: string | null) {
 
 function calculateAge(value?: string | null): number | null {
   if (!value) return null;
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(value);
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
   const birthDate = match
     ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
     : new Date(value);
