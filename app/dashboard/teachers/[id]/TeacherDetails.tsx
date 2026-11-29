@@ -3,7 +3,8 @@ import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
 import Swal from "sweetalert2";
 import {
   AlertCircle,
@@ -348,7 +349,7 @@ export default function TeacherDetails({
   return (
     <section
       dir="rtl"
-      className="mx-auto w-full max-w-[1600px] space-y-6 px-3 pb-8 sm:px-5 lg:px-8"
+      className={adminPageContainerClassName}
     >
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
@@ -413,13 +414,7 @@ export default function TeacherDetails({
                   </p>
 
                   <div className="mt-3">
-                    <span
-                      className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${getStatusClass(
-                        teacher.status
-                      )}`}
-                    >
-                      {getStatusLabel(teacher.status)}
-                    </span>
+                    <AdminStatusBadge status={teacher.status} />
                   </div>
                 </div>
               </div>
