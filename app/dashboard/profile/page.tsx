@@ -1,17 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 import Link from "next/link";
 import {
-  AlertCircle, ArrowRight, BadgeCheck, Building2, CalendarDays, CheckCircle2,
-  Clock3, CreditCard, FileText, Mail, MapPin, Phone, RefreshCw, Save,
+  AlertCircle, BadgeCheck, Building2, CalendarDays, CheckCircle2,
+  Clock3, CreditCard, Mail, Phone, RefreshCw, Save,
   ShieldCheck, UserRound, Users, BriefcaseBusiness, GraduationCap,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { apiFetch, ApiError } from "@/lib/apiFetch";
 import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 import { ShamsiDateTime } from "@/lib/shamsiDate";
-import { getUserGender } from "@/helper/UserGender";
+import { AdminStatusBadge } from "@/app/ui/components/AdminUI";
 import Loading from "@/app/loading";
 
 type ProfileRole = { id: string; code: string; status: number; secondaryCode?: string | null };
@@ -41,7 +42,7 @@ const inputClass = "mt-2 h-12 w-full rounded-xl border border-gray-200 bg-gray-5
 const readonlyClass = "min-w-0 rounded-xl border border-gray-100 bg-gray-50/80 p-4 dark:border-gray-800 dark:bg-gray-950/50";
 
 function Section({ title, description, icon, children }: {
-  title: string; description: string; icon: React.ReactNode; children: React.ReactNode;
+  title: string; description: string; icon: ReactNode; children: React.ReactNode;
 }) {
   return (
     <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-6">
@@ -114,7 +115,7 @@ export default function MyProfilePage() {
     setForm((current) => ({ ...current, [key]: value }));
   }
 
-  async function handleSave(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSave(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (saving) return;
     if (!form.firstName.trim() || !form.lastName.trim()) {
@@ -196,7 +197,7 @@ export default function MyProfilePage() {
               <p className="mt-1 text-sm text-gray-500" dir="ltr">{profile.mobile}</p>
               <p className="mt-2 text-xs text-gray-500">عضویت از {ShamsiDateTime(profile.createdAt)}</p>
             </div>
-            <span className="inline-flex items-center justify-center gap-1.5 self-center rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"><BadgeCheck size={15} />{profile.status === 1 ? "حساب فعال" : "وضعیت حساب: " + profile.status}</span>
+            <AdminStatusBadge status={profile.status} />
           </div>
         </section>
 
