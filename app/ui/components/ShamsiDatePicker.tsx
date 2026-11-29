@@ -87,8 +87,14 @@ export default function ShamsiDatePicker({
     onChange?.(toGregorianDateString(value));
   };
 
+  const clearDate = () => {
+    setSelectedDate(null);
+    onChange?.("");
+  };
+
   return (
-    <div dir="rtl" className="w-full">
+    <div dir="rtl" className="flex w-full items-center gap-2">
+      <div className="min-w-0 flex-1">
       <DatePicker
         value={selectedDate}
         onChange={handleDateChange}
@@ -101,6 +107,16 @@ export default function ShamsiDatePicker({
         inputClass="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
         containerClassName="w-full"
       />
+      </div>
+      {selectedDate && (
+        <button
+          type="button"
+          onClick={clearDate}
+          className="shrink-0 rounded-lg border border-gray-200 px-3 py-2 text-xs text-gray-600 transition hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+        >
+          پاک کردن
+        </button>
+      )}
     </div>
   );
 }
