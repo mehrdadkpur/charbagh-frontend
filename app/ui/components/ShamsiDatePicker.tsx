@@ -21,7 +21,7 @@ function parseInitialDate(value?: Date | string | null): DateObject | null {
   } else {
     // تاریخ‌های date-only را به‌صورت local می‌خوانیم تا اختلاف timezone
     // باعث جابه‌جایی روز نشود.
-    const match = value.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+    const match = value.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
 
     if (match) {
       const year = Number(match[1]);
