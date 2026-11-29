@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { AdminProfileAvatar } from "@/app/ui/components/AdminUI";
 import {
   AlertCircle,
   ChevronDown,
@@ -74,24 +74,14 @@ function getStatusClass(status: number) {
 }
 
 function StaffAvatar({ staff }: { staff: IStaff }) {
-  const initials = `${staff.firstName?.[0] ?? ""}${staff.lastName?.[0] ?? ""}`;
-
-  if (staff.profileImageUrl) {
-    return (
-      <Image
-        src={staff.profileImageUrl}
-        alt={staff.lastName}
-        width={44}
-        height={44}
-        className="size-11 shrink-0 rounded-full object-cover"
-      />
-    );
-  }
-
   return (
-    <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-elf/10 text-sm font-bold text-elf dark:text-emerald-300">
-      {initials || "؟"}
-    </div>
+    <AdminProfileAvatar
+      firstName={staff.firstName}
+      lastName={staff.lastName}
+      imageUrl={staff.profileImageUrl}
+      size="md"
+      shape="circle"
+    />
   );
 }
 
