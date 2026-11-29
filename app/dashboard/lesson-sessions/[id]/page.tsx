@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowRight, ClipboardCheck, BookOpen, GraduationCap, RefreshCw, AlertCircle, CheckCircle2, UserRound } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import Loading from "@/app/loading";
+import { ShamsiDateTime } from "@/lib/shamsiDate";
 
 type Row = Record<string, unknown>;
 type Session = {
@@ -28,11 +29,7 @@ const array = (value: unknown): Row[] => {
   return [];
 };
 const value = (row: Row | null, key: string) => row?.[key] === null || row?.[key] === undefined || row[key] === "" ? "—" : String(row[key]);
-const dateTime = (input: unknown) => {
-  if (!input) return "—";
-  const date = new Date(String(input));
-  return Number.isNaN(date.getTime()) ? String(input) : new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Tehran", hourCycle: "h23" }).format(date);
-};
+const dateTime = (input: unknown) => ShamsiDateTime(input == null ? null : String(input));
 const sessionStatusLabels: Record<number, string> = {1:"برنامه‌ریزی‌شده",2:"تکمیل‌شده",3:"لغوشده",4:"غیبت هنرجو",5:"غیبت مدرس"};
 const sessionStatus = (status: number) => sessionStatusLabels[status] ?? String(status);
 const attendanceStatusLabels: Record<number, string> = {1:"حاضر",2:"غایب",3:"با تأخیر",4:"موجه"};
