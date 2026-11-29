@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch } from "@/lib/apiFetch";
+import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
+import { ShamsiDateOnly, ShamsiMonth } from "@/lib/shamsiDate";
 import { CalendarDays, RefreshCw, Wallet, ReceiptText, CircleDollarSign, AlertCircle } from "lucide-react";
 
 type DailyPayment = { date: string; amount: number; count: number };
@@ -58,8 +60,7 @@ type ReportData = {
 const money = (value: number) =>
   new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }).format(value);
 
-const dateText = (value: string) =>
-  new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(value));
+const dateText = (value: string) => ShamsiDateOnly(value);
 
 const today = () => {
   const date = new Date();
@@ -137,11 +138,11 @@ export default function FinancialReportsPage() {
       <section className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:flex-row sm:items-end">
         <label className="flex-1 space-y-1.5 text-sm">
           <span className="text-gray-600 dark:text-gray-300">از تاریخ</span>
-          <span className="relative block"><CalendarDays size={16} className="absolute right-3 top-3 text-gray-400" /><input type="date" value={fromDate} max={toDate} onChange={e => setFromDate(e.target.value)} className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pr-9 pl-3 dark:border-gray-700 dark:bg-gray-950" /></span>
+          <ShamsiDatePicker initialDate={fromDate} onChange={setFromDate} />
         </label>
         <label className="flex-1 space-y-1.5 text-sm">
           <span className="text-gray-600 dark:text-gray-300">تا تاریخ</span>
-          <span className="relative block"><CalendarDays size={16} className="absolute right-3 top-3 text-gray-400" /><input type="date" value={toDate} min={fromDate} max={today()} onChange={e => setToDate(e.target.value)} className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pr-9 pl-3 dark:border-gray-700 dark:bg-gray-950" /></span>
+          <ShamsiDatePicker initialDate={toDate} onChange={setToDate} />
         </label>
         <button onClick={() => void load()} disabled={loading || !fromDate || !toDate} className="rounded-xl bg-elf px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-50">اعمال بازه</button>
       </section>
@@ -162,7 +163,7 @@ export default function FinancialReportsPage() {
           <p className="mt-1 text-xs text-gray-500">تجمیع جریان نقدی خالص بر اساس ماه تقویمی</p>
           {report.monthlyPayments.length === 0 ? <p className="py-10 text-center text-sm text-gray-500">در این بازه پرداختی ثبت نشده است.</p> :
             <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{report.monthlyPayments.map(item => <div key={item.month} className="rounded-xl bg-gray-50 p-3 dark:bg-gray-950">
-              <div className="flex items-center justify-between gap-2 text-sm"><span className="text-gray-600 dark:text-gray-300">{new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "long" }).format(new Date(item.month))}</span><span className="font-semibold">{money(item.amount)}</span></div>
+              <div className="flex items-center justify-between gap-2 text-sm"><span className="text-gray-600 dark:text-gray-300">{ShamsiMonth(item.month)}</span><span className="font-semibold">{money(item.amount)}</span></div>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-800"><div className="h-full rounded-full bg-elf" style={{ width: `${item.amount / maxMonthly * 100}%` }} /></div>
               <p className="mt-1 text-[11px] text-gray-400">{money(item.count)} رویداد مالی</p>
             </div>)}</div>}
