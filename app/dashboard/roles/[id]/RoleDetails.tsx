@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { ShamsiDateTime } from "@/lib/shamsiDate";
 import {
   ArrowRight,
   Shield,
@@ -117,12 +118,7 @@ function formatNumber(value: number) {
 }
 
 function formatDate(value?: string | null) {
-  if (!value) return "—";
-
-  return new Intl.DateTimeFormat("fa-IR", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date(value));
+  return ShamsiDateTime(value);
 }
 
 function getErrorMessage(error: unknown) {
