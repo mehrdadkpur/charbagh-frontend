@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch } from "@/lib/apiFetch";
 import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 import { ShamsiDateOnly, ShamsiMonth } from "@/lib/shamsiDate";
-import { CalendarDays, RefreshCw, Wallet, ReceiptText, CircleDollarSign, AlertCircle } from "lucide-react";
+import { RefreshCw, Wallet, ReceiptText, CircleDollarSign, AlertCircle } from "lucide-react";
 
 type DailyPayment = { date: string; amount: number; count: number };
 type MonthlyPayment = { month: string; amount: number; count: number };
