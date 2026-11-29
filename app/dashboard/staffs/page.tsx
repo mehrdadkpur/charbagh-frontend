@@ -8,7 +8,6 @@ import {
 } from "react";
 import Link from "next/link";
 import { AdminProfileAvatar, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
-import { AdminProfileAvatar, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
 import {
   AlertCircle,
   ChevronDown,
