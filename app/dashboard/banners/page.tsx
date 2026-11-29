@@ -4,6 +4,8 @@ import { useEffect, useState, type FormEvent } from "react";
 import toast from "react-hot-toast";
 import { apiFetch } from "@/lib/apiFetch";
 import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
+import ShamsiDateTimePicker from "@/app/ui/components/ShamsiDateTimePicker";
+import { ShamsiDate } from "@/lib/shamsiDate";
 
 type Banner = {
   id: string;
@@ -156,8 +158,8 @@ export default function BannersPage() {
         <label className="space-y-2 md:col-span-2"><span className="block text-sm font-semibold">توضیحات کوتاه</span><textarea rows={2} maxLength={500} value={form.description} onChange={e => setForm({...form,description:e.target.value})} className="w-full rounded-xl border bg-transparent p-3" /></label>
         <label className="space-y-2"><span className="block text-sm font-semibold">لینک مقصد (اختیاری)</span><input type="url" value={form.linkUrl} onChange={e => setForm({...form,linkUrl:e.target.value})} placeholder="https://..." className="w-full rounded-xl border bg-transparent p-3" /></label>
         <label className="space-y-2"><span className="block text-sm font-semibold">متن دکمه (اختیاری)</span><input maxLength={60} value={form.buttonText} onChange={e => setForm({...form,buttonText:e.target.value})} className="w-full rounded-xl border bg-transparent p-3" /></label>
-        <label className="space-y-2"><span className="block text-sm font-semibold">شروع نمایش</span><input type="datetime-local" value={form.startsAt} onChange={e => setForm({...form,startsAt:e.target.value})} className="w-full rounded-xl border bg-transparent p-3" /><small className="text-gray-500">خالی باشد، بلافاصله پس از انتشار نمایش داده می‌شود.</small></label>
-        <label className="space-y-2"><span className="block text-sm font-semibold">پایان نمایش</span><input type="datetime-local" value={form.endsAt} onChange={e => setForm({...form,endsAt:e.target.value})} className="w-full rounded-xl border bg-transparent p-3" /><small className="text-gray-500">خالی باشد، تاریخ پایان ندارد.</small></label>
+        <div className="space-y-2"><ShamsiDateTimePicker label="شروع نمایش" value={form.startsAt || null} onChange={value => setForm({...form,startsAt:value ?? ""})} /><small className="text-gray-500">خالی باشد، بلافاصله پس از انتشار نمایش داده می‌شود.</small></div>
+        <div className="space-y-2"><ShamsiDateTimePicker label="پایان نمایش" value={form.endsAt || null} onChange={value => setForm({...form,endsAt:value ?? ""})} /><small className="text-gray-500">خالی باشد، تاریخ پایان ندارد.</small></div>
         <label className="space-y-2"><span className="block text-sm font-semibold">ترتیب نمایش</span><input type="number" value={form.sortOrder} onChange={e => setForm({...form,sortOrder:Number(e.target.value)})} className="w-full rounded-xl border bg-transparent p-3" /></label>
         {form.imageUrl && <div className="md:col-span-2"><span className="mb-2 block text-sm font-semibold">پیش‌نمایش تصویر</span><img src={form.imageUrl} alt="پیش‌نمایش بنر" className="max-h-52 w-full rounded-xl object-cover" /></div>}
         <div className="flex flex-wrap gap-2 md:col-span-2">
@@ -179,7 +181,7 @@ export default function BannersPage() {
                     <div><h3 className="font-bold">{banner.title}</h3><p className="mt-1 text-sm text-gray-500">{banner.description || "بدون توضیحات"}</p></div>
                     <span className="shrink-0 rounded-full bg-gray-100 px-3 py-1 text-xs dark:bg-gray-800">{statusLabels[banner.status] ?? "نامشخص"}</span>
                   </div>
-                  <p className="text-xs text-gray-500">ترتیب: {banner.sortOrder} · شروع: {banner.startsAt ? new Date(banner.startsAt).toLocaleString("fa-IR") : "بدون محدودیت"} · پایان: {banner.endsAt ? new Date(banner.endsAt).toLocaleString("fa-IR") : "بدون محدودیت"}</p>
+                  <p className="text-xs text-gray-500">ترتیب: {banner.sortOrder} · شروع: {banner.startsAt ? ShamsiDate(banner.startsAt) : "بدون محدودیت"} · پایان: {banner.endsAt ? ShamsiDate(banner.endsAt) : "بدون محدودیت"}</p>
                   <div className="flex flex-wrap gap-2">
                     {banner.status !== 3 && canUpdate && <button onClick={() => edit(banner)} className="rounded-lg bg-amber-600 px-3 py-2 text-sm text-white">ویرایش</button>}
                     {banner.status === 1 && canPublish && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"publish")} className="rounded-lg bg-emerald-700 px-3 py-2 text-sm text-white">انتشار</button>}
