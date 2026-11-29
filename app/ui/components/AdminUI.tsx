@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { ReactNode, ComponentType } from "react";
 import Image from "next/image";
 
 type AvatarSize = "sm" | "md" | "lg" | "xl";
@@ -107,8 +108,6 @@ export const adminSurfaceClassName =
 export const adminSectionHeadingClassName =
   "mb-5 flex items-center gap-3 border-b border-gray-100 pb-4 dark:border-gray-800";
 
-
-import type { ReactNode, ComponentType } from "react";
 
 type AdminIcon = ComponentType<{ size?: number }>;
 
