@@ -187,3 +187,13 @@ export function AdminSummaryCard({
     </div>
   );
 }
+
+
+export const adminPrimaryButtonClassName =
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-50";
+
+export const adminSecondaryButtonClassName =
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:border-elf/40 hover:bg-elf/5 hover:text-elf focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-elf/10 dark:hover:text-emerald-300";
+
+export const adminActionButtonBaseClassName =
+  "inline-flex h-10 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/10 disabled:cursor-not-allowed disabled:opacity-50";
