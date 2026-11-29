@@ -9,6 +9,8 @@ import persian_fa from "react-date-object/locales/persian_fa";
 interface ShamsiProps {
   onChange?: (date: string) => void;
   initialDate?: Date | string | null;
+  minDate?: Date | string | null;
+  maxDate?: Date | string | null;
   disabled?: boolean;
 }
 
@@ -66,6 +68,8 @@ function toGregorianDateString(value: DateObject): string {
 export default function ShamsiDatePicker({
   onChange,
   initialDate,
+  minDate,
+  maxDate,
   disabled = false,
 }: ShamsiProps) {
   const [selectedDate, setSelectedDate] = useState<DateObject | null>(() =>
@@ -99,6 +103,8 @@ export default function ShamsiDatePicker({
       <div className="min-w-0 flex-1">
       <DatePicker
         value={selectedDate}
+        minDate={minDate ? parseInitialDate(minDate) ?? undefined : undefined}
+        maxDate={maxDate ? parseInitialDate(maxDate) ?? undefined : undefined}
         onChange={handleDateChange}
         calendar={persian}
         locale={persian_fa}
