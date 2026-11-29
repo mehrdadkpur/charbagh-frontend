@@ -1,270 +1,106 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent } from "react";
-import jalaali from "jalaali-js";
+import { useEffect, useState } from "react";
+import DatePicker from "react-multi-date-picker";
+import DateObject from "react-date-object";
+import persian from "react-date-object/calendars/persian";
+import persian_fa from "react-date-object/locales/persian_fa";
 
 interface ShamsiProps {
   onChange?: (date: string) => void;
   initialDate?: Date | string | null;
 }
 
-interface SelectedDate {
-  year: string;
-  month: string;
-  day: string;
-}
-
-const START_YEAR = 1300;
-
-const months = [
-  "فروردین",
-  "اردیبهشت",
-  "خرداد",
-  "تیر",
-  "مرداد",
-  "شهریور",
-  "مهر",
-  "آبان",
-  "آذر",
-  "دی",
-  "بهمن",
-  "اسفند",
-];
-
-const EMPTY_DATE: SelectedDate = {
-  year: "",
-  month: "",
-  day: "",
-};
-
-function getCurrentJalaliYear(): number {
-  return jalaali.toJalaali(new Date()).jy;
-}
-
-function getJalaliDate(
-  value?: Date | string | null
-): SelectedDate {
-  if (!value) return { ...EMPTY_DATE };
+function parseInitialDate(value?: Date | string | null): DateObject | null {
+  if (!value) return null;
 
   let date: Date;
 
   if (value instanceof Date) {
     date = value;
   } else {
-    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    // تاریخ‌های date-only را به‌صورت local می‌خوانیم تا اختلاف timezone
+    // باعث جابه‌جایی روز نشود.
+    const match = value.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
 
     if (match) {
       const year = Number(match[1]);
       const month = Number(match[2]);
       const day = Number(match[3]);
-
       date = new Date(year, month - 1, day);
 
-      // جلوگیری از پذیرفتن تاریخ‌های نامعتبر مثل 2026-02-31
+      // تاریخ نامعتبر مانند 2026-02-31 نباید وارد انتخاب‌گر شود.
       if (
         date.getFullYear() !== year ||
         date.getMonth() !== month - 1 ||
         date.getDate() !== day
       ) {
-        return { ...EMPTY_DATE };
+        return null;
       }
     } else {
       date = new Date(value);
     }
   }
 
-  if (Number.isNaN(date.getTime())) {
-    return { ...EMPTY_DATE };
-  }
+  if (Number.isNaN(date.getTime())) return null;
 
-  const { jy, jm, jd } = jalaali.toJalaali(date);
-
-  return {
-    year: String(jy),
-    month: String(jm),
-    day: String(jd),
-  };
+  return new DateObject({
+    date,
+    calendar: persian,
+    locale: persian_fa,
+  });
 }
 
-function getDaysInMonth(year: string, month: string): number {
-  if (!year || !month) return 31;
+function toGregorianDateString(value: DateObject): string {
+  const date = value.toDate();
 
-  const jalaliYear = Number(year);
-  const jalaliMonth = Number(month);
-
-  if (
-    !Number.isInteger(jalaliYear) ||
-    !Number.isInteger(jalaliMonth) ||
-    jalaliMonth < 1 ||
-    jalaliMonth > 12
-  ) {
-    return 31;
-  }
-
-  return jalaali.jalaaliMonthLength(jalaliYear, jalaliMonth);
+  // فقط بخش تاریخ را برمی‌گردانیم؛ قرارداد فعلی فرم‌ها YYYY-MM-DD است.
+  return [
+    String(date.getFullYear()).padStart(4, "0"),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0"),
+  ].join("-");
 }
 
-const ShamsiDatePicker = ({
+export default function ShamsiDatePicker({
   onChange,
   initialDate,
-}: ShamsiProps) => {
-  const [selectedDate, setSelectedDate] = useState<SelectedDate>(
-    () => getJalaliDate(initialDate)
+}: ShamsiProps) {
+  const [selectedDate, setSelectedDate] = useState<DateObject | null>(() =>
+    parseInitialDate(initialDate)
   );
 
-  // مقدار اولیه یا مقدار دریافتی از فرم اصلی را همگام می‌کند.
-  // چون initialDate رشته است، تا وقتی مقدارش تغییر نکند
-  // این effect باعث بازنشانی انتخاب کاربر نمی‌شود.
+  // مقدار اولیه را هنگام تغییر داده‌ی فرم همگام می‌کنیم.
   useEffect(() => {
-    setSelectedDate(getJalaliDate(initialDate));
+    setSelectedDate(parseInitialDate(initialDate));
   }, [initialDate]);
 
-  const currentYear = getCurrentJalaliYear();
-
-  const yearSet = new Set<number>();
-
-  for (let year = currentYear; year >= START_YEAR; year--) {
-    yearSet.add(year);
-  }
-
-  const selectedYear = Number(selectedDate.year);
-
-  // اگر تاریخ قبلی خارج از محدوده معمول باشد،
-  // همان سال را هم در گزینه‌ها قرار می‌دهیم.
-  if (
-    selectedDate.year &&
-    Number.isInteger(selectedYear) &&
-    selectedYear > 0
-  ) {
-    yearSet.add(selectedYear);
-  }
-
-  const years = Array.from(yearSet).sort((a, b) => b - a);
-
-  const days = Array.from(
-    {
-      length: getDaysInMonth(
-        selectedDate.year,
-        selectedDate.month
-      ),
-    },
-    (_, index) => index + 1
-  );
-
-  const handleDateChange = (
-    event: ChangeEvent<HTMLSelectElement>
-  ) => {
-    const { name, value } = event.target;
-
-    const updatedDate: SelectedDate = {
-      ...selectedDate,
-      [name]: value,
-    };
-
-    // اگر ماه یا سال تغییر کند و روز انتخاب‌شده در آن ماه وجود نداشته باشد،
-    // روز به آخرین روز معتبر همان ماه تغییر می‌کند.
-    if (
-      updatedDate.year &&
-      updatedDate.month &&
-      updatedDate.day
-    ) {
-      const maxDay = getDaysInMonth(
-        updatedDate.year,
-        updatedDate.month
-      );
-
-      if (Number(updatedDate.day) > maxDay) {
-        updatedDate.day = String(maxDay);
-      }
-    }
-
-    setSelectedDate(updatedDate);
-
-    // تاریخ ناقص یعنی تاریخ تولد پاک شده است.
-    // حتماً مقدار خالی را به فرم اصلی منتقل می‌کنیم.
-    if (
-      !updatedDate.year ||
-      !updatedDate.month ||
-      !updatedDate.day
-    ) {
+  const handleDateChange = (value: DateObject | DateObject[] | null) => {
+    // این کامپوننت در حالت انتخاب تک‌تاریخ استفاده می‌شود.
+    if (!value || Array.isArray(value)) {
+      setSelectedDate(null);
       onChange?.("");
       return;
     }
 
-    const jy = Number(updatedDate.year);
-    const jm = Number(updatedDate.month);
-    const jd = Number(updatedDate.day);
-
-    if (!jalaali.isValidJalaaliDate(jy, jm, jd)) {
-      onChange?.("");
-      return;
-    }
-
-    const { gy, gm, gd } = jalaali.toGregorian(jy, jm, jd);
-
-    const gregorianDate = [
-      String(gy).padStart(4, "0"),
-      String(gm).padStart(2, "0"),
-      String(gd).padStart(2, "0"),
-    ].join("-");
-
-    onChange?.(gregorianDate);
+    setSelectedDate(value);
+    onChange?.(toGregorianDateString(value));
   };
 
-  const selectClassName =
-    "h-12 w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white";
-
   return (
-    <div className="grid w-full grid-cols-3 gap-2">
-      <select
-        name="day"
-        aria-label="روز تولد"
-        className={selectClassName}
+    <div dir="rtl" className="w-full">
+      <DatePicker
+        value={selectedDate}
         onChange={handleDateChange}
-        value={selectedDate.day}
-      >
-        <option value="">روز</option>
-
-        {days.map((day) => (
-          <option key={day} value={day}>
-            {day}
-          </option>
-        ))}
-      </select>
-
-      <select
-        name="month"
-        aria-label="ماه تولد"
-        className={selectClassName}
-        onChange={handleDateChange}
-        value={selectedDate.month}
-      >
-        <option value="">ماه</option>
-
-        {months.map((month, index) => (
-          <option key={index + 1} value={index + 1}>
-            {month}
-          </option>
-        ))}
-      </select>
-
-      <select
-        name="year"
-        aria-label="سال تولد"
-        className={selectClassName}
-        onChange={handleDateChange}
-        value={selectedDate.year}
-      >
-        <option value="">سال</option>
-
-        {years.map((year) => (
-          <option key={year} value={year}>
-            {year}
-          </option>
-        ))}
-      </select>
+        calendar={persian}
+        locale={persian_fa}
+        calendarPosition="bottom-right"
+        format="YYYY/MM/DD"
+        placeholder="انتخاب تاریخ"
+        editable={false}
+        inputClass="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+        containerClassName="w-full"
+      />
     </div>
   );
-};
-
-export default ShamsiDatePicker;
+}
