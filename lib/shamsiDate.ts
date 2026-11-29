@@ -1,29 +1,44 @@
-import jalaali from "jalaali-js";
+const DEFAULT_TIME_ZONE = "Asia/Tehran";
 
+const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-export const ShamsiDate = (dateString?: string | null) => {
-  if (!dateString) return "—";
+function parseDateOnly(value: string): Date | null {
+  const match = DATE_ONLY_PATTERN.exec(value);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day, 12));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+  return date;
+}
 
-  const d = new Date(dateString);
+function formatPersianDate(date: Date, timeZone: string, includeTime: boolean): string {
+  const dateText = new Intl.DateTimeFormat("fa-IR", {
+    calendar: "persian", numberingSystem: "arab", year: "numeric", month: "2-digit", day: "2-digit", timeZone,
+  }).format(date);
+  if (!includeTime) return dateText;
+  const timeText = new Intl.DateTimeFormat("fa-IR", {
+    numberingSystem: "arab", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone,
+  }).format(date);
+  return `${dateText} - ${timeText}`;
+}
 
-  if (isNaN(d.getTime())) return "—";
+/** Formats a date-only API value without timezone day shifts. */
+export function ShamsiDateOnly(value?: string | null): string {
+  if (!value) return "—";
+  const date = parseDateOnly(value.slice(0, 10));
+  return date ? formatPersianDate(date, "UTC", false) : "—";
+}
 
+/** Formats an API timestamp in the requested timezone (Tehran by default). */
+export function ShamsiDateTime(value?: string | null, timeZone = DEFAULT_TIME_ZONE): string {
+  if (!value) return "—";
+  const dateOnly = parseDateOnly(value);
+  if (dateOnly) return formatPersianDate(dateOnly, "UTC", true);
+  const instant = new Date(value);
+  return Number.isNaN(instant.getTime()) ? "—" : formatPersianDate(instant, timeZone, true);
+}
 
-  const tehranDate = new Date(
-    d.toLocaleString("en-US", { timeZone: "Asia/Tehran" })
-  );
-  const j = jalaali.toJalaali(tehranDate);
-
-  const y = j.jy;
-  const m = j.jm.toString().padStart(2, "0");
-  const da = j.jd.toString().padStart(2, "0");
-
-  const time = tehranDate.toLocaleTimeString("fa-IR", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "Asia/Tehran",
-  });
-
-  return `${y}/${m}/${da} - ${time}`;
-};
+/** Backward-compatible timestamp formatter. */
+export const ShamsiDate = ShamsiDateTime;
