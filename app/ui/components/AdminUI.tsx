@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
+import { resolveApiAssetUrl } from "@/lib/config";
 
 type AvatarSize = "sm" | "md" | "lg" | "xl" | "2xl" | "avatarLg";
 type AvatarShape = "circle" | "rounded";
@@ -42,6 +43,7 @@ export function AdminProfileAvatar({
   const [imageFailed, setImageFailed] = useState(false);
   const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
   const initials = `${firstName?.trim().charAt(0) ?? ""}${lastName?.trim().charAt(0) ?? ""}` || "؟";
+  const resolvedImageUrl = resolveApiAssetUrl(imageUrl);
 
   useEffect(() => {
     setImageFailed(false);
@@ -53,9 +55,9 @@ export function AdminProfileAvatar({
       role="img"
       aria-label={fullName ? `تصویر ${fullName}` : "تصویر پروفایل"}
     >
-      {imageUrl && !imageFailed ? (
+      {resolvedImageUrl && !imageFailed ? (
         <Image
-          src={imageUrl}
+          src={resolvedImageUrl}
           alt={fullName || "تصویر پروفایل"}
           fill
           sizes={size === "2xl" ? "52px" : size === "avatarLg" ? "56px" : size === "xl" ? "96px" : size === "lg" ? "80px" : size === "md" ? "44px" : "36px"}
