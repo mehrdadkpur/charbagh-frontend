@@ -183,7 +183,7 @@ export default function MyProfilePage() {
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">پروفایل من</h1>
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">مشاهده و به‌روزرسانی اطلاعات شخصی حساب کاربری</p>
           </div>
-          <Link href="/dashboard/reset-password" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"><ShieldCheck size={17} />بازیابی رمز عبور</Link>
+          <Link href="/dashboard/profile/security" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"><ShieldCheck size={17} />امنیت و تغییر رمز</Link>
         </header>
 
         <section className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-6">
