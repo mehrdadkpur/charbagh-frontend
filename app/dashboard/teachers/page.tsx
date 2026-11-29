@@ -228,7 +228,7 @@ export default function TeachersPage() {
 
         <Link
           href="/dashboard/teachers/add"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90"
+          className={adminPrimaryButtonClassName}
         >
           <Plus size={18} />
           افزودن مدرس
