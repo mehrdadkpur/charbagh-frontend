@@ -14,6 +14,7 @@ import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 import { ShamsiDateTime } from "@/lib/shamsiDate";
 import { AdminStatusBadge } from "@/app/ui/components/AdminUI";
 import Loading from "@/app/loading";
+import ProfileAvatarManager from "@/app/ui/components/ProfileAvatarManager";
 
 type ProfileRole = { id: string; code: string; status: number; secondaryCode?: string | null };
 type ProfileBranchRole = { id: string; name: string; displayName: string; isActive: boolean; assignedAt: string };
@@ -188,9 +189,11 @@ export default function MyProfilePage() {
 
         <section className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-elf/10 text-elf dark:bg-elf/15">
-              {profile.profileImageUrl ? <img src={profile.profileImageUrl} alt={fullName} className="size-full object-cover" /> : <UserRound size={30} />}
-            </div>
+            <ProfileAvatarManager
+              imageUrl={profile.profileImageUrl}
+              displayName={fullName}
+              onUpdated={(imageUrl) => setProfile((current) => current ? { ...current, profileImageUrl: imageUrl } : current)}
+            />
             <div className="min-w-0 flex-1 text-center sm:text-right">
               <h2 className="text-xl font-bold text-gray-900 dark:text-white">{fullName}</h2>
               <p className="mt-1 text-sm text-gray-500" dir="ltr">{profile.mobile}</p>
