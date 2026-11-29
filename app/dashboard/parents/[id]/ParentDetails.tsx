@@ -36,39 +36,7 @@ const PARENT_STATUS = {
 
 type ParentAction = "activate" | "suspend" | "block" | "unblock";
 
-const STATUS_OPTIONS = [
-  { value: 0, label: "در انتظار تأیید" },
-  { value: 1, label: "فعال" },
-  { value: 2, label: "تعلیق‌شده" },
-  { value: 3, label: "مسدودشده" },
-];
 
-
-function getStatusLabel(status: number) {
-  return (
-    STATUS_OPTIONS.find((item) => item.value === status)?.label ??
-    "نامشخص"
-  );
-}
-
-function getStatusClass(status: number) {
-  switch (status) {
-    case PARENT_STATUS.Active:
-      return "bg-green-50 text-green-700 ring-green-600/20 dark:bg-green-400/10 dark:text-green-300 dark:ring-green-400/20";
-
-    case PARENT_STATUS.Pending:
-      return "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/20";
-
-    case PARENT_STATUS.Suspended:
-      return "bg-orange-50 text-orange-700 ring-orange-600/20 dark:bg-orange-400/10 dark:text-orange-300 dark:ring-orange-400/20";
-
-    case PARENT_STATUS.Blocked:
-      return "bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-400/10 dark:text-red-300 dark:ring-red-400/20";
-
-    default:
-      return "bg-gray-100 text-gray-600 ring-gray-500/20 dark:bg-gray-800 dark:text-gray-300";
-  }
-}
 
 
 function getAvailableActions(status: number) {
