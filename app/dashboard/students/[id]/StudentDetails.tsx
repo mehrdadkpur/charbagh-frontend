@@ -4,7 +4,7 @@ import { ShamsiDateOnly } from "@/lib/shamsiDate";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName, adminSecondaryButtonClassName, adminActionButtonBaseClassName } from "@/app/ui/components/AdminUI";
 import Swal from "sweetalert2";
 import {
   AlertCircle,
@@ -346,8 +346,8 @@ export default function StudentDetails({ studentId }: { studentId: string }) {
                 <div className="mt-3"><AdminStatusBadge status={student.status} /></div>
               </div></div>
               <div className="flex flex-wrap items-center gap-2">
-                {can("Students", ["Update"]) && <Link href={`/dashboard/students/${student.id}/edit`} className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 text-sm font-medium text-gray-700 transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf dark:border-gray-700 dark:text-gray-200 dark:hover:bg-elf/10 dark:hover:text-emerald-300"><Pencil size={16} />ویرایش اطلاعات</Link>}
-                {can("Students", ["Manage"]) && availableActions.map((action) => { const Icon = action.icon; return <button key={action.key} type="button" disabled={busy} onClick={() => void handleAction(action.key)} className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${action.className}`}><Icon size={16} />{action.label}</button>; })}
+                {can("Students", ["Update"]) && <Link href={`/dashboard/students/${student.id}/edit`} className={adminSecondaryButtonClassName}><Pencil size={16} />ویرایش اطلاعات</Link>}
+                {can("Students", ["Manage"]) && availableActions.map((action) => { const Icon = action.icon; return <button key={action.key} type="button" disabled={busy} onClick={() => void handleAction(action.key)} className={`${adminActionButtonBaseClassName} ${action.className}`}><Icon size={16} />{action.label}</button>; })}
               </div>
             </div>
           </section>
