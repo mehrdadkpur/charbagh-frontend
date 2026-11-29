@@ -46,7 +46,9 @@ function formatNumber(value: number) {
 }
 
 function formatDate(value?: string | null) {
-  return ShamsiDateOnly(value);
+  if (!value) return "ثبت نشده";
+  const formatted = ShamsiDateOnly(value);
+  return formatted === "—" ? "ثبت نشده" : formatted;
 }
 
 function getStatusLabel(status: number) {
