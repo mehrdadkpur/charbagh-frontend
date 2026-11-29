@@ -15,11 +15,11 @@ function parseDateOnly(value: string): Date | null {
 
 function formatPersianDate(date: Date, timeZone: string, includeTime: boolean): string {
   const dateText = new Intl.DateTimeFormat("fa-IR", {
-    calendar: "persian", numberingSystem: "arab", year: "numeric", month: "2-digit", day: "2-digit", timeZone,
+    calendar: "persian", numberingSystem: "arabext", year: "numeric", month: "2-digit", day: "2-digit", timeZone,
   }).format(date);
   if (!includeTime) return dateText;
   const timeText = new Intl.DateTimeFormat("fa-IR", {
-    numberingSystem: "arab", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone,
+    numberingSystem: "arabext", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone,
   }).format(date);
   return `${dateText} - ${timeText}`;
 }
@@ -47,7 +47,7 @@ export function ShamsiMonth(value?: string | null): string {
   const date = parseDateOnly(`${value}-01`);
   if (!date) return "—";
   return new Intl.DateTimeFormat("fa-IR", {
-    calendar: "persian", numberingSystem: "arab", year: "numeric", month: "long", timeZone: "UTC",
+    calendar: "persian", numberingSystem: "arabext", year: "numeric", month: "long", timeZone: "UTC",
   }).format(date);
 }
 
