@@ -3,7 +3,7 @@ import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName, adminSecondaryButtonClassName, adminActionButtonBaseClassName } from "@/app/ui/components/AdminUI";
 import Swal from "sweetalert2";
 import {
   AlertCircle,
@@ -435,7 +435,7 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
                       type="button"
                       disabled={busy}
                       onClick={() => void handleAction(action.key)}
-                      className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${action.className}`}
+                      className={`${adminActionButtonBaseClassName} ${action.className}`}
                     >
                       <Icon size={16} />
                       {action.label}
