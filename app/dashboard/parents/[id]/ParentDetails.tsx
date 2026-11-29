@@ -24,7 +24,6 @@ import { apiFetch } from "@/lib/apiFetch";
 import { ApiError } from "@/helper/ApiError";
 import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 import type { IParentDetails, IParentStudentDetails } from "@/lib/types";
-import Image from "next/image";
 
 const PARENT_STATUS = {
   Pending: 0,
