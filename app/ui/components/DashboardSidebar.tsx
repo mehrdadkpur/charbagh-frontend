@@ -396,12 +396,18 @@ export default function DashboardSidebar() {
   const [profileImageFailed, setProfileImageFailed] = useState(false);
 
   useEffect(() => {
-    try {
-      const storedUser = localStorage.getItem("user");
-      setCurrentUser(storedUser ? (JSON.parse(storedUser) as IUser) : null);
-    } catch {
-      setCurrentUser(null);
-    }
+    const syncCurrentUser = () => {
+      try {
+        const storedUser = localStorage.getItem("user");
+        setCurrentUser(storedUser ? (JSON.parse(storedUser) as IUser) : null);
+      } catch {
+        setCurrentUser(null);
+      }
+    };
+
+    syncCurrentUser();
+    window.addEventListener("charbagh:user-updated", syncCurrentUser);
+    return () => window.removeEventListener("charbagh:user-updated", syncCurrentUser);
   }, []);
 
   useEffect(() => {
