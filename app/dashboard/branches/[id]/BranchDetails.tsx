@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Swal from "sweetalert2";
 import { apiFetch, ApiError } from "@/lib/apiFetch";
+import { ShamsiDateTime } from "@/lib/shamsiDate";
 
 type BranchUser = {
   id: string; 
@@ -90,9 +91,7 @@ const faNumber = (n?: number | null) => new Intl.NumberFormat("fa-IR").format(n 
 const money = (n?: number | null) => n == null ? "—" : `${faNumber(n)} ریال`;
 
 function dateText(value?: string | null) {
-  if (!value) return "—";
-  const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? "—" : new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" }).format(d);
+  return ShamsiDateTime(value);
 }
 
 function getErrorMessage(error: unknown) {
