@@ -138,11 +138,11 @@ export default function FinancialReportsPage() {
       <section className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900 sm:flex-row sm:items-end">
         <label className="flex-1 space-y-1.5 text-sm">
           <span className="text-gray-600 dark:text-gray-300">از تاریخ</span>
-          <ShamsiDatePicker initialDate={fromDate} onChange={setFromDate} />
+          <ShamsiDatePicker initialDate={fromDate} maxDate={toDate} onChange={setFromDate} />
         </label>
         <label className="flex-1 space-y-1.5 text-sm">
           <span className="text-gray-600 dark:text-gray-300">تا تاریخ</span>
-          <ShamsiDatePicker initialDate={toDate} onChange={setToDate} />
+          <ShamsiDatePicker initialDate={toDate} minDate={fromDate} maxDate={today()} onChange={setToDate} />
         </label>
         <button onClick={() => void load()} disabled={loading || !fromDate || !toDate} className="rounded-xl bg-elf px-6 py-2.5 text-sm font-semibold text-white disabled:opacity-50">اعمال بازه</button>
       </section>
