@@ -31,7 +31,7 @@ const value = (row: Row | null, key: string) => row?.[key] === null || row?.[key
 const dateTime = (input: unknown) => {
   if (!input) return "—";
   const date = new Date(String(input));
-  return Number.isNaN(date.getTime()) ? String(input) : new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" }).format(date);
+  return Number.isNaN(date.getTime()) ? String(input) : new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Tehran", hourCycle: "h23" }).format(date);
 };
 const sessionStatusLabels: Record<number, string> = {1:"برنامه‌ریزی‌شده",2:"تکمیل‌شده",3:"لغوشده",4:"غیبت هنرجو",5:"غیبت مدرس"};
 const sessionStatus = (status: number) => sessionStatusLabels[status] ?? String(status);
