@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { API_BASE_URL } from "@/lib/config";
+import { API_BASE_URL, resolveApiAssetUrl } from "@/lib/config";
+import type { IUser } from "@/lib/types";
 import { extractPermissions, hasPermission, toPermissionKeys, type PermissionResponse } from "@/lib/dashboardPermissions";
 import {
   Activity,
@@ -391,6 +392,21 @@ export default function DashboardSidebar() {
   const [openGroups, setOpenGroups] = useState<Set<string>>(
     () => getInitialOpenGroups(pathname),
   );
+  const [currentUser, setCurrentUser] = useState<IUser | null>(null);
+  const [profileImageFailed, setProfileImageFailed] = useState(false);
+
+  useEffect(() => {
+    try {
+      const storedUser = localStorage.getItem("user");
+      setCurrentUser(storedUser ? (JSON.parse(storedUser) as IUser) : null);
+    } catch {
+      setCurrentUser(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    setProfileImageFailed(false);
+  }, [currentUser?.profileImageUrl]);
 
   useEffect(() => {
     let cancelled = false;
@@ -805,31 +821,44 @@ export default function DashboardSidebar() {
         )}
       </nav>
 
-      {/* Footer */}
-      <div className="shrink-0 border-t border-gray-200/80 p-4 dark:border-gray-800">
-        <div
-          className="
-            flex items-center gap-3 rounded-2xl
-            bg-gray-50 px-3 py-3
-            dark:bg-gray-900/70
-          "
-        >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/15">
-            <ShieldCheck size={18} />
-          </span>
+      {/* Signed-in user: fixed sidebar footer */}
+      <div className="shrink-0 border-t border-gray-200/80 bg-white/95 p-3 dark:border-gray-800 dark:bg-gray-950">
+        <div className="flex items-center gap-3 rounded-2xl border border-gray-200/80 bg-gray-50/90 p-3 shadow-sm dark:border-gray-800 dark:bg-gray-900/70">
+          <Link
+            href="/dashboard/profile"
+            aria-label="رفتن به صفحه پروفایل"
+            title="پروفایل کاربر"
+            className="group relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-elf/10 text-elf ring-1 ring-elf/20 transition duration-200 hover:-translate-y-0.5 hover:ring-2 hover:ring-elf/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf focus-visible:ring-offset-2 dark:bg-elf/15 dark:focus-visible:ring-offset-gray-900"
+          >
+            {currentUser?.profileImageUrl && !profileImageFailed ? (
+              <img
+                src={resolveApiAssetUrl(currentUser.profileImageUrl) ?? undefined}
+                alt=""
+                className="size-full object-cover"
+                onError={() => setProfileImageFailed(true)}
+              />
+            ) : (
+              <span className="text-sm font-bold" aria-hidden="true">
+                {String(currentUser?.firstName?.trim().charAt(0) ?? "") + String(currentUser?.lastName?.trim().charAt(0) ?? "") || "؟"}
+              </span>
+            )}
+            <span className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/5 dark:ring-white/10" />
+          </Link>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold text-gray-700 dark:text-gray-200">
-              چار باغ
+            <p className="truncate text-sm font-bold text-gray-900 dark:text-gray-100">
+              {currentUser?.fullName?.trim() ||
+                (String(currentUser?.firstName ?? "") + " " + String(currentUser?.lastName ?? "")).trim() ||
+                "کاربر چار باغ"}
             </p>
-            <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-              سامانه مدیریت آموزشگاه
+            <p className="mt-1 truncate text-[11px] text-gray-500 dark:text-gray-400">
+              حساب کاربری
             </p>
           </div>
 
           <span
             aria-hidden="true"
-            className="size-2 shrink-0 rounded-full bg-elf"
+            className="size-2 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-500/10"
           />
         </div>
       </div>
