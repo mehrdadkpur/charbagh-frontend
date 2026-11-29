@@ -43,7 +43,7 @@ export function ShamsiDateTime(value?: string | null, timeZone = DEFAULT_TIME_ZO
 
 /** Formats a Gregorian YYYY-MM period as a Persian month and year. */
 export function ShamsiMonth(value?: string | null): string {
-  if (!value || !/^\\d{4}-\\d{2}$/.test(value)) return "—";
+  if (!value || !/^\d{4}-\d{2}$/.test(value)) return "—";
   const date = parseDateOnly(`${value}-01`);
   if (!date) return "—";
   return new Intl.DateTimeFormat("fa-IR", {
