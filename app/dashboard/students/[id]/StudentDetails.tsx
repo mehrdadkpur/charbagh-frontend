@@ -4,7 +4,8 @@ import { ShamsiDateOnly } from "@/lib/shamsiDate";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
 import Image from "next/image";
 import Swal from "sweetalert2";
 import {
@@ -347,7 +348,7 @@ export default function StudentDetails({ studentId }: { studentId: string }) {
   const availableActions = student ? getAvailableActions(student.status) : [];
 
   return (
-    <section dir="rtl" className="mx-auto w-full max-w-[1600px] space-y-6 px-3 pb-8 sm:px-5 lg:px-8">
+    <section dir="rtl" className={adminPageContainerClassName}>
       <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
         <Link href="/dashboard" className="transition hover:text-elf">داشبورد</Link><span>/</span>
         <Link href="/dashboard/students" className="transition hover:text-elf">هنرآموزان</Link><span>/</span>
@@ -368,7 +369,7 @@ export default function StudentDetails({ studentId }: { studentId: string }) {
               <div className="flex min-w-0 items-center gap-4"><StudentAvatar student={student} /><div className="min-w-0">
                 <h1 className="text-lg font-bold text-gray-900 dark:text-white sm:text-2xl">{student.firstName} {student.lastName}</h1>
                 <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">کد هنرآموزی: {student.studentCode}</p>
-                <div className="mt-3"><span className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${getStatusClass(student.status)}`}>{getStatusLabel(student.status)}</span></div>
+                <div className="mt-3"><AdminStatusBadge status={student.status} /></div>
               </div></div>
               <div className="flex flex-wrap items-center gap-2">
                 {can("Students", ["Update"]) && <Link href={`/dashboard/students/${student.id}/edit`} className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 text-sm font-medium text-gray-700 transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf dark:border-gray-700 dark:text-gray-200 dark:hover:bg-elf/10 dark:hover:text-emerald-300"><Pencil size={16} />ویرایش اطلاعات</Link>}
