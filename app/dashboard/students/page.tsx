@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import Link from "next/link";
+import { AdminProfileAvatar } from "@/app/ui/components/AdminUI";
 import {
   AlertCircle,
   ChevronDown,
@@ -73,22 +74,14 @@ function getStatusClass(status: number) {
 }
 
 function StudentAvatar({ student }: { student: IStudent }) {
-  const initials = `${student.firstName?.[0] ?? ""}${student.lastName?.[0] ?? ""}`;
-
-  if (student.profileImageUrl) {
-    return (
-      <img
-        src={student.profileImageUrl}
-        alt={`${student.firstName} ${student.lastName}`}
-        className="size-11 shrink-0 rounded-full object-cover"
-      />
-    );
-  }
-
   return (
-    <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-elf/10 text-sm font-bold text-elf dark:text-emerald-300">
-      {initials || "؟"}
-    </div>
+    <AdminProfileAvatar
+      firstName={student.firstName}
+      lastName={student.lastName}
+      imageUrl={student.profileImageUrl}
+      size="md"
+      shape="circle"
+    />
   );
 }
 
