@@ -81,7 +81,9 @@ const STATUS_OPTIONS = [
 ];
 
 function formatDate(value?: string | null) {
-  return ShamsiDateOnly(value);
+  if (!value) return "ثبت نشده";
+  const formatted = ShamsiDateOnly(value);
+  return formatted === "—" ? "ثبت نشده" : formatted;
 }
 
 function calculateAge(value?: string | null): number | null {
