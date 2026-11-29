@@ -74,6 +74,7 @@ export function AdminProfileAvatar({
 interface AdminStatusBadgeProps {
   status: number;
   labels?: Partial<Record<number, string>>;
+  statusClassNames?: Partial<Record<number, string>>;
 }
 
 const statusStyles: Record<number, string> = {
@@ -90,9 +91,9 @@ const defaultStatusLabels: Record<number, string> = {
   3: "مسدودشده",
 };
 
-export function AdminStatusBadge({ status, labels }: AdminStatusBadgeProps) {
+export function AdminStatusBadge({ status, labels, statusClassNames }: AdminStatusBadgeProps) {
   const label = labels?.[status] ?? defaultStatusLabels[status] ?? "نامشخص";
-  const style = statusStyles[status] ?? "bg-gray-100 text-gray-600 ring-gray-500/20 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-600/30";
+  const style = statusClassNames?.[status] ?? statusStyles[status] ?? "bg-gray-100 text-gray-600 ring-gray-500/20 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-600/30";
 
   return (
     <span className={`inline-flex w-fit items-center whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${style}`}>
