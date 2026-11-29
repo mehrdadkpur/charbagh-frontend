@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { apiFetch } from "@/lib/apiFetch";
+import { ShamsiDateTime } from "@/lib/shamsiDate";
 import type { CmsBlog } from "@/lib/contentTypes";
 
 const statusLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "منتشرشده", 3: "بایگانی‌شده" };
@@ -49,7 +50,7 @@ export default function BlogDetailsPage() {
         <h2 className="text-xl font-bold">{blog.title}</h2>
         <p className="text-sm text-gray-500">نویسنده: {blog.firstName} {blog.lastName} · وضعیت: {statusLabels[blog.status]}</p>
         <p className="whitespace-pre-wrap leading-8">{blog.text}</p>
-        <p className="text-xs text-gray-500">ایجاد: {new Date(blog.createdAt).toLocaleString("fa-IR")} {blog.updatedAt ? `· آخرین ویرایش: ${new Date(blog.updatedAt).toLocaleString("fa-IR")}` : ""}</p>
+        <p className="text-xs text-gray-500">ایجاد: {ShamsiDateTime(blog.createdAt)} {blog.updatedAt ? `· آخرین ویرایش: ${ShamsiDateTime(blog.updatedAt)}` : ""}</p>
       </section>
       <div className="flex flex-wrap gap-3">
         {blog.status === 1 && <Link href={`/dashboard/blogs/${id}/edit`} className="rounded-xl bg-amber-600 px-4 py-3 text-white">ویرایش</Link>}
