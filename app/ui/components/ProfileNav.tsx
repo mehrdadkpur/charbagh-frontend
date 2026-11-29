@@ -288,7 +288,7 @@ export default function ProfileNav() {
               className={isOpen ? "shrink-0 rotate-180 text-gray-400 transition-transform duration-200" : "shrink-0 text-gray-400 transition-transform duration-200"}
             />
           </button>
-        </div>/button>
+        </div>
 
         {isOpen && (
           <div
