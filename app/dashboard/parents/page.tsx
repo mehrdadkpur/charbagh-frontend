@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import Link from "next/link";
+import { AdminProfileAvatar } from "@/app/ui/components/AdminUI";
 import {
   AlertCircle,
   ChevronDown,
@@ -24,7 +25,6 @@ import { apiFetch } from "@/lib/apiFetch";
 import { ApiError } from "@/helper/ApiError";
 import type { IParent } from "@/lib/types";
 import UsersPagination from "@/app/ui/components/UsersPagination";
-import Image from "next/image";
 
 const PAGE_SIZE = 10;
 
@@ -74,24 +74,14 @@ function getStatusClass(status: number) {
 }
 
 function ParentAvatar({ parent }: { parent: IParent }) {
-  const initials = `${parent.firstName?.[0] ?? ""}${parent.lastName?.[0] ?? ""}`;
-
-  if (parent.profileImageUrl) {
-    return (
-      <Image
-        src={parent.profileImageUrl}
-        alt={`${parent.firstName} ${parent.lastName}`}
-        width={44}
-        height={44}
-        className="size-11 shrink-0 rounded-full object-cover"
-      />
-    );
-  }
-
   return (
-    <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-elf/10 text-sm font-bold text-elf dark:text-emerald-300">
-      {initials || "؟"}
-    </div>
+    <AdminProfileAvatar
+      firstName={parent.firstName}
+      lastName={parent.lastName}
+      imageUrl={parent.profileImageUrl}
+      size="md"
+      shape="circle"
+    />
   );
 }
 
