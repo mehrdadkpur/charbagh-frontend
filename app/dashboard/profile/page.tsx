@@ -192,7 +192,19 @@ export default function MyProfilePage() {
             <ProfileAvatarManager
               imageUrl={profile.profileImageUrl}
               displayName={fullName}
-              onUpdated={(imageUrl) => setProfile((current) => current ? { ...current, profileImageUrl: imageUrl } : current)}
+              onUpdated={(imageUrl) => {
+                setProfile((current) => current ? { ...current, profileImageUrl: imageUrl } : current);
+                try {
+                  const storedUser = localStorage.getItem("user");
+                  if (storedUser) {
+                    const user = JSON.parse(storedUser) as Record<string, unknown>;
+                    localStorage.setItem("user", JSON.stringify({ ...user, profileImageUrl: imageUrl }));
+                    window.dispatchEvent(new Event("charbagh:user-updated"));
+                  }
+                } catch {
+                  // Profile data remains updated in the current page even if local cache is unavailable.
+                }
+              }}
             />
             <div className="min-w-0 flex-1 text-center sm:text-right">
               <h2 className="text-xl font-bold text-gray-900 dark:text-white">{fullName}</h2>
