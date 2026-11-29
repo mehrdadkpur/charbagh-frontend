@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { ReactNode, ComponentType } from "react";
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 
 type AvatarSize = "sm" | "md" | "lg" | "xl" | "2xl";
@@ -110,7 +111,7 @@ export const adminSectionHeadingClassName =
   "mb-5 flex items-center gap-3 border-b border-gray-100 pb-4 dark:border-gray-800";
 
 
-type AdminIcon = ComponentType<{ size?: number }>;
+type AdminIcon = LucideIcon;
 
 export function AdminInfoItem({
   label,
@@ -167,7 +168,7 @@ export function AdminSummaryCard({
   title: string;
   value: number;
   description: string;
-  icon: ComponentType<{ size?: number }>;
+  icon: LucideIcon;
   accent?: boolean;
 }) {
   return (
