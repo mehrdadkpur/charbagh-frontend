@@ -75,9 +75,20 @@ const inferDateFieldType = (fieldKey?: string): EducationField["type"] | undefin
   return undefined;
 };
 
+const displayFieldValue = (value: unknown, fieldKey: string) => {
+  const inferredType = inferDateFieldType(fieldKey);
+  const hasTime = typeof value === "string" && /[T ]\\d{2}:\\d{2}/.test(value);
+  const type = inferredType === "date" && hasTime ? "datetime-local" : inferredType;
+  if (type === "date") return ShamsiDateOnly(value == null ? null : String(value));
+  if (type === "datetime-local") return ShamsiDateTime(value == null ? null : String(value));
+  return display(value);
+};
+
 const displayWithLookup = (value: unknown, lookupField: string | undefined, options: Record<string, { value: string | number; label: string }[]>, enumLabels?: Record<number, string>, fieldType?: EducationField["type"], fieldKey?: string) => {
   if (enumLabels && value !== null && value !== undefined && enumLabels[Number(value)] !== undefined) return enumLabels[Number(value)];
-  const resolvedDateType = fieldType ?? inferDateFieldType(fieldKey);
+  const inferredDateType = inferDateFieldType(fieldKey);
+  const hasTime = typeof value === "string" && /[T ]\\d{2}:\\d{2}/.test(value);
+  const resolvedDateType = fieldType ?? (inferredDateType === "date" && hasTime ? "datetime-local" : inferredDateType);
   if (resolvedDateType === "date") return ShamsiDateOnly(value == null ? null : String(value));
   if (resolvedDateType === "datetime-local") return ShamsiDateTime(value == null ? null : String(value));
   if (lookupField && value !== null && value !== undefined) {
@@ -118,7 +129,7 @@ export default function EducationResourceManager({ config }: { config: Education
         if(!field.optionsEndpoint)return;
         try{
           const rows=asArray(await apiFetch<unknown>(field.optionsEndpoint));
-          next[field.name]=rows.map(row=>({value:(row[field.optionValue??"id"]??"") as string|number,label:Array.isArray(field.optionLabel)?field.optionLabel.map(key=>row[key]).filter(value=>value!==null&&value!==undefined&&String(value).trim()!=="").join(" "):display(row[field.optionLabel??"name"]??row[field.optionLabel??"title"])}));
+          next[field.name]=rows.map(row=>({value:(row[field.optionValue??"id"]??"") as string|number,label:Array.isArray(field.optionLabel)?field.optionLabel.map(key=>displayFieldValue(row[key],key)).filter(value=>value!=="—"&&String(value).trim()!=="").join(" "):displayFieldValue(row[field.optionLabel??"name"]??row[field.optionLabel??"title"],field.optionLabel??"name")}));
         }catch{next[field.name]=[];}
       }));
       if(!cancelled)setOptions(next);
