@@ -3,7 +3,8 @@ import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
 import Swal from "sweetalert2";
 import {
   AlertCircle,
@@ -400,7 +401,7 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
   return (
     <section
       dir="rtl"
-      className="mx-auto w-full max-w-[1600px] space-y-6 px-3 pb-8 sm:px-5 lg:px-8"
+      className={adminPageContainerClassName}
     >
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
@@ -465,13 +466,7 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
                   </p>
 
                   <div className="mt-3">
-                    <span
-                      className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${getStatusClass(
-                        parent.status
-                      )}`}
-                    >
-                      {getStatusLabel(parent.status)}
-                    </span>
+                    <AdminStatusBadge status={parent.status} />
                   </div>
                 </div>
               </div>
