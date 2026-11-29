@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { adminPageContainerClassName, adminPrimaryButtonClassName } from "@/app/ui/components/AdminUI";
-import { AlertCircle, Plus, Search, UsersRound, X, RefreshCw } from "lucide-react";
+import { AdminSummaryCard, adminPageContainerClassName, adminPrimaryButtonClassName } from "@/app/ui/components/AdminUI";
+import { AlertCircle, Plus, Search, UsersRound, X, RefreshCw, UserCheck, UserLock, UserX } from "lucide-react";
 import { fetchUsers } from "@/lib/requests";
 import type { IUser } from "@/lib/types";
 import { ApiError } from "@/helper/ApiError";
@@ -64,6 +64,10 @@ export default function UsersPage() {
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pageUsers = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
+  const activeCount = users.filter((user) => user.status === 1).length;
+  const pendingCount = users.filter((user) => user.status === 0).length;
+  const unavailableCount = users.filter((user) => user.status === 2 || user.status === 3).length;
+
   useEffect(() => { setPage((current) => Math.min(current, totalPages)); }, [totalPages]);
 
   const resetFilters = () => { setQuery(""); setStatus("all"); setPage(1); };
@@ -86,6 +90,37 @@ export default function UsersPage() {
         </div>
         <Link href="/dashboard/users/add" className={adminPrimaryButtonClassName}><Plus size={18} />افزودن کاربر</Link>
       </header>
+
+      <section
+        aria-label="خلاصه آماری کاربران"
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"
+      >
+        <AdminSummaryCard
+          title="کل کاربران"
+          value={users.length}
+          icon={UsersRound}
+          description="تعداد کل حساب‌های ثبت‌شده"
+          accent
+        />
+        <AdminSummaryCard
+          title="کاربران فعال"
+          value={activeCount}
+          icon={UserCheck}
+          description="حساب‌های فعال در سامانه"
+        />
+        <AdminSummaryCard
+          title="در انتظار تأیید"
+          value={pendingCount}
+          icon={UserLock}
+          description="حساب‌هایی که هنوز تأیید نشده‌اند"
+        />
+        <AdminSummaryCard
+          title="غیرفعال یا معلق"
+          value={unavailableCount}
+          icon={UserX}
+          description="حساب‌های معلق یا غیرفعال"
+        />
+      </section>
 
       <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
         <div className="grid gap-3 sm:grid-cols-[1fr_220px]">
