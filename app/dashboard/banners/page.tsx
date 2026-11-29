@@ -37,14 +37,6 @@ const emptyForm: BannerForm = {
 const statusLabels: Record<number, string> = {
   1: "پیش‌نویس", 2: "منتشرشده", 3: "بایگانی‌شده",
 };
-const toLocalInput = (value: string | null) => {
-  if (!value) return "";
-  const date = new Date(value);
-  const offset = date.getTimezoneOffset();
-  return new Date(date.getTime() - offset * 60000).toISOString().slice(0, 16);
-};
-const toIsoOrNull = (value: string) => value ? new Date(value).toISOString() : null;
-
 export default function BannersPage() {
   const { can, loading: permissionLoading } = useCurrentPermissions();
   const canView = !permissionLoading && can("Banners", ["View"]);
@@ -88,8 +80,8 @@ export default function BannersPage() {
       imageUrl: form.imageUrl.trim(),
       linkUrl: form.linkUrl.trim() || null,
       buttonText: form.buttonText.trim() || null,
-      startsAt: toIsoOrNull(form.startsAt),
-      endsAt: toIsoOrNull(form.endsAt),
+      startsAt: form.startsAt || null,
+      endsAt: form.endsAt || null,
       sortOrder: Number(form.sortOrder) || 0,
     };
     try {
@@ -119,8 +111,8 @@ export default function BannersPage() {
       imageUrl: banner.imageUrl,
       linkUrl: banner.linkUrl ?? "",
       buttonText: banner.buttonText ?? "",
-      startsAt: toLocalInput(banner.startsAt),
-      endsAt: toLocalInput(banner.endsAt),
+      startsAt: banner.startsAt ?? "",
+      endsAt: banner.endsAt ?? "",
       sortOrder: banner.sortOrder,
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
