@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { adminPageContainerClassName } from "@/app/ui/components/AdminUI";
+import { adminPageContainerClassName, adminPrimaryButtonClassName } from "@/app/ui/components/AdminUI";
 import { AlertCircle, Plus, Search, UsersRound, X, RefreshCw } from "lucide-react";
 import { fetchUsers } from "@/lib/requests";
 import type { IUser } from "@/lib/types";
@@ -84,7 +84,7 @@ export default function UsersPage() {
             </div>
           </div>
         </div>
-        <Link href="/dashboard/users/add" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white hover:bg-elf/90"><Plus size={18} />افزودن کاربر</Link>
+        <Link href="/dashboard/users/add" className={adminPrimaryButtonClassName}><Plus size={18} />افزودن کاربر</Link>
       </header>
 
       <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
