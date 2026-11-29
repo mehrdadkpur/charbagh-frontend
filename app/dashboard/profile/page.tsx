@@ -42,7 +42,7 @@ const inputClass = "mt-2 h-12 w-full rounded-xl border border-gray-200 bg-gray-5
 const readonlyClass = "min-w-0 rounded-xl border border-gray-100 bg-gray-50/80 p-4 dark:border-gray-800 dark:bg-gray-950/50";
 
 function Section({ title, description, icon, children }: {
-  title: string; description: string; icon: ReactNode; children: React.ReactNode;
+  title: string; description: string; icon: ReactNode; children: ReactNode;
 }) {
   return (
     <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-6">
@@ -56,7 +56,7 @@ function Section({ title, description, icon, children }: {
 }
 
 function ReadonlyItem({ label, value, icon, ltr = false }: {
-  label: string; value: React.ReactNode; icon: React.ReactNode; ltr?: boolean;
+  label: string; value: ReactNode; icon: ReactNode; ltr?: boolean;
 }) {
   return (
     <div className={readonlyClass}>
@@ -66,7 +66,7 @@ function ReadonlyItem({ label, value, icon, ltr = false }: {
   );
 }
 
-function RoleCard({ title, role, icon }: { title: string; role: ProfileRole; icon: React.ReactNode }) {
+function RoleCard({ title, role, icon }: { title: string; role: ProfileRole; icon: ReactNode }) {
   return (
     <div className="flex min-w-0 items-center gap-3 rounded-xl border border-gray-200 p-4 dark:border-gray-700">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf">{icon}</span>
@@ -168,12 +168,11 @@ export default function MyProfilePage() {
   }
 
   const fullName = `${profile.firstName} ${profile.lastName}`.trim() || "کاربر";
-  const roles = [
-    profile.student && { title: "هنرجو", role: profile.student, icon: <GraduationCap size={19} /> },
-    profile.teacher && { title: "مدرس", role: profile.teacher, icon: <BriefcaseBusiness size={19} /> },
-    profile.parent && { title: "والد / سرپرست", role: profile.parent, icon: <Users size={19} /> },
-    profile.staff && { title: "کارمند", role: profile.staff, icon: <ShieldCheck size={19} /> },
-  ].filter((item): item is { title: string; role: ProfileRole; icon: React.ReactNode } => Boolean(item));
+  const roles: { title: string; role: ProfileRole; icon: ReactNode }[] = [];
+  if (profile.student) roles.push({ title: "هنرجو", role: profile.student, icon: <GraduationCap size={19} /> });
+  if (profile.teacher) roles.push({ title: "مدرس", role: profile.teacher, icon: <BriefcaseBusiness size={19} /> });
+  if (profile.parent) roles.push({ title: "والد / سرپرست", role: profile.parent, icon: <Users size={19} /> });
+  if (profile.staff) roles.push({ title: "کارمند", role: profile.staff, icon: <ShieldCheck size={19} /> });
 
   return (
     <main dir="rtl" className="px-4 py-6 sm:px-6 lg:px-8">
