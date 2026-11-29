@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowRight, BookOpen, CalendarDays, GraduationCap, RefreshCw, AlertCircle, UserRound, Music2 } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import Loading from "@/app/loading";
+import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 type Row = Record<string, unknown>;
 type Assignment = {
@@ -32,11 +33,7 @@ const array = (value: unknown): Row[] => {
 };
 const textValue = (row: Row | null, key: string) => row?.[key] === null || row?.[key] === undefined || row[key] === "" ? "—" : String(row[key]);
 const nameOf = (row: Row | null) => row ? [row.firstName, row.lastName].filter(Boolean).join(" ") || "—" : "—";
-const dateOf = (input: unknown) => {
-  if (!input) return "—";
-  const date = new Date(String(input));
-  return Number.isNaN(date.getTime()) ? String(input) : new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium" }).format(date);
-};
+const dateOf = (input: unknown) => ShamsiDateOnly(input == null ? null : String(input));
 const paymentPlanLabels: Record<number, string> = {1:"پرداخت هر جلسه",2:"پیش‌پرداخت",3:"ماهانه",4:"بسته‌ای"};
 const paymentPlan = (value: number) => paymentPlanLabels[value] ?? String(value);
 const assignmentStatusLabels: Record<number, string> = {1:"فعال",2:"معلق",3:"تکمیل‌شده",4:"لغوشده"};
