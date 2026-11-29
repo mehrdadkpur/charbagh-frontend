@@ -3,6 +3,7 @@ import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection } from "@/app/ui/components/AdminUI";
 import Swal from "sweetalert2";
 import Image from "next/image";
 import {
@@ -145,79 +146,23 @@ function getAvailableActions(status: number) {
 }
 
 function StaffAvatar({ staff }: { staff: IStaff }) {
-  const initials = `${staff.firstName?.[0] ?? ""}${staff.lastName?.[0] ?? ""}`;
-
-  if (staff.profileImageUrl) {
-    return (
-      <Image
-        alt={staff.lastName}
-        src={staff.profileImageUrl}
-        width={80}
-        height={80}
-        className="size-20 shrink-0 rounded-2xl object-cover"
-      />
-    );
-  }
-
   return (
-    <div className="flex size-20 shrink-0 items-center justify-center rounded-2xl bg-elf/10 text-2xl font-bold text-elf dark:text-emerald-300">
-      {initials || "؟"}
-    </div>
+    <AdminProfileAvatar
+      firstName={staff.firstName}
+      lastName={staff.lastName}
+      imageUrl={staff.profileImageUrl}
+      size="lg"
+      shape="rounded"
+    />
   );
 }
 
-function InfoItem({
-  label,
-  value,
-  icon: Icon,
-}: {
-  label: string;
-  value: string;
-  icon: typeof UserRound;
-}) {
-  return (
-    <div className="flex min-w-0 items-start gap-3">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400">
-        <Icon size={18} />
-      </div>
-
-      <div className="min-w-0">
-        <p className="text-xs text-gray-500 dark:text-gray-400">
-          {label}
-        </p>
-
-        <p className="mt-1 wrap-break-word text-sm font-medium text-gray-900 dark:text-gray-100">
-          {value}
-        </p>
-      </div>
-    </div>
-  );
+function InfoItem({ label, value, icon: Icon }: { label: string; value: string; icon: typeof UserRound }) {
+  return <AdminInfoItem label={label} value={value} icon={Icon} />;
 }
 
-function DetailSection({
-  title,
-  icon: Icon,
-  children,
-}: {
-  title: string;
-  icon: typeof UserRound;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
-      <div className="mb-5 flex items-center gap-2 border-b border-gray-100 pb-4 dark:border-gray-800">
-        <div className="flex size-9 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-emerald-300">
-          <Icon size={19} />
-        </div>
-
-        <h2 className="font-semibold text-gray-900 dark:text-white">
-          {title}
-        </h2>
-      </div>
-
-      {children}
-    </section>
-  );
+function DetailSection({ title, icon: Icon, children }: { title: string; icon: typeof UserRound; children: React.ReactNode }) {
+  return <AdminDetailSection title={title} icon={Icon}>{children}</AdminDetailSection>;
 }
 
 function StaffDetailsSkeleton() {
