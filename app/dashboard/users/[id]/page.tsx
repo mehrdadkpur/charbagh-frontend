@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { AdminProfileAvatar, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
 import { useParams } from "next/navigation";
 import Swal from "sweetalert2";
 import {
@@ -29,9 +29,6 @@ const formatDate = (value?: string | null) => {
   return ShamsiDateTime(value) === "—" ? EMPTY : ShamsiDateTime(value);
 };
 
-const profileStatusLabel = (status: number) =>
-  ({0:"در انتظار تأیید",1:"فعال",2:"معلق",3:"مسدود"})[status] ?? "نامشخص";
-
 function InfoSection({title,description,icon,children}:{title:string;description:string;icon:ReactNode;children:ReactNode}) {
   return <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
     <div className="mb-5 flex items-start gap-3 border-b border-gray-100 pb-4 dark:border-gray-800">
@@ -55,7 +52,7 @@ function ProfileCard({title,profile,href,icon,statusLabels}:{title:string;profil
     <div className="flex items-center gap-3">
       <div className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-emerald-300">{icon}</div>
       <div className="min-w-0 flex-1"><p className="font-semibold text-gray-900 dark:text-white">{title}</p><p className="mt-1 text-xs text-gray-500">کد: {profile.code || "—"}</p></div>
-      <span className={`rounded-full px-2.5 py-1 text-xs ${profile.status===1?"bg-emerald-50 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300":"bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"}`}>{statusLabels?.[profile.status] ?? profileStatusLabel(profile.status)}</span>
+      <AdminStatusBadge status={profile.status} labels={statusLabels} />
     </div>
   </Link>;
 }
