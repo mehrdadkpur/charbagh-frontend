@@ -1,4 +1,5 @@
 "use client";
+import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -40,17 +41,7 @@ const STATUS_OPTIONS = [
 ];
 
 function formatDate(value?: string | null) {
-  if (!value) return "ثبت نشده";
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) return "ثبت نشده";
-
-  return new Intl.DateTimeFormat("fa-IR", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(date);
+  return ShamsiDateOnly(value);
 }
 
 function getStatusLabel(status: number) {
