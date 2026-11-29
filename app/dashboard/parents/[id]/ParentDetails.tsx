@@ -218,7 +218,9 @@ function DetailSection({
 }
 
 function formatStudentDate(value?: string | null) {
-  return ShamsiDateOnly(value);
+  if (!value) return "ثبت نشده";
+  const formatted = ShamsiDateOnly(value);
+  return formatted === "—" ? "ثبت نشده" : formatted;
 }
 
 function getStudentStatusLabel(status: number) {
