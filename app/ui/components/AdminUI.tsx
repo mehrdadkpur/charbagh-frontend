@@ -155,3 +155,35 @@ export function AdminDetailSection({
     </section>
   );
 }
+
+
+export function AdminSummaryCard({
+  title,
+  value,
+  description,
+  icon: Icon,
+  accent = false,
+}: {
+  title: string;
+  value: number;
+  description: string;
+  icon: ComponentType<{ size?: number }>;
+  accent?: boolean;
+}) {
+  return (
+    <div className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm transition-colors dark:border-gray-800 dark:bg-gray-900 sm:p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm text-gray-500 dark:text-gray-400">{title}</p>
+          <p className="mt-2 text-2xl font-bold tabular-nums text-gray-900 dark:text-white">
+            {value.toLocaleString("fa-IR")}
+          </p>
+        </div>
+        <div className={`flex size-11 shrink-0 items-center justify-center rounded-2xl ${accent ? "bg-elf/10 text-elf dark:text-emerald-300" : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"}`}>
+          <Icon size={21} />
+        </div>
+      </div>
+      <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">{description}</p>
+    </div>
+  );
+}
