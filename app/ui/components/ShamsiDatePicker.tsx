@@ -9,6 +9,7 @@ import persian_fa from "react-date-object/locales/persian_fa";
 interface ShamsiProps {
   onChange?: (date: string) => void;
   initialDate?: Date | string | null;
+  disabled?: boolean;
 }
 
 function parseInitialDate(value?: Date | string | null): DateObject | null {
@@ -65,6 +66,7 @@ function toGregorianDateString(value: DateObject): string {
 export default function ShamsiDatePicker({
   onChange,
   initialDate,
+  disabled = false,
 }: ShamsiProps) {
   const [selectedDate, setSelectedDate] = useState<DateObject | null>(() =>
     parseInitialDate(initialDate)
@@ -104,11 +106,12 @@ export default function ShamsiDatePicker({
         format="YYYY/MM/DD"
         placeholder="انتخاب تاریخ"
         editable={false}
+        disabled={disabled}
         inputClass="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
         containerClassName="w-full"
       />
       </div>
-      {selectedDate && (
+      {selectedDate && !disabled && (
         <button
           type="button"
           onClick={clearDate}
