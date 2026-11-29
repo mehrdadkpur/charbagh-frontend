@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 
-type AvatarSize = "sm" | "md" | "lg" | "xl" | "2xl";
+type AvatarSize = "sm" | "md" | "lg" | "xl" | "2xl" | "avatarLg";
 type AvatarShape = "circle" | "rounded";
 
 interface AdminProfileAvatarProps {
@@ -23,6 +23,7 @@ const avatarSizeClasses: Record<AvatarSize, string> = {
   lg: "size-20 text-2xl",
   xl: "size-24 text-3xl",
   "2xl": "size-13 text-lg",
+  avatarLg: "size-14 text-base",
 };
 
 const avatarShapeClasses: Record<AvatarShape, string> = {
@@ -57,7 +58,7 @@ export function AdminProfileAvatar({
           src={imageUrl}
           alt={fullName || "تصویر پروفایل"}
           fill
-          sizes={size === "2xl" ? "52px" : size === "xl" ? "96px" : size === "lg" ? "80px" : size === "md" ? "44px" : "36px"}
+          sizes={size === "2xl" ? "52px" : size === "avatarLg" ? "56px" : size === "xl" ? "96px" : size === "lg" ? "80px" : size === "md" ? "44px" : "36px"}
           unoptimized
           priority={priority}
           className="object-cover"
