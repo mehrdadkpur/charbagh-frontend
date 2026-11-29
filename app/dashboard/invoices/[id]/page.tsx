@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowRight, RefreshCw, Plus, CheckCircle2, XCircle, AlertCircle, Receipt, CreditCard, Tags } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
+import { ShamsiDateOnly } from "@/lib/shamsiDate";
 import Loading from "@/app/loading";
 
 type Row = Record<string, unknown>;
@@ -19,7 +20,7 @@ const arr = (v: unknown): Row[] => {
   return [];
 };
 const money = (v: unknown) => Number(v ?? 0).toLocaleString("fa-IR");
-const date = (v: unknown) => v ? new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium" }).format(new Date(String(v))) : "—";
+const date = (v: unknown) => ShamsiDateOnly(v == null ? null : String(v));
 const statuses: Record<number,string> = {1:"پیش‌نویس",2:"پرداخت‌نشده",3:"پرداخت ناقص",4:"تسویه‌شده",5:"لغوشده"};
 
 export default function InvoiceDetailsPage() {
