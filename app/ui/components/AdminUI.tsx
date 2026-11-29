@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode, ComponentType } from "react";
 import Image from "next/image";
 
-type AvatarSize = "sm" | "md" | "lg" | "xl";
+type AvatarSize = "sm" | "md" | "lg" | "xl" | "2xl";
 type AvatarShape = "circle" | "rounded";
 
 interface AdminProfileAvatarProps {
@@ -21,6 +21,7 @@ const avatarSizeClasses: Record<AvatarSize, string> = {
   md: "size-11 text-sm",
   lg: "size-20 text-2xl",
   xl: "size-24 text-3xl",
+  "2xl": "size-13 text-lg",
 };
 
 const avatarShapeClasses: Record<AvatarShape, string> = {
@@ -55,7 +56,7 @@ export function AdminProfileAvatar({
           src={imageUrl}
           alt={fullName || "تصویر پروفایل"}
           fill
-          sizes={size === "xl" ? "96px" : size === "lg" ? "80px" : size === "md" ? "44px" : "36px"}
+          sizes={size === "2xl" ? "52px" : size === "xl" ? "96px" : size === "lg" ? "80px" : size === "md" ? "44px" : "36px"}
           unoptimized
           priority={priority}
           className="object-cover"
