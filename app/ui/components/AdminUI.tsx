@@ -106,3 +106,52 @@ export const adminSurfaceClassName =
 
 export const adminSectionHeadingClassName =
   "mb-5 flex items-center gap-3 border-b border-gray-100 pb-4 dark:border-gray-800";
+
+
+import type { ReactNode, ComponentType } from "react";
+
+type AdminIcon = ComponentType<{ size?: number }>;
+
+export function AdminInfoItem({
+  label,
+  value,
+  icon: Icon,
+}: {
+  label: string;
+  value: string;
+  icon: AdminIcon;
+}) {
+  return (
+    <div className="flex min-w-0 items-start gap-3 rounded-xl border border-gray-100 bg-gray-50/80 p-4 dark:border-gray-800 dark:bg-gray-950/50">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/15 dark:text-emerald-300">
+        <Icon size={18} />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-medium text-gray-500 dark:text-gray-400">{label}</p>
+        <p className="mt-1 break-words text-sm font-semibold leading-6 text-gray-900 dark:text-gray-100">{value || "ثبت نشده"}</p>
+      </div>
+    </div>
+  );
+}
+
+export function AdminDetailSection({
+  title,
+  icon: Icon,
+  children,
+}: {
+  title: string;
+  icon: AdminIcon;
+  children: ReactNode;
+}) {
+  return (
+    <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
+      <div className={adminSectionHeadingClassName}>
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/15 dark:text-emerald-300">
+          <Icon size={19} />
+        </div>
+        <h2 className="font-semibold text-gray-900 dark:text-white">{title}</h2>
+      </div>
+      {children}
+    </section>
+  );
+}
