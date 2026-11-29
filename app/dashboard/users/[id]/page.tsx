@@ -17,7 +17,7 @@ import type { IUserDetails, IUserProfileDetails } from "@/lib/types";
 import Loading from "@/app/loading";
 import StatusBadge from "@/app/ui/components/UserStatusBadge";
 import { getUserGender } from "@/helper/UserGender";
-import { ShamsiDate } from "@/lib/shamsiDate";
+import { ShamsiDateOnly, ShamsiDateTime } from "@/lib/shamsiDate";
 import { apiFetch, ApiError } from "@/lib/apiFetch";
 import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 import LoginHistoryPanel from "@/app/ui/components/LoginHistoryPanel";
@@ -26,7 +26,7 @@ const EMPTY = "ثبت نشده است";
 
 const formatDate = (value?: string | null) => {
   if (!value) return EMPTY;
-  try { return ShamsiDate(value); } catch { return EMPTY; }
+  return ShamsiDateTime(value) === "—" ? EMPTY : ShamsiDateTime(value);
 };
 
 const profileStatusLabel = (status: number) =>
@@ -142,7 +142,7 @@ export default function UserDetailsPage() {
         <InfoRow icon={<UserRound size={16}/>} label="جنسیت" value={getUserGender(user.gender)}/>
         <InfoRow icon={<Phone size={16}/>} label="شماره موبایل" value={user.mobile} ltr/>
         <InfoRow icon={<Mail size={16}/>} label="ایمیل" value={user.email} ltr/>
-        <InfoRow icon={<CalendarDays size={16}/>} label="تاریخ تولد" value={formatDate(user.birthDate)}/>
+        <InfoRow icon={<CalendarDays size={16}/>} label="تاریخ تولد" value={user.birthDate ? ShamsiDateOnly(user.birthDate) : EMPTY}/>
         <InfoRow icon={<MapPin size={16}/>} label="نشانی" value={user.address} wide/>
       </InfoSection>
 
