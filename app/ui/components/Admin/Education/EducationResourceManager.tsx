@@ -77,7 +77,7 @@ const inferDateFieldType = (fieldKey?: string): EducationField["type"] | undefin
 
 const displayFieldValue = (value: unknown, fieldKey: string) => {
   const inferredType = inferDateFieldType(fieldKey);
-  const hasTime = typeof value === "string" && /[T ]\\d{2}:\\d{2}/.test(value);
+  const hasTime = typeof value === "string" && /[T ]\d{2}:\d{2}/.test(value);
   const type = inferredType === "date" && hasTime ? "datetime-local" : inferredType;
   if (type === "date") return ShamsiDateOnly(value == null ? null : String(value));
   if (type === "datetime-local") return ShamsiDateTime(value == null ? null : String(value));
@@ -87,7 +87,7 @@ const displayFieldValue = (value: unknown, fieldKey: string) => {
 const displayWithLookup = (value: unknown, lookupField: string | undefined, options: Record<string, { value: string | number; label: string }[]>, enumLabels?: Record<number, string>, fieldType?: EducationField["type"], fieldKey?: string) => {
   if (enumLabels && value !== null && value !== undefined && enumLabels[Number(value)] !== undefined) return enumLabels[Number(value)];
   const inferredDateType = inferDateFieldType(fieldKey);
-  const hasTime = typeof value === "string" && /[T ]\\d{2}:\\d{2}/.test(value);
+  const hasTime = typeof value === "string" && /[T ]\d{2}:\d{2}/.test(value);
   const resolvedDateType = fieldType ?? (inferredDateType === "date" && hasTime ? "datetime-local" : inferredDateType);
   if (resolvedDateType === "date") return ShamsiDateOnly(value == null ? null : String(value));
   if (resolvedDateType === "datetime-local") return ShamsiDateTime(value == null ? null : String(value));
