@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch } from "@/lib/apiFetch";
-import { ShamsiDate } from "@/lib/shamsiDate";
+import { ShamsiDateTime } from "@/lib/shamsiDate";
 import { RefreshCw, Search, ShieldCheck, ShieldAlert } from "lucide-react";
 
 type LoginHistory = {
@@ -12,9 +12,7 @@ type LoginHistory = {
   userAgent: string | null; deviceName: string | null;
 };
 
-const dateText = (value: string) => {
-  try { return ShamsiDate(value); } catch { return new Date(value).toLocaleString("fa-IR"); }
-};
+const dateText = (value: string) => ShamsiDateTime(value);
 
 export default function LoginHistoriesPage() {
   const [items, setItems] = useState<LoginHistory[]>([]);
