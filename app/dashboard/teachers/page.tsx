@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import Link from "next/link";
+import { AdminProfileAvatar } from "@/app/ui/components/AdminUI";
 import {
   AlertCircle,
   ChevronDown,
@@ -25,7 +26,6 @@ import { apiFetch } from "@/lib/apiFetch";
 import { ApiError } from "@/helper/ApiError";
 import type { ITeacher } from "@/lib/types";
 import UsersPagination from "@/app/ui/components/UsersPagination";
-import Image from "next/image";
 
 const PAGE_SIZE = 10;
 
@@ -75,24 +75,14 @@ function getStatusClass(status: number) {
 }
 
 function TeacherAvatar({ teacher }: { teacher: ITeacher }) {
-  const initials = `${teacher.firstName?.[0] ?? ""}${teacher.lastName?.[0] ?? ""}`;
-
-  if (teacher.profileImageUrl) {
-    return (
-      <Image
-        src={teacher.profileImageUrl}
-        alt={`${teacher.firstName} ${teacher.lastName}`}
-        width={44}
-        height={44}
-        className="size-11 shrink-0 rounded-full object-cover"
-      />
-    );
-  }
-
   return (
-    <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-elf/10 text-sm font-bold text-elf dark:text-emerald-300">
-      {initials || "؟"}
-    </div>
+    <AdminProfileAvatar
+      firstName={teacher.firstName}
+      lastName={teacher.lastName}
+      imageUrl={teacher.profileImageUrl}
+      size="md"
+      shape="circle"
+    />
   );
 }
 
