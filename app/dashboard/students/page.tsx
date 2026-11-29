@@ -7,7 +7,8 @@ import {
   useState,
 } from "react";
 import Link from "next/link";
-import { AdminProfileAvatar } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
+import { AdminProfileAvatar, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
 import {
   AlertCircle,
   ChevronDown,
@@ -45,32 +46,6 @@ const STATUS_OPTIONS = [
 
 function formatNumber(value: number) {
   return value.toLocaleString("fa-IR");
-}
-
-function getStatusLabel(status: number) {
-  return (
-    STATUS_OPTIONS.find((item) => item.value === String(status))?.label ??
-    "نامشخص"
-  );
-}
-
-function getStatusClass(status: number) {
-  switch (status) {
-    case STUDENT_STATUS.Active:
-      return "bg-green-50 text-green-700 ring-green-600/20 dark:bg-green-400/10 dark:text-green-300 dark:ring-green-400/20";
-
-    case STUDENT_STATUS.Pending:
-      return "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/20";
-
-    case STUDENT_STATUS.Suspended:
-      return "bg-orange-50 text-orange-700 ring-orange-600/20 dark:bg-orange-400/10 dark:text-orange-300 dark:ring-orange-400/20";
-
-    case STUDENT_STATUS.Blocked:
-      return "bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-400/10 dark:text-red-300 dark:ring-red-400/20";
-
-    default:
-      return "bg-gray-100 text-gray-600 ring-gray-500/20 dark:bg-gray-800 dark:text-gray-300";
-  }
 }
 
 function StudentAvatar({ student }: { student: IStudent }) {
@@ -130,15 +105,7 @@ function SummaryCard({
 }
 
 function StudentStatusBadge({ status }: { status: number }) {
-  return (
-    <span
-      className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${getStatusClass(
-        status
-      )}`}
-    >
-      {getStatusLabel(status)}
-    </span>
-  );
+  return <AdminStatusBadge status={status} />;
 }
 
 function StudentSkeleton() {
@@ -264,7 +231,7 @@ export default function StudentsPage() {
   return (
     <section
       dir="rtl"
-      className="mx-auto w-full max-w-[1600px] space-y-6 px-3 pb-8 sm:px-5 lg:px-8"
+      className={adminPageContainerClassName}
     >
       {/* Header */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
