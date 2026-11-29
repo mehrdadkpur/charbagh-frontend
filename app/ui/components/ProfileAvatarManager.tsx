@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ImagePlus, LoaderCircle, Trash2, UserRound } from "lucide-react";
 import toast from "react-hot-toast";
 import { apiFetch } from "@/lib/apiFetch";
+import { resolveApiAssetUrl } from "@/lib/config";
 
 interface ProfileAvatarManagerProps {
   imageUrl: string | null;
@@ -84,7 +85,7 @@ export default function ProfileAvatarManager({
     }
   }
 
-  const visibleImage = previewUrl || imageUrl;
+  const visibleImage = previewUrl || resolveApiAssetUrl(imageUrl);
 
   return (
     <div className="flex shrink-0 flex-col items-center gap-2">
