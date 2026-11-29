@@ -352,54 +352,8 @@ export default function ProfileNav() {
               </div>
             </div>
 
-            {/* Menu options */}
+            {/* Account action */}
             <div className="space-y-1 p-2">
-              <Link
-                href="/dashboard/profile"
-                role="menuitem"
-                onClick={() => setIsOpen(false)}
-                className="
-                  group flex min-h-11 items-center gap-3
-                  rounded-xl px-3 py-2.5 text-sm
-                  text-gray-700 transition-colors
-                  hover:bg-elf/5 hover:text-elf
-                  focus-visible:outline-none
-                  focus-visible:ring-2 focus-visible:ring-elf/50
-                  dark:text-gray-200 dark:hover:bg-elf/10
-                  dark:hover:text-elf
-                "
-              >
-                <span className="flex size-8 items-center justify-center rounded-lg bg-gray-100 text-gray-500 transition-colors group-hover:bg-elf/10 group-hover:text-elf dark:bg-gray-900 dark:text-gray-400 dark:group-hover:bg-elf/15">
-                  <UserRound size={17} />
-                </span>
-                <span className="flex-1 font-medium">پروفایل من</span>
-              </Link>
-
-              <Link
-                href="/dashboard"
-                role="menuitem"
-                onClick={() => setIsOpen(false)}
-                className="
-                  group flex min-h-11 items-center gap-3
-                  rounded-xl px-3 py-2.5 text-sm
-                  text-gray-700 transition-colors
-                  hover:bg-elf/5 hover:text-elf
-                  focus-visible:outline-none
-                  focus-visible:ring-2 focus-visible:ring-elf/50
-                  dark:text-gray-200 dark:hover:bg-elf/10
-                  dark:hover:text-elf
-                "
-              >
-                <span className="flex size-8 items-center justify-center rounded-lg bg-gray-100 text-gray-500 transition-colors group-hover:bg-elf/10 group-hover:text-elf dark:bg-gray-900 dark:text-gray-400 dark:group-hover:bg-elf/15">
-                  <UserRound size={17} />
-                </span>
-                <span className="flex-1 font-medium">
-                 داشبورد شما
-                </span>
-              </Link>
-
-              <div className="my-1 border-t border-gray-100 dark:border-gray-800" />
-
               <button
                 type="button"
                 role="menuitem"
