@@ -20,7 +20,7 @@ export default function UserAvatar({
       firstName={firstName}
       lastName={lastName}
       imageUrl={imageUrl}
-      size={size}
+      size={size === "lg" ? "avatarLg" : size}
       shape="circle"
     />
   );
