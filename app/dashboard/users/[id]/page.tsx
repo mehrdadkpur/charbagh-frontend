@@ -33,7 +33,7 @@ const profileStatusLabel = (status: number) =>
   ({0:"در انتظار تأیید",1:"فعال",2:"معلق",3:"مسدود"})[status] ?? "نامشخص";
 
 function InfoSection({title,description,icon,children}:{title:string;description:string;icon:ReactNode;children:ReactNode}) {
-  return <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-7">
+  return <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
     <div className="mb-5 flex items-start gap-3 border-b border-gray-100 pb-4 dark:border-gray-800">
       <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-emerald-300">{icon}</div>
       <div><h2 className="font-semibold text-gray-900 dark:text-white">{title}</h2><p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{description}</p></div>
@@ -114,23 +114,28 @@ export default function UserDetailsPage() {
   return <main dir="rtl" className="px-3 py-6 sm:px-5 lg:px-8">
     <div className={adminPageContainerClassName}>
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div><div className="mb-2 flex items-center gap-2 text-sm text-gray-500"><Link href="/dashboard/users" className="hover:text-elf">کاربران</Link><span>/</span><span className="text-gray-800 dark:text-gray-200">جزئیات کاربر</span></div><h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">پرونده کاربر</h1><p className="mt-1 text-sm text-gray-500">اطلاعات هویتی، پروفایل‌های سازمانی و دسترسی‌های کاربر</p></div>
+        <div><div className="mb-2 flex items-center gap-2 text-sm text-gray-500"><Link href="/dashboard/users" className="hover:text-elf">کاربران</Link><span>/</span><span className="text-gray-800 dark:text-gray-200">جزئیات کاربر</span></div><h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">پرونده کاربر</h1><p className="mt-1 text-sm text-gray-500 dark:text-gray-400">اطلاعات هویتی، پروفایل‌های سازمانی و دسترسی‌های کاربر</p></div>
         <div className="flex flex-wrap gap-2">
           <Link href="/dashboard/users" className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"><ArrowRight size={16}/>بازگشت</Link>
           {can("Users", ["Update"]) && <Link href={`/dashboard/users/${user.id}/edit`} className="inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white"><Edit3 size={16}/>ویرایش کاربر</Link>}
         </div>
       </header>
 
-      <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
-        <div className="h-24 bg-linear-to-l from-elf-900 via-elf-700 to-elf-300"/>
-        <div className="px-5 pb-6 sm:px-8"><div className="-mt-12 flex flex-col items-center gap-4 sm:flex-row sm:items-end">
-          <div className="-mt-1 rounded-2xl border-4 border-white shadow-md dark:border-gray-900"><AdminProfileAvatar firstName={user.firstName} lastName={user.lastName} imageUrl={user.profileImageUrl} size="xl" shape="rounded" priority /></div>
-          <div className="min-w-0 flex-1 text-center sm:pb-1 sm:text-right"><h2 className="text-xl font-bold text-gray-900 dark:text-white">{fullName}</h2><div className="mt-2 flex flex-wrap justify-center gap-3 text-sm text-gray-500 sm:justify-start"><span dir="ltr" className="inline-flex items-center gap-1"><Phone size={14}/>{user.mobile||EMPTY}</span><span dir="ltr" className="inline-flex items-center gap-1"><Mail size={14}/>{user.email||EMPTY}</span></div></div>
-          <div className="sm:pb-2"><StatusBadge status={user.status}/></div>
+      <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <AdminProfileAvatar firstName={user.firstName} lastName={user.lastName} imageUrl={user.profileImageUrl} size="lg" shape="rounded" priority />
+          <div className="min-w-0 flex-1 text-center sm:text-right">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white">{fullName}</h2>
+            <div className="mt-2 flex flex-wrap justify-center gap-3 text-sm text-gray-500 dark:text-gray-400 sm:justify-start">
+              <span dir="ltr" className="inline-flex items-center gap-1"><Phone size={14}/>{user.mobile||EMPTY}</span>
+              <span dir="ltr" className="inline-flex items-center gap-1"><Mail size={14}/>{user.email||EMPTY}</span>
+            </div>
+          </div>
+          <div className="flex justify-center sm:justify-start"><StatusBadge status={user.status}/></div>
         </div>
         <div className="mt-5 flex flex-wrap gap-2 border-t border-gray-100 pt-4 dark:border-gray-800">
-          {can("Users", ["Manage"]) && availableActions.map(action=><button key={action} type="button" disabled={busy} onClick={()=>void changeStatus(action)} className="rounded-xl border border-gray-200 px-3 py-2 text-sm text-gray-700 transition hover:border-elf/40 hover:bg-elf/5 disabled:opacity-50 dark:border-gray-700 dark:text-gray-200">{actionLabels[action]}</button>)}
-        </div></div>
+          {can("Users", ["Manage"]) && availableActions.map(action=><button key={action} type="button" disabled={busy} onClick={()=>void changeStatus(action)} className="inline-flex h-10 items-center justify-center rounded-xl border border-gray-200 px-4 text-sm font-medium text-gray-700 transition hover:border-elf/40 hover:bg-elf/5 disabled:opacity-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-elf/10">{actionLabels[action]}</button>)}
+        </div>
       </section>
 
       <InfoSection title="اطلاعات هویتی و تماس" description="مشخصات اصلی ثبت‌شده برای حساب کاربری" icon={<UserRound size={20}/>}>
