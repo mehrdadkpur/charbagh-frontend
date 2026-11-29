@@ -5,7 +5,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
-import { AdminProfileAvatar, AdminInfoItem, AdminDetailSection, AdminStatusBadge, adminPageContainerClassName } from "@/app/ui/components/AdminUI";
 import Image from "next/image";
 import Swal from "sweetalert2";
 import {
