@@ -63,7 +63,7 @@ export default function AdminResetPasswordPage() {
       showCancelButton: true,
       confirmButtonText: "بازیابی رمز عبور",
       cancelButtonText: "انصراف",
-      confirmButtonColor: "#b7791f",
+      confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue("--status-warning").trim() || "#b7791f",
     });
 
     if (!confirmation.isConfirmed) return;
@@ -125,7 +125,7 @@ export default function AdminResetPasswordPage() {
             inputMode="numeric"
             autoComplete="off"
             placeholder="کد ملی را وارد کنید"
-            className="w-full rounded-xl border border-gray-300 bg-surface-subtle px-4 py-3 text-sm outline-none transition focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
+            className="min-h-11 w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:ring-4 focus:ring-elf/10"
           />
         </label>
 
@@ -133,7 +133,7 @@ export default function AdminResetPasswordPage() {
           type="button"
           onClick={() => void handleSearch()}
           disabled={searching}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-elf px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-elf px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Search size={17} />
           {searching ? "در حال جست‌وجو..." : "جست‌وجوی کاربر"}
@@ -169,13 +169,13 @@ export default function AdminResetPasswordPage() {
             type="button"
             onClick={() => void handleReset()}
             disabled={resetting}
-            className="w-full rounded-xl bg-elf px-4 py-3 text-sm font-semibold text-white transition hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 w-full rounded-xl bg-elf px-4 py-3 text-sm font-semibold text-white transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {resetting ? "در حال بازیابی..." : "تولید رمز عبور موقت"}
           </button>
 
           {temporaryPassword && (
-            <div className="space-y-3 rounded-xl border border-amber-300 bg-status-warning-bg p-4 dark:border-amber-800 dark:bg-amber-950/30">
+            <div className="space-y-3 rounded-xl border border-status-warning/30 bg-status-warning-bg p-4">
               <p className="text-sm font-bold text-status-warning dark:text-status-warning">رمز موقت جدید — فقط همین یک‌بار نمایش داده می‌شود</p>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <code dir="ltr" className="min-w-0 flex-1 break-all rounded-lg bg-white px-3 py-3 text-center text-sm text-content-primary dark:bg-surface-page dark:text-content-primary">
@@ -184,7 +184,7 @@ export default function AdminResetPasswordPage() {
                 <button
                   type="button"
                   onClick={() => void copyTemporaryPassword()}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-elf px-4 py-3 text-sm font-semibold text-white hover:bg-elf/90"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-elf px-4 py-3 text-sm font-semibold text-white hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20"
                 >
                   <Copy size={16} />
                   کپی رمز
