@@ -51,7 +51,7 @@ export function AdminProfileAvatar({
 
   return (
     <div
-      className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-elf/15 bg-elf/10 font-bold text-elf dark:text-emerald-300 ${avatarSizeClasses[size]} ${avatarShapeClasses[shape]}`}
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-elf/15 bg-elf/10 font-bold text-elf dark:text-elf-400 ${avatarSizeClasses[size]} ${avatarShapeClasses[shape]}`}
       role="img"
       aria-label={fullName ? `تصویر ${fullName}` : "تصویر پروفایل"}
     >
@@ -81,7 +81,7 @@ interface AdminStatusBadgeProps {
 
 const statusStyles: Record<number, string> = {
   0: "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/20",
-  1: "bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20",
+  1: "bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-elf-400 dark:ring-emerald-400/20",
   2: "bg-orange-50 text-orange-700 ring-orange-600/20 dark:bg-orange-400/10 dark:text-orange-300 dark:ring-orange-400/20",
   3: "bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-400/10 dark:text-red-300 dark:ring-red-400/20",
 };
@@ -128,7 +128,7 @@ export function AdminInfoItem({
 }) {
   return (
     <div className="flex min-w-0 items-start gap-3 rounded-xl border border-gray-100 bg-gray-50/80 p-4 dark:border-gray-800 dark:bg-gray-950/50">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/15 dark:text-emerald-300">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/15 dark:text-elf-400">
         <Icon size={18} />
       </div>
       <div className="min-w-0 flex-1">
@@ -151,7 +151,7 @@ export function AdminDetailSection({
   return (
     <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
       <div className={adminSectionHeadingClassName}>
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/15 dark:text-emerald-300">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/15 dark:text-elf-400">
           <Icon size={19} />
         </div>
         <h2 className="font-semibold text-gray-900 dark:text-white">{title}</h2>
@@ -184,7 +184,7 @@ export function AdminSummaryCard({
             {value.toLocaleString("fa-IR")}
           </p>
         </div>
-        <div className={`flex size-11 shrink-0 items-center justify-center rounded-2xl ${accent ? "bg-elf/10 text-elf dark:text-emerald-300" : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"}`}>
+        <div className={`flex size-11 shrink-0 items-center justify-center rounded-2xl ${accent ? "bg-elf/10 text-elf dark:text-elf-400" : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"}`}>
           <Icon size={21} />
         </div>
       </div>
@@ -198,7 +198,7 @@ export const adminPrimaryButtonClassName =
   "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const adminSecondaryButtonClassName =
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:border-elf/40 hover:bg-elf/5 hover:text-elf focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-elf/10 dark:hover:text-emerald-300";
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:border-elf/40 hover:bg-elf/5 hover:text-elf focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/10 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-elf/10 dark:hover:text-elf-400";
 
 export const adminActionButtonBaseClassName =
   "inline-flex h-10 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/10 disabled:cursor-not-allowed disabled:opacity-50";
