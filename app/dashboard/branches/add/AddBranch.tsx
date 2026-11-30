@@ -210,7 +210,7 @@ export default function AddBranchPage() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Main Form */}
         <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm border-border-default dark:bg-surface-page">
-          <div className="border-b border-gray-100 bg-surface-subtle px-6 py-5 border-border-default dark:bg-surface-raised">
+          <div className="border-b border-border-default bg-surface-subtle px-6 py-5 border-border-default dark:bg-surface-raised">
             <div className="flex items-center gap-3">
               <div className="rounded-xl bg-surface-raised p-2.5 text-elf-900 shadow-sm dark:bg-surface-raised dark:text-elf-300">
                 <Building2 size={21} />
