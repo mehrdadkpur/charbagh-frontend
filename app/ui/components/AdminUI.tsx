@@ -58,7 +58,7 @@ export function AdminProfileAvatar({
       {resolvedImageUrl && !imageFailed ? (
         <Image
           src={resolvedImageUrl}
-          alt={fullName || "تصویر پروفایل"}
+          alt=""
           fill
           sizes={size === "2xl" ? "52px" : size === "avatarLg" ? "56px" : size === "xl" ? "96px" : size === "lg" ? "80px" : size === "md" ? "44px" : "36px"}
           unoptimized
@@ -128,7 +128,7 @@ export function AdminInfoItem({
   return (
     <div className="flex min-w-0 items-start gap-3 rounded-xl border border-border-default bg-surface-subtle p-4">
       <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/15 dark:text-elf-400">
-        <Icon size={18} />
+        <Icon size={18} aria-hidden="true" />
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium text-content-muted">{label}</p>
@@ -151,7 +151,7 @@ export function AdminDetailSection({
     <section className="rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm sm:p-5">
       <div className={adminSectionHeadingClassName}>
         <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/15 dark:text-elf-400">
-          <Icon size={19} />
+          <Icon size={19} aria-hidden="true" />
         </div>
         <h2 className="font-semibold text-content-primary">{title}</h2>
       </div>
@@ -183,7 +183,7 @@ export function AdminSummaryCard({
           </p>
         </div>
         <div className={`flex size-11 shrink-0 items-center justify-center rounded-2xl ${accent ? "bg-elf/10 text-elf dark:text-elf-400" : "bg-surface-muted text-content-secondary"}`}>
-          <Icon size={21} />
+          <Icon size={21} aria-hidden="true" />
         </div>
       </div>
       <p className="mt-3 text-xs text-content-muted">{description}</p>
@@ -192,10 +192,10 @@ export function AdminSummaryCard({
 }
 
 export const adminPrimaryButtonClassName =
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const adminSecondaryButtonClassName =
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-border-default bg-surface-raised px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:border-elf/40 hover:bg-elf/5 hover:text-elf focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/10 dark:hover:bg-elf/10 dark:hover:text-elf-400";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-surface-raised px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:border-elf/40 hover:bg-elf/5 hover:text-elf focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/10 dark:hover:bg-elf/10 dark:hover:text-elf-400";
 
 export const adminActionButtonBaseClassName =
-  "inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border-default px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/10 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/10 disabled:cursor-not-allowed disabled:opacity-50";
