@@ -80,7 +80,7 @@ export default function UserBlogs() {
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {blogs.map(blog => (
-          <div key={blog.id} className="border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm bg-white dark:bg-gray-800 p-4 flex flex-col justify-between">
+          <div key={blog.id} className="border border-gray-300 border-border-default rounded-xl shadow-sm bg-white dark:bg-surface-raised p-4 flex flex-col justify-between">
             {blog.blog_img && (
               <div className="w-full h-48 overflow-hidden rounded-xl mb-4">
                 <Image
@@ -101,13 +101,13 @@ export default function UserBlogs() {
                   onClick={() =>
                     setExpandedBlogId(expandedBlogId === blog.id ? null : blog.id)
                   }
-                  className="text-blue-600 hover:underline mt-2 text-xs"
+                  className="text-elf hover:underline mt-2 text-xs"
                 >
                   {expandedBlogId === blog.id ? 'کمتر ←' : '← بیشتر'}
                 </button>
               )}
             </div>
-            <div className="flex flex-col justify-between gap-y-3 mb-4 text-xs text-gray-500 dark:text-gray-300">
+            <div className="flex flex-col justify-between gap-y-3 mb-4 text-xs text-content-muted dark:text-content-secondary">
               {BlogStatusHelper(blog.status)}
               <div className='w-full flex flex-col gap-y-3'>
                   <span className='flex gap-x-4'>
@@ -118,7 +118,7 @@ export default function UserBlogs() {
                     <label>زمان آخرین ویرایش پست:</label>
                     {blog?.updatedAt
                       ? `${ShamsiDate(blog.updatedAt)}`
-                      : <span className='text-red-500'>بدون سابقه ویرایش</span> 
+                      : <span className='text-status-danger'>بدون سابقه ویرایش</span> 
                     }
                   </span>
 
@@ -127,13 +127,13 @@ export default function UserBlogs() {
             <div className="flex justify-between items-center mt-auto">
               <Link
                 href={`/user/profile/${blog.id}/blogs/Edit`}
-                className="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg text-sm"
+                className="bg-surface-muted hover:bg-surface-subtle text-content-primary px-4 py-2 rounded-lg text-sm"
               >
                 ویرایش
               </Link>
               <button
                 onClick={() => handleDeleteConfirm(blog.id)}
-                className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm"
+                className="bg-red-600 hover:bg-status-danger text-white px-4 py-2 rounded-lg text-sm"
               >
                 حذف
               </button>
@@ -142,7 +142,7 @@ export default function UserBlogs() {
         ))}
       </div>
       <div className='flex justify-center mt-10'>
-        <Link href={`/user/profile`} className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm"> بازگشت </Link>
+        <Link href={`/user/profile`} className="bg-red-600 hover:bg-status-danger text-white px-4 py-2 rounded-lg text-sm"> بازگشت </Link>
       </div>
     </div>
   )
