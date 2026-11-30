@@ -168,7 +168,7 @@ export default function BranchesPage() {
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${
         isActive
           ? "bg-elf-100 text-elf-900 dark:bg-elf-900 dark:text-elf-100"
-          : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+          : "bg-surface-muted text-content-secondary dark:bg-surface-raised dark:text-content-secondary"
       }`}
     >
       {isActive ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
@@ -182,7 +182,7 @@ export default function BranchesPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+          <div className="mb-2 flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
             <span>مدیریت</span>
             <ChevronLeft size={14} />
             <span>شعب</span>
@@ -194,10 +194,10 @@ export default function BranchesPage() {
             </div>
 
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+              <h1 className="text-2xl font-bold text-content-primary dark:text-content-primary">
                 مدیریت شعب
               </h1>
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-1 text-sm text-content-muted dark:text-content-muted">
                 مدیریت و بررسی اطلاعات شعب مجموعه
               </p>
             </div>
@@ -215,13 +215,13 @@ export default function BranchesPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-content-muted dark:text-content-muted">
                 کل شعب
               </p>
-              <p className="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">
+              <p className="mt-2 text-3xl font-bold text-content-primary dark:text-content-primary">
                 {stats.total}
               </p>
             </div>
@@ -231,10 +231,10 @@ export default function BranchesPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-content-muted dark:text-content-muted">
                 شعب فعال
               </p>
               <p className="mt-2 text-3xl font-bold text-elf-900 dark:text-elf-300">
@@ -247,17 +247,17 @@ export default function BranchesPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-content-muted dark:text-content-muted">
                 شعب غیرفعال
               </p>
-              <p className="mt-2 text-3xl font-bold text-gray-700 dark:text-gray-200">
+              <p className="mt-2 text-3xl font-bold text-content-secondary dark:text-content-primary">
                 {stats.inactive}
               </p>
             </div>
-            <div className="rounded-xl bg-gray-100 p-3 text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+            <div className="rounded-xl bg-surface-muted p-3 text-content-secondary dark:bg-surface-raised dark:text-content-secondary">
               <XCircle size={23} />
             </div>
           </div>
@@ -266,7 +266,7 @@ export default function BranchesPage() {
 
       {/* Error */}
       {error && (
-        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+        <div className="flex items-start gap-3 rounded-xl border border-status-danger/30 bg-status-danger-bg p-4 text-sm text-status-danger dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger">
           <AlertCircle size={19} className="mt-0.5 shrink-0" />
           <span className="flex-1">{error}</span>
 
@@ -281,13 +281,13 @@ export default function BranchesPage() {
       )}
 
       {/* List */}
-      <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+      <section className="overflow-hidden rounded-2xl border border-border-default bg-white shadow-sm border-border-default dark:bg-surface-page">
         {/* Filters */}
-        <div className="flex flex-col gap-4 border-b border-gray-100 p-5 dark:border-gray-800 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 border-b border-border-default p-5 border-border-default lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-md">
             <Search
               size={18}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-content-muted"
             />
 
             <input
@@ -295,12 +295,12 @@ export default function BranchesPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="جستجو در نام، کد، تلفن یا آدرس..."
-              className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-4 pr-10 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-elf-700 focus:ring-4 focus:ring-elf-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-elf-300 dark:focus:ring-elf-900"
+              className="w-full rounded-xl border border-border-default bg-white py-3 pl-4 pr-10 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf-700 focus:ring-4 focus:ring-elf-100 border-border-default dark:bg-surface-page dark:text-content-primary dark:placeholder:text-content-muted dark:focus:border-elf-300 dark:focus:ring-elf-900"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Filter size={17} className="text-gray-400" />
+            <Filter size={17} className="text-content-muted" />
 
             {[
               { value: "all", label: "همه شعب" },
@@ -314,7 +314,7 @@ export default function BranchesPage() {
                 className={`rounded-xl px-4 py-2.5 text-sm font-medium transition ${
                   statusFilter === item.value
                     ? "bg-elf-900 text-white dark:bg-elf-700"
-                    : "bg-gray-100 text-gray-600 hover:bg-elf-100 hover:text-elf-900 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-elf-900 dark:hover:text-elf-100"
+                    : "bg-surface-muted text-content-secondary hover:bg-elf-100 hover:text-elf-900 dark:bg-surface-raised dark:text-content-secondary dark:hover:bg-elf-900 dark:hover:text-elf-100"
                 }`}
               >
                 {item.label}
@@ -325,7 +325,7 @@ export default function BranchesPage() {
 
         {/* Loading */}
         {loading ? (
-          <div className="flex min-h-64 flex-col items-center justify-center gap-3 text-gray-500 dark:text-gray-400">
+          <div className="flex min-h-64 flex-col items-center justify-center gap-3 text-content-muted dark:text-content-muted">
             <Loader2 className="animate-spin text-elf-700 dark:text-elf-300" size={30} />
             <span className="text-sm">در حال دریافت شعب...</span>
           </div>
@@ -335,13 +335,13 @@ export default function BranchesPage() {
               <Building2 size={32} />
             </div>
 
-            <h3 className="mt-4 font-semibold text-gray-800 dark:text-gray-100">
+            <h3 className="mt-4 font-semibold text-content-primary dark:text-content-primary">
               {branches.length === 0
                 ? "هنوز شعبه‌ای ثبت نشده است"
                 : "شعبه‌ای با این مشخصات پیدا نشد"}
             </h3>
 
-            <p className="mt-2 max-w-md text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-2 max-w-md text-sm text-content-muted dark:text-content-muted">
               {branches.length === 0
                 ? "برای شروع، اولین شعبه مجموعه را ثبت کنید."
                 : "عبارت جستجو یا فیلتر وضعیت را تغییر دهید."}
@@ -362,7 +362,7 @@ export default function BranchesPage() {
             {/* Desktop Table */}
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[850px] text-right">
-                <thead className="bg-gray-50 text-xs font-semibold text-gray-500 dark:bg-gray-800/60 dark:text-gray-400">
+                <thead className="bg-surface-subtle text-xs font-semibold text-content-muted dark:bg-surface-raised dark:text-content-muted">
                   <tr>
                     <th className="px-6 py-4">شعبه</th>
                     <th className="px-6 py-4">کد شعبه</th>
@@ -385,22 +385,22 @@ export default function BranchesPage() {
                           </div>
                             <Link
                               href={`/dashboard/branches/${branch.id}`}
-                              className="block truncate font-DanaDemiBold text-gray-900 transition hover:text-elf dark:text-white dark:hover:text-emerald-300"
+                              className="block truncate font-DanaDemiBold text-content-primary transition hover:text-elf dark:text-white dark:hover:text-elf-400"
                             >
                               {branch.name}
                             </Link>
                         </div>
                       </td>
 
-                      <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">
+                      <td className="px-6 py-4 text-sm text-content-secondary dark:text-content-secondary">
                         {branch.code || "—"}
                       </td>
 
-                      <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">
+                      <td className="px-6 py-4 text-sm text-content-secondary dark:text-content-secondary">
                         {branch.phoneNumber || "—"}
                       </td>
 
-                      <td className="max-w-xs px-6 py-4 text-sm text-gray-500 dark:text-gray-400">
+                      <td className="max-w-xs px-6 py-4 text-sm text-content-muted dark:text-content-muted">
                         <div className="flex items-center gap-2">
                           <MapPin size={15} className="shrink-0" />
                           <span className="truncate">
@@ -425,7 +425,7 @@ export default function BranchesPage() {
               {paginatedBranches.map((branch) => (
                 <div
                   key={branch.id}
-                  className="rounded-xl border border-gray-200 p-4 dark:border-gray-800"
+                  className="rounded-xl border border-border-default p-4 border-border-default"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
@@ -434,10 +434,10 @@ export default function BranchesPage() {
                       </div>
 
                       <div className="min-w-0">
-                        <h3 className="truncate font-semibold text-gray-900 dark:text-gray-100">
+                        <h3 className="truncate font-semibold text-content-primary dark:text-content-primary">
                           {branch.name}
                         </h3>
-                        <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                        <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
                           کد: {branch.code || "ثبت نشده"}
                         </p>
                       </div>
@@ -446,19 +446,19 @@ export default function BranchesPage() {
                     <StatusBadge isActive={branch.isActive} />
                   </div>
 
-                  <div className="mt-4 space-y-2 border-t border-gray-100 pt-3 text-sm text-gray-600 dark:border-gray-800 dark:text-gray-300">
+                  <div className="mt-4 space-y-2 border-t border-border-default pt-3 text-sm text-content-secondary border-border-default dark:text-content-secondary">
                     <div className="flex items-center gap-2">
-                      <Phone size={15} className="text-gray-400" />
+                      <Phone size={15} className="text-content-muted" />
                       <span>{branch.phoneNumber || "شماره تماس ثبت نشده"}</span>
                     </div>
 
                     <div className="flex items-start gap-2">
-                      <MapPin size={15} className="mt-0.5 shrink-0 text-gray-400" />
+                      <MapPin size={15} className="mt-0.5 shrink-0 text-content-muted" />
                       <span>{branch.address || "آدرس ثبت نشده"}</span>
                     </div>
                   </div>
 
-                  <div className="mt-4 flex gap-2 border-t border-gray-100 pt-3 dark:border-gray-800">
+                  <div className="mt-4 flex gap-2 border-t border-border-default pt-3 border-border-default">
                     <Link
                       href={`${BRANCHES_ROUTE}/${branch.id}/edit`}
                       className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-elf-100 px-3 py-2.5 text-sm font-medium text-elf-900 transition hover:bg-elf-300 dark:bg-elf-900 dark:text-elf-100 dark:hover:bg-elf-700"
@@ -471,12 +471,12 @@ export default function BranchesPage() {
                       type="button"
                       disabled={processingId === branch.id}
                       onClick={() => handleStatusChange(branch)}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-gray-100 px-3 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-200 disabled:opacity-50 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-surface-muted px-3 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-muted disabled:opacity-50 dark:bg-surface-raised dark:text-content-primary dark:hover:bg-gray-700"
                     >
                       {processingId === branch.id ? (
                         <Loader2 size={15} className="animate-spin" />
                       ) : branch.isActive ? (
-                        <PowerOff size={15} className="text-red-500" />
+                        <PowerOff size={15} className="text-status-danger" />
                       ) : (
                         <Power size={15} className="text-elf-700 dark:text-elf-300" />
                       )}
@@ -489,8 +489,8 @@ export default function BranchesPage() {
             </div>
 
             {/* Pagination */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-5 py-4 dark:border-gray-800">
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-default px-5 py-4 border-border-default">
+              <p className="text-sm text-content-muted dark:text-content-muted">
                 نمایش{" "}
                 {filteredBranches.length === 0
                   ? 0
@@ -506,13 +506,13 @@ export default function BranchesPage() {
                   type="button"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage((page) => page - 1)}
-                  className="rounded-lg border border-gray-200 p-2 text-gray-600 transition hover:bg-elf-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-elf-900"
+                  className="rounded-lg border border-border-default p-2 text-content-secondary transition hover:bg-elf-100 disabled:cursor-not-allowed disabled:opacity-40 border-border-default dark:text-content-secondary dark:hover:bg-elf-900"
                   aria-label="صفحه قبل"
                 >
                   <ChevronRight size={18} />
                 </button>
 
-                <span className="min-w-16 text-center text-sm font-medium text-gray-700 dark:text-gray-200">
+                <span className="min-w-16 text-center text-sm font-medium text-content-secondary dark:text-content-primary">
                   {currentPage} / {totalPages}
                 </span>
 
@@ -520,7 +520,7 @@ export default function BranchesPage() {
                   type="button"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage((page) => page + 1)}
-                  className="rounded-lg border border-gray-200 p-2 text-gray-600 transition hover:bg-elf-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-elf-900"
+                  className="rounded-lg border border-border-default p-2 text-content-secondary transition hover:bg-elf-100 disabled:cursor-not-allowed disabled:opacity-40 border-border-default dark:text-content-secondary dark:hover:bg-elf-900"
                   aria-label="صفحه بعد"
                 >
                   <ChevronLeft size={18} />
