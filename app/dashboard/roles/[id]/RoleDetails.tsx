@@ -152,7 +152,7 @@ function SystemBadge({ system }: { system: boolean }) {
       className={`rounded-full px-3 py-1 text-xs font-DanaDemiBold ${
         system
           ? "bg-elf/10 text-elf dark:bg-elf/15 dark:text-elf-400"
-          : "bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400"
+          : "bg-status-info-bg text-status-info dark:bg-status-info-bg dark:text-status-info"
       }`}
     >
       {system ? "نقش سیستمی" : "نقش سفارشی"}
