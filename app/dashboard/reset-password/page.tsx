@@ -103,15 +103,15 @@ export default function AdminResetPasswordPage() {
         <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl bg-elf/10 text-elf">
           <KeyRound size={26} />
         </div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">بازیابی رمز عبور کاربران</h1>
-        <p className="mt-2 text-sm leading-7 text-gray-500 dark:text-gray-400">
+        <h1 className="text-2xl font-bold text-content-primary dark:text-white">بازیابی رمز عبور کاربران</h1>
+        <p className="mt-2 text-sm leading-7 text-content-muted dark:text-content-muted">
           کد ملی کاربر را جست‌وجو کنید و در صورت داشتن مجوز مدیریتی، برای حساب او رمز موقت جدید بسازید.
         </p>
       </header>
 
-      <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+      <section className="space-y-4 rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
         <label className="block space-y-2">
-          <span className="text-sm font-semibold text-gray-700 dark:text-gray-200">کد ملی کاربر</span>
+          <span className="text-sm font-semibold text-content-secondary dark:text-content-primary">کد ملی کاربر</span>
           <input
             value={nationalCode}
             onChange={(event) => {
@@ -125,7 +125,7 @@ export default function AdminResetPasswordPage() {
             inputMode="numeric"
             autoComplete="off"
             placeholder="کد ملی را وارد کنید"
-            className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-elf dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+            className="w-full rounded-xl border border-gray-300 bg-surface-subtle px-4 py-3 text-sm outline-none transition focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
           />
         </label>
 
@@ -141,27 +141,27 @@ export default function AdminResetPasswordPage() {
       </section>
 
       {user && (
-        <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-          <div className="flex items-center gap-2 text-sm font-bold text-gray-900 dark:text-white">
-            <ShieldCheck size={18} className="text-green-600" />
+        <section className="space-y-4 rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
+          <div className="flex items-center gap-2 text-sm font-bold text-content-primary dark:text-white">
+            <ShieldCheck size={18} className="text-status-success" />
             حساب کاربری پیدا شد
           </div>
           <dl className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl bg-gray-50 p-3 dark:bg-gray-950">
-              <dt className="text-xs text-gray-500">نام و نام خانوادگی</dt>
-              <dd className="mt-1 text-sm font-semibold text-gray-900 dark:text-white">{user.firstName} {user.lastName}</dd>
+            <div className="rounded-xl bg-surface-subtle p-3 dark:bg-surface-page">
+              <dt className="text-xs text-content-muted">نام و نام خانوادگی</dt>
+              <dd className="mt-1 text-sm font-semibold text-content-primary dark:text-white">{user.firstName} {user.lastName}</dd>
             </div>
-            <div className="rounded-xl bg-gray-50 p-3 dark:bg-gray-950">
-              <dt className="text-xs text-gray-500">کد ملی</dt>
-              <dd className="mt-1 text-sm font-semibold text-gray-900 dark:text-white">{user.nationalIdentificationNumber}</dd>
+            <div className="rounded-xl bg-surface-subtle p-3 dark:bg-surface-page">
+              <dt className="text-xs text-content-muted">کد ملی</dt>
+              <dd className="mt-1 text-sm font-semibold text-content-primary dark:text-white">{user.nationalIdentificationNumber}</dd>
             </div>
-            <div className="rounded-xl bg-gray-50 p-3 dark:bg-gray-950">
-              <dt className="text-xs text-gray-500">شماره همراه</dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white">{user.mobile}</dd>
+            <div className="rounded-xl bg-surface-subtle p-3 dark:bg-surface-page">
+              <dt className="text-xs text-content-muted">شماره همراه</dt>
+              <dd className="mt-1 text-sm text-content-primary dark:text-white">{user.mobile}</dd>
             </div>
-            <div className="rounded-xl bg-gray-50 p-3 dark:bg-gray-950">
-              <dt className="text-xs text-gray-500">ایمیل</dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-white">{user.email || "ثبت نشده"}</dd>
+            <div className="rounded-xl bg-surface-subtle p-3 dark:bg-surface-page">
+              <dt className="text-xs text-content-muted">ایمیل</dt>
+              <dd className="mt-1 text-sm text-content-primary dark:text-white">{user.email || "ثبت نشده"}</dd>
             </div>
           </dl>
 
@@ -169,28 +169,28 @@ export default function AdminResetPasswordPage() {
             type="button"
             onClick={() => void handleReset()}
             disabled={resetting}
-            className="w-full rounded-xl bg-amber-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-xl bg-elf px-4 py-3 text-sm font-semibold text-white transition hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {resetting ? "در حال بازیابی..." : "تولید رمز عبور موقت"}
           </button>
 
           {temporaryPassword && (
-            <div className="space-y-3 rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/30">
-              <p className="text-sm font-bold text-amber-900 dark:text-amber-200">رمز موقت جدید — فقط همین یک‌بار نمایش داده می‌شود</p>
+            <div className="space-y-3 rounded-xl border border-amber-300 bg-status-warning-bg p-4 dark:border-amber-800 dark:bg-amber-950/30">
+              <p className="text-sm font-bold text-status-warning dark:text-status-warning">رمز موقت جدید — فقط همین یک‌بار نمایش داده می‌شود</p>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <code dir="ltr" className="min-w-0 flex-1 break-all rounded-lg bg-white px-3 py-3 text-center text-sm text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+                <code dir="ltr" className="min-w-0 flex-1 break-all rounded-lg bg-white px-3 py-3 text-center text-sm text-content-primary dark:bg-surface-page dark:text-content-primary">
                   {temporaryPassword}
                 </code>
                 <button
                   type="button"
                   onClick={() => void copyTemporaryPassword()}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-700 px-4 py-3 text-sm font-semibold text-white hover:bg-amber-800"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-elf px-4 py-3 text-sm font-semibold text-white hover:bg-elf/90"
                 >
                   <Copy size={16} />
                   کپی رمز
                 </button>
               </div>
-              <p className="text-xs leading-6 text-amber-900 dark:text-amber-200">
+              <p className="text-xs leading-6 text-status-warning dark:text-status-warning">
                 این رمز را از مسیر امن به صاحب حساب تحویل دهید. کد ملی کاربر به‌عنوان رمز عبور استفاده نمی‌شود.
               </p>
             </div>
