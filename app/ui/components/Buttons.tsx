@@ -1,26 +1,48 @@
-import { ButtonHTMLAttributes, DetailedHTMLProps } from "react";
+import type { ButtonHTMLAttributes, DetailedHTMLProps } from "react";
 
-interface props {
-    name:string;
-    btntype:DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>
+interface ButtonProps {
+  name: string;
+  btntype?: DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>;
 }
 
-export const SuccessButton= ({name , btntype}:props)=>{
-    return(
-        <button className="text-white bg-green-500 box-border border border-transparent hover:bg-green-700 focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-md text-sm px-4 py-2.5 focus:outline-none">{name}</button>
-)}
+const baseClassName =
+  "box-border inline-flex items-center justify-center rounded-xl border border-transparent px-4 py-2.5 text-sm font-semibold leading-5 shadow-sm transition-colors focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50";
 
-export const GrayButton= ({name}:props)=>{
-    return(
-        <button type="button" className="text-white bg-gray-500 box-border border border-transparent hover:bg-gray-700 focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-md text-sm px-4 py-2.5 focus:outline-none">{name}</button>
-)}
+export const SuccessButton = ({ name, btntype }: ButtonProps) => (
+  <button
+    {...btntype}
+    className={`${baseClassName} bg-status-success text-white hover:brightness-95 focus-visible:ring-status-success/20 ${btntype?.className ?? ""}`}
+  >
+    {name}
+  </button>
+);
 
-export const DangerButton= ({name}:props)=>{
-    return(
-    <button type="button" className="text-white bg-danger box-border border border-transparent hover:bg-danger-strong focus:ring-4 focus:ring-danger-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">{name}</button>
-)}
+export const GrayButton = ({ name, btntype }: ButtonProps) => (
+  <button
+    type="button"
+    {...btntype}
+    className={`${baseClassName} bg-gray-600 text-white hover:bg-gray-700 focus-visible:ring-gray-500/20 ${btntype?.className ?? ""}`}
+  >
+    {name}
+  </button>
+);
 
-export const WarningButton= ({name}:props)=>{
-    return(
-<button type="button" className="text-white bg-danger box-border border border-transparent hover:bg-danger-strong focus:ring-4 focus:ring-danger-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">{name}</button>
-)}
+export const DangerButton = ({ name, btntype }: ButtonProps) => (
+  <button
+    type="button"
+    {...btntype}
+    className={`${baseClassName} bg-status-danger text-white hover:brightness-95 focus-visible:ring-status-danger/20 ${btntype?.className ?? ""}`}
+  >
+    {name}
+  </button>
+);
+
+export const WarningButton = ({ name, btntype }: ButtonProps) => (
+  <button
+    type="button"
+    {...btntype}
+    className={`${baseClassName} bg-status-warning text-white hover:brightness-95 focus-visible:ring-status-warning/20 ${btntype?.className ?? ""}`}
+  >
+    {name}
+  </button>
+);
