@@ -50,7 +50,7 @@ function getAvailableActions(status: number) {
           label: "فعال‌سازی",
           icon: CheckCircle2,
           className:
-            "border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40",
+            "border-status-success/30 text-status-success hover:bg-status-success-bg dark:border-status-success/30 dark:text-status-success dark:hover:bg-status-success-bg",
         },
         {
           key: "block" as const,
@@ -86,7 +86,7 @@ function getAvailableActions(status: number) {
           label: "فعال‌سازی مجدد",
           icon: CheckCircle2,
           className:
-            "border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40",
+            "border-status-success/30 text-status-success hover:bg-status-success-bg dark:border-status-success/30 dark:text-status-success dark:hover:bg-status-success-bg",
         },
         {
           key: "block" as const,
@@ -104,7 +104,7 @@ function getAvailableActions(status: number) {
           label: "رفع مسدودی",
           icon: RotateCcw,
           className:
-            "border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40",
+            "border-status-success/30 text-status-success hover:bg-status-success-bg dark:border-status-success/30 dark:text-status-success dark:hover:bg-status-success-bg",
         },
       ];
 
@@ -136,9 +136,9 @@ function DetailSection({ title, icon: Icon, children }: { title: string; icon: t
 function StaffDetailsSkeleton() {
   return (
     <div className="animate-pulse space-y-5">
-      <div className="h-40 rounded-2xl bg-gray-200 dark:bg-gray-800" />
-      <div className="h-56 rounded-2xl bg-gray-200 dark:bg-gray-800" />
-      <div className="h-48 rounded-2xl bg-gray-200 dark:bg-gray-800" />
+      <div className="h-40 rounded-2xl bg-surface-muted dark:bg-surface-raised" />
+      <div className="h-56 rounded-2xl bg-surface-muted dark:bg-surface-raised" />
+      <div className="h-48 rounded-2xl bg-surface-muted dark:bg-surface-raised" />
     </div>
   );
 }
@@ -233,14 +233,14 @@ export default function StaffDetails({
       buttonsStyling: false,
       customClass: {
         popup:
-          "rounded-2xl border border-gray-200 dark:border-gray-700 dark:bg-gray-900",
-        title: "text-lg font-semibold dark:text-white",
-        htmlContainer: "text-sm dark:text-gray-300",
+          "rounded-2xl border border-border-default dark:border-border-default dark:bg-surface-page",
+        title: "text-lg font-semibold dark:text-content-primary",
+        htmlContainer: "text-sm dark:text-content-secondary",
         actions: "gap-2",
         confirmButton:
           "rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white",
         cancelButton:
-          "rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-200",
+          "rounded-xl bg-surface-muted px-4 py-2.5 text-sm font-semibold text-content-secondary dark:bg-surface-raised dark:text-content-primary",
       },
     });
 
@@ -264,9 +264,9 @@ export default function StaffDetails({
         buttonsStyling: false,
         customClass: {
           popup:
-            "rounded-2xl border border-gray-200 dark:border-gray-700 dark:bg-gray-900",
-          title: "text-lg font-semibold dark:text-white",
-          htmlContainer: "text-sm dark:text-gray-300",
+            "rounded-2xl border border-border-default dark:border-border-default dark:bg-surface-page",
+          title: "text-lg font-semibold dark:text-content-primary",
+          htmlContainer: "text-sm dark:text-content-secondary",
           confirmButton:
             "rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white",
         },
@@ -296,7 +296,7 @@ export default function StaffDetails({
       className={adminPageContainerClassName}
     >
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+      <div className="flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
         <Link href="/dashboard" className="transition hover:text-elf">
           داشبورد
         </Link>
@@ -312,7 +312,7 @@ export default function StaffDetails({
 
         <span>/</span>
 
-        <span className="text-gray-700 dark:text-gray-200">
+        <span className="text-content-secondary dark:text-content-primary">
           جزئیات کارمند
         </span>
       </div>
@@ -320,14 +320,14 @@ export default function StaffDetails({
       {loading ? (
         <StaffDetailsSkeleton />
       ) : error || !staff ? (
-        <div className="rounded-2xl border border-gray-200 bg-white px-5 py-14 text-center dark:border-gray-800 dark:bg-gray-900">
+        <div className="rounded-2xl border border-border-default bg-surface-raised px-5 py-14 text-center dark:border-border-default dark:bg-surface-page">
           <AlertCircle className="mx-auto text-status-danger" size={30} />
 
-          <h2 className="mt-4 font-semibold text-gray-900 dark:text-white">
+          <h2 className="mt-4 font-semibold text-content-primary dark:text-content-primary">
             دریافت اطلاعات کارمند ناموفق بود
           </h2>
 
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm text-content-muted dark:text-content-muted">
             {error ?? "کارمند موردنظر پیدا نشد."}
           </p>
 
@@ -343,17 +343,17 @@ export default function StaffDetails({
       ) : (
         <>
           {/* Profile Header */}
-          <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-6">
+          <section className="rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm dark:border-border-default dark:bg-surface-page sm:p-6">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-4">
                 <StaffAvatar staff={staff} />
 
                 <div className="min-w-0">
-                  <h1 className="text-lg font-bold text-gray-900 dark:text-white sm:text-2xl">
+                  <h1 className="text-lg font-bold text-content-primary dark:text-content-primary sm:text-2xl">
                     {staff.firstName} {staff.lastName}
                   </h1>
 
-                  <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                  <p className="mt-1 text-sm text-content-muted dark:text-content-muted">
                     کد پرسنلی: {staff.personnelCode}
                   </p>
 
@@ -443,12 +443,12 @@ export default function StaffDetails({
               />
             </div>
 
-            <div className="mt-6 border-t border-gray-100 pt-5 dark:border-gray-800">
-              <p className="text-xs text-gray-500 dark:text-gray-400">
+            <div className="mt-6 border-t border-border-default pt-5 dark:border-border-default">
+              <p className="text-xs text-content-muted dark:text-content-muted">
                 بیوگرافی
               </p>
 
-              <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-gray-700 dark:text-gray-300">
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-content-secondary dark:text-content-secondary">
                 {staff.bio || "بیوگرافی ثبت نشده است."}
               </p>
             </div>
@@ -457,7 +457,7 @@ export default function StaffDetails({
       )}
 
       {busy && (
-        <div className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 shadow-lg dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
+        <div className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-xl border border-border-default bg-surface-raised px-4 py-3 text-sm text-content-secondary shadow-lg dark:border-border-default dark:bg-surface-page dark:text-content-primary">
           <LoaderCircle size={17} className="animate-spin text-elf" />
           در حال اجرای عملیات...
         </div>
