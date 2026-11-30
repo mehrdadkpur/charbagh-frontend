@@ -44,18 +44,18 @@ export default function UsersPagination({
     "inline-flex size-9 items-center justify-center rounded-xl border text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40";
 
   return (
-    <div className="flex flex-col gap-3 border-t border-gray-100 px-4 py-4 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-      <p className="text-xs text-gray-500 dark:text-gray-400">
+    <div className="flex flex-col gap-3 border-t border-border-default px-4 py-4  sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <p className="text-xs text-content-muted">
         نمایش{" "}
-        <span className="font-semibold text-gray-800 dark:text-gray-200">
+        <span className="font-semibold text-content-primary">
           {start.toLocaleString("fa-IR")}
         </span>{" "}
         تا{" "}
-        <span className="font-semibold text-gray-800 dark:text-gray-200">
+        <span className="font-semibold text-content-primary">
           {end.toLocaleString("fa-IR")}
         </span>{" "}
         از{" "}
-        <span className="font-semibold text-gray-800 dark:text-gray-200">
+        <span className="font-semibold text-content-primary">
           {totalItems.toLocaleString("fa-IR")}
         </span>{" "}
         کاربر
@@ -70,7 +70,7 @@ export default function UsersPagination({
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
           aria-label="صفحه قبلی"
-          className={`${buttonClass} border-gray-200 bg-white text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800`}
+          className={`${buttonClass} border-border-default bg-surface-raised text-content-secondary hover:bg-surface-muted`}
         >
           <ChevronRight size={17} />
         </button>
@@ -92,7 +92,7 @@ export default function UsersPagination({
               className={`${buttonClass} ${
                 currentPage === page
                   ? "border-elf bg-elf text-white shadow-sm shadow-elf/20"
-                  : "border-gray-200 bg-white text-gray-600 hover:border-elf/30 hover:text-elf dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-elf/50"
+                  : "border-border-default bg-surface-raised text-content-secondary hover:border-elf/30 hover:text-elf"
               }`}
             >
               {page.toLocaleString("fa-IR")}
@@ -105,7 +105,7 @@ export default function UsersPagination({
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
           aria-label="صفحه بعدی"
-          className={`${buttonClass} border-gray-200 bg-white text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800`}
+          className={`${buttonClass} border-border-default bg-surface-raised text-content-secondary hover:bg-surface-muted`}
         >
           <ChevronLeft size={17} />
         </button>
