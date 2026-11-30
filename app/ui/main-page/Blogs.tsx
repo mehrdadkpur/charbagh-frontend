@@ -16,7 +16,7 @@ const Blogs = async () => {
             <h4 className="text-xs md:text-lg font-DanaMedium text-elf">
               خبرنامه
             </h4>
-            <h2 className="text-3xl md:text-5xl font-MorabbaBold text-gray-900 dark:text-gray-50 leading-[60px] md:leading-20">
+            <h2 className="text-3xl md:text-5xl font-MorabbaBold text-content-primary dark:text-content-primary leading-[60px] md:leading-20">
               خبرنامه آموزشگاه موسیقی ما و رویدادهای مهم
             </h2>
           </div>
@@ -36,7 +36,7 @@ const Blogs = async () => {
           {/* CTA Button */}
           <Link
             href="/blogs"
-            className="font-DanaMedium bg-mango dark:bg-elf md:text-2xl text-gray-900 dark:text-gray-50 text-sm p-3 mb-4 rounded-3xl hover:bg-elf dark:hover:bg-mango hover:scale-105 ease-in-out transition-all duration-700"
+            className="font-DanaMedium bg-mango dark:bg-elf md:text-2xl text-content-primary dark:text-content-primary text-sm p-3 mb-4 rounded-3xl hover:bg-elf dark:hover:bg-mango hover:scale-105 ease-in-out transition-all duration-700"
           >
             بیشتر
           </Link>
