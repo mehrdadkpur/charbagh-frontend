@@ -136,7 +136,7 @@ const Notifications = () => {
       >
         <Bell size={20} aria-hidden="true" />
         {totalNotifications > 0 && (
-          <span className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-red-500 px-1 text-[10px] font-bold leading-none text-white dark:border-gray-950">
+          <span className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-status-danger px-1 text-[10px] font-bold leading-none text-white dark:border-gray-950">
             {totalNotifications > 99 ? "۹۹+" : totalNotifications.toLocaleString("fa-IR")}
           </span>
         )}
@@ -156,7 +156,7 @@ const Notifications = () => {
           </div>
 
           <div className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
-            <h4 className="flex items-center gap-2 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300">
+            <h4 className="flex items-center gap-2 bg-status-success-bg px-3 py-2.5 text-xs font-bold text-status-success dark:bg-status-success-bg dark:text-status-success">
               <MessageCircle size={15} />
               درخواست‌های مشاوره
             </h4>
@@ -172,7 +172,7 @@ const Notifications = () => {
                       <button
                         type="button"
                         onClick={() => void updateGuidanceStatus(guide.id)}
-                        className="w-full px-3 py-3 text-right transition-colors hover:bg-emerald-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-elf dark:hover:bg-emerald-950/20"
+                        className="w-full px-3 py-3 text-right transition-colors hover:bg-status-success-bg/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-elf dark:hover:bg-status-success-bg"
                       >
                         <span className="block text-sm font-semibold">{guide.fullName}</span>
                         {mobile && <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400" dir="ltr">{mobile}</span>}
