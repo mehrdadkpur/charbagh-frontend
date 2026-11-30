@@ -48,6 +48,7 @@ export default function ProfileNav() {
   const [imageFailed, setImageFailed] = useState(false);
 
   const menuRef = useRef<HTMLDivElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
 
   useClickOutside(menuRef, () => setIsOpen(false));
 
@@ -119,17 +120,37 @@ export default function ProfileNav() {
   useEffect(() => {
     if (!isOpen) return;
 
+    const getMenuItems = () =>
+      Array.from(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled])') ?? []);
+    const items = getMenuItems();
+    items[0]?.focus();
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        event.preventDefault();
         setIsOpen(false);
+        menuTriggerRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "Home" && event.key !== "End") return;
+      const currentItems = getMenuItems();
+      if (currentItems.length === 0) return;
+      event.preventDefault();
+      const currentIndex = currentItems.indexOf(document.activeElement as HTMLElement);
+      if (event.key === "Home") currentItems[0].focus();
+      else if (event.key === "End") currentItems[currentItems.length - 1].focus();
+      else {
+        const direction = event.key === "ArrowDown" ? 1 : -1;
+        const nextIndex = currentIndex < 0
+          ? 0
+          : (currentIndex + direction + currentItems.length) % currentItems.length;
+        currentItems[nextIndex].focus();
       }
     }
 
     document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
   async function handleLogout() {
@@ -268,10 +289,12 @@ export default function ProfileNav() {
           </Link>
 
           <button
+            ref={menuTriggerRef}
             type="button"
             onClick={() => setIsOpen((previous) => !previous)}
             aria-expanded={isOpen}
             aria-haspopup="menu"
+            aria-controls="account-actions-menu"
             aria-label="گزینه خروج از حساب"
             className="group flex min-h-11 items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:hover:bg-surface-muted"
           >
@@ -292,6 +315,7 @@ export default function ProfileNav() {
 
         {isOpen && (
           <div
+            id="account-actions-menu"
             role="menu"
             aria-label="گزینه‌های حساب کاربری"
             className="
