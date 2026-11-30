@@ -63,7 +63,7 @@ interface UserFormProps {
 const EMPTY_VALUE = "ثبت نشده است";
 
 const inputClassName =
-  "h-12 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white dark:placeholder:text-gray-500";
+  "h-12 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-elf focus:ring-4 focus:ring-elf/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white dark:placeholder:text-gray-500";
 
 const UserForm = ({
   fields,
@@ -309,7 +309,7 @@ const UserForm = ({
         <button
           type="submit"
           disabled={loading || permissionLoading || !canSubmit}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 text-sm font-DanaMedium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-elf px-7 text-sm font-DanaMedium text-white transition hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Save size={17} />
           {loading ? "در حال ذخیره..." : "ذخیره تغییرات"}
@@ -330,7 +330,7 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-6 flex items-start gap-3 border-b border-gray-100 pb-5 dark:border-gray-800">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/20 dark:text-elf-300">
         {icon}
       </div>
 
@@ -362,7 +362,7 @@ function FormField({
     <div className={`min-w-0 space-y-2 ${fullWidth ? "sm:col-span-2" : ""}`}>
       <label className="block text-sm font-DanaMedium text-gray-700 dark:text-gray-200">
         {label}
-        {required && <span className="mr-1 text-red-500">*</span>}
+        {required && <span className="mr-1 text-status-danger">*</span>}
       </label>
 
       {children}
