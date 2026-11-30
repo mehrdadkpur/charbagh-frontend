@@ -50,14 +50,14 @@ export default function MobileNav() {
   if (pathname.startsWith("/dashboard")) return null;
 
   return (
-    <div className="relative z-[60] flex h-20 items-center justify-between gap-2 bg-white px-3 dark:bg-gray-900 lg:hidden sm:px-4">
+    <div className="relative z-[60] flex h-20 items-center justify-between gap-2 bg-surface-raised px-3 lg:hidden sm:px-4">
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-label="باز کردن منوی سایت"
         aria-expanded={open}
         aria-controls="mobile-site-navigation"
-        className="flex size-11 shrink-0 items-center justify-center rounded-xl text-gray-800 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf dark:text-white dark:hover:bg-gray-800"
+        className="flex size-11 shrink-0 items-center justify-center rounded-xl text-content-primary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf"
       >
         <Menu size={24} />
       </button>
@@ -81,13 +81,13 @@ export default function MobileNav() {
           <nav
             id="mobile-site-navigation"
             aria-label="ناوبری اصلی"
-            className="absolute inset-y-0 right-0 z-10 w-[min(19rem,88vw)] overflow-y-auto bg-white p-5 shadow-2xl dark:bg-gray-900"
+            className="absolute inset-y-0 right-0 z-10 w-[min(19rem,88vw)] overflow-y-auto bg-surface-raised p-5 shadow-2xl"
           >
-            <div className="mb-6 flex items-center justify-between border-b border-gray-100 pb-4 dark:border-gray-800">
+            <div className="mb-6 flex items-center justify-between border-b border-border-default pb-4">
               <div className="flex items-center gap-3">
                 <Image src="/images/logo.png" width={42} height={42} alt="" />
                 <div>
-                  <p className="text-sm font-bold text-gray-900 dark:text-white">آموزشگاه موسیقی</p>
+                  <p className="text-sm font-bold text-content-primary">آموزشگاه موسیقی</p>
                   <p className="mt-1 text-sm font-bold text-elf dark:text-mango">چهارباغ</p>
                 </div>
               </div>
@@ -109,7 +109,7 @@ export default function MobileNav() {
                     <Link
                       href={href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex min-h-12 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${active ? "bg-elf/10 text-elf dark:bg-mango/10 dark:text-mango" : "text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"}`}
+                      className={`flex min-h-12 items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${active ? "bg-elf/10 text-elf" : "text-content-secondary hover:bg-surface-muted"}`}
                     >
                       <Icon size={19} aria-hidden="true" />
                       {label}
