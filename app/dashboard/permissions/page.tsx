@@ -293,7 +293,7 @@ const actions = useMemo(() => {
             <span>مدیریت دسترسی‌ها</span>
           </div>
 
-          <h1 className="text-2xl font-bold text-content-primary dark:text-white">
+          <h1 className="text-2xl font-bold text-content-primary dark:text-content-primary">
             مدیریت مجوزها
           </h1>
 
@@ -346,7 +346,7 @@ const actions = useMemo(() => {
 
       {/* Main Card */}
 
-      <div className="overflow-hidden rounded-2xl border border-border-default bg-white shadow-sm border-border-default dark:bg-surface-page">
+      <div className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm border-border-default dark:bg-surface-page">
 
         {/* Search and Filters */}
 
@@ -364,7 +364,7 @@ const actions = useMemo(() => {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="جستجو بر اساس عنوان، نام، ماژول یا توضیحات..."
-                className="w-full rounded-xl border border-border-default bg-surface-subtle py-2.5 pr-10 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-white focus:ring-2 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:border-elf dark:focus:bg-gray-800 dark:focus:ring-elf/10"
+                className="w-full rounded-xl border border-border-default bg-surface-subtle py-2.5 pr-10 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-2 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-content-primary dark:focus:border-elf dark:focus:bg-surface-raised dark:focus:ring-elf/10"
               />
             </div>
 
@@ -390,7 +390,7 @@ const actions = useMemo(() => {
             <select
               value={moduleFilter}
               onChange={(event) => setModuleFilter(event.target.value)}
-              className="rounded-xl border border-border-default bg-white px-3 py-2.5 text-sm text-content-secondary outline-none transition focus:border-elf border-border-default dark:bg-surface-raised dark:text-content-primary"
+              className="rounded-xl border border-border-default bg-surface-raised px-3 py-2.5 text-sm text-content-secondary outline-none transition focus:border-elf border-border-default dark:bg-surface-raised dark:text-content-primary"
             >
               <option value="all">همه ماژول‌ها</option>
 
@@ -406,7 +406,7 @@ const actions = useMemo(() => {
             <select
               value={actionFilter}
               onChange={(event) => setActionFilter(event.target.value)}
-              className="rounded-xl border border-border-default bg-white px-3 py-2.5 text-sm text-content-secondary outline-none transition focus:border-elf border-border-default dark:bg-surface-raised dark:text-content-primary"
+              className="rounded-xl border border-border-default bg-surface-raised px-3 py-2.5 text-sm text-content-secondary outline-none transition focus:border-elf border-border-default dark:bg-surface-raised dark:text-content-primary"
             >
               <option value="all">همه عملیات‌ها</option>
 
@@ -424,7 +424,7 @@ const actions = useMemo(() => {
               onChange={(event) =>
                 setTypeFilter(event.target.value as PermissionTypeFilter)
               }
-              className="rounded-xl border border-border-default bg-white px-3 py-2.5 text-sm text-content-secondary outline-none transition focus:border-elf border-border-default dark:bg-surface-raised dark:text-content-primary"
+              className="rounded-xl border border-border-default bg-surface-raised px-3 py-2.5 text-sm text-content-secondary outline-none transition focus:border-elf border-border-default dark:bg-surface-raised dark:text-content-primary"
             >
               <option value="all">همه مجوزها</option>
               <option value="system">سیستمی</option>
@@ -466,7 +466,7 @@ const actions = useMemo(() => {
                   className="transition hover:bg-surface-subtle/80 dark:hover:bg-surface-muted"
                 >
                   <td className="px-5 py-4">
-                    <div className="font-medium text-content-primary dark:text-white">
+                    <div className="font-medium text-content-primary dark:text-content-primary">
                       {permission.displayName}
                     </div>
 
@@ -517,7 +517,7 @@ const actions = useMemo(() => {
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-semibold text-content-primary dark:text-white">
+                  <h3 className="font-semibold text-content-primary dark:text-content-primary">
                     {permission.displayName}
                   </h3>
 
@@ -558,7 +558,7 @@ const actions = useMemo(() => {
               <KeyRound size={25} />
             </div>
 
-            <h3 className="font-semibold text-content-primary dark:text-white">
+            <h3 className="font-semibold text-content-primary dark:text-content-primary">
               مجوزی پیدا نشد
             </h3>
 
@@ -668,7 +668,7 @@ function StatCard({
   };
 
   return (
-    <div className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
+    <div className="rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm border-border-default dark:bg-surface-page">
       <div className="flex items-center justify-between">
         <p className="text-sm text-content-muted dark:text-content-muted">
           {title}
@@ -679,7 +679,7 @@ function StatCard({
         </div>
       </div>
 
-      <p className="mt-4 text-2xl font-bold text-content-primary dark:text-white">
+      <p className="mt-4 text-2xl font-bold text-content-primary dark:text-content-primary">
         {value.toLocaleString("fa-IR")}
       </p>
     </div>
