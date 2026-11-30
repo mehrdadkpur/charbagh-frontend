@@ -302,13 +302,13 @@ export default function EditRolePage() {
                         className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
                             role.isActive
                                 ? "bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-status-success"
-                                : "bg-red-100 text-status-danger dark:bg-status-danger-bg dark:text-status-danger"
+                                : "bg-status-danger-bg text-status-danger dark:bg-status-danger-bg dark:text-status-danger"
                         }`}
                     >
                         {role.isActive ? "فعال" : "غیرفعال"}
                     </span>
 
-                    <span className="rounded-full bg-status-info-bg px-3 py-1.5 text-xs font-semibold text-status-info dark:bg-blue-950/40 dark:text-status-info">
+                    <span className="rounded-full bg-status-info-bg px-3 py-1.5 text-xs font-semibold text-status-info dark:bg-status-info-bg dark:text-status-info">
                         نقش عادی
                     </span>
                 </div>
@@ -367,7 +367,7 @@ export default function EditRolePage() {
                                 placeholder="نام نمایشی نقش را وارد کنید"
                                 className={`h-12 w-full rounded-xl border bg-background px-4 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-elf-primary focus:ring-4 focus:ring-elf-primary/10 ${
                                     errors.displayName
-                                        ? "border-red-500"
+                                        ? "border-status-danger"
                                         : "border-border hover:border-elf-primary/50"
                                 }`}
                             />
@@ -413,7 +413,7 @@ export default function EditRolePage() {
                                 placeholder="BranchManager"
                                 className={`h-12 w-full rounded-xl border bg-background px-4 text-left text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-elf-primary focus:ring-4 focus:ring-elf-primary/10 ${
                                     errors.name
-                                        ? "border-red-500"
+                                        ? "border-status-danger"
                                         : "border-border hover:border-elf-primary/50"
                                 }`}
                             />
@@ -426,7 +426,7 @@ export default function EditRolePage() {
                                 <div className="flex items-start gap-2 rounded-lg bg-status-warning-bg p-3 dark:bg-status-warning-bg">
                                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-status-warning dark:text-status-warning" />
 
-                                    <p className="text-xs leading-6 text-amber-800 dark:text-status-warning">
+                                    <p className="text-xs leading-6 text-status-warning dark:text-status-warning">
                                         نام فنی در منطق برنامه و سیستم
                                         دسترسی استفاده می‌شود. تغییر آن
                                         ممکن است روی بخش‌های دیگر برنامه
@@ -467,7 +467,7 @@ export default function EditRolePage() {
                                 placeholder="توضیحات و مسئولیت‌های این نقش را بنویسید..."
                                 className={`w-full resize-y rounded-xl border bg-background px-4 py-3 text-sm leading-7 text-foreground outline-none transition placeholder:text-muted-foreground focus:border-elf-primary focus:ring-4 focus:ring-elf-primary/10 ${
                                     errors.description
-                                        ? "border-red-500"
+                                        ? "border-status-danger"
                                         : "border-border hover:border-elf-primary/50"
                                 }`}
                             />
