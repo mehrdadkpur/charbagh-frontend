@@ -301,14 +301,14 @@ export default function EditRolePage() {
                     <span
                         className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
                             role.isActive
-                                ? "bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-400"
-                                : "bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400"
+                                ? "bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-status-success"
+                                : "bg-red-100 text-status-danger dark:bg-status-danger-bg dark:text-status-danger"
                         }`}
                     >
                         {role.isActive ? "فعال" : "غیرفعال"}
                     </span>
 
-                    <span className="rounded-full bg-blue-100 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:bg-blue-950/40 dark:text-blue-400">
+                    <span className="rounded-full bg-status-info-bg px-3 py-1.5 text-xs font-semibold text-status-info dark:bg-blue-950/40 dark:text-status-info">
                         نقش عادی
                     </span>
                 </div>
@@ -346,7 +346,7 @@ export default function EditRolePage() {
                                 className="flex items-center gap-1 text-sm font-semibold text-foreground"
                             >
                                 نام نمایشی
-                                <span className="text-red-500">*</span>
+                                <span className="text-status-danger">*</span>
                             </label>
 
                             <input
@@ -373,7 +373,7 @@ export default function EditRolePage() {
                             />
 
                             {errors.displayName ? (
-                                <p className="text-xs text-red-500">
+                                <p className="text-xs text-status-danger">
                                     {errors.displayName}
                                 </p>
                             ) : (
@@ -391,7 +391,7 @@ export default function EditRolePage() {
                             >
                                 <Fingerprint className="h-4 w-4 text-elf-primary" />
                                 نام فنی
-                                <span className="text-red-500">*</span>
+                                <span className="text-status-danger">*</span>
                             </label>
 
                             <input
@@ -419,14 +419,14 @@ export default function EditRolePage() {
                             />
 
                             {errors.name ? (
-                                <p className="text-xs text-red-500">
+                                <p className="text-xs text-status-danger">
                                     {errors.name}
                                 </p>
                             ) : (
-                                <div className="flex items-start gap-2 rounded-lg bg-amber-50 p-3 dark:bg-amber-950/20">
-                                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                                <div className="flex items-start gap-2 rounded-lg bg-status-warning-bg p-3 dark:bg-status-warning-bg">
+                                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-status-warning dark:text-status-warning" />
 
-                                    <p className="text-xs leading-6 text-amber-800 dark:text-amber-300">
+                                    <p className="text-xs leading-6 text-amber-800 dark:text-status-warning">
                                         نام فنی در منطق برنامه و سیستم
                                         دسترسی استفاده می‌شود. تغییر آن
                                         ممکن است روی بخش‌های دیگر برنامه
@@ -474,7 +474,7 @@ export default function EditRolePage() {
 
                             <div className="flex items-center justify-between">
                                 {errors.description ? (
-                                    <p className="text-xs text-red-500">
+                                    <p className="text-xs text-status-danger">
                                         {errors.description}
                                     </p>
                                 ) : (
@@ -517,8 +517,8 @@ export default function EditRolePage() {
                                         <CircleCheck
                                             className={`h-4 w-4 ${
                                                 role.isActive
-                                                    ? "text-green-500"
-                                                    : "text-red-500"
+                                                    ? "text-status-success"
+                                                    : "text-status-danger"
                                             }`}
                                         />
 
