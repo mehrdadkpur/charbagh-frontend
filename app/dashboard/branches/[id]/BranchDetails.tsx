@@ -99,7 +99,7 @@ function getErrorMessage(error: unknown) {
   return error instanceof Error ? error.message : "عملیات با خطا مواجه شد.";
 }
 function StatusBadge({ active }: { active: boolean }) {
-  return <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-DanaDemiBold ${active ? "bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-status-success" : "bg-status-warning-bg text-status-warning dark:bg-amber-900/30 dark:text-status-warning"}`}>
+  return <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-DanaDemiBold ${active ? "bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-status-success" : "bg-status-warning-bg text-status-warning dark:bg-status-warning-bg dark:text-status-warning"}`}>
     {active ? <CheckCircle2 size={14}/> : <XCircle size={14}/>} {active ? "فعال" : "غیرفعال"}
   </span>;
 }
@@ -111,7 +111,7 @@ function SummaryCard({ icon, title, value, detail, tone = "blue" }: {
     blue: "bg-sky-50 text-sky-600 dark:bg-sky-900/20 dark:text-sky-400",
     emerald: "bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-status-success",
     violet: "bg-elf/10 text-elf dark:bg-elf/15 dark:text-elf-400",
-    amber: "bg-status-warning-bg text-status-warning dark:bg-amber-900/20 dark:text-status-warning",
+    amber: "bg-status-warning-bg text-status-warning dark:bg-status-warning-bg dark:text-status-warning",
   };
   return <div className="rounded-2xl border border-border-default bg-white p-4 border-border-default dark:bg-surface-page sm:p-5">
     <div className="flex items-center justify-between"><div className={`flex h-11 w-11 items-center justify-center rounded-xl ${colors[tone]}`}>{icon}</div><Activity size={17} className="text-gray-300 dark:text-content-secondary"/></div>
@@ -205,7 +205,7 @@ export default function BranchDetails({ branchId }: { branchId: string }) {
   };
 
   if (loading) return <div dir="rtl" className="flex min-h-80 items-center justify-center"><Loader2 className="animate-spin text-elf" size={32}/></div>;
-  if (error || !branch) return <div dir="rtl" className="rounded-2xl border border-status-danger/30 bg-status-danger-bg p-6 text-center dark:border-status-danger/30/50 dark:bg-red-950/20">
+  if (error || !branch) return <div dir="rtl" className="rounded-2xl border border-status-danger/30 bg-status-danger-bg p-6 text-center dark:border-status-danger/30/50 dark:bg-status-danger-bg">
     <AlertCircle className="mx-auto text-status-danger" size={30}/><p className="mt-3 text-sm text-status-danger dark:text-status-danger">{error ?? "شعبه موردنظر پیدا نشد."}</p>
     <button type="button" onClick={() => void loadDetails()} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2 text-sm text-white"><RefreshCw size={15}/>تلاش مجدد</button>
   </div>;
@@ -231,7 +231,7 @@ export default function BranchDetails({ branchId }: { branchId: string }) {
         </div>
       </div>
       <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 sm:flex">
-        <button type="button" disabled={busy} onClick={() => void handleStatusChange()} className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm text-white transition disabled:opacity-50 ${branch.isActive ? "bg-status-warning-solid hover:brightness-95" : "bg-emerald-600 hover:bg-emerald-700"}`}>
+        <button type="button" disabled={busy} onClick={() => void handleStatusChange()} className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm text-white transition disabled:opacity-50 ${branch.isActive ? "bg-status-warning-solid hover:brightness-95" : "bg-status-success-solid hover:brightness-95"}`}>
           {branch.isActive ? <ShieldOff size={16}/> : <ShieldCheck size={16}/>} {branch.isActive ? "غیرفعال کردن" : "فعال‌سازی"}
         </button>
         <Link href={`/dashboard/branches/${branch.id}/edit`} className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm text-content-secondary transition hover:bg-surface-subtle border-border-default dark:text-content-primary dark:hover:bg-surface-muted"><Pencil size={16}/>ویرایش شعبه</Link>
