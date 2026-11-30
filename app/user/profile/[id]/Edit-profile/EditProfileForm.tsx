@@ -177,11 +177,11 @@ const EditProfileForm = () => {
   if (loading) return <Loading />;
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-xl shadow-lg p-6 space-y-6 font-Dana">
+    <form onSubmit={handleSubmit} className="max-w-4xl mx-auto bg-white dark:bg-surface-page rounded-xl shadow-lg p-6 space-y-6 font-Dana">
       {/* Header */}
       <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
         <div className="relative">
-          <div className="w-28 h-28 rounded-full overflow-hidden ring-2 ring-sky-500 dark:ring-sky-700 shadow-lg bg-gray-100">
+          <div className="w-28 h-28 rounded-full overflow-hidden ring-2 ring-sky-500 dark:ring-sky-700 shadow-lg bg-surface-muted">
             <Image priority width={112} height={112} src={`${imagePreview}` || '/uploads/images/profiles/avatar.png'} alt="پروفایل" className="w-full h-full object-cover" />
           </div>
           <label className="absolute -bottom-2 left-1/2 -translate-x-1/2">
@@ -193,8 +193,8 @@ const EditProfileForm = () => {
         </div>
 
         <div className="flex-1 text-right">
-          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{fields.firstname} {fields.lastname}</h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{fields.email}</p>
+          <h2 className="text-2xl font-bold text-content-primary dark:text-content-primary">{fields.firstname} {fields.lastname}</h2>
+          <p className="text-sm text-content-muted dark:text-content-muted mt-1">{fields.email}</p>
           <div className="mt-4 flex flex-wrap gap-3">
           </div>
         </div>
@@ -203,62 +203,62 @@ const EditProfileForm = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* firstname & lastname (disabled) */}
         <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-gray-600 dark:text-gray-300">نام</label>
+          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">نام</label>
           <input
             name="firstname"
             value={fields.firstname}
             onChange={handleChange}
             disabled
-            className="w-2/3 h-12 px-3 border border-gray-200 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-100"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary"
           />
         </div>
         <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-gray-600 dark:text-gray-300">نام خانوادگی</label>
+          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">نام خانوادگی</label>
           <input
             name="lastname"
             value={fields.lastname}
             onChange={handleChange}
             disabled
-            className="w-2/3 h-12 px-3 border border-gray-200 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-100"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary"
           />
         </div>
         {/* mobile */}
         <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-gray-600 dark:text-gray-300">موبایل</label>
+          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">موبایل</label>
           <input
             name="mobile"
             value={fields.mobile}
             onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-gray-200 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
             placeholder="مثال: 0912xxxxxxx"
           />
         </div>
         {/* email */}
         <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-gray-600 dark:text-gray-300">ایمیل</label>
+          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">ایمیل</label>
           <input
             name="email"
             type="email"
             value={fields.email}
             onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-gray-200 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
             placeholder="you@example.com"
           />
         </div>
         {/* address */}
         <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-gray-600 dark:text-gray-300">آدرس</label>
+          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">آدرس</label>
           <input
             name="address"
             value={fields.address}
             onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-gray-200 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
             placeholder="آدرس محل سکونت"
           />
         </div>
         {/* bio */}
         <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-gray-600 dark:text-gray-300">بیوگرافی</label>
+          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">بیوگرافی</label>
           <textarea
             name="bio"
             rows={10}
@@ -266,48 +266,48 @@ const EditProfileForm = () => {
             cols={10}
             value={fields.bio}
             onChange={handleChange}
-            className="w-2/3 h-48 px-3 border border-gray-200 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-2/3 h-48 px-3 border border-border-default border-border-default rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
             placeholder="چند کلمه درباره خودتان"
           />
         </div>
         {/* password (optional) */}
         <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-gray-600 dark:text-gray-300">رمز عبور (اختیاری)</label>
+          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">رمز عبور (اختیاری)</label>
           <input
             name="password"
             type="password"
             value={fields.password ?? ""}
             onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-gray-200 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
             placeholder="اگر می‌خواهید رمز را تغییر دهید وارد کنید"
           />
         </div>
         {/* birthdate aligned */}
         <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-gray-600 dark:text-gray-300">تاریخ تولد</label>
+          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">تاریخ تولد</label>
           <div className="w-2/3">
             <ShamsiDatePicker onChange={handleBirthDateChange} initialDate={initialDates.birthdate} />
           </div>
         </div>
         {/* identity / nationality (read only if present) */}
         <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-gray-600 dark:text-gray-300">شماره ملی</label>
+          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">شماره ملی</label>
           <input
             name="nationality_number"
             value={fields.nationality_number}
             onChange={handleChange}
             disabled
-            className="w-2/3 h-12 px-3 border border-gray-200 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-100"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary"
           />
         </div>
         <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-gray-600 dark:text-gray-300">شماره شناسایی</label>
+          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">شماره شناسایی</label>
           <input
             name="identity_number"
             value={fields.identity_number}
             onChange={handleChange}
             disabled
-            className="w-2/3 h-12 px-3 border border-gray-200 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-100"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary"
           />
         </div>
       </div>
@@ -316,11 +316,11 @@ const EditProfileForm = () => {
         <button
           type="submit"
           disabled={loading || uploading}
-          className="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-md shadow transition disabled:opacity-60"
+          className="px-6 py-3 bg-elf hover:bg-elf/90 text-white rounded-md shadow transition disabled:opacity-60"
         >
           {loading ? 'در حال ثبت...' : 'ثبت تغییرات'}
         </button>
-        <Link href="/user/profile" className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-md shadow">
+        <Link href="/user/profile" className="px-6 py-3 bg-red-600 hover:bg-status-danger text-white rounded-md shadow">
           انصراف
         </Link>
       </div>
