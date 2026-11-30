@@ -9,7 +9,7 @@ const Teachers = async () => {
   
   return (
     <section>
-      <div className="relative w-full flex justify-between items-center flex-col bg-[#018A75] dark:bg-gray-900 overflow-hidden group">
+      <div className="relative w-full flex justify-between items-center flex-col bg-[#018A75] dark:bg-surface-page overflow-hidden group">
         <div className="z-50">
           <Image
             src="/images/shapes/sug.png"
@@ -32,12 +32,12 @@ const Teachers = async () => {
           <div className="flex justify-center items-center flex-col py-3">
             <div className="text-center">
               <h4 className="text-xs md:text-lg font-DanaMedium text-mango">اساتید آموزشگاه چهارباغ</h4>
-              <h2 className="text-3xl md:text-5xl font-MorabbaBold text-gray-900 dark:text-gray-50 p-4">اسـاتیـد با سـابقــه و متــدهای بـــروز تدریــس</h2>
+              <h2 className="text-3xl md:text-5xl font-MorabbaBold text-content-primary dark:text-content-primary p-4">اسـاتیـد با سـابقــه و متــدهای بـــروز تدریــس</h2>
             </div>
             <TeacherGrid teachers={teachers} />
             <Link 
               href='/teachers' 
-              className="font-DanaMedium bg-mango dark:bg-elf md:text-2xl text-gray-900 dark:text-gray-50 text-sm p-3 mb-4 rounded-full hover:bg-elf dark:hover:bg-mango hover:scale-105 ease-in-out transition-all duration-700 mt-5"
+              className="font-DanaMedium bg-mango dark:bg-elf md:text-2xl text-content-primary dark:text-content-primary text-sm p-3 mb-4 rounded-full hover:bg-elf dark:hover:bg-mango hover:scale-105 ease-in-out transition-all duration-700 mt-5"
             >
               مشاهده همه اساتید
             </Link>
