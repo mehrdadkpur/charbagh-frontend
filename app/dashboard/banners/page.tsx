@@ -133,53 +133,53 @@ export default function BannersPage() {
     return <p className="p-10 text-center">در حال بارگذاری بنرها...</p>;
   }
   if (!canView) {
-    return <main dir="rtl" className="p-8"><p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-800">مجوز مشاهده و مدیریت بنرها را ندارید.</p></main>;
+    return <main dir="rtl" className="p-8"><p className="rounded-xl border border-status-warning/30 bg-status-warning-bg p-4 text-status-warning">مجوز مشاهده و مدیریت بنرها را ندارید.</p></main>;
   }
 
   return (
     <main dir="rtl" className="mx-auto mt-6 w-full max-w-6xl space-y-6 px-4 pb-12">
       <header>
         <h1 className="text-2xl font-extrabold">مدیریت بنرهای اطلاع‌رسانی</h1>
-        <p className="mt-2 text-sm text-gray-500">بنرهای صفحه اصلی را ایجاد، زمان‌بندی، منتشر یا بایگانی کنید.</p>
+        <p className="mt-2 text-sm text-content-muted">بنرهای صفحه اصلی را ایجاد، زمان‌بندی، منتشر یا بایگانی کنید.</p>
       </header>
 
-      <form onSubmit={submit} className="grid gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900 md:grid-cols-2">
+      <form onSubmit={submit} className="grid gap-4 rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm md:grid-cols-2">
         <h2 className="text-lg font-bold md:col-span-2">{editingId ? "ویرایش بنر" : "ایجاد بنر جدید"}</h2>
-        <label className="space-y-2"><span className="block text-sm font-semibold">عنوان</span><input required maxLength={150} value={form.title} onChange={e => setForm({...form,title:e.target.value})} className="w-full rounded-xl border bg-transparent p-3" /></label>
-        <label className="space-y-2"><span className="block text-sm font-semibold">آدرس تصویر بنر</span><input required type="url" value={form.imageUrl} onChange={e => setForm({...form,imageUrl:e.target.value})} placeholder="https://..." className="w-full rounded-xl border bg-transparent p-3" /></label>
-        <label className="space-y-2 md:col-span-2"><span className="block text-sm font-semibold">توضیحات کوتاه</span><textarea rows={2} maxLength={500} value={form.description} onChange={e => setForm({...form,description:e.target.value})} className="w-full rounded-xl border bg-transparent p-3" /></label>
-        <label className="space-y-2"><span className="block text-sm font-semibold">لینک مقصد (اختیاری)</span><input type="url" value={form.linkUrl} onChange={e => setForm({...form,linkUrl:e.target.value})} placeholder="https://..." className="w-full rounded-xl border bg-transparent p-3" /></label>
-        <label className="space-y-2"><span className="block text-sm font-semibold">متن دکمه (اختیاری)</span><input maxLength={60} value={form.buttonText} onChange={e => setForm({...form,buttonText:e.target.value})} className="w-full rounded-xl border bg-transparent p-3" /></label>
-        <div className="space-y-2"><ShamsiDateTimePicker label="شروع نمایش" value={form.startsAt || null} onChange={value => setForm({...form,startsAt:value ?? ""})} /><small className="text-gray-500">خالی باشد، بلافاصله پس از انتشار نمایش داده می‌شود.</small></div>
-        <div className="space-y-2"><ShamsiDateTimePicker label="پایان نمایش" value={form.endsAt || null} onChange={value => setForm({...form,endsAt:value ?? ""})} /><small className="text-gray-500">خالی باشد، تاریخ پایان ندارد.</small></div>
-        <label className="space-y-2"><span className="block text-sm font-semibold">ترتیب نمایش</span><input type="number" value={form.sortOrder} onChange={e => setForm({...form,sortOrder:Number(e.target.value)})} className="w-full rounded-xl border bg-transparent p-3" /></label>
+        <label className="space-y-2"><span className="block text-sm font-semibold">عنوان</span><input required maxLength={150} value={form.title} onChange={e => setForm({...form,title:e.target.value})} className="min-h-11 w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" /></label>
+        <label className="space-y-2"><span className="block text-sm font-semibold">آدرس تصویر بنر</span><input required type="url" value={form.imageUrl} onChange={e => setForm({...form,imageUrl:e.target.value})} placeholder="https://..." className="min-h-11 w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" /></label>
+        <label className="space-y-2 md:col-span-2"><span className="block text-sm font-semibold">توضیحات کوتاه</span><textarea rows={2} maxLength={500} value={form.description} onChange={e => setForm({...form,description:e.target.value})} className="min-h-11 w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" /></label>
+        <label className="space-y-2"><span className="block text-sm font-semibold">لینک مقصد (اختیاری)</span><input type="url" value={form.linkUrl} onChange={e => setForm({...form,linkUrl:e.target.value})} placeholder="https://..." className="min-h-11 w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" /></label>
+        <label className="space-y-2"><span className="block text-sm font-semibold">متن دکمه (اختیاری)</span><input maxLength={60} value={form.buttonText} onChange={e => setForm({...form,buttonText:e.target.value})} className="min-h-11 w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" /></label>
+        <div className="space-y-2"><ShamsiDateTimePicker label="شروع نمایش" value={form.startsAt || null} onChange={value => setForm({...form,startsAt:value ?? ""})} /><small className="text-content-muted">خالی باشد، بلافاصله پس از انتشار نمایش داده می‌شود.</small></div>
+        <div className="space-y-2"><ShamsiDateTimePicker label="پایان نمایش" value={form.endsAt || null} onChange={value => setForm({...form,endsAt:value ?? ""})} /><small className="text-content-muted">خالی باشد، تاریخ پایان ندارد.</small></div>
+        <label className="space-y-2"><span className="block text-sm font-semibold">ترتیب نمایش</span><input type="number" value={form.sortOrder} onChange={e => setForm({...form,sortOrder:Number(e.target.value)})} className="min-h-11 w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" /></label>
         {form.imageUrl && <div className="md:col-span-2"><span className="mb-2 block text-sm font-semibold">پیش‌نمایش تصویر</span><img src={form.imageUrl} alt="پیش‌نمایش بنر" className="max-h-52 w-full rounded-xl object-cover" /></div>}
         <div className="flex flex-wrap gap-2 md:col-span-2">
-          <button disabled={saving || (editingId ? !canUpdate : !canCreate)} className="rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white disabled:opacity-50">{saving ? "در حال ذخیره..." : editingId ? "ثبت ویرایش" : "ایجاد پیش‌نویس"}</button>
-          {editingId && <button type="button" onClick={reset} className="rounded-xl bg-gray-200 px-5 py-3 dark:bg-gray-700">لغو ویرایش</button>}
+          <button disabled={saving || (editingId ? !canUpdate : !canCreate)} className="rounded-xl bg-elf px-5 py-3 font-semibold text-white transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:opacity-50">{saving ? "در حال ذخیره..." : editingId ? "ثبت ویرایش" : "ایجاد پیش‌نویس"}</button>
+          {editingId && <button type="button" onClick={reset} className="rounded-xl bg-surface-muted px-5 py-3 text-content-primary">لغو ویرایش</button>}
         </div>
-        <p className="text-xs text-gray-500 md:col-span-2">در این نسخه تصویر با URL ثبت می‌شود؛ برای بارگذاری مستقیم فایل، باید سرویس ذخیره‌سازی و endpoint آپلود جداگانه اضافه شود.</p>
+        <p className="text-xs text-content-muted md:col-span-2">در این نسخه تصویر با URL ثبت می‌شود؛ برای بارگذاری مستقیم فایل، باید سرویس ذخیره‌سازی و endpoint آپلود جداگانه اضافه شود.</p>
       </form>
 
       <section className="space-y-4">
         <h2 className="text-lg font-bold">فهرست بنرها ({banners.length})</h2>
-        {banners.length === 0 ? <p className="rounded-xl border p-8 text-center text-gray-500">هنوز بنری ثبت نشده است.</p> : (
+        {banners.length === 0 ? <p className="rounded-xl border p-8 text-center text-content-muted">هنوز بنری ثبت نشده است.</p> : (
           <div className="grid gap-4 lg:grid-cols-2">
             {banners.map(banner => (
-              <article key={banner.id} className="overflow-hidden rounded-2xl border bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
+              <article key={banner.id} className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm">
                 <img src={banner.imageUrl} alt={banner.title} className="h-44 w-full object-cover" />
                 <div className="space-y-3 p-4">
                   <div className="flex items-start justify-between gap-3">
-                    <div><h3 className="font-bold">{banner.title}</h3><p className="mt-1 text-sm text-gray-500">{banner.description || "بدون توضیحات"}</p></div>
-                    <span className="shrink-0 rounded-full bg-gray-100 px-3 py-1 text-xs dark:bg-gray-800">{statusLabels[banner.status] ?? "نامشخص"}</span>
+                    <div><h3 className="font-bold">{banner.title}</h3><p className="mt-1 text-sm text-content-muted">{banner.description || "بدون توضیحات"}</p></div>
+                    <span className="shrink-0 rounded-full bg-surface-muted px-3 py-1 text-xs text-content-secondary">{statusLabels[banner.status] ?? "نامشخص"}</span>
                   </div>
-                  <p className="text-xs text-gray-500">ترتیب: {banner.sortOrder} · شروع: {banner.startsAt ? ShamsiDate(banner.startsAt) : "بدون محدودیت"} · پایان: {banner.endsAt ? ShamsiDate(banner.endsAt) : "بدون محدودیت"}</p>
+                  <p className="text-xs text-content-muted">ترتیب: {banner.sortOrder} · شروع: {banner.startsAt ? ShamsiDate(banner.startsAt) : "بدون محدودیت"} · پایان: {banner.endsAt ? ShamsiDate(banner.endsAt) : "بدون محدودیت"}</p>
                   <div className="flex flex-wrap gap-2">
-                    {banner.status !== 3 && canUpdate && <button onClick={() => edit(banner)} className="rounded-lg bg-amber-600 px-3 py-2 text-sm text-white">ویرایش</button>}
-                    {banner.status === 1 && canPublish && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"publish")} className="rounded-lg bg-emerald-700 px-3 py-2 text-sm text-white">انتشار</button>}
-                    {banner.status === 2 && canPublish && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"unpublish")} className="rounded-lg bg-amber-700 px-3 py-2 text-sm text-white">لغو انتشار</button>}
-                    {banner.status !== 3 && canArchive && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"archive")} className="rounded-lg bg-red-700 px-3 py-2 text-sm text-white">بایگانی</button>}
-                    {banner.status === 3 && canUpdate && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"restore")} className="rounded-lg bg-blue-700 px-3 py-2 text-sm text-white">بازیابی</button>}
+                    {banner.status !== 3 && canUpdate && <button onClick={() => edit(banner)} className="rounded-lg border border-border-default bg-surface-muted px-3 py-2 text-sm text-content-primary transition hover:bg-surface-subtle">ویرایش</button>}
+                    {banner.status === 1 && canPublish && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"publish")} className="rounded-lg bg-status-success px-3 py-2 text-sm text-white">انتشار</button>}
+                    {banner.status === 2 && canPublish && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"unpublish")} className="rounded-lg bg-status-warning px-3 py-2 text-sm text-white">لغو انتشار</button>}
+                    {banner.status !== 3 && canArchive && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"archive")} className="rounded-lg bg-status-danger px-3 py-2 text-sm text-white">بایگانی</button>}
+                    {banner.status === 3 && canUpdate && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"restore")} className="rounded-lg bg-elf px-3 py-2 text-sm text-white">بازیابی</button>}
                   </div>
                 </div>
               </article>
