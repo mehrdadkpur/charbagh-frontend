@@ -454,7 +454,7 @@ export default function Roles() {
               <button
                 type="button"
                 onClick={() => void loadRoles()}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm text-white transition hover:bg-red-700"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-status-danger-solid px-4 py-2.5 text-sm text-white transition hover:brightness-95"
               >
                 <RefreshCw size={15} />
                 تلاش مجدد
@@ -563,7 +563,7 @@ export default function Roles() {
 
           {/* Error while refreshing existing data */}
           {error && roles.length > 0 && (
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-status-warning-bg px-4 py-3 text-sm text-status-warning dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-status-warning">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-status-warning/30 bg-status-warning-bg px-4 py-3 text-sm text-status-warning dark:border-status-warning/30 dark:bg-status-warning-bg dark:text-status-warning">
               <span>{error}</span>
 
               <button
