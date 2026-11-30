@@ -73,10 +73,14 @@ export default function ShamsiDateTimePicker({
   };
 
   return (
-    <div dir="rtl" className={`w-full space-y-2 ${className}`}>
-      {label && <span className="block text-sm font-semibold text-gray-700 dark:text-gray-300">{label}</span>}
-      <div className="flex items-center gap-2">
-        <div className="min-w-0 flex-1">
+    <div dir="rtl" className={`w-full min-w-0 space-y-2 ${className}`}>
+      {label && (
+        <span className="block text-sm font-semibold text-content-secondary">
+          {label}{required && <span className="mr-1 text-status-danger" aria-hidden="true">*</span>}
+        </span>
+      )}
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
+        <div className="min-w-0 flex-1 basis-40">
           <DatePicker
             value={selectedDate}
             onChange={handleDateChange}
@@ -87,7 +91,7 @@ export default function ShamsiDateTimePicker({
             placeholder="انتخاب تاریخ شمسی"
             editable={false}
             disabled={disabled}
-            inputClass="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 disabled:opacity-50 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+            inputClass="h-12 w-full rounded-xl border border-border-default bg-surface-muted px-3 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:ring-4 focus:ring-elf/15 disabled:cursor-not-allowed disabled:opacity-60"
             containerClassName="w-full"
           />
         </div>
@@ -97,16 +101,22 @@ export default function ShamsiDateTimePicker({
           value={selectedTime}
           disabled={disabled || !selectedDate}
           onChange={(event) => handleTimeChange(event.target.value)}
-          className="h-12 w-32 rounded-xl border border-gray-200 bg-gray-50 px-3 text-sm text-gray-900 outline-none focus:border-blue-500 disabled:opacity-50 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+          className="h-12 min-w-0 w-full rounded-xl border border-border-default bg-surface-muted px-3 text-sm text-content-primary outline-none transition focus:border-elf focus:ring-4 focus:ring-elf/15 disabled:cursor-not-allowed disabled:opacity-60 sm:w-32"
           dir="ltr"
         />
         {selectedDate && !disabled && (
-          <button type="button" onClick={clear} className="shrink-0 rounded-lg border border-gray-200 px-3 py-2 text-xs text-gray-600 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
+          <button
+            type="button"
+            onClick={clear}
+            className="min-h-11 shrink-0 rounded-xl border border-border-default bg-surface-raised px-3 py-2 text-xs text-content-secondary transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf"
+          >
             پاک کردن
           </button>
         )}
       </div>
-      {required && !selectedDate && <p className="text-xs text-amber-600">انتخاب تاریخ الزامی است.</p>}
+      {required && !selectedDate && (
+        <p className="text-xs text-status-warning" role="status">انتخاب تاریخ الزامی است.</p>
+      )}
     </div>
   );
 }
