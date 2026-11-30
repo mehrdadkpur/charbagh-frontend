@@ -211,9 +211,9 @@ export default function VerifyRegistrationPage() {
   return (
     <main
       dir="rtl"
-      className="flex min-h-screen items-center justify-center bg-[#f6f8f5] px-4 py-8 text-slate-800 dark:bg-gray-950 dark:text-gray-100"
+      className="flex min-h-screen items-center justify-center bg-[#f6f8f5] px-4 py-8 text-content-primary dark:bg-surface-page dark:text-content-primary"
     >
-      <section className="w-full max-w-md rounded-3xl border border-gray-200 bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-8 dark:border-gray-800 dark:bg-gray-900 dark:shadow-black/20">
+      <section className="w-full max-w-md rounded-3xl border border-border-default bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-8 border-border-default dark:bg-surface-page dark:shadow-black/20">
         <div className="mb-7 flex flex-col items-center text-center">
           <Image
             src="/images/logo.png"
@@ -228,15 +228,15 @@ export default function VerifyRegistrationPage() {
             <MessageSquareText size={25} />
           </span>
 
-          <h1 className="text-2xl font-extrabold text-emerald-950 dark:text-white">
+          <h1 className="text-2xl font-extrabold text-content-primary dark:text-white">
             تأیید شماره موبایل
           </h1>
 
-          <p className="mt-2 text-sm leading-7 text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm leading-7 text-content-muted dark:text-content-muted">
             کد ارسال‌شده به شماره زیر را وارد کنید.
           </p>
 
-          <p dir="ltr" className="mt-3 font-bold tracking-wide text-gray-800 dark:text-gray-100">
+          <p dir="ltr" className="mt-3 font-bold tracking-wide text-content-primary dark:text-content-primary">
             {mobile}
           </p>
         </div>
@@ -246,7 +246,7 @@ export default function VerifyRegistrationPage() {
             size={21}
             className="mt-0.5 shrink-0 text-elf"
           />
-          <p className="text-xs leading-6 text-gray-600 dark:text-gray-300">
+          <p className="text-xs leading-6 text-content-secondary dark:text-content-secondary">
             کد تأیید را فقط در همین صفحه وارد کنید. آن را در اختیار دیگران قرار ندهید.
           </p>
         </div>
@@ -273,10 +273,10 @@ export default function VerifyRegistrationPage() {
               maxLength={6}
               required
               disabled={loading}
-              className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-4 text-center text-xl font-bold tracking-[0.5em] outline-none transition focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/10 disabled:opacity-60 dark:border-gray-700 dark:bg-gray-800 dark:focus:bg-gray-800"
+              className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-4 text-center text-xl font-bold tracking-[0.5em] outline-none transition focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/10 disabled:opacity-60 border-border-default dark:bg-surface-raised dark:focus:bg-surface-raised"
             />
 
-            <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-xs text-content-muted dark:text-content-muted">
               کد باید شامل ۶ رقم باشد.
             </p>
           </div>
@@ -284,7 +284,7 @@ export default function VerifyRegistrationPage() {
           {error && (
             <p
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300"
+              className="rounded-xl border border-status-danger/30 bg-status-danger-bg px-4 py-3 text-sm leading-6 text-status-danger dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger"
             >
               {error}
             </p>
@@ -293,7 +293,7 @@ export default function VerifyRegistrationPage() {
           <button
             type="submit"
             disabled={loading || code.length !== 6 || !mobile}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-elf px-5 py-3.5 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/25 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 dark:disabled:bg-gray-700 dark:disabled:text-gray-400"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-elf px-5 py-3.5 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/25 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-content-muted dark:disabled:bg-gray-700 dark:disabled:text-content-muted"
           >
             {loading ? (
               <>
@@ -311,7 +311,7 @@ export default function VerifyRegistrationPage() {
             type="button"
             onClick={handleResendCode}
             disabled={resending || secondsLeft > 0 || !mobile}
-            className="text-sm font-semibold text-elf transition hover:underline disabled:cursor-not-allowed disabled:text-gray-400 disabled:no-underline dark:disabled:text-gray-500"
+            className="text-sm font-semibold text-elf transition hover:underline disabled:cursor-not-allowed disabled:text-content-muted disabled:no-underline dark:disabled:text-content-muted"
           >
             {resending
               ? "در حال ارسال..."
@@ -321,10 +321,10 @@ export default function VerifyRegistrationPage() {
           </button>
         </div>
 
-        <div className="mt-6 border-t border-gray-100 pt-5 text-center dark:border-gray-800">
+        <div className="mt-6 border-t border-border-default pt-5 text-center border-border-default">
           <Link
             href="/register"
-            className="inline-flex items-center gap-2 text-sm text-gray-500 transition hover:text-elf dark:text-gray-400"
+            className="inline-flex items-center gap-2 text-sm text-content-muted transition hover:text-elf dark:text-content-muted"
           >
             <ArrowRight size={16} />
             تغییر شماره موبایل
