@@ -96,7 +96,7 @@ export default function ParentForm({
             </p>
           </div>
 
-          <span className="mr-auto inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700 dark:bg-green-400/10 dark:text-green-300">
+          <span className="mr-auto inline-flex items-center gap-1 rounded-full bg-status-success/10 px-2.5 py-1 text-xs font-medium text-status-success">
             <CheckCircle2 size={14} />
             تأیید شده
           </span>
