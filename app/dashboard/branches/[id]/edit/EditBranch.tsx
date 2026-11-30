@@ -323,7 +323,7 @@ export default function EditBranchPage() {
             <button
               type="button"
               onClick={loadBranch}
-              className="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-red-700"
+              className="rounded-xl bg-status-danger-solid px-4 py-2.5 text-sm font-medium text-white transition hover:brightness-95"
             >
               تلاش مجدد
             </button>
@@ -590,7 +590,7 @@ export default function EditBranchPage() {
               disabled={changingStatus}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60 ${
                 branch.isActive
-                  ? "border border-status-danger/30 bg-status-danger-bg text-status-danger hover:bg-red-100 dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger dark:hover:bg-red-950"
+                  ? "border border-status-danger/30 bg-status-danger-bg text-status-danger hover:bg-status-danger-bg dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger dark:hover:bg-status-danger-bg"
                   : "bg-elf-900 text-white hover:bg-elf-700 dark:bg-elf-700 dark:hover:bg-elf-900"
               }`}
             >
