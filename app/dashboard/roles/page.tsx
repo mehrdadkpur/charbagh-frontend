@@ -65,14 +65,14 @@ function SummaryCard({
   iconClassName: string;
 }) {
   return (
-    <div className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
+    <div className="rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm border-border-default dark:bg-surface-page">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm text-content-muted dark:text-content-muted">
             {title}
           </p>
 
-          <p className="mt-3 text-2xl font-MorabbaBold text-content-primary dark:text-white">
+          <p className="mt-3 text-2xl font-MorabbaBold text-content-primary dark:text-content-primary">
             {value}
           </p>
 
@@ -112,7 +112,7 @@ function SystemBadge({ isSystem }: { isSystem: boolean }) {
       سیستمی
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-DanaMedium text-sky-700 dark:bg-sky-500/10 dark:text-sky-400">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-status-info-bg px-3 py-1.5 text-xs font-DanaMedium text-status-info dark:bg-status-info-bg0/10 dark:text-status-info">
       <Shield size={14} />
       اختصاصی
     </span>
@@ -160,7 +160,7 @@ function EmptyState({
         <Shield size={30} />
       </div>
 
-      <h3 className="mt-5 text-base font-DanaDemiBold text-content-primary dark:text-white">
+      <h3 className="mt-5 text-base font-DanaDemiBold text-content-primary dark:text-content-primary">
         {hasFilter ? "نقشی پیدا نشد" : "هنوز نقشی ثبت نشده است"}
       </h3>
 
@@ -194,12 +194,12 @@ function RoleMobileCard({
   onStatusChange: (role: IRole, action: RoleAction) => void;
 }) {
   return (
-    <div className="rounded-2xl border border-border-default bg-white p-4 shadow-sm border-border-default dark:bg-surface-page">
+    <div className="rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm border-border-default dark:bg-surface-page">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <Link
             href={`/dashboard/roles/${role.id}`}
-            className="block truncate font-DanaDemiBold text-content-primary transition hover:text-elf dark:text-white dark:hover:text-elf-400"
+            className="block truncate font-DanaDemiBold text-content-primary transition hover:text-elf dark:text-content-primary dark:hover:text-elf-400"
           >
             {role.displayName}
           </Link>
@@ -399,7 +399,7 @@ export default function Roles() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-MorabbaBold text-content-primary dark:text-white">
+          <h1 className="text-2xl font-MorabbaBold text-content-primary dark:text-content-primary">
             مدیریت نقش‌ها
           </h1>
 
@@ -413,7 +413,7 @@ export default function Roles() {
             type="button"
             onClick={() => void loadRoles()}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-default bg-white px-4 py-3 text-sm text-content-secondary transition hover:bg-surface-subtle disabled:opacity-50 border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-default bg-surface-raised px-4 py-3 text-sm text-content-secondary transition hover:bg-surface-subtle disabled:opacity-50 border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
           >
             <RefreshCw
               size={16}
@@ -492,7 +492,7 @@ export default function Roles() {
           </div>
 
           {/* Filters */}
-          <div className="rounded-2xl border border-border-default bg-white p-4 shadow-sm border-border-default dark:bg-surface-page">
+          <div className="rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm border-border-default dark:bg-surface-page">
             <div className="mb-4 flex items-center gap-2 text-sm font-DanaDemiBold text-content-secondary dark:text-content-primary">
               <Filter size={17} />
               جست‌وجو و فیلتر نقش‌ها
@@ -510,7 +510,7 @@ export default function Roles() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="جست‌وجو بر اساس نام یا توضیحات..."
-                  className="w-full rounded-xl border border-border-default bg-surface-subtle py-3 pr-10 pl-4 text-sm outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-white border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-surface-page"
+                  className="w-full rounded-xl border border-border-default bg-surface-subtle py-3 pr-10 pl-4 text-sm outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised border-border-default dark:bg-surface-raised dark:text-content-primary dark:focus:bg-surface-page"
                 />
               </div>
 
@@ -577,9 +577,9 @@ export default function Roles() {
           )}
 
           {/* Desktop Table */}
-          <div className="hidden overflow-visible rounded-2xl border border-border-default bg-white shadow-sm border-border-default dark:bg-surface-page lg:block">
+          <div className="hidden overflow-visible rounded-2xl border border-border-default bg-surface-raised shadow-sm border-border-default dark:bg-surface-page lg:block">
             <div className="flex items-center justify-between border-b border-border-default px-5 py-4 border-border-default">
-              <h2 className="font-DanaDemiBold text-content-primary dark:text-white">
+              <h2 className="font-DanaDemiBold text-content-primary dark:text-content-primary">
                 فهرست نقش‌ها
               </h2>
 
@@ -622,7 +622,7 @@ export default function Roles() {
                         <td className="max-w-[360px] px-5 py-4">
                           <Link
                             href={`/dashboard/roles/${role.id}`}
-                            className="font-DanaDemiBold text-content-primary transition hover:text-elf dark:text-white dark:hover:text-elf-400"
+                            className="font-DanaDemiBold text-content-primary transition hover:text-elf dark:text-content-primary dark:hover:text-elf-400"
                           >
                             {role.displayName}
                           </Link>
@@ -650,7 +650,7 @@ export default function Roles() {
           {/* Mobile Cards */}
           <div className="space-y-3 lg:hidden">
             <div className="flex items-center justify-between px-1">
-              <h2 className="font-DanaDemiBold text-content-primary dark:text-white">
+              <h2 className="font-DanaDemiBold text-content-primary dark:text-content-primary">
                 فهرست نقش‌ها
               </h2>
 
@@ -660,7 +660,7 @@ export default function Roles() {
             </div>
 
             {paginatedRoles.length === 0 ? (
-              <div className="rounded-2xl border border-border-default bg-white border-border-default dark:bg-surface-page">
+              <div className="rounded-2xl border border-border-default bg-surface-raised border-border-default dark:bg-surface-page">
                 <EmptyState
                   hasFilter={hasFilter}
                   onReset={resetFilters}
@@ -680,7 +680,7 @@ export default function Roles() {
 
           {/* Pagination */}
           {filteredRoles.length > PAGE_SIZE && (
-            <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-border-default bg-white px-4 py-3 border-border-default dark:bg-surface-page sm:flex-row">
+            <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-border-default bg-surface-raised px-4 py-3 border-border-default dark:bg-surface-page sm:flex-row">
               <p className="text-xs text-content-muted dark:text-content-muted">
                 نمایش{" "}
                 {formatNumber((currentPage - 1) * PAGE_SIZE + 1)}{" "}
