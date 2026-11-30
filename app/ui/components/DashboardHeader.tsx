@@ -57,7 +57,7 @@ const DashboardHeader = () => {
           <p className="text-[11px] font-medium text-content-muted dark:text-content-muted">
             فضای مدیریت چهارباغ
           </p>
-          <h1 className="mt-0.5 truncate text-base font-extrabold tracking-tight text-content-primary dark:text-white lg:text-lg">
+          <h1 className="mt-0.5 truncate text-base font-extrabold tracking-tight text-content-primary dark:text-content-primary lg:text-lg">
             {pageTitle}
           </h1>
         </div>
