@@ -1,44 +1,70 @@
 export function Modal({
-    title,
-    children,
-    onClose,
-  }: {
-    title: string
-    children: React.ReactNode
-    onClose: () => void
-  }) {
-    return (
-      <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
-        <div className="bg-white rounded-xl p-6 w-full max-w-md space-y-4">
-          <h2 className="text-lg font-bold">{title}</h2>
-          {children}
+  title,
+  children,
+  onClose,
+}: {
+  title: string;
+  children: React.ReactNode;
+  onClose: () => void;
+}) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-gray-950/60 p-3 backdrop-blur-sm sm:items-center sm:p-5">
+      <button
+        type="button"
+        aria-label="بستن پنجره"
+        tabIndex={-1}
+        onClick={onClose}
+        className="absolute inset-0 cursor-default"
+      />
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="relative z-10 my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-md space-y-4 overflow-y-auto rounded-2xl border border-border-default bg-surface-raised p-4 text-content-primary shadow-2xl sm:max-h-[calc(100dvh-2.5rem)] sm:p-6"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <h2 className="min-w-0 text-lg font-bold">{title}</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="بستن پنجره"
+            className="flex size-11 shrink-0 items-center justify-center rounded-xl text-content-muted transition hover:bg-surface-muted hover:text-content-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
         </div>
-      </div>
-    )
-  }
-  
-  export function ModalActions({
-    loading,
-    onCancel,
-    onSubmit,
-  }: {
-    loading: boolean
-    onCancel: () => void
-    onSubmit: () => void
-  }) {
-    return (
-      <div className="flex justify-end gap-3 pt-4">
-        <button onClick={onCancel} className="px-4 py-2 bg-surface-muted rounded">
-          انصراف
-        </button>
-        <button
-          disabled={loading}
-          onClick={onSubmit}
-          className="px-4 py-2 bg-elf text-white rounded"
-        >
-          {loading ? 'در حال ذخیره...' : 'ذخیره'}
-        </button>
-      </div>
-    )
-  }
-  
+        {children}
+      </section>
+    </div>
+  );
+}
+
+export function ModalActions({
+  loading,
+  onCancel,
+  onSubmit,
+}: {
+  loading: boolean;
+  onCancel: () => void;
+  onSubmit: () => void;
+}) {
+  return (
+    <div className="flex flex-col-reverse justify-end gap-2 pt-4 sm:flex-row sm:gap-3">
+      <button
+        type="button"
+        onClick={onCancel}
+        className="min-h-11 rounded-xl border border-border-default bg-surface-muted px-4 py-2 font-medium text-content-secondary transition hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf"
+      >
+        انصراف
+      </button>
+      <button
+        type="button"
+        disabled={loading}
+        onClick={onSubmit}
+        className="min-h-11 rounded-xl bg-elf px-4 py-2 font-semibold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {loading ? "در حال ذخیره..." : "ذخیره"}
+      </button>
+    </div>
+  );
+}
