@@ -30,13 +30,13 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   }, [mobileMenuOpen]);
 
   return (
-    <div dir="rtl" className="min-h-screen overflow-x-clip bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-50">
+    <div dir="rtl" className="min-h-screen overflow-x-clip bg-surface-subtle text-content-primary dark:bg-surface-page dark:text-content-primary">
       <div className="hidden min-h-screen md:flex">
         <aside className="sticky top-0 h-screen shrink-0">
           <DashboardSidebar />
         </aside>
         <div className="min-w-0 flex-1">
-          <div className="sticky top-0 z-40 border-b border-gray-200/80 bg-gray-50/90 px-5 backdrop-blur-xl dark:border-gray-800 dark:bg-gray-900/90 lg:px-8">
+          <div className="sticky top-0 z-40 border-b border-border-default bg-surface-raised/90 px-5 backdrop-blur-xl border-border-default dark:bg-surface-page lg:px-8">
             <DashboardHeader />
           </div>
           <main className="min-w-0">{children}</main>
@@ -44,14 +44,14 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       </div>
 
       <div className="min-h-screen md:hidden">
-        <header className="sticky top-0 z-40 flex min-h-16 items-center justify-between gap-3 border-b border-gray-200/80 bg-white/95 px-3 shadow-sm backdrop-blur-xl dark:border-gray-800 dark:bg-gray-950/95 sm:px-5">
+        <header className="sticky top-0 z-40 flex min-h-16 items-center justify-between gap-3 border-b border-border-default bg-white/95 px-3 shadow-sm backdrop-blur-xl border-border-default dark:bg-surface-page sm:px-5">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="باز کردن منوی مدیریت"
             aria-expanded={mobileMenuOpen}
             aria-controls="dashboard-mobile-sidebar"
-            className="flex size-11 shrink-0 items-center justify-center rounded-xl text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf dark:text-gray-200 dark:hover:bg-gray-800"
+            className="flex size-11 shrink-0 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf dark:text-content-primary dark:hover:bg-surface-muted"
           >
             <Menu size={23} />
           </button>
@@ -59,7 +59,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
             <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-elf text-white">
               <Music2 size={20} />
             </span>
-            <span className="truncate text-sm font-extrabold text-gray-900 dark:text-white">داشبورد چهارباغ</span>
+            <span className="truncate text-sm font-extrabold text-content-primary dark:text-white">داشبورد چهارباغ</span>
           </Link>
           <div className="shrink-0 [&>section]:!pt-0 [&>section]:!pl-0 [&>section]:!justify-end [&>section>div]:!gap-1">
             <DashboardHeader />
@@ -84,7 +84,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="بستن منو"
-              className="absolute left-3 top-3 z-20 flex size-9 items-center justify-center rounded-xl bg-white/90 text-gray-700 shadow-sm hover:bg-white dark:bg-gray-900/90 dark:text-gray-200"
+              className="absolute left-3 top-3 z-20 flex size-9 items-center justify-center rounded-xl bg-white/90 text-content-secondary shadow-sm hover:bg-white dark:bg-surface-page dark:text-content-primary"
             >
               <X size={19} />
             </button>
