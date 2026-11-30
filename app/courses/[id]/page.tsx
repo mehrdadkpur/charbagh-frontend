@@ -43,21 +43,21 @@ export default function BookDetailsPage() {
   const imageUrl = resolveImage(book.coverImageUrl);
 
   return (
-    <section className="w-full bg-[#F6F4EE] dark:bg-gray-900">
+    <section className="w-full bg-[#F6F4EE] dark:bg-surface-page">
       <RoutesHeader pageTitle="منابع آموزشی" boldText="جزئیات کتاب" Highlight={book.title} />
       <main className="container mx-auto grid gap-8 px-4 pb-16 md:grid-cols-[minmax(240px,360px)_1fr] md:items-start">
-        <div className="flex min-h-[280px] items-center justify-center rounded-3xl bg-white p-6 shadow-sm dark:bg-gray-800">
+        <div className="flex min-h-[280px] items-center justify-center rounded-3xl bg-white p-6 shadow-sm dark:bg-surface-raised">
           <Image src={imageUrl} alt={`جلد کتاب ${book.title}`} width={320} height={380} unoptimized={imageUrl.startsWith("http")} className="max-h-[380px] w-auto object-contain" priority />
         </div>
-        <div className="space-y-5 rounded-3xl bg-white p-6 shadow-sm dark:bg-gray-800 md:p-9">
+        <div className="space-y-5 rounded-3xl bg-white p-6 shadow-sm dark:bg-surface-raised md:p-9">
           <h1 className="text-2xl font-MorabbaBold md:text-4xl">{book.title}</h1>
-          {book.englishTitle && <p dir="ltr" className="text-left text-gray-500">{book.englishTitle}</p>}
+          {book.englishTitle && <p dir="ltr" className="text-left text-content-muted">{book.englishTitle}</p>}
           <dl className="space-y-4 text-sm leading-7">
-            {book.author && <div><dt className="text-gray-500">نویسنده</dt><dd className="font-semibold">{book.author}</dd></div>}
-            {book.publisher && <div><dt className="text-gray-500">ناشر</dt><dd className="font-semibold">{book.publisher}</dd></div>}
-            {book.volume !== null && <div><dt className="text-gray-500">جلد</dt><dd className="font-semibold">{book.volume}</dd></div>}
+            {book.author && <div><dt className="text-content-muted">نویسنده</dt><dd className="font-semibold">{book.author}</dd></div>}
+            {book.publisher && <div><dt className="text-content-muted">ناشر</dt><dd className="font-semibold">{book.publisher}</dd></div>}
+            {book.volume !== null && <div><dt className="text-content-muted">جلد</dt><dd className="font-semibold">{book.volume}</dd></div>}
           </dl>
-          <Link href="/courses" className="inline-flex rounded-full bg-elf px-6 py-3 text-sm font-semibold text-white hover:bg-green-800">بازگشت به منابع آموزشی</Link>
+          <Link href="/courses" className="inline-flex rounded-full bg-elf px-6 py-3 text-sm font-semibold text-white hover:bg-elf/90">بازگشت به منابع آموزشی</Link>
         </div>
       </main>
     </section>
