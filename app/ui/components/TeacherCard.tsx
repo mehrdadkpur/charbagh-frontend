@@ -14,7 +14,7 @@ function TeacherCard({ teacher }: { teacher: PublicTeacher }) {
   const imageUrl = resolveProfileImage(teacher.profileImageUrl);
 
   return (
-    <article className="w-full rounded-2xl bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-xl dark:bg-gray-800">
+    <article className="w-full rounded-2xl border border-border-default bg-surface-raised p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       <div className="flex flex-col items-center gap-4">
         <Image
           src={imageUrl}
@@ -22,17 +22,17 @@ function TeacherCard({ teacher }: { teacher: PublicTeacher }) {
           width={144}
           height={144}
           unoptimized={imageUrl.startsWith("http")}
-          className="size-36 rounded-full border-2 border-mango object-cover"
+          className="size-36 rounded-full border-2 border-elf/30 object-cover"
         />
-        <h3 className="text-center text-base font-DanaDemiBold text-gray-800 dark:text-gray-100">
+        <h3 className="text-center text-base font-DanaDemiBold text-content-primary">
           {teacher.firstName} {teacher.lastName}
         </h3>
         {teacher.experienceYears !== null && (
-          <p className="text-sm text-gray-500 dark:text-gray-400">{teacher.experienceYears} سال تجربه آموزشی</p>
+          <p className="text-sm text-content-muted">{teacher.experienceYears} سال تجربه آموزشی</p>
         )}
         <Link
           href={`/teachers/${teacher.id}`}
-          className="rounded-full bg-mango px-5 py-3 text-sm font-DanaMedium text-gray-900 transition hover:bg-elf hover:text-white dark:bg-elf dark:text-white dark:hover:bg-mango"
+          className="rounded-xl bg-elf px-5 py-3 text-sm font-DanaMedium text-white transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20"
         >
           مشاهده رزومه
         </Link>
