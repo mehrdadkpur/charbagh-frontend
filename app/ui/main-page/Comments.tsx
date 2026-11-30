@@ -14,12 +14,12 @@ const Comments = async () => {
   const comments  = await fetchComments();  
   
   return (
-    <section className="bg-[#F0EEE6] dark:bg-gray-900">  
+    <section className="bg-[#F0EEE6] dark:bg-surface-page">  
         <div className="flex flex-col items-center gap-16">
           {/* Header */}
           <div className="pt-3 text-center">
             <h4 className="text-xs md:text-lg font-DanaMedium text-elf"> اعتبارنامه </h4>
-            <h2 className="text-3xl md:text-5xl font-MorabbaBold text-gray-900 dark:text-gray-50 leading-[60px] md:leading-20">
+            <h2 className="text-3xl md:text-5xl font-MorabbaBold text-content-primary dark:text-content-primary leading-[60px] md:leading-20">
               فارغ التحصیلان و مــردم دربــاره مــا چه نظــــری دارنـد
             </h2>
           </div>
@@ -34,7 +34,7 @@ const Comments = async () => {
           {/* CTA Button */}
           <Link
             href="/comments"
-            className="font-DanaMedium bg-mango dark:bg-elf md:text-2xl text-gray-900 dark:text-gray-50 text-sm p-3 mb-4 rounded-full hover:bg-elf dark:hover:bg-mango hover:scale-105 ease-in-out transition-all duration-700"
+            className="font-DanaMedium bg-mango dark:bg-elf md:text-2xl text-content-primary dark:text-content-primary text-sm p-3 mb-4 rounded-full hover:bg-elf dark:hover:bg-mango hover:scale-105 ease-in-out transition-all duration-700"
           >
             نظرات بیشتر
           </Link>
