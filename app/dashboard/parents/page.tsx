@@ -266,7 +266,7 @@ export default function ParentsPage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl border border-border-default bg-white p-4 shadow-sm dark:border-border-default dark:bg-surface-page sm:p-5">
+      <div className="rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm dark:border-border-default dark:bg-surface-page sm:p-5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_240px]">
           <div>
             <label
@@ -340,7 +340,7 @@ export default function ParentsPage() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-content-secondary hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-surface-muted"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-content-secondary hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-surface-muted"
               >
                 <X size={14} />
                 پاک کردن فیلترها
@@ -462,7 +462,7 @@ export default function ParentsPage() {
             </div>
 
             {/* Desktop Table */}
-            <div className="hidden overflow-x-auto md:block">
+            <div role="region" aria-label="جدول فهرست والدین" tabIndex={0} className="hidden overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30 md:block">
               <table className="w-full min-w-[650px] text-right text-sm">
                 <thead className="bg-surface-subtle text-xs font-semibold text-content-muted dark:bg-surface-raised dark:text-content-muted">
                   <tr>
