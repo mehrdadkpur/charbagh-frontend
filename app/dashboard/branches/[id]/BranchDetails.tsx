@@ -108,7 +108,7 @@ function SummaryCard({ icon, title, value, detail, tone = "blue" }: {
   tone?: "blue" | "emerald" | "violet" | "amber";
 }) {
   const colors = {
-    blue: "bg-sky-50 text-sky-600 dark:bg-sky-900/20 dark:text-sky-400",
+    blue: "bg-status-info-bg text-status-info dark:bg-status-info-bg dark:text-status-info",
     emerald: "bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-status-success",
     violet: "bg-elf/10 text-elf dark:bg-elf/15 dark:text-elf-400",
     amber: "bg-status-warning-bg text-status-warning dark:bg-status-warning-bg dark:text-status-warning",
@@ -286,6 +286,6 @@ export default function BranchDetails({ branchId }: { branchId: string }) {
       </div>
     </section>
 
-    <div className="flex items-start gap-2 rounded-xl border border-sky-100 bg-sky-50 px-4 py-3 text-xs leading-6 text-sky-800 dark:border-sky-900/40 dark:bg-sky-950/20 dark:text-sky-300"><Eye size={16} className="mt-1 shrink-0"/><p>این صفحه برای مشاهده و پایش وضعیت شعبه طراحی شده است. برای تغییر مشخصات اصلی از گزینه «ویرایش شعبه» استفاده کنید؛ سایر اطلاعات در این صفحه فقط خواندنی هستند.</p></div>
+    <div className="flex items-start gap-2 rounded-xl border border-status-info/30 bg-status-info-bg px-4 py-3 text-xs leading-6 text-status-info dark:border-status-info/30 dark:bg-status-info-bg dark:text-status-info"><Eye size={16} className="mt-1 shrink-0"/><p>این صفحه برای مشاهده و پایش وضعیت شعبه طراحی شده است. برای تغییر مشخصات اصلی از گزینه «ویرایش شعبه» استفاده کنید؛ سایر اطلاعات در این صفحه فقط خواندنی هستند.</p></div>
   </div>;
 }
