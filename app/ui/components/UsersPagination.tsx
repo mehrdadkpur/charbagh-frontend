@@ -41,10 +41,10 @@ export default function UsersPagination({
   });
 
   const buttonClass =
-    "inline-flex size-9 items-center justify-center rounded-xl border text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+    "inline-flex size-11 items-center justify-center rounded-xl border text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf disabled:cursor-not-allowed disabled:opacity-40";
 
   return (
-    <div className="flex flex-col gap-3 border-t border-border-default px-4 py-4  sm:flex-row sm:items-center sm:justify-between sm:px-5">
+    <div className="flex flex-col gap-3 border-t border-border-default px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
       <p className="text-xs text-content-muted">
         نمایش{" "}
         <span className="font-semibold text-content-primary">
