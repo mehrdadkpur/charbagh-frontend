@@ -39,29 +39,29 @@ export default function VideoGallery() {
   return (
     <main className="container mx-auto flex-1 px-4 py-8">
       {loading ? <p role="status" className="py-16 text-center">در حال دریافت ویدئوها...</p> : failed ? (
-        <p role="alert" className="py-16 text-center text-red-600">دریافت ویدئوها با مشکل مواجه شد. لطفاً دوباره تلاش کنید.</p>
+        <p role="alert" className="py-16 text-center text-status-danger">دریافت ویدئوها با مشکل مواجه شد. لطفاً دوباره تلاش کنید.</p>
       ) : videos.length === 0 ? (
-        <div className="flex min-h-72 items-center justify-center text-lg text-gray-500">هنوز ویدئویی در گالری‌های منتشرشده ثبت نشده است.</div>
+        <div className="flex min-h-72 items-center justify-center text-lg text-content-muted">هنوز ویدئویی در گالری‌های منتشرشده ثبت نشده است.</div>
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {videos.map((video) => {
             const source = getVideoSource(video.fileUrl);
             return (
-              <article key={video.id} className="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-gray-800">
+              <article key={video.id} className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm">
                 {source.kind === "file" ? (
                   <video src={source.url} controls preload="metadata" poster={video.thumbnailUrl || undefined} className="aspect-video w-full bg-black" />
                 ) : source.kind === "embed" ? (
                   <div className="aspect-video bg-black"><iframe src={source.url} title={video.title || "ویدئوی گالری"} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /></div>
                 ) : (
-                  <div className="flex aspect-video items-center justify-center bg-gray-100 dark:bg-gray-700"><a href={source.url} target="_blank" rel="noreferrer" className="text-sm font-semibold text-elf underline dark:text-mango">مشاهده ویدئو</a></div>
+                  <div className="flex aspect-video items-center justify-center bg-surface-subtle"><a href={source.url} target="_blank" rel="noreferrer" className="text-sm font-semibold text-elf underline dark:text-mango">مشاهده ویدئو</a></div>
                 )}
-                <div className="space-y-1 p-4"><h3 className="font-semibold">{video.title || "بدون عنوان"}</h3>{video.description && <p className="text-sm leading-7 text-gray-500 dark:text-gray-300">{video.description}</p>}</div>
+                <div className="space-y-1 p-4"><h3 className="font-semibold">{video.title || "بدون عنوان"}</h3>{video.description && <p className="text-sm leading-7 text-content-muted dark:text-gray-300">{video.description}</p>}</div>
               </article>
             );
           })}
         </div>
       )}
-      <div className="mt-8 text-center"><Link href="/galleries" className="inline-flex rounded-full bg-elf px-6 py-3 text-sm font-semibold text-white hover:bg-green-800">بازگشت به گالری</Link></div>
+      <div className="mt-8 text-center"><Link href="/galleries" className="inline-flex rounded-full bg-elf px-6 py-3 text-sm font-semibold text-white hover:bg-elf/90">بازگشت به گالری</Link></div>
     </main>
   );
 }
