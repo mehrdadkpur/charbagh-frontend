@@ -87,7 +87,7 @@ const AddBlogForm = ({user}: {user:IUser}) => {
                 <label className="w-1/3" htmlFor="author"> نویسنده: </label>
                 <input
                         name="author"
-                        className="w-full h-12 border p-3 bg-gray-50 dark:bg-gray-700"
+                        className="w-full h-12 border p-3 bg-surface-subtle dark:bg-surface-muted"
                         value={`${user.firstname} ${user.lastname}`}
                         disabled
                     />
@@ -96,7 +96,7 @@ const AddBlogForm = ({user}: {user:IUser}) => {
                 <label className="w-1/3" htmlFor="blog_title"> موضوع: </label>
                 <input
                         name="blog_title"
-                        className="w-full h-12 border p-3 bg-gray-50 dark:bg-gray-700"
+                        className="w-full h-12 border p-3 bg-surface-subtle dark:bg-surface-muted"
                         placeholder="موضوع "
                         required
                         value={fields.blog_title}
@@ -107,7 +107,7 @@ const AddBlogForm = ({user}: {user:IUser}) => {
                 <label className="w-1/3" htmlFor="blog_text"> متن پست: </label>
                 <textarea
                         name="blog_text"
-                        className="w-full h-60 border p-3 bg-gray-50 dark:bg-gray-700"
+                        className="w-full h-60 border p-3 bg-surface-subtle dark:bg-surface-muted"
                         placeholder="متن پست "
                         required
                         value={fields.blog_text}
@@ -118,11 +118,11 @@ const AddBlogForm = ({user}: {user:IUser}) => {
             <div className="w-full flex justify-center items-center flex-col gap-y-3">
                 <button 
                     type="submit" 
-                    className="w-full p-3 bg-green-600 rounded-lg text-center text-gray-50 hover:bg-green-700 transition-colors"
+                    className="w-full p-3 bg-elf rounded-lg text-center text-white hover:bg-elf/90 transition-colors"
                 >
                     ایجاد پست
                 </button>
-                <Link href="/user/profile" className="w-full p-3 bg-red-600 rounded-lg text-center text-gray-50 hover:bg-red-700 transition-colors">انصراف</Link>
+                <Link href="/user/profile" className="w-full p-3 bg-surface-muted rounded-lg text-center text-content-primary hover:bg-surface-subtle transition-colors">انصراف</Link>
 
             </div>
         </form>
