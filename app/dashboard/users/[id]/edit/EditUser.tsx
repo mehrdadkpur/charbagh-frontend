@@ -202,7 +202,7 @@ const EditUser = () => {
         className="flex min-h-[60vh] items-center justify-center px-4"
       >
         <div className="w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm dark:border-gray-800 dark:bg-gray-900">
-          <AlertCircle className="mx-auto mb-3 text-red-500" size={32} />
+          <AlertCircle className="mx-auto mb-3 text-status-danger" size={32} />
 
           <h1 className="font-DanaDemiBold text-lg text-gray-900 dark:text-white">
             خطا در دریافت اطلاعات
@@ -215,7 +215,7 @@ const EditUser = () => {
           <button
             type="button"
             onClick={() => setRetryKey((value) => value + 1)}
-            className="mt-5 rounded-xl bg-blue-600 px-5 py-2.5 text-sm text-white hover:bg-blue-700"
+            className="mt-5 rounded-xl bg-elf px-5 py-2.5 text-sm text-white hover:bg-elf/90"
           >
             تلاش مجدد
           </button>
