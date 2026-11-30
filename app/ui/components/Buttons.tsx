@@ -6,7 +6,7 @@ interface ButtonProps {
 }
 
 const baseClassName =
-  "box-border inline-flex items-center justify-center rounded-xl border border-transparent px-4 py-2.5 text-sm font-semibold leading-5 shadow-sm transition-colors focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50";
+  "box-border inline-flex min-h-11 items-center justify-center rounded-xl border border-transparent px-4 py-2.5 text-sm font-semibold leading-5 shadow-sm transition-colors focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const SuccessButton = ({ name, btntype }: ButtonProps) => (
   <button
