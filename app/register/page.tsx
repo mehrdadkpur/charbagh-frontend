@@ -105,9 +105,9 @@ export default function RegisterPage() {
   return (
     <main
       dir="rtl"
-      className="flex min-h-screen items-center justify-center bg-[#f6f8f5] px-4 py-8 text-slate-800 dark:bg-gray-950 dark:text-gray-100"
+      className="flex min-h-screen items-center justify-center bg-[#f6f8f5] px-4 py-8 text-content-primary dark:bg-surface-page dark:text-content-primary"
     >
-      <section className="w-full max-w-md rounded-3xl border border-gray-200 bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-8 dark:border-gray-800 dark:bg-gray-900 dark:shadow-black/20">
+      <section className="w-full max-w-md rounded-3xl border border-border-default bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-8 border-border-default dark:bg-surface-page dark:shadow-black/20">
         <div className="mb-7 flex flex-col items-center text-center">
           <Image
             src="/images/logo.png"
@@ -118,11 +118,11 @@ export default function RegisterPage() {
             className="mb-4 size-16 rounded-2xl object-contain"
           />
 
-          <h1 className="text-2xl font-extrabold text-emerald-950 dark:text-white">
+          <h1 className="text-2xl font-extrabold text-content-primary dark:text-white">
             ساخت حساب کاربری
           </h1>
 
-          <p className="mt-2 text-sm leading-7 text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm leading-7 text-content-muted dark:text-content-muted">
             برای شروع، شماره موبایل خود را وارد کنید.
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function RegisterPage() {
             size={21}
             className="mt-0.5 shrink-0 text-elf"
           />
-          <p className="text-xs leading-6 text-gray-600 dark:text-gray-300">
+          <p className="text-xs leading-6 text-content-secondary dark:text-content-secondary">
             برای تأیید شماره و ساخت حساب، یک کد پیامکی برای شما ارسال می‌شود.
             حساب جدید با دسترسی محدود ایجاد خواهد شد.
           </p>
@@ -151,7 +151,7 @@ export default function RegisterPage() {
               <Phone
                 size={19}
                 aria-hidden="true"
-                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"
+                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-content-muted"
               />
 
               <input
@@ -166,12 +166,12 @@ export default function RegisterPage() {
                 placeholder="09123456789"
                 required
                 disabled={loading}
-                className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3.5 pe-12 ps-4 text-left text-sm outline-none transition focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/10 disabled:opacity-60 dark:border-gray-700 dark:bg-gray-800 dark:focus:bg-gray-800"
+                className="w-full rounded-xl border border-border-default bg-surface-subtle py-3.5 pe-12 ps-4 text-left text-sm outline-none transition focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/10 disabled:opacity-60 border-border-default dark:bg-surface-raised dark:focus:bg-surface-raised"
               />
             </div>
 
             {mobile.length > 0 && !isFormValid && (
-              <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
+              <p className="mt-2 text-xs text-mango dark:text-mango">
                 شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.
               </p>
             )}
@@ -180,7 +180,7 @@ export default function RegisterPage() {
           {error && (
             <p
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300"
+              className="rounded-xl border border-status-danger/30 bg-status-danger-bg px-4 py-3 text-sm leading-6 text-status-danger dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger"
             >
               {error}
             </p>
@@ -189,7 +189,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={!isFormValid || loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-elf px-5 py-3.5 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/25 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 dark:disabled:bg-gray-700 dark:disabled:text-gray-400"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-elf px-5 py-3.5 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/25 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-content-muted dark:disabled:bg-gray-700 dark:disabled:text-content-muted"
           >
             {loading ? (
               <>
@@ -205,8 +205,8 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <div className="mt-6 rounded-xl bg-gray-50 px-4 py-4 text-center dark:bg-gray-800/70">
-          <p className="text-sm text-gray-600 dark:text-gray-300">
+        <div className="mt-6 rounded-xl bg-surface-subtle px-4 py-4 text-center dark:bg-surface-raised">
+          <p className="text-sm text-content-secondary dark:text-content-secondary">
             قبلاً حساب ساخته‌اید؟{" "}
             <Link
               href="/login"
@@ -220,7 +220,7 @@ export default function RegisterPage() {
         <div className="mt-5 text-center">
           <Link
             href="/"
-            className="text-sm text-gray-500 transition hover:text-elf dark:text-gray-400"
+            className="text-sm text-content-muted transition hover:text-elf dark:text-content-muted"
           >
             بازگشت به صفحه اصلی
           </Link>
