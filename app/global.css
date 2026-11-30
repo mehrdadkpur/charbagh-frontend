@@ -109,6 +109,13 @@
   --green-dark: #152422;
 }
 
+.dark {
+  --status-success: #6bd3a0;
+  --status-warning: #f4c46c;
+  --status-danger: #ff8e86;
+  --status-info: #7db9ef;
+}
+
 @theme {
   /* Legacy utility aliases retained for existing components. */
   --color-elf-100: var(--elf-100);
