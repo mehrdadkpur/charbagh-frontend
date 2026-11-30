@@ -8,6 +8,7 @@ import type { CmsBlog } from "@/lib/contentTypes";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 const statusLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "منتشرشده", 3: "بایگانی‌شده" };
+const statusClasses: Record<number, string> = { 1: "bg-status-info-bg text-status-info", 2: "bg-status-success-bg text-status-success", 3: "bg-surface-muted text-content-muted" };
 
 export default function BlogsPage() {
   const [blogs, setBlogs] = useState<CmsBlog[]>([]);
@@ -29,13 +30,13 @@ export default function BlogsPage() {
     <main dir="rtl" className="mx-auto mt-6 w-full max-w-7xl space-y-5 px-4 pb-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">مدیریت مقالات</h1>
-        <Link href="/dashboard/blogs/create" className="rounded-xl bg-blue-600 px-5 py-3 text-white">ایجاد مقاله</Link>
+        <Link href="/dashboard/blogs/create" className="inline-flex min-h-11 items-center rounded-xl bg-elf px-5 py-3 text-sm font-semibold text-white transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20">ایجاد مقاله</Link>
       </div>
-      <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="جست‌وجوی عنوان یا نویسنده" className="w-full rounded-xl border bg-transparent p-3" />
+      <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="جست‌وجوی عنوان یا نویسنده" className="min-h-11 w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" />
       {loading ? (
         <p className="py-10 text-center">در حال دریافت مقالات...</p>
       ) : filtered.length === 0 ? (
-        <p className="py-10 text-center text-gray-500">مقاله‌ای پیدا نشد.</p>
+        <p className="py-10 text-center text-content-muted">مقاله‌ای پیدا نشد.</p>
       ) : (
         <>
           {/* Mobile cards */}
@@ -43,22 +44,22 @@ export default function BlogsPage() {
             {filtered.map((blog) => (
               <article
                 key={blog.id}
-                className="min-w-0 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900"
+                className="min-w-0 rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm"
               >
                 <div className="flex min-w-0 items-start justify-between gap-3">
-                  <h2 className="min-w-0 flex-1 break-words text-sm font-bold leading-6 text-gray-900 dark:text-white">
+                  <h2 className="min-w-0 flex-1 break-words text-sm font-bold leading-6 text-content-primary">
                     {blog.title}
                   </h2>
-                  <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${statusClasses[blog.status] ?? "bg-surface-muted text-content-muted"}`}>
                     {statusLabels[blog.status] ?? "نامشخص"}
                   </span>
                 </div>
-                <div className="mt-3 grid grid-cols-1 gap-2 text-xs text-gray-500 dark:text-gray-400">
+                <div className="mt-3 grid grid-cols-1 gap-2 text-xs text-content-muted dark:text-gray-400">
                   <p className="break-words">نویسنده: {blog.firstName} {blog.lastName}</p>
                   <p>تاریخ ایجاد: {ShamsiDateOnly(blog.createdAt)}</p>
                 </div>
                 <Link
-                  className="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                  className="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-xl bg-elf px-4 py-2 text-sm font-semibold text-white transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20"
                   href={`/dashboard/blogs/${blog.id}`}
                 >
                   مشاهده مقاله
@@ -68,9 +69,9 @@ export default function BlogsPage() {
           </div>
 
           {/* Desktop table */}
-          <div className="hidden overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 md:block">
+          <div className="hidden overflow-x-auto rounded-xl border border-border-default md:block">
             <table className="w-full min-w-[720px] text-sm">
-              <thead className="bg-gray-100 dark:bg-gray-800">
+              <thead className="bg-surface-subtle">
                 <tr>
                   <th className="p-3 text-right">عنوان</th>
                   <th className="p-3 text-right">نویسنده</th>
@@ -81,13 +82,13 @@ export default function BlogsPage() {
               </thead>
               <tbody>
                 {filtered.map((blog) => (
-                  <tr key={blog.id} className="border-t border-gray-200 dark:border-gray-700">
+                  <tr key={blog.id} className="border-t border-border-default">
                     <td className="max-w-[320px] break-words p-3 font-semibold">{blog.title}</td>
                     <td className="p-3">{blog.firstName} {blog.lastName}</td>
                     <td className="whitespace-nowrap p-3">{ShamsiDateOnly(blog.createdAt)}</td>
-                    <td className="whitespace-nowrap p-3">{statusLabels[blog.status] ?? "نامشخص"}</td>
+                    <td className="whitespace-nowrap p-3"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${statusClasses[blog.status] ?? "bg-surface-muted text-content-muted"}`}>{statusLabels[blog.status] ?? "نامشخص"}</span></td>
                     <td className="p-3 text-center">
-                      <Link className="inline-flex min-h-9 items-center rounded-lg bg-emerald-700 px-3 py-2 text-white" href={`/dashboard/blogs/${blog.id}`}>
+                      <Link className="inline-flex min-h-9 items-center rounded-lg bg-elf px-3 py-2 text-white" href={`/dashboard/blogs/${blog.id}`}>
                         مشاهده
                       </Link>
                     </td>
