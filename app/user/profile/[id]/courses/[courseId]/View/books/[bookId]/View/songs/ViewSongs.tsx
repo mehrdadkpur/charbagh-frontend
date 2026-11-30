@@ -80,7 +80,7 @@ const isCourseTeacher = course.teacherId === id
               setEditSong(null)
               setSongModalOpen(true)
             }}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg"
+            className="flex items-center gap-2 bg-elf hover:bg-elf/90 text-white px-4 py-2 rounded-lg"
           >
             <Plus size={18} />
             افزودن موسیقی
@@ -90,17 +90,17 @@ const isCourseTeacher = course.teacherId === id
 
       {/* ===== Songs List ===== */}
       {songs.length === 0 ? (
-        <p className="text-center text-gray-500">موسیقی‌ای ثبت نشده</p>
+        <p className="text-center text-content-muted">موسیقی‌ای ثبت نشده</p>
       ) : (
         <div className="space-y-3">
           {songs.map(song => (
             <div
               key={song.id}
-              className="flex items-center justify-between bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm hover:shadow transition"
+              className="flex items-center justify-between bg-white dark:bg-surface-raised p-4 rounded-xl shadow-sm hover:shadow transition"
             >
               <div className="flex flex-col">
                 <span className="font-semibold">{song.song_title}</span>
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-content-muted">
                   {song.song_artist}
                 </span>
               </div>
@@ -111,7 +111,7 @@ const isCourseTeacher = course.teacherId === id
                     setPlayerSong(song)
                     setPlayerOpen(true)
                   }}
-                  className="p-2 rounded-full bg-green-100 hover:bg-green-200 text-green-700"
+                  className="p-2 rounded-full bg-status-success-bg hover:bg-status-success-bg text-status-success"
                 >
                   <Play size={18} />
                 </button>
@@ -122,14 +122,14 @@ const isCourseTeacher = course.teacherId === id
                     setEditSong(song)
                     setSongModalOpen(true)
                   }}
-                  className="p-2 rounded-full bg-yellow-100 hover:bg-yellow-200 text-yellow-700"
+                  className="p-2 rounded-full bg-status-warning-bg hover:bg-status-warning-bg text-status-warning"
                   >
                   <Pencil size={18} />
                 </button>
 
                 <button
                   onClick={()=>handleDeleteConfirm(song.id)}
-                  className="p-2 rounded-full bg-red-100 hover:bg-red-200 text-red-700"
+                  className="p-2 rounded-full bg-status-danger-bg hover:bg-status-danger-bg text-status-danger"
                   >
                   <Trash2 size={18} />
                 </button>
@@ -145,7 +145,7 @@ const isCourseTeacher = course.teacherId === id
       {/* ===== Back ===== */}
       <Link
         href={`/user/profile/${id}/courses/${course.id}/View/books`}
-        className="block text-center bg-gray-200 hover:bg-gray-300 py-2 rounded-lg"
+        className="block text-center bg-surface-muted hover:bg-surface-muted py-2 rounded-lg"
       >
         بازگشت
       </Link>
