@@ -42,7 +42,7 @@ const ThemeSwitcher = () => {
       aria-label={isDark ? "فعال‌کردن حالت روشن" : "فعال‌کردن حالت تاریک"}
       aria-pressed={isDark}
       title={isDark ? "حالت روشن" : "حالت تاریک"}
-      className="flex size-10 shrink-0 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 disabled:cursor-wait"
+      className="flex size-11 shrink-0 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 disabled:cursor-wait"
     >
       {isDark ? (
         <Moon size={19} className="text-mango" aria-hidden="true" />
