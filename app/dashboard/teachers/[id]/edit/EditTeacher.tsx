@@ -146,7 +146,7 @@ export default function EditTeacher({ teacherId }: EditTeacherProps) {
         <button
           type="button"
           onClick={() => void loadTeacher()}
-          className="mt-5 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white"
+          className="mt-5 min-h-11 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20"
         >
           تلاش مجدد
         </button>
@@ -232,7 +232,7 @@ export default function EditTeacher({ teacherId }: EditTeacherProps) {
         <div className="flex flex-col-reverse gap-3 bg-surface-subtle p-4 dark:bg-surface-page sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <Link
             href={`/dashboard/teachers/${teacher.id}`}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-surface-raised px-5 text-sm font-medium text-content-secondary transition hover:bg-surface-subtle dark:border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-surface-raised px-5 text-sm font-medium text-content-secondary transition hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf dark:border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
           >
             <ArrowRight size={17} />
             بازگشت
@@ -241,7 +241,7 @@ export default function EditTeacher({ teacherId }: EditTeacherProps) {
           <button
             type="submit"
             disabled={saving || !employmentDate}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-elf px-6 text-sm font-semibold text-white transition hover:bg-elf-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-6 text-sm font-semibold text-white transition hover:bg-elf-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving ? (
               <LoaderCircle size={17} className="animate-spin" />
