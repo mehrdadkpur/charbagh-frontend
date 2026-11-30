@@ -236,7 +236,7 @@ export default function EditPermission() {
     if (!message) return null;
 
     return (
-      <p className="mt-2 flex items-center gap-1.5 text-sm text-red-600 dark:text-red-400">
+      <p className="mt-2 flex items-center gap-1.5 text-sm text-status-danger dark:text-status-danger">
         <AlertCircle size={15} />
         {message}
       </p>
@@ -244,10 +244,10 @@ export default function EditPermission() {
   };
 
   const inputClass = (hasError?: boolean) =>
-    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-500 ${
+    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-content-primary outline-none transition placeholder:text-content-muted dark:bg-surface-page dark:text-content-primary dark:placeholder:text-content-muted ${
       hasError
-        ? "border-red-300 focus:border-red-400 focus:ring-4 focus:ring-red-100 dark:border-red-800 dark:focus:border-red-600 dark:focus:ring-red-950"
-        : "border-gray-200 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50 dark:border-gray-700 dark:focus:border-indigo-500 dark:focus:ring-indigo-950"
+        ? "border-status-danger/50 focus:border-status-danger focus:ring-4 focus:ring-status-danger/10 dark:border-status-danger/50 dark:focus:border-status-danger dark:focus:ring-status-danger/10"
+        : "border-border-default focus:border-elf focus:ring-4 focus:ring-elf/10 border-border-default dark:focus:border-elf dark:focus:ring-elf/10"
     }`;
 
   // Loading
@@ -255,11 +255,11 @@ export default function EditPermission() {
     return (
       <div
         dir="rtl"
-        className="flex min-h-[420px] items-center justify-center bg-gray-50 dark:bg-gray-950"
+        className="flex min-h-[420px] items-center justify-center bg-surface-subtle dark:bg-surface-page"
       >
-        <div className="flex flex-col items-center gap-3 text-gray-500 dark:text-gray-400">
+        <div className="flex flex-col items-center gap-3 text-content-muted dark:text-content-muted">
           <Loader2
-            className="animate-spin text-indigo-600 dark:text-indigo-400"
+            className="animate-spin text-elf dark:text-elf-400"
             size={34}
           />
           <span>در حال دریافت اطلاعات مجوز...</span>
@@ -273,17 +273,17 @@ export default function EditPermission() {
     return (
       <div
         dir="rtl"
-        className="mx-auto max-w-3xl bg-gray-50 p-6 dark:bg-gray-950"
+        className="mx-auto max-w-3xl bg-surface-subtle p-6 dark:bg-surface-page"
       >
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 dark:border-red-900 dark:bg-red-950/40">
-          <div className="flex items-center gap-3 text-red-700 dark:text-red-300">
+        <div className="rounded-2xl border border-status-danger/30 bg-status-danger-bg p-6 dark:border-status-danger/30 dark:bg-status-danger-bg">
+          <div className="flex items-center gap-3 text-status-danger dark:text-status-danger">
             <AlertCircle size={24} />
             <h2 className="font-semibold">
               دریافت اطلاعات مجوز ناموفق بود
             </h2>
           </div>
 
-          <p className="mt-3 text-sm text-red-600 dark:text-red-300">
+          <p className="mt-3 text-sm text-status-danger dark:text-status-danger">
             {error}
           </p>
 
@@ -298,7 +298,7 @@ export default function EditPermission() {
 
             <Link
               href={PERMISSIONS_ROUTE}
-              className="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+              className="rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
             >
               بازگشت به مجوزها
             </Link>
@@ -312,25 +312,25 @@ export default function EditPermission() {
     return (
       <div
         dir="rtl"
-        className="mx-auto max-w-3xl bg-gray-50 p-6 dark:bg-gray-950"
+        className="mx-auto max-w-3xl bg-surface-subtle p-6 dark:bg-surface-page"
       >
-        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center dark:border-gray-800 dark:bg-gray-900">
+        <div className="rounded-2xl border border-border-default bg-white p-8 text-center border-border-default dark:bg-surface-page">
           <FileKey
-            className="mx-auto text-gray-400 dark:text-gray-500"
+            className="mx-auto text-content-muted dark:text-content-muted"
             size={40}
           />
 
-          <h2 className="mt-4 text-lg font-semibold text-gray-800 dark:text-gray-100">
+          <h2 className="mt-4 text-lg font-semibold text-content-primary dark:text-content-primary">
             مجوز موردنظر پیدا نشد
           </h2>
 
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm text-content-muted dark:text-content-muted">
             ممکن است مجوز حذف شده باشد یا شناسه آن معتبر نباشد.
           </p>
 
           <Link
             href={PERMISSIONS_ROUTE}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-elf px-5 py-2.5 text-sm font-medium text-white transition hover:bg-elf/90"
           >
             <ArrowRight size={16} />
             بازگشت به فهرست مجوزها
@@ -345,14 +345,14 @@ export default function EditPermission() {
     return (
       <div
         dir="rtl"
-        className="mx-auto max-w-4xl space-y-6 bg-gray-50 p-4 dark:bg-gray-950 sm:p-6"
+        className="mx-auto max-w-4xl space-y-6 bg-surface-subtle p-4 dark:bg-surface-page sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+            <div className="mb-2 flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
               <Link
                 href={PERMISSIONS_ROUTE}
-                className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                className="transition hover:text-elf dark:hover:text-elf-400"
               >
                 مجوزها
               </Link>
@@ -361,32 +361,32 @@ export default function EditPermission() {
               <span>ویرایش مجوز</span>
             </div>
 
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+            <h1 className="text-2xl font-bold text-content-primary dark:text-content-primary">
               ویرایش مجوز
             </h1>
           </div>
 
           <Link
             href={PERMISSIONS_ROUTE}
-            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+            className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
           >
             <ArrowRight size={16} />
             بازگشت
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-900 dark:bg-amber-950/30">
+        <div className="rounded-2xl border border-status-warning/30 bg-status-warning-bg p-6 dark:border-status-warning/30 dark:bg-status-warning-bg">
           <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-amber-100 p-3 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">
+            <div className="rounded-xl bg-status-warning-bg p-3 text-status-warning dark:bg-status-warning-bg dark:text-status-warning">
               <LockKeyhole size={24} />
             </div>
 
             <div>
-              <h2 className="font-semibold text-amber-900 dark:text-amber-200">
+              <h2 className="font-semibold text-status-warning dark:text-status-warning">
                 این مجوز سیستمی است
               </h2>
 
-              <p className="mt-2 text-sm leading-7 text-amber-800 dark:text-amber-300">
+              <p className="mt-2 text-sm leading-7 text-status-warning dark:text-status-warning">
                 مجوزهای سیستمی در ساختار فعلی دامنه قابل ویرایش نیستند.
                 برای تغییر این مجوز باید منطق و سیاست‌های مربوط به مجوزهای
                 سیستمی در بک‌اند بررسی و اصلاح شود.
@@ -394,22 +394,22 @@ export default function EditPermission() {
             </div>
           </div>
 
-          <div className="mt-5 rounded-xl border border-amber-200 bg-white p-4 dark:border-amber-900 dark:bg-gray-900">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+          <div className="mt-5 rounded-xl border border-status-warning/30 bg-white p-4 dark:border-status-warning/30 dark:bg-surface-page">
+            <p className="text-sm text-content-muted dark:text-content-muted">
               عنوان مجوز
             </p>
 
-            <p className="mt-1 font-semibold text-gray-900 dark:text-gray-100">
+            <p className="mt-1 font-semibold text-content-primary dark:text-content-primary">
               {permission.displayName}
             </p>
 
-            <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-4 text-sm text-content-muted dark:text-content-muted">
               نام فنی
             </p>
 
             <p
               dir="ltr"
-              className="mt-1 text-left font-mono text-sm text-gray-800 dark:text-gray-200"
+              className="mt-1 text-left font-mono text-sm text-content-primary dark:text-content-primary"
             >
               {permission.name}
             </p>
@@ -422,15 +422,15 @@ export default function EditPermission() {
   return (
     <div
       dir="rtl"
-      className="mx-auto max-w-5xl space-y-6 bg-gray-50 p-4 dark:bg-gray-950 sm:p-6"
+      className="mx-auto max-w-5xl space-y-6 bg-surface-subtle p-4 dark:bg-surface-page sm:p-6"
     >
       {/* Page Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+          <div className="mb-2 flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
             <Link
               href={PERMISSIONS_ROUTE}
-              className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
+              className="transition hover:text-elf dark:hover:text-elf-400"
             >
               مجوزها
             </Link>
@@ -440,16 +440,16 @@ export default function EditPermission() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-indigo-50 p-3 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+            <div className="rounded-2xl bg-elf/10 p-3 text-elf dark:bg-elf/15 dark:text-elf-400">
               <FileKey size={26} />
             </div>
 
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+              <h1 className="text-2xl font-bold text-content-primary dark:text-content-primary">
                 ویرایش مجوز
               </h1>
 
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-1 text-sm text-content-muted dark:text-content-muted">
                 اطلاعات و مشخصات مجوز انتخاب‌شده را ویرایش کنید.
               </p>
             </div>
@@ -458,7 +458,7 @@ export default function EditPermission() {
 
         <Link
           href={PERMISSIONS_ROUTE}
-          className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+          className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
         >
           <ArrowRight size={16} />
           بازگشت به مجوزها
@@ -467,7 +467,7 @@ export default function EditPermission() {
 
       {/* Error */}
       {error && (
-        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+        <div className="flex items-start gap-3 rounded-xl border border-status-danger/30 bg-status-danger-bg p-4 text-sm text-status-danger dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger">
           <AlertCircle size={19} className="mt-0.5 shrink-0" />
           <span>{error}</span>
         </div>
@@ -475,7 +475,7 @@ export default function EditPermission() {
 
       {/* Success */}
       {success && (
-        <div className="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700 dark:border-green-900 dark:bg-green-950/40 dark:text-green-300">
+        <div className="flex items-start gap-3 rounded-xl border border-status-success/30 bg-status-success-bg p-4 text-sm text-status-success dark:border-status-success/30 dark:bg-status-success-bg dark:text-status-success">
           <CheckCircle2 size={19} className="mt-0.5 shrink-0" />
           <span>{success}</span>
         </div>
@@ -483,19 +483,19 @@ export default function EditPermission() {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Main Form */}
-        <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
-          <div className="border-b border-gray-100 bg-gray-50/70 px-6 py-5 dark:border-gray-800 dark:bg-gray-800/50">
+        <section className="overflow-hidden rounded-2xl border border-border-default bg-white shadow-sm border-border-default dark:bg-surface-page">
+          <div className="border-b border-border-default bg-surface-subtle px-6 py-5 border-border-default dark:bg-surface-raised">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-white p-2.5 text-indigo-600 shadow-sm dark:bg-gray-800 dark:text-indigo-400">
+              <div className="rounded-xl bg-white p-2.5 text-elf shadow-sm dark:bg-surface-raised dark:text-elf-400">
                 <Settings2 size={21} />
               </div>
 
               <div>
-                <h2 className="font-semibold text-gray-900 dark:text-gray-100">
+                <h2 className="font-semibold text-content-primary dark:text-content-primary">
                   اطلاعات اصلی مجوز
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                <p className="mt-1 text-sm text-content-muted dark:text-content-muted">
                   مشخصات فنی و عنوان نمایشی مجوز را تنظیم کنید.
                 </p>
               </div>
@@ -507,11 +507,11 @@ export default function EditPermission() {
             <div>
               <label
                 htmlFor="module"
-                className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                className="mb-2 flex items-center gap-2 text-sm font-medium text-content-secondary dark:text-content-secondary"
               >
-                <Layers size={16} className="text-gray-400 dark:text-gray-500" />
+                <Layers size={16} className="text-content-muted dark:text-content-muted" />
                 ماژول
-                <span className="text-red-500">*</span>
+                <span className="text-status-danger">*</span>
               </label>
 
               <input
@@ -527,7 +527,7 @@ export default function EditPermission() {
 
               <FieldError message={fieldErrors.module} />
 
-              <p className="mt-1.5 text-xs text-gray-400 dark:text-gray-500">
+              <p className="mt-1.5 text-xs text-content-muted dark:text-content-muted">
                 حداکثر ۱۰۰ کاراکتر
               </p>
             </div>
@@ -536,11 +536,11 @@ export default function EditPermission() {
             <div>
               <label
                 htmlFor="name"
-                className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                className="mb-2 flex items-center gap-2 text-sm font-medium text-content-secondary dark:text-content-secondary"
               >
-                <Code2 size={16} className="text-gray-400 dark:text-gray-500" />
+                <Code2 size={16} className="text-content-muted dark:text-content-muted" />
                 نام فنی مجوز
-                <span className="text-red-500">*</span>
+                <span className="text-status-danger">*</span>
               </label>
 
               <input
@@ -557,7 +557,7 @@ export default function EditPermission() {
 
               <FieldError message={fieldErrors.name} />
 
-              <p className="mt-1.5 text-xs text-gray-400 dark:text-gray-500">
+              <p className="mt-1.5 text-xs text-content-muted dark:text-content-muted">
                 نام یکتا و قابل استفاده در کد برنامه
               </p>
             </div>
@@ -566,11 +566,11 @@ export default function EditPermission() {
             <div>
               <label
                 htmlFor="displayName"
-                className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                className="mb-2 flex items-center gap-2 text-sm font-medium text-content-secondary dark:text-content-secondary"
               >
-                <Type size={16} className="text-gray-400 dark:text-gray-500" />
+                <Type size={16} className="text-content-muted dark:text-content-muted" />
                 عنوان نمایشی
-                <span className="text-red-500">*</span>
+                <span className="text-status-danger">*</span>
               </label>
 
               <input
@@ -591,14 +591,14 @@ export default function EditPermission() {
             <div>
               <label
                 htmlFor="action"
-                className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                className="mb-2 flex items-center gap-2 text-sm font-medium text-content-secondary dark:text-content-secondary"
               >
                 <ShieldCheck
                   size={16}
-                  className="text-gray-400 dark:text-gray-500"
+                  className="text-content-muted dark:text-content-muted"
                 />
                 نوع عملیات
-                <span className="text-red-500">*</span>
+                <span className="text-status-danger">*</span>
               </label>
 
               <select
@@ -624,14 +624,14 @@ export default function EditPermission() {
             <div className="md:col-span-2">
               <label
                 htmlFor="description"
-                className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                className="mb-2 flex items-center gap-2 text-sm font-medium text-content-secondary dark:text-content-secondary"
               >
                 <AlignLeft
                   size={16}
-                  className="text-gray-400 dark:text-gray-500"
+                  className="text-content-muted dark:text-content-muted"
                 />
                 توضیحات
-                <span className="text-xs font-normal text-gray-400 dark:text-gray-500">
+                <span className="text-xs font-normal text-content-muted dark:text-content-muted">
                   (اختیاری)
                 </span>
               </label>
@@ -643,32 +643,32 @@ export default function EditPermission() {
                 onChange={handleChange}
                 rows={4}
                 placeholder="توضیح کوتاهی درباره کاربرد این مجوز بنویسید..."
-                className="w-full resize-y rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-indigo-500 dark:focus:ring-indigo-950"
+                className="w-full resize-y rounded-xl border border-border-default bg-white px-4 py-3 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-page dark:text-content-primary dark:placeholder:text-content-muted dark:focus:border-elf dark:focus:ring-elf/10"
               />
             </div>
           </div>
         </section>
 
         {/* Permission Type */}
-        <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <section className="rounded-2xl border border-border-default bg-white p-6 shadow-sm border-border-default dark:bg-surface-page">
           <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-amber-50 p-2.5 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400">
+            <div className="rounded-xl bg-status-warning-bg p-2.5 text-status-warning dark:bg-amber-950/50 dark:text-status-warning">
               <LockKeyhole size={21} />
             </div>
 
             <div className="flex-1">
-              <h2 className="font-semibold text-gray-900 dark:text-gray-100">
+              <h2 className="font-semibold text-content-primary dark:text-content-primary">
                 نوع مجوز
               </h2>
 
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-1 text-sm text-content-muted dark:text-content-muted">
                 نوع این مجوز هنگام ایجاد مشخص شده و در صفحه ویرایش قابل تغییر نیست.
               </p>
 
-              <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 dark:border-gray-700 dark:bg-gray-800">
-                <span className="h-2 w-2 rounded-full bg-indigo-500" />
+              <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-border-default bg-surface-subtle px-4 py-2.5 border-border-default dark:bg-surface-raised">
+                <span className="h-2 w-2 rounded-full bg-elf/100" />
 
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                <span className="text-sm font-medium text-content-secondary dark:text-content-primary">
                   مجوز سفارشی
                 </span>
               </div>
@@ -677,13 +677,13 @@ export default function EditPermission() {
         </section>
 
         {/* Information */}
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/40">
+        <div className="flex items-start gap-3 rounded-xl border border-status-info/30 bg-status-info-bg p-4 dark:border-status-info/30 dark:bg-status-info-bg">
           <Info
             size={19}
-            className="mt-0.5 shrink-0 text-blue-600 dark:text-blue-400"
+            className="mt-0.5 shrink-0 text-status-info dark:text-status-info"
           />
 
-          <p className="text-sm leading-7 text-blue-800 dark:text-blue-300">
+          <p className="text-sm leading-7 text-status-info dark:text-status-info">
             تغییر نام فنی یا نوع عملیات ممکن است روی تخصیص مجوز به نقش‌ها
             و بررسی دسترسی کاربران اثر بگذارد. پیش از ذخیره، وابستگی‌های
             این مجوز را بررسی کنید.
@@ -691,10 +691,10 @@ export default function EditPermission() {
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-default bg-white p-4 shadow-sm border-border-default dark:bg-surface-page">
           <Link
             href={PERMISSIONS_ROUTE}
-            className="rounded-xl px-4 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+            className="rounded-xl px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-surface-muted"
           >
             انصراف
           </Link>
@@ -704,7 +704,7 @@ export default function EditPermission() {
               type="button"
               onClick={handleReset}
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+              className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50 border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
             >
               <RotateCcw size={16} />
               بازگردانی تغییرات
@@ -713,7 +713,7 @@ export default function EditPermission() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-indigo-500 dark:hover:bg-indigo-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-elf px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-elf/100 dark:hover:bg-indigo-400"
             >
               {saving ? (
                 <Loader2 size={17} className="animate-spin" />
