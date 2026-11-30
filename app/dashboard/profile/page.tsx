@@ -39,17 +39,17 @@ type ProfileForm = {
 };
 
 const EMPTY = "ثبت نشده است";
-const inputClass = "mt-2 h-12 w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-sm text-gray-900 outline-none transition focus:border-elf focus:ring-4 focus:ring-elf/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white";
-const readonlyClass = "min-w-0 rounded-xl border border-gray-100 bg-gray-50/80 p-4 dark:border-gray-800 dark:bg-gray-950/50";
+const inputClass = "mt-2 h-12 w-full rounded-xl border border-border-default bg-surface-subtle px-3 text-sm text-content-primary outline-none transition focus:border-elf focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-page dark:text-white";
+const readonlyClass = "min-w-0 rounded-xl border border-border-default bg-surface-subtle p-4 border-border-default dark:bg-surface-page";
 
 function Section({ title, description, icon, children }: {
   title: string; description: string; icon: ReactNode; children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-6">
-      <div className="mb-5 flex items-start gap-3 border-b border-gray-100 pb-4 dark:border-gray-800">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-emerald-300">{icon}</span>
-        <div><h2 className="font-semibold text-gray-900 dark:text-white">{title}</h2><p className="mt-1 text-sm leading-6 text-gray-500 dark:text-gray-400">{description}</p></div>
+    <section className="rounded-2xl border border-border-default bg-white p-4 shadow-sm border-border-default dark:bg-surface-page sm:p-6">
+      <div className="mb-5 flex items-start gap-3 border-b border-border-default pb-4 border-border-default">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-status-success">{icon}</span>
+        <div><h2 className="font-semibold text-content-primary dark:text-white">{title}</h2><p className="mt-1 text-sm leading-6 text-content-muted dark:text-content-muted">{description}</p></div>
       </div>
       {children}
     </section>
@@ -61,18 +61,18 @@ function ReadonlyItem({ label, value, icon, ltr = false }: {
 }) {
   return (
     <div className={readonlyClass}>
-      <div className="mb-2 flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">{icon}{label}</div>
-      <div dir={ltr ? "ltr" : undefined} className={`break-words text-sm font-medium leading-7 text-gray-900 dark:text-gray-100 ${ltr ? "text-right" : ""}`}>{value || EMPTY}</div>
+      <div className="mb-2 flex items-center gap-2 text-xs text-content-muted dark:text-content-muted">{icon}{label}</div>
+      <div dir={ltr ? "ltr" : undefined} className={`break-words text-sm font-medium leading-7 text-content-primary dark:text-content-primary ${ltr ? "text-right" : ""}`}>{value || EMPTY}</div>
     </div>
   );
 }
 
 function RoleCard({ title, role, icon }: { title: string; role: ProfileRole; icon: ReactNode }) {
   return (
-    <div className="flex min-w-0 items-center gap-3 rounded-xl border border-gray-200 p-4 dark:border-gray-700">
+    <div className="flex min-w-0 items-center gap-3 rounded-xl border border-border-default p-4 border-border-default">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf">{icon}</span>
-      <div className="min-w-0 flex-1"><p className="font-semibold text-gray-900 dark:text-white">{title}</p><p className="mt-1 text-xs text-gray-500">کد: {role.code || "—"}</p></div>
-      <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-300">{role.status === 1 ? "فعال" : "وضعیت " + role.status}</span>
+      <div className="min-w-0 flex-1"><p className="font-semibold text-content-primary dark:text-white">{title}</p><p className="mt-1 text-xs text-content-muted">کد: {role.code || "—"}</p></div>
+      <span className="rounded-full bg-surface-muted px-2.5 py-1 text-xs text-content-secondary dark:bg-surface-raised dark:text-content-secondary">{role.status === 1 ? "فعال" : "وضعیت " + role.status}</span>
     </div>
   );
 }
@@ -158,10 +158,10 @@ export default function MyProfilePage() {
   if (error || !profile) {
     return (
       <main dir="rtl" className="flex min-h-[60vh] items-center justify-center px-4 py-8">
-        <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm dark:border-gray-700 dark:bg-gray-900">
-          <AlertCircle size={32} className="mx-auto text-red-500" />
-          <h1 className="mt-4 text-lg font-bold text-gray-900 dark:text-white">دریافت پروفایل ناموفق بود</h1>
-          <p className="mt-2 text-sm leading-6 text-gray-500">{error ?? "اطلاعات پروفایل در دسترس نیست."}</p>
+        <div className="w-full max-w-md rounded-2xl border border-border-default bg-white p-8 text-center shadow-sm border-border-default dark:bg-surface-page">
+          <AlertCircle size={32} className="mx-auto text-status-danger" />
+          <h1 className="mt-4 text-lg font-bold text-content-primary dark:text-white">دریافت پروفایل ناموفق بود</h1>
+          <p className="mt-2 text-sm leading-6 text-content-muted">{error ?? "اطلاعات پروفایل در دسترس نیست."}</p>
           <button type="button" onClick={() => setRetry((value) => value + 1)} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white"><RefreshCw size={16} />تلاش دوباره</button>
         </div>
       </main>
@@ -180,14 +180,14 @@ export default function MyProfilePage() {
       <div className="mx-auto max-w-5xl space-y-6">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-gray-500"><Link href="/dashboard" className="hover:text-elf">داشبورد</Link><span>/</span><span>پروفایل من</span></div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">پروفایل من</h1>
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">مشاهده و به‌روزرسانی اطلاعات شخصی حساب کاربری</p>
+            <div className="mb-2 flex items-center gap-2 text-sm text-content-muted"><Link href="/dashboard" className="hover:text-elf">داشبورد</Link><span>/</span><span>پروفایل من</span></div>
+            <h1 className="text-2xl font-bold text-content-primary dark:text-white sm:text-3xl">پروفایل من</h1>
+            <p className="mt-2 text-sm text-content-muted dark:text-content-muted">مشاهده و به‌روزرسانی اطلاعات شخصی حساب کاربری</p>
           </div>
-          <Link href="/dashboard/profile/security" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200"><ShieldCheck size={17} />امنیت و تغییر رمز</Link>
+          <Link href="/dashboard/profile/security" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-semibold text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary"><ShieldCheck size={17} />امنیت و تغییر رمز</Link>
         </header>
 
-        <section className="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-6">
+        <section className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <ProfileAvatarManager
               imageUrl={profile.profileImageUrl}
@@ -207,9 +207,9 @@ export default function MyProfilePage() {
               }}
             />
             <div className="min-w-0 flex-1 text-center sm:text-right">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">{fullName}</h2>
-              <p className="mt-1 text-sm text-gray-500" dir="ltr">{profile.mobile}</p>
-              <p className="mt-2 text-xs text-gray-500">عضویت از {ShamsiDateTime(profile.createdAt)}</p>
+              <h2 className="text-xl font-bold text-content-primary dark:text-white">{fullName}</h2>
+              <p className="mt-1 text-sm text-content-muted" dir="ltr">{profile.mobile}</p>
+              <p className="mt-2 text-xs text-content-muted">عضویت از {ShamsiDateTime(profile.createdAt)}</p>
             </div>
             <AdminStatusBadge status={profile.status} />
           </div>
@@ -218,14 +218,14 @@ export default function MyProfilePage() {
         <form onSubmit={handleSave} className="space-y-6">
           <Section title="اطلاعات قابل ویرایش" description="این اطلاعات مستقیماً در پروفایل شخصی شما ذخیره می‌شوند." icon={<UserRound size={20} />}>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-200">نام<input required maxLength={100} value={form.firstName} onChange={(event) => updateField("firstName", event.target.value)} className={inputClass} /></label>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-200">نام خانوادگی<input required maxLength={100} value={form.lastName} onChange={(event) => updateField("lastName", event.target.value)} className={inputClass} /></label>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-200">تاریخ تولد<div className="mt-2"><ShamsiDatePicker initialDate={form.birthDate || null} onChange={(value) => updateField("birthDate", value)} maxDate={new Date()} /></div></label>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-200">جنسیت<select value={form.gender} onChange={(event) => updateField("gender", Number(event.target.value))} className={inputClass}><option value={0}>خانم</option><option value={1}>آقا</option><option value={2}>سایر</option><option value={3}>نامشخص</option></select></label>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 sm:col-span-2">نشانی<textarea maxLength={1000} rows={3} value={form.address} onChange={(event) => updateField("address", event.target.value)} className="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-900 outline-none transition focus:border-elf focus:ring-4 focus:ring-elf/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white" /></label>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 sm:col-span-2">درباره من<textarea maxLength={2000} rows={4} value={form.bio} onChange={(event) => updateField("bio", event.target.value)} placeholder="چند جمله درباره خودتان بنویسید..." className="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-900 outline-none transition focus:border-elf focus:ring-4 focus:ring-elf/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white" /></label>
+              <label className="block text-sm font-medium text-content-secondary dark:text-content-primary">نام<input required maxLength={100} value={form.firstName} onChange={(event) => updateField("firstName", event.target.value)} className={inputClass} /></label>
+              <label className="block text-sm font-medium text-content-secondary dark:text-content-primary">نام خانوادگی<input required maxLength={100} value={form.lastName} onChange={(event) => updateField("lastName", event.target.value)} className={inputClass} /></label>
+              <label className="block text-sm font-medium text-content-secondary dark:text-content-primary">تاریخ تولد<div className="mt-2"><ShamsiDatePicker initialDate={form.birthDate || null} onChange={(value) => updateField("birthDate", value)} maxDate={new Date()} /></div></label>
+              <label className="block text-sm font-medium text-content-secondary dark:text-content-primary">جنسیت<select value={form.gender} onChange={(event) => updateField("gender", Number(event.target.value))} className={inputClass}><option value={0}>خانم</option><option value={1}>آقا</option><option value={2}>سایر</option><option value={3}>نامشخص</option></select></label>
+              <label className="block text-sm font-medium text-content-secondary dark:text-content-primary sm:col-span-2">نشانی<textarea maxLength={1000} rows={3} value={form.address} onChange={(event) => updateField("address", event.target.value)} className="mt-2 w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-sm text-content-primary outline-none transition focus:border-elf focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-page dark:text-white" /></label>
+              <label className="block text-sm font-medium text-content-secondary dark:text-content-primary sm:col-span-2">درباره من<textarea maxLength={2000} rows={4} value={form.bio} onChange={(event) => updateField("bio", event.target.value)} placeholder="چند جمله درباره خودتان بنویسید..." className="mt-2 w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-sm text-content-primary outline-none transition focus:border-elf focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-page dark:text-white" /></label>
             </div>
-            <div className="mt-5 flex justify-end border-t border-gray-100 pt-5 dark:border-gray-800">
+            <div className="mt-5 flex justify-end border-t border-border-default pt-5 border-border-default">
               <button type="submit" disabled={saving} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-60"><Save size={17} />{saving ? "در حال ذخیره..." : "ذخیره تغییرات"}</button>
             </div>
           </Section>
@@ -246,24 +246,24 @@ export default function MyProfilePage() {
           <div className="space-y-5">
             <div className="grid gap-3 sm:grid-cols-2">
               {roles.map((item) => <RoleCard key={item.role.id} {...item} />)}
-              {roles.length === 0 && <p className="rounded-xl bg-gray-50 p-4 text-sm text-gray-500 dark:bg-gray-950 sm:col-span-2">برای این حساب هنوز نقش تخصصی ثبت نشده است.</p>}
+              {roles.length === 0 && <p className="rounded-xl bg-surface-subtle p-4 text-sm text-content-muted dark:bg-surface-page sm:col-span-2">برای این حساب هنوز نقش تخصصی ثبت نشده است.</p>}
             </div>
             <div className="space-y-3">
-              {profile.branches.length === 0 ? <p className="rounded-xl bg-gray-50 p-4 text-sm text-gray-500 dark:bg-gray-950">این حساب هنوز به شعبه‌ای متصل نشده است.</p> : profile.branches.map((branch) => (
-                <div key={branch.id} className="rounded-xl border border-gray-200 p-4 dark:border-gray-700">
+              {profile.branches.length === 0 ? <p className="rounded-xl bg-surface-subtle p-4 text-sm text-content-muted dark:bg-surface-page">این حساب هنوز به شعبه‌ای متصل نشده است.</p> : profile.branches.map((branch) => (
+                <div key={branch.id} className="rounded-xl border border-border-default p-4 border-border-default">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2"><Building2 size={17} className="text-elf" /><h3 className="font-semibold text-gray-900 dark:text-white">{branch.branchName}</h3>{branch.isDefault && <span className="rounded-full bg-elf/10 px-2 py-1 text-[11px] text-elf">پیش‌فرض</span>}</div>
-                    <span className={`rounded-full px-2.5 py-1 text-xs ${branch.isActive ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300" : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"}`}>{branch.isActive ? "فعال" : "غیرفعال"}</span>
+                    <div className="flex items-center gap-2"><Building2 size={17} className="text-elf" /><h3 className="font-semibold text-content-primary dark:text-white">{branch.branchName}</h3>{branch.isDefault && <span className="rounded-full bg-elf/10 px-2 py-1 text-[11px] text-elf">پیش‌فرض</span>}</div>
+                    <span className={`rounded-full px-2.5 py-1 text-xs ${branch.isActive ? "bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-status-success" : "bg-surface-muted text-content-secondary dark:bg-surface-raised dark:text-content-secondary"}`}>{branch.isActive ? "فعال" : "غیرفعال"}</span>
                   </div>
-                  <p className="mt-2 text-xs text-gray-500">کد شعبه: {branch.branchCode || "—"}</p>
-                  <div className="mt-3 flex flex-wrap gap-2">{branch.roles.length ? branch.roles.map((role) => <span key={role.id} className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs text-gray-700 dark:bg-gray-800 dark:text-gray-200">{role.displayName}{!role.isActive ? " (غیرفعال)" : ""}</span>) : <span className="text-xs text-gray-500">نقشی برای این شعبه ثبت نشده است.</span>}</div>
+                  <p className="mt-2 text-xs text-content-muted">کد شعبه: {branch.branchCode || "—"}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">{branch.roles.length ? branch.roles.map((role) => <span key={role.id} className="rounded-lg bg-surface-muted px-3 py-1.5 text-xs text-content-secondary dark:bg-surface-raised dark:text-content-primary">{role.displayName}{!role.isActive ? " (غیرفعال)" : ""}</span>) : <span className="text-xs text-content-muted">نقشی برای این شعبه ثبت نشده است.</span>}</div>
                 </div>
               ))}
             </div>
           </div>
         </Section>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-xs text-gray-500 dark:border-gray-800 dark:bg-gray-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-default bg-white p-4 text-xs text-content-muted border-border-default dark:bg-surface-page">
           <span className="inline-flex items-center gap-2"><Clock3 size={15} />آخرین ورود: {profile.lastLoginAt ? ShamsiDateTime(profile.lastLoginAt) : EMPTY}</span>
           <span className="inline-flex items-center gap-2"><CalendarDays size={15} />تاریخ ایجاد حساب: {ShamsiDateTime(profile.createdAt)}</span>
         </div>
