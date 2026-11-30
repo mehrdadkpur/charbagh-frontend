@@ -225,9 +225,9 @@ const actions = useMemo(() => {
         <div className="flex flex-col items-center gap-3">
           <RefreshCw
             size={30}
-            className="animate-spin text-indigo-600"
+            className="animate-spin text-elf"
           />
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-content-muted dark:text-content-muted">
             در حال دریافت مجوزها...
           </p>
         </div>
@@ -242,17 +242,17 @@ const actions = useMemo(() => {
   if (error) {
     return (
       <div className="mx-auto max-w-2xl py-16">
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center dark:border-red-900/50 dark:bg-red-950/20">
+        <div className="rounded-2xl border border-status-danger/30 bg-status-danger-bg p-6 text-center dark:border-status-danger/30 dark:bg-status-danger-bg">
           <AlertCircle
             size={38}
-            className="mx-auto mb-3 text-red-500"
+            className="mx-auto mb-3 text-status-danger"
           />
 
-          <h2 className="text-lg font-semibold text-red-700 dark:text-red-400">
+          <h2 className="text-lg font-semibold text-status-danger dark:text-status-danger">
             دریافت مجوزها ناموفق بود
           </h2>
 
-          <p className="mt-2 text-sm leading-7 text-red-600 dark:text-red-300">
+          <p className="mt-2 text-sm leading-7 text-status-danger dark:text-status-danger">
             {error}
           </p>
 
@@ -280,10 +280,10 @@ const actions = useMemo(() => {
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+          <div className="mb-2 flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
             <Link
               href="/dashboard"
-              className="transition hover:text-indigo-600"
+              className="transition hover:text-elf"
             >
               داشبورد
             </Link>
@@ -293,18 +293,18 @@ const actions = useMemo(() => {
             <span>مدیریت دسترسی‌ها</span>
           </div>
 
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-2xl font-bold text-content-primary dark:text-white">
             مدیریت مجوزها
           </h1>
 
-          <p className="mt-1 text-sm leading-7 text-gray-500 dark:text-gray-400">
+          <p className="mt-1 text-sm leading-7 text-content-muted dark:text-content-muted">
             مشاهده و مدیریت مجوزهای دسترسی سیستم
           </p>
         </div>
 
         <Link
           href={`${PERMISSIONS_ROUTE}/add`}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-elf/90"
         >
           <FilePlus2 size={17} />
           ایجاد مجوز جدید
@@ -346,17 +346,17 @@ const actions = useMemo(() => {
 
       {/* Main Card */}
 
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+      <div className="overflow-hidden rounded-2xl border border-border-default bg-white shadow-sm border-border-default dark:bg-surface-page">
 
         {/* Search and Filters */}
 
-        <div className="space-y-4 border-b border-gray-100 p-4 dark:border-gray-800 sm:p-5">
+        <div className="space-y-4 border-b border-border-default p-4 border-border-default sm:p-5">
 
           <div className="flex flex-col gap-3 lg:flex-row">
             <div className="relative flex-1">
               <Search
                 size={18}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-content-muted"
               />
 
               <input
@@ -364,14 +364,14 @@ const actions = useMemo(() => {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="جستجو بر اساس عنوان، نام، ماژول یا توضیحات..."
-                className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pr-10 pl-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-100 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:focus:border-indigo-500 dark:focus:bg-gray-800 dark:focus:ring-indigo-500/10"
+                className="w-full rounded-xl border border-border-default bg-surface-subtle py-2.5 pr-10 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-white focus:ring-2 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:border-elf dark:focus:bg-gray-800 dark:focus:ring-elf/10"
               />
             </div>
 
             <button
               type="button"
               onClick={() => void loadPermissions()}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-600 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm text-content-secondary transition hover:bg-surface-subtle border-border-default dark:text-content-secondary dark:hover:bg-surface-muted"
             >
               <RefreshCw size={16} />
               بروزرسانی
@@ -380,7 +380,7 @@ const actions = useMemo(() => {
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
 
-            <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+            <div className="flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
               <Filter size={16} />
               فیلترها:
             </div>
@@ -390,7 +390,7 @@ const actions = useMemo(() => {
             <select
               value={moduleFilter}
               onChange={(event) => setModuleFilter(event.target.value)}
-              className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none transition focus:border-indigo-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
+              className="rounded-xl border border-border-default bg-white px-3 py-2.5 text-sm text-content-secondary outline-none transition focus:border-elf border-border-default dark:bg-surface-raised dark:text-content-primary"
             >
               <option value="all">همه ماژول‌ها</option>
 
@@ -406,7 +406,7 @@ const actions = useMemo(() => {
             <select
               value={actionFilter}
               onChange={(event) => setActionFilter(event.target.value)}
-              className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none transition focus:border-indigo-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
+              className="rounded-xl border border-border-default bg-white px-3 py-2.5 text-sm text-content-secondary outline-none transition focus:border-elf border-border-default dark:bg-surface-raised dark:text-content-primary"
             >
               <option value="all">همه عملیات‌ها</option>
 
@@ -424,7 +424,7 @@ const actions = useMemo(() => {
               onChange={(event) =>
                 setTypeFilter(event.target.value as PermissionTypeFilter)
               }
-              className="rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none transition focus:border-indigo-400 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
+              className="rounded-xl border border-border-default bg-white px-3 py-2.5 text-sm text-content-secondary outline-none transition focus:border-elf border-border-default dark:bg-surface-raised dark:text-content-primary"
             >
               <option value="all">همه مجوزها</option>
               <option value="system">سیستمی</option>
@@ -435,7 +435,7 @@ const actions = useMemo(() => {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 text-sm text-red-500 transition hover:text-red-700"
+                className="inline-flex items-center gap-1.5 text-sm text-status-danger transition hover:text-status-danger"
               >
                 <X size={15} />
                 حذف فیلترها
@@ -448,7 +448,7 @@ const actions = useMemo(() => {
 
         <div className="hidden overflow-x-auto lg:block">
           <table className="w-full min-w-[900px] text-right">
-            <thead className="bg-gray-50 text-xs font-semibold text-gray-500 dark:bg-gray-800/70 dark:text-gray-400">
+            <thead className="bg-surface-subtle text-xs font-semibold text-content-muted dark:bg-surface-raised dark:text-content-muted">
               <tr>
                 <th className="px-5 py-4">مجوز</th>
                 <th className="px-5 py-4">ماژول</th>
@@ -463,15 +463,15 @@ const actions = useMemo(() => {
               {paginatedPermissions.map((permission) => (
                 <tr
                   key={permission.id}
-                  className="transition hover:bg-gray-50/80 dark:hover:bg-gray-800/40"
+                  className="transition hover:bg-surface-subtle/80 dark:hover:bg-surface-muted"
                 >
                   <td className="px-5 py-4">
-                    <div className="font-medium text-gray-900 dark:text-white">
+                    <div className="font-medium text-content-primary dark:text-white">
                       {permission.displayName}
                     </div>
 
                     {permission.description && (
-                      <p className="mt-1 max-w-xs truncate text-xs text-gray-500 dark:text-gray-400">
+                      <p className="mt-1 max-w-xs truncate text-xs text-content-muted dark:text-content-muted">
                         {permission.description}
                       </p>
                     )}
@@ -484,7 +484,7 @@ const actions = useMemo(() => {
                   <td className="px-5 py-4">
                     <code
                       dir="ltr"
-                      className="inline-block rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                      className="inline-block rounded-lg bg-surface-muted px-2.5 py-1.5 text-xs text-content-secondary dark:bg-surface-raised dark:text-content-secondary"
                     >
                       {permission.name}
                     </code>
@@ -513,17 +513,17 @@ const actions = useMemo(() => {
           {paginatedPermissions.map((permission) => (
             <div
               key={permission.id}
-              className="rounded-xl border border-gray-200 p-4 dark:border-gray-700"
+              className="rounded-xl border border-border-default p-4 border-border-default"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-semibold text-gray-900 dark:text-white">
+                  <h3 className="font-semibold text-content-primary dark:text-white">
                     {permission.displayName}
                   </h3>
 
                   <code
                     dir="ltr"
-                    className="mt-2 inline-block break-all rounded-md bg-gray-100 px-2 py-1 text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+                    className="mt-2 inline-block break-all rounded-md bg-surface-muted px-2 py-1 text-xs text-content-secondary dark:bg-surface-raised dark:text-content-secondary"
                   >
                     {permission.name}
                   </code>
@@ -538,12 +538,12 @@ const actions = useMemo(() => {
               </div>
 
               {permission.description && (
-                <p className="mt-3 text-sm leading-7 text-gray-500 dark:text-gray-400">
+                <p className="mt-3 text-sm leading-7 text-content-muted dark:text-content-muted">
                   {permission.description}
                 </p>
               )}
 
-              <div className="mt-4 flex justify-end border-t border-gray-100 pt-3 dark:border-gray-800">
+              <div className="mt-4 flex justify-end border-t border-border-default pt-3 border-border-default">
                 <PermissionActions permission={permission} />
               </div>
             </div>
@@ -554,15 +554,15 @@ const actions = useMemo(() => {
 
         {filteredPermissions.length === 0 && (
           <div className="px-5 py-16 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 text-gray-400 dark:bg-gray-800">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-muted text-content-muted dark:bg-surface-raised">
               <KeyRound size={25} />
             </div>
 
-            <h3 className="font-semibold text-gray-800 dark:text-white">
+            <h3 className="font-semibold text-content-primary dark:text-white">
               مجوزی پیدا نشد
             </h3>
 
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-sm text-content-muted dark:text-content-muted">
               {hasActiveFilters
                 ? "با معیارهای انتخاب‌شده مجوزی وجود ندارد."
                 : "هنوز هیچ مجوزی ثبت نشده است."}
@@ -572,7 +572,7 @@ const actions = useMemo(() => {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-4 text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+                className="mt-4 text-sm font-medium text-elf hover:text-elf dark:text-elf-400"
               >
                 حذف فیلترها
               </button>
@@ -583,21 +583,21 @@ const actions = useMemo(() => {
         {/* Pagination */}
 
         {filteredPermissions.length > 0 && (
-          <div className="flex flex-col gap-3 border-t border-gray-100 px-4 py-4 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+          <div className="flex flex-col gap-3 border-t border-border-default px-4 py-4 border-border-default sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <p className="text-xs text-content-muted dark:text-content-muted">
               نمایش{" "}
-              <span className="font-semibold text-gray-700 dark:text-gray-200">
+              <span className="font-semibold text-content-secondary dark:text-content-primary">
                 {(safeCurrentPage - 1) * PAGE_SIZE + 1}
               </span>
               {" "}تا{" "}
-              <span className="font-semibold text-gray-700 dark:text-gray-200">
+              <span className="font-semibold text-content-secondary dark:text-content-primary">
                 {Math.min(
                   safeCurrentPage * PAGE_SIZE,
                   filteredPermissions.length
                 )}
               </span>
               {" "}از{" "}
-              <span className="font-semibold text-gray-700 dark:text-gray-200">
+              <span className="font-semibold text-content-secondary dark:text-content-primary">
                 {filteredPermissions.length}
               </span>
               {" "}مجوز
@@ -610,13 +610,13 @@ const actions = useMemo(() => {
                 onClick={() =>
                   setCurrentPage((page) => Math.max(1, page - 1))
                 }
-                className="rounded-lg border border-gray-200 p-2 text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+                className="rounded-lg border border-border-default p-2 text-content-secondary transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-40 border-border-default dark:text-content-secondary dark:hover:bg-surface-muted"
                 aria-label="صفحه قبلی"
               >
                 <ChevronRight size={17} />
               </button>
 
-              <span className="px-2 text-sm text-gray-600 dark:text-gray-300">
+              <span className="px-2 text-sm text-content-secondary dark:text-content-secondary">
                 صفحه {safeCurrentPage} از {totalPages}
               </span>
 
@@ -628,7 +628,7 @@ const actions = useMemo(() => {
                     Math.min(totalPages, page + 1)
                   )
                 }
-                className="rounded-lg border border-gray-200 p-2 text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+                className="rounded-lg border border-border-default p-2 text-content-secondary transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-40 border-border-default dark:text-content-secondary dark:hover:bg-surface-muted"
                 aria-label="صفحه بعدی"
               >
                 <ChevronLeft size={17} />
@@ -658,19 +658,19 @@ function StatCard({
 }) {
   const colorClasses = {
     indigo:
-      "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400",
+      "bg-elf/10 text-elf dark:bg-elf/100/10 dark:text-elf-400",
     blue:
-      "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400",
+      "bg-status-info-bg text-status-info dark:bg-status-info-bg0/10 dark:text-status-info",
     emerald:
-      "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
+      "bg-status-success-bg text-status-success dark:bg-status-success-bg0/10 dark:text-status-success",
     amber:
-      "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
+      "bg-status-warning-bg text-status-warning dark:bg-status-warning-bg0/10 dark:text-status-warning",
   };
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <div className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-gray-500 dark:text-gray-400">
+        <p className="text-sm text-content-muted dark:text-content-muted">
           {title}
         </p>
 
@@ -679,7 +679,7 @@ function StatCard({
         </div>
       </div>
 
-      <p className="mt-4 text-2xl font-bold text-gray-900 dark:text-white">
+      <p className="mt-4 text-2xl font-bold text-content-primary dark:text-white">
         {value.toLocaleString("fa-IR")}
       </p>
     </div>
@@ -692,7 +692,7 @@ function StatCard({
 
 function ModuleBadge({ module }: { module: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
+    <span className="inline-flex items-center gap-1.5 rounded-lg bg-elf/10 px-2.5 py-1.5 text-xs font-medium text-elf dark:bg-elf/100/10 dark:text-elf-400">
       <Layers3 size={13} />
       {module}
     </span>
@@ -709,7 +709,7 @@ function ActionBadge({
   action: string | number;
 }) {
   return (
-    <span className="inline-flex items-center rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+    <span className="inline-flex items-center rounded-lg bg-surface-muted px-2.5 py-1.5 text-xs font-medium text-content-secondary dark:bg-surface-raised dark:text-content-secondary">
       {String(action)}
     </span>
   );
@@ -725,12 +725,12 @@ function PermissionTypeBadge({
   isSystem: boolean;
 }) {
   return isSystem ? (
-    <span className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-medium text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+    <span className="inline-flex items-center gap-1.5 rounded-lg bg-status-info-bg px-2.5 py-1.5 text-xs font-medium text-status-info dark:bg-status-info-bg0/10 dark:text-status-info">
       <LockKeyhole size={13} />
       سیستمی
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+    <span className="inline-flex items-center gap-1.5 rounded-lg bg-status-success-bg px-2.5 py-1.5 text-xs font-medium text-status-success dark:bg-status-success-bg0/10 dark:text-status-success">
       <ShieldCheck size={13} />
       سفارشی
     </span>
@@ -750,7 +750,7 @@ function PermissionActions({
     <div className="flex flex-wrap items-center justify-center gap-2">
       <Link
         href={`${PERMISSIONS_ROUTE}/${permission.id}`}
-        className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-2 text-sm text-gray-700 transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf dark:border-gray-700 dark:text-gray-200 dark:hover:bg-elf/10"
+        className="inline-flex items-center gap-2 rounded-xl border border-border-default px-3 py-2 text-sm text-content-secondary transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf border-border-default dark:text-content-primary dark:hover:bg-elf/10"
       >
         <Eye size={15} />
         مشاهده
@@ -758,13 +758,13 @@ function PermissionActions({
       {!permission.isSystem && (
         <Link
           href={`${PERMISSIONS_ROUTE}/${permission.id}/edit`}
-          className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-2 text-sm text-gray-700 transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf dark:border-gray-700 dark:text-gray-200 dark:hover:bg-elf/10"
+          className="inline-flex items-center gap-2 rounded-xl border border-border-default px-3 py-2 text-sm text-content-secondary transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf border-border-default dark:text-content-primary dark:hover:bg-elf/10"
         >
           <Pencil size={15} />
           ویرایش
         </Link>
       )}
-      {permission.isSystem && <span className="text-xs text-gray-400">سیستمی</span>}
+      {permission.isSystem && <span className="text-xs text-content-muted">سیستمی</span>}
     </div>
   );
 }
