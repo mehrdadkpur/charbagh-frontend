@@ -42,7 +42,7 @@ export default function CourseBooks({books , course}:Props) {
               href={`/user/profile/${id}/courses/${course.id}/View/books/${book.id}/View`}
               className="group"
             >
-              <div className="h-full rounded-xl border border-gray-400 bg-white dark:bg-gray-800 shadow-sm hover:shadow-lg transition p-4 flex flex-col">
+              <div className="h-full rounded-xl border border-border-strong bg-white dark:bg-surface-raised shadow-sm hover:shadow-lg transition p-4 flex flex-col">
                 {/* Image */}
                 {book.book_img && (
                   <div className="h-44 rounded-lg overflow-hidden mb-4">
@@ -62,7 +62,7 @@ export default function CourseBooks({books , course}:Props) {
                 </h2>
 
                 {/* Meta */}
-                <div className="mt-auto text-sm text-gray-600 dark:text-gray-300">
+                <div className="mt-auto text-sm text-content-secondary dark:text-content-secondary">
                   تعداد موسیقی‌ها:{" "}
                   <span className="font-DanaDemiBold">
                     {book.songs?.length ?? 0}
@@ -74,7 +74,7 @@ export default function CourseBooks({books , course}:Props) {
         </div>
           )}
           <div className='flex justify-center mt-10'>
-            <Link href={`/user/profile/${id}/courses/${course.id}/View`} className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm"> بازگشت </Link>
+            <Link href={`/user/profile/${id}/courses/${course.id}/View`} className="bg-surface-muted hover:bg-surface-subtle text-content-primary px-4 py-2 rounded-xl text-sm"> بازگشت </Link>
           </div>
     </div>
   )
