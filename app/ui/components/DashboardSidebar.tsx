@@ -34,6 +34,7 @@ import {
   CircleAlert,
   Music2,
   Megaphone,
+  Palette,
 } from "lucide-react";
 
 type MenuItem = {
@@ -310,6 +311,13 @@ const MENU_GROUPS: MenuGroup[] = [
     title: "تنظیمات حساب",
     icon: Settings,
     items: [
+      {
+        title: "پالت رنگی سایت",
+        href: "/dashboard/settings/appearance",
+        icon: Palette,
+        module: "Appearance",
+        actions: ["Manage"],
+      },
       {
         title: "بازیابی رمز عبور",
         href: "/dashboard/reset-password",
