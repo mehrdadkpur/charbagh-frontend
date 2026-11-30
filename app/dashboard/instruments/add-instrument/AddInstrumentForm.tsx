@@ -90,7 +90,7 @@ const AddInstrumentForm = () => {
       };
 
     return (
-        <form onSubmit={handleSubmit} className="container mx-auto bg-white dark:bg-surface-page rounded-xl shadow-lg p-6 space-y-6 font-DanaMedium">
+        <form onSubmit={handleSubmit} className="container mx-auto bg-surface-raised dark:bg-surface-page rounded-xl shadow-lg p-6 space-y-6 font-DanaMedium">
         <div className="relative">
           <div className="w-full h-64 rounded-3xl overflow-hidden ring-2 ring-sky-500 shadow">
             {imagePreview && (
@@ -107,7 +107,7 @@ const AddInstrumentForm = () => {
           <label className="absolute bottom-4 left-1/2 -translate-x-1/2">
             <span
               className={`px-4 py-2 rounded-lg text-white text-sm cursor-pointer transition
-              ${uploading ? 'bg-gray-400' : 'bg-sky-600 hover:bg-sky-700'}`}
+              ${uploading ? 'bg-surface-muted' : 'bg-elf hover:bg-elf/90'}`}
             >
               {uploading ? 'در حال آپلود...' : 'تغییر عکس'}
               <input
