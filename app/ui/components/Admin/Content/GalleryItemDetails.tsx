@@ -36,16 +36,16 @@ export default function GalleryItemDetails({ mediaType }: Props) {
 
   return (
     <main dir="rtl" className="mx-auto mt-6 w-full max-w-4xl space-y-5 px-4 pb-10">
-      <div className="flex items-center justify-between gap-3"><h1 className="text-2xl font-bold">جزئیات {mediaType === 1 ? "تصویر" : "ویدئو"}</h1><Link href={`/dashboard/galleries/${mediaType === 1 ? "photos" : "videos"}`} className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-gray-700">بازگشت</Link></div>
+      <div className="flex items-center justify-between gap-3"><h1 className="text-2xl font-bold">جزئیات {mediaType === 1 ? "تصویر" : "ویدئو"}</h1><Link href={`/dashboard/galleries/${mediaType === 1 ? "photos" : "videos"}`} className="rounded-lg bg-surface-muted px-4 py-2 dark:bg-surface-muted">بازگشت</Link></div>
       {mediaType === 1 ? <img src={item.fileUrl} alt={item.title ?? "تصویر گالری"} className="max-h-[520px] w-full rounded-2xl object-contain" /> : <div className="aspect-video overflow-hidden rounded-2xl bg-black"><iframe src={item.fileUrl} title={item.title ?? "ویدئوی گالری"} className="h-full w-full" allowFullScreen /></div>}
-      <section className="space-y-3 rounded-2xl border bg-white p-5 dark:border-gray-700 dark:bg-gray-900">
+      <section className="space-y-3 rounded-2xl border bg-white p-5 border-border-default dark:bg-surface-page">
         <h2 className="text-xl font-bold">{item.title || "بدون عنوان"}</h2>
-        <p className="text-sm text-gray-500">گالری: {gallery?.title ?? "نامشخص"}</p>
+        <p className="text-sm text-content-muted">گالری: {gallery?.title ?? "نامشخص"}</p>
         <p className="leading-7">{item.description || "بدون توضیحات"}</p>
-        <p className="text-xs text-gray-500">ترتیب نمایش: {item.sortOrder}</p>
-        <p dir="ltr" className="break-all text-xs text-gray-500">{item.fileUrl}</p>
+        <p className="text-xs text-content-muted">ترتیب نمایش: {item.sortOrder}</p>
+        <p dir="ltr" className="break-all text-xs text-content-muted">{item.fileUrl}</p>
       </section>
-      <Link href={`/dashboard/galleries/${mediaType === 1 ? "photos" : "videos"}/${id}/edit-${mediaType === 1 ? "photo" : "video"}`} className="inline-block rounded-lg bg-amber-600 px-5 py-3 text-white">ویرایش رسانه</Link>
+      <Link href={`/dashboard/galleries/${mediaType === 1 ? "photos" : "videos"}/${id}/edit-${mediaType === 1 ? "photo" : "video"}`} className="inline-block rounded-lg bg-surface-muted px-5 py-3 text-content-primary">ویرایش رسانه</Link>
     </main>
   );
 }
