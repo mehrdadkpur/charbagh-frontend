@@ -369,7 +369,7 @@ function SidebarSkeleton() {
     >
       {Array.from({ length: 5 }).map((_, groupIndex) => (
         <div key={groupIndex} className="space-y-3">
-          <div className="h-4 w-32 animate-pulse rounded bg-gray-200 dark:bg-gray-800" />
+          <div className="h-4 w-32 animate-pulse rounded bg-gray-200 dark:bg-surface-muted" />
 
           {Array.from({
             length: groupIndex === 1 ? 4 : 2,
@@ -378,8 +378,8 @@ function SidebarSkeleton() {
               key={itemIndex}
               className="flex items-center gap-3 px-3 py-2"
             >
-              <div className="size-8 animate-pulse rounded-xl bg-gray-100 dark:bg-gray-800" />
-              <div className="h-3 w-28 animate-pulse rounded bg-gray-100 dark:bg-gray-800" />
+              <div className="size-8 animate-pulse rounded-xl bg-surface-muted dark:bg-surface-muted" />
+              <div className="h-3 w-28 animate-pulse rounded bg-surface-muted dark:bg-surface-muted" />
             </div>
           ))}
         </div>
@@ -561,21 +561,21 @@ export default function DashboardSidebar() {
       aria-label="منوی اصلی مدیریت"
       className="
         flex h-full w-72 shrink-0 flex-col overflow-hidden
-        border-l border-border-default bg-white
+        border-l border-border-default bg-surface-raised
         shadow-sm
-        dark:border-gray-800 dark:bg-surface-page
+        dark:border-border-default dark:bg-surface-page
       "
     >
       {/* Brand */}
-      <div className="shrink-0 border-b border-border-default p-4 dark:border-gray-800">
+      <div className="shrink-0 border-b border-border-default p-4 dark:border-border-default">
         <Link
           href="/dashboard"
           className="
             group flex items-center gap-3 rounded-2xl p-2
-            transition-colors hover:bg-gray-50
+            transition-colors hover:bg-surface-subtle
             focus-visible:outline-none focus-visible:ring-2
             focus-visible:ring-elf/50
-            dark:hover:bg-gray-900
+            dark:hover:bg-surface-muted
           "
         >
           <span
@@ -591,7 +591,7 @@ export default function DashboardSidebar() {
           </span>
 
           <span className="min-w-0 flex-1">
-            <span className="block text-lg font-extrabold tracking-tight text-gray-900 dark:text-white">
+            <span className="block text-lg font-extrabold tracking-tight text-content-primary dark:text-white">
               چار باغ
             </span>
             <span className="mt-1 block text-xs text-content-muted">
@@ -611,7 +611,7 @@ export default function DashboardSidebar() {
             <LayoutDashboard size={15} />
           </span>
 
-          <span className="text-xs font-medium text-gray-600 dark:text-gray-300">
+          <span className="text-xs font-medium text-content-secondary dark:text-content-secondary">
             فضای مدیریت
           </span>
         </div>
@@ -674,7 +674,7 @@ export default function DashboardSidebar() {
           </div>
         ) : (
           <div className="space-y-5">
-            <p className="px-3 text-[11px] font-bold tracking-wider text-gray-400 dark:text-gray-500">
+            <p className="px-3 text-[11px] font-bold tracking-wider text-content-muted dark:text-content-muted">
               منوی اصلی
             </p>
 
@@ -704,7 +704,7 @@ export default function DashboardSidebar() {
                       ${
                         activeItemExists
                           ? "text-elf dark:text-elf"
-                          : "text-gray-600 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-900"
+                          : "text-content-secondary hover:bg-surface-subtle dark:text-content-muted dark:hover:bg-surface-muted"
                       }
                     `}
                   >
@@ -715,7 +715,7 @@ export default function DashboardSidebar() {
                         ${
                           activeItemExists
                             ? "bg-elf/10 text-elf dark:bg-elf/15"
-                            : "bg-gray-100 text-gray-500 group-hover:bg-gray-200/70 dark:bg-gray-900 dark:text-gray-400 dark:group-hover:bg-gray-800"
+                            : "bg-surface-muted text-content-muted group-hover:bg-surface-muted dark:bg-surface-muted dark:text-content-muted dark:group-hover:bg-gray-800"
                         }
                       `}
                     >
@@ -730,9 +730,9 @@ export default function DashboardSidebar() {
                       className="
                         flex size-6 shrink-0 items-center
                         justify-center rounded-md
-                        text-gray-400 transition-colors
-                        group-hover:text-gray-600
-                        dark:text-gray-500 dark:group-hover:text-gray-300
+                        text-content-muted transition-colors
+                        group-hover:text-content-secondary
+                        dark:text-content-muted dark:group-hover:text-content-secondary
                       "
                     >
                       <ChevronDown
@@ -757,7 +757,7 @@ export default function DashboardSidebar() {
                     `}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <ul className="relative mr-[29px] space-y-1 border-r border-gray-200 pr-3 pt-1 dark:border-gray-800">
+                      <ul className="relative mr-[29px] space-y-1 border-r border-border-default pr-3 pt-1 dark:border-border-default">
                         {group.items.map((item) => {
                           const ItemIcon = item.icon;
                           const isActive = isItemActive(
@@ -783,7 +783,7 @@ export default function DashboardSidebar() {
                                   ${
                                     isActive
                                       ? "bg-elf/10 font-semibold text-elf dark:bg-elf/15 dark:text-elf"
-                                      : "text-gray-600 hover:bg-gray-100 hover:text-gray-950 dark:text-gray-400 dark:hover:bg-gray-900 dark:hover:text-white"
+                                      : "text-content-secondary hover:bg-surface-muted hover:text-content-primary dark:text-content-muted dark:hover:bg-surface-muted dark:hover:text-content-primary"
                                   }
                                 `}
                               >
@@ -806,7 +806,7 @@ export default function DashboardSidebar() {
                                     ${
                                       isActive
                                         ? "text-elf"
-                                        : "text-gray-400 group-hover/item:text-gray-700 dark:text-gray-500 dark:group-hover/item:text-gray-300"
+                                        : "text-content-muted group-hover/item:text-content-primary dark:text-content-muted dark:group-hover/item:text-content-secondary"
                                     }
                                   `}
                                 />
@@ -836,8 +836,8 @@ export default function DashboardSidebar() {
       </nav>
 
       {/* Signed-in user: fixed sidebar footer */}
-      <div className="shrink-0 border-t border-border-default bg-surface-raised/95 p-3 dark:border-gray-800 dark:bg-surface-page">
-        <div className="flex items-center gap-3 rounded-2xl border border-border-default bg-surface-subtle/90 p-3 shadow-sm dark:border-gray-800 dark:bg-surface-raised/70">
+      <div className="shrink-0 border-t border-border-default bg-surface-raised/95 p-3 dark:border-border-default dark:bg-surface-page">
+        <div className="flex items-center gap-3 rounded-2xl border border-border-default bg-surface-subtle/90 p-3 shadow-sm dark:border-border-default dark:bg-surface-raised/70">
           <Link
             href="/dashboard/profile"
             aria-label="رفتن به صفحه پروفایل"
