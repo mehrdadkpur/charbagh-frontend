@@ -561,13 +561,13 @@ export default function DashboardSidebar() {
       aria-label="منوی اصلی مدیریت"
       className="
         flex h-full w-72 shrink-0 flex-col overflow-hidden
-        border-l border-gray-200/80 bg-white
+        border-l border-border-default bg-white
         shadow-sm
-        dark:border-gray-800 dark:bg-gray-950
+        dark:border-gray-800 dark:bg-surface-page
       "
     >
       {/* Brand */}
-      <div className="shrink-0 border-b border-gray-200/80 p-4 dark:border-gray-800">
+      <div className="shrink-0 border-b border-border-default p-4 dark:border-gray-800">
         <Link
           href="/dashboard"
           className="
@@ -594,7 +594,7 @@ export default function DashboardSidebar() {
             <span className="block text-lg font-extrabold tracking-tight text-gray-900 dark:text-white">
               چار باغ
             </span>
-            <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400">
+            <span className="mt-1 block text-xs text-content-muted">
               پنل مدیریت آموزشگاه
             </span>
           </span>
@@ -836,8 +836,8 @@ export default function DashboardSidebar() {
       </nav>
 
       {/* Signed-in user: fixed sidebar footer */}
-      <div className="shrink-0 border-t border-gray-200/80 bg-white/95 p-3 dark:border-gray-800 dark:bg-gray-950">
-        <div className="flex items-center gap-3 rounded-2xl border border-gray-200/80 bg-gray-50/90 p-3 shadow-sm dark:border-gray-800 dark:bg-gray-900/70">
+      <div className="shrink-0 border-t border-border-default bg-surface-raised/95 p-3 dark:border-gray-800 dark:bg-surface-page">
+        <div className="flex items-center gap-3 rounded-2xl border border-border-default bg-surface-subtle/90 p-3 shadow-sm dark:border-gray-800 dark:bg-surface-raised/70">
           <Link
             href="/dashboard/profile"
             aria-label="رفتن به صفحه پروفایل"
@@ -860,19 +860,19 @@ export default function DashboardSidebar() {
           </Link>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-gray-900 dark:text-gray-100">
+            <p className="truncate text-sm font-bold text-content-primary">
               {currentUser?.fullName?.trim() ||
                 (String(currentUser?.firstName ?? "") + " " + String(currentUser?.lastName ?? "")).trim() ||
                 "کاربر چار باغ"}
             </p>
-            <p className="mt-1 truncate text-[11px] text-gray-500 dark:text-gray-400">
+            <p className="mt-1 truncate text-[11px] text-content-muted">
               حساب کاربری
             </p>
           </div>
 
           <span
             aria-hidden="true"
-            className="size-2 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-500/10"
+            className="size-2 shrink-0 rounded-full bg-status-success ring-4 ring-status-success/15"
           />
         </div>
       </div>
