@@ -54,10 +54,10 @@ const DashboardHeader = () => {
           <LayoutDashboard size={19} strokeWidth={1.9} />
         </span>
         <div className="min-w-0">
-          <p className="text-[11px] font-medium text-gray-500 dark:text-gray-400">
+          <p className="text-[11px] font-medium text-content-muted dark:text-content-muted">
             فضای مدیریت چهارباغ
           </p>
-          <h1 className="mt-0.5 truncate text-base font-extrabold tracking-tight text-gray-900 dark:text-white lg:text-lg">
+          <h1 className="mt-0.5 truncate text-base font-extrabold tracking-tight text-content-primary dark:text-white lg:text-lg">
             {pageTitle}
           </h1>
         </div>
