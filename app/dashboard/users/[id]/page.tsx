@@ -30,10 +30,10 @@ const formatDate = (value?: string | null) => {
 };
 
 function InfoSection({title,description,icon,children}:{title:string;description:string;icon:ReactNode;children:ReactNode}) {
-  return <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
-    <div className="mb-5 flex items-start gap-3 border-b border-gray-100 pb-4 dark:border-gray-800">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-emerald-300">{icon}</div>
-      <div><h2 className="font-semibold text-gray-900 dark:text-white">{title}</h2><p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{description}</p></div>
+  return <section className="rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm dark:border-border-default dark:bg-surface-page sm:p-5">
+    <div className="mb-5 flex items-start gap-3 border-b border-border-default pb-4 dark:border-border-default">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-elf-400">{icon}</div>
+      <div><h2 className="font-semibold text-content-primary dark:text-content-primary">{title}</h2><p className="mt-1 text-sm text-content-muted dark:text-content-muted">{description}</p></div>
     </div>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
   </section>;
@@ -41,17 +41,17 @@ function InfoSection({title,description,icon,children}:{title:string;description
 
 function InfoRow({icon,label,value,ltr=false,wide=false}:{icon:ReactNode;label:string;value:ReactNode;ltr?:boolean;wide?:boolean}) {
   const empty = value === null || value === undefined || value === "";
-  return <div className={`min-w-0 rounded-xl border border-gray-100 bg-gray-50/80 p-4 dark:border-gray-800 dark:bg-gray-950/50 ${wide?"sm:col-span-2 lg:col-span-3":""}`}>
-    <div className="mb-2 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">{icon}{label}</div>
-    <div dir={ltr?"ltr":undefined} className={`break-words text-sm leading-7 ${empty?"text-gray-400":"font-medium text-gray-900 dark:text-gray-100"} ${ltr?"text-right":""}`}>{empty?EMPTY:value}</div>
+  return <div className={`min-w-0 rounded-xl border border-border-default bg-surface-subtle p-4 dark:border-border-default dark:bg-surface-page ${wide?"sm:col-span-2 lg:col-span-3":""}`}>
+    <div className="mb-2 flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">{icon}{label}</div>
+    <div dir={ltr?"ltr":undefined} className={`break-words text-sm leading-7 ${empty?"text-content-muted":"font-medium text-content-primary dark:text-content-primary"} ${ltr?"text-right":""}`}>{empty?EMPTY:value}</div>
   </div>;
 }
 
 function ProfileCard({title,profile,href,icon,statusLabels}:{title:string;profile:IUserProfileDetails;href:string;icon:ReactNode;statusLabels?:Record<number,string>}) {
-  return <Link href={href} className="rounded-xl border border-gray-200 p-4 transition hover:border-elf/40 hover:bg-elf/5 dark:border-gray-700 dark:hover:bg-elf/10">
+  return <Link href={href} className="rounded-xl border border-border-default p-4 transition hover:border-elf/40 hover:bg-elf/5 dark:border-border-default dark:hover:bg-elf/10">
     <div className="flex items-center gap-3">
-      <div className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-emerald-300">{icon}</div>
-      <div className="min-w-0 flex-1"><p className="font-semibold text-gray-900 dark:text-white">{title}</p><p className="mt-1 text-xs text-gray-500">کد: {profile.code || "—"}</p></div>
+      <div className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-elf-400">{icon}</div>
+      <div className="min-w-0 flex-1"><p className="font-semibold text-content-primary dark:text-content-primary">{title}</p><p className="mt-1 text-xs text-content-muted">کد: {profile.code || "—"}</p></div>
       <AdminStatusBadge status={profile.status} labels={statusLabels} />
     </div>
   </Link>;
@@ -101,7 +101,7 @@ export default function UserDetailsPage() {
   };
 
   if (loading) return <Loading />;
-  if (error || !details) return <main dir="rtl" className="flex min-h-[60vh] items-center justify-center px-4"><div className="w-full max-w-md rounded-2xl border bg-white p-8 text-center shadow-sm dark:border-gray-700 dark:bg-gray-900"><AlertCircle size={30} className="mx-auto text-status-danger"/><h2 className="mt-3 font-semibold text-gray-900 dark:text-white">دریافت جزئیات کاربر ناموفق بود</h2><p className="mt-2 text-sm text-gray-500">{error??"کاربر پیدا نشد."}</p><div className="mt-5 flex justify-center gap-2"><button onClick={()=>setRetry(x=>x+1)} className="inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2 text-sm text-white"><RefreshCw size={15}/>تلاش دوباره</button><Link href="/dashboard/users" className="rounded-xl border px-4 py-2 text-sm dark:border-gray-700">بازگشت</Link></div></div></main>;
+  if (error || !details) return <main dir="rtl" className="flex min-h-[60vh] items-center justify-center px-4"><div className="w-full max-w-md rounded-2xl border bg-surface-raised p-8 text-center shadow-sm dark:border-border-default dark:bg-surface-page"><AlertCircle size={30} className="mx-auto text-status-danger"/><h2 className="mt-3 font-semibold text-content-primary dark:text-content-primary">دریافت جزئیات کاربر ناموفق بود</h2><p className="mt-2 text-sm text-content-muted">{error??"کاربر پیدا نشد."}</p><div className="mt-5 flex justify-center gap-2"><button onClick={()=>setRetry(x=>x+1)} className="inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2 text-sm text-white"><RefreshCw size={15}/>تلاش دوباره</button><Link href="/dashboard/users" className="rounded-xl border px-4 py-2 text-sm dark:border-border-default">بازگشت</Link></div></div></main>;
 
   const user = details.user;
   const fullName = `${user.firstName??""} ${user.lastName??""}`.trim() || "کاربر بدون نام";
@@ -111,27 +111,27 @@ export default function UserDetailsPage() {
   return <main dir="rtl" className="py-6">
     <div className={adminPageContainerClassName}>
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div><div className="mb-2 flex items-center gap-2 text-sm text-gray-500"><Link href="/dashboard/users" className="hover:text-elf">کاربران</Link><span>/</span><span className="text-gray-800 dark:text-gray-200">جزئیات کاربر</span></div><h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">پرونده کاربر</h1><p className="mt-1 text-sm text-gray-500 dark:text-gray-400">اطلاعات هویتی، پروفایل‌های سازمانی و دسترسی‌های کاربر</p></div>
+        <div><div className="mb-2 flex items-center gap-2 text-sm text-content-muted"><Link href="/dashboard/users" className="hover:text-elf">کاربران</Link><span>/</span><span className="text-content-primary dark:text-content-primary">جزئیات کاربر</span></div><h1 className="text-2xl font-bold text-content-primary dark:text-content-primary sm:text-3xl">پرونده کاربر</h1><p className="mt-1 text-sm text-content-muted dark:text-content-muted">اطلاعات هویتی، پروفایل‌های سازمانی و دسترسی‌های کاربر</p></div>
         <div className="flex flex-wrap gap-2">
           <Link href="/dashboard/users" className={adminSecondaryButtonClassName}><ArrowRight size={16}/>بازگشت</Link>
           {can("Users", ["Update"]) && <Link href={`/dashboard/users/${user.id}/edit`} className={adminPrimaryButtonClassName}><Edit3 size={16}/>ویرایش کاربر</Link>}
         </div>
       </header>
 
-      <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-6">
+      <section className="rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm dark:border-border-default dark:bg-surface-page sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <AdminProfileAvatar firstName={user.firstName} lastName={user.lastName} imageUrl={user.profileImageUrl} size="lg" shape="rounded" priority />
           <div className="min-w-0 flex-1 text-center sm:text-right">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">{fullName}</h2>
-            <div className="mt-2 flex flex-wrap justify-center gap-3 text-sm text-gray-500 dark:text-gray-400 sm:justify-start">
+            <h2 className="text-xl font-bold text-content-primary dark:text-content-primary">{fullName}</h2>
+            <div className="mt-2 flex flex-wrap justify-center gap-3 text-sm text-content-muted dark:text-content-muted sm:justify-start">
               <span dir="ltr" className="inline-flex items-center gap-1"><Phone size={14}/>{user.mobile||EMPTY}</span>
               <span dir="ltr" className="inline-flex items-center gap-1"><Mail size={14}/>{user.email||EMPTY}</span>
             </div>
           </div>
           <div className="flex justify-center sm:justify-start"><StatusBadge status={user.status}/></div>
         </div>
-        <div className="mt-5 flex flex-wrap gap-2 border-t border-gray-100 pt-4 dark:border-gray-800">
-          {can("Users", ["Manage"]) && availableActions.map(action=><button key={action} type="button" disabled={busy} onClick={()=>void changeStatus(action)} className={`${adminActionButtonBaseClassName} border-gray-200 text-gray-700 hover:border-elf/40 hover:bg-elf/5 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-elf/10`}>{actionLabels[action]}</button>)}
+        <div className="mt-5 flex flex-wrap gap-2 border-t border-border-default pt-4 dark:border-border-default">
+          {can("Users", ["Manage"]) && availableActions.map(action=><button key={action} type="button" disabled={busy} onClick={()=>void changeStatus(action)} className={`${adminActionButtonBaseClassName} border-border-default text-content-secondary hover:border-elf/40 hover:bg-elf/5 dark:border-border-default dark:text-content-primary dark:hover:bg-elf/10`}>{actionLabels[action]}</button>)}
         </div>
       </section>
 
@@ -151,14 +151,14 @@ export default function UserDetailsPage() {
         {details.teacher && <ProfileCard title="مدرس" profile={details.teacher} href={`/dashboard/teachers/${details.teacher.id}`} icon={<BriefcaseBusiness size={19}/>}/>}
         {details.parent && <ProfileCard title="والد / سرپرست" profile={details.parent} href={`/dashboard/parents/${details.parent.id}`} icon={<UsersRound size={19}/>}/>}
         {details.staff && <ProfileCard title="کارمند" profile={details.staff} href={`/dashboard/staffs/${details.staff.id}`} icon={<ShieldCheck size={19}/>} statusLabels={{1:"فعال",2:"در مرخصی",3:"قطع همکاری"}}/>}
-        {!details.student&&!details.teacher&&!details.parent&&!details.staff&&<p className="rounded-xl bg-gray-50 p-4 text-sm text-gray-500 dark:bg-gray-950 sm:col-span-2 lg:col-span-3">برای این حساب هنوز پروفایل تخصصی ایجاد نشده است.</p>}
+        {!details.student&&!details.teacher&&!details.parent&&!details.staff&&<p className="rounded-xl bg-surface-subtle p-4 text-sm text-content-muted dark:bg-surface-page sm:col-span-2 lg:col-span-3">برای این حساب هنوز پروفایل تخصصی ایجاد نشده است.</p>}
       </InfoSection>
 
       <InfoSection title="شعبه‌ها و نقش‌های دسترسی" description="شعبه‌های متصل به کاربر و نقش‌های اختصاص‌یافته در هر شعبه" icon={<Building2 size={20}/>}>
-        {details.branches.length===0 ? <p className="rounded-xl bg-gray-50 p-4 text-sm text-gray-500 dark:bg-gray-950 sm:col-span-2 lg:col-span-3">این کاربر هنوز به شعبه‌ای متصل نشده است.</p> : details.branches.map(branch=><div key={branch.id} className="rounded-xl border border-gray-200 p-4 dark:border-gray-700 sm:col-span-2 lg:col-span-3">
-          <div className="flex flex-wrap items-center justify-between gap-2"><div className="flex items-center gap-2"><Building2 size={18} className="text-elf"/><h3 className="font-semibold text-gray-900 dark:text-white">{branch.branchName}</h3>{branch.isDefault&&<span className="rounded-full bg-elf/10 px-2 py-1 text-xs text-elf">شعبه پیش‌فرض</span>}</div><span className={`rounded-full px-2.5 py-1 text-xs ${branch.isActive?"bg-emerald-50 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300":"bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"}`}>{branch.isActive?"فعال":"غیرفعال"}</span></div>
-          <p className="mt-1 text-xs text-gray-500">کد شعبه: {branch.branchCode||"—"} · تاریخ اتصال: {formatDate(branch.assignedAt)}</p>
-          <div className="mt-3 flex flex-wrap gap-2">{branch.roles.length===0?<span className="text-xs text-gray-500">نقشی برای این شعبه ثبت نشده است.</span>:branch.roles.map(role=><span key={role.id} className="inline-flex items-center gap-1 rounded-lg bg-gray-100 px-3 py-1.5 text-xs text-gray-700 dark:bg-gray-800 dark:text-gray-200"><KeyRound size={13}/>{role.displayName}{!role.isActive?" (غیرفعال)":""}</span>)}</div>
+        {details.branches.length===0 ? <p className="rounded-xl bg-surface-subtle p-4 text-sm text-content-muted dark:bg-surface-page sm:col-span-2 lg:col-span-3">این کاربر هنوز به شعبه‌ای متصل نشده است.</p> : details.branches.map(branch=><div key={branch.id} className="rounded-xl border border-border-default p-4 dark:border-border-default sm:col-span-2 lg:col-span-3">
+          <div className="flex flex-wrap items-center justify-between gap-2"><div className="flex items-center gap-2"><Building2 size={18} className="text-elf"/><h3 className="font-semibold text-content-primary dark:text-content-primary">{branch.branchName}</h3>{branch.isDefault&&<span className="rounded-full bg-elf/10 px-2 py-1 text-xs text-elf">شعبه پیش‌فرض</span>}</div><span className={`rounded-full px-2.5 py-1 text-xs ${branch.isActive?"bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-elf-400":"bg-surface-muted text-content-secondary dark:bg-surface-raised dark:text-content-secondary"}`}>{branch.isActive?"فعال":"غیرفعال"}</span></div>
+          <p className="mt-1 text-xs text-content-muted">کد شعبه: {branch.branchCode||"—"} · تاریخ اتصال: {formatDate(branch.assignedAt)}</p>
+          <div className="mt-3 flex flex-wrap gap-2">{branch.roles.length===0?<span className="text-xs text-content-muted">نقشی برای این شعبه ثبت نشده است.</span>:branch.roles.map(role=><span key={role.id} className="inline-flex items-center gap-1 rounded-lg bg-surface-muted px-3 py-1.5 text-xs text-content-secondary dark:bg-surface-raised dark:text-content-primary"><KeyRound size={13}/>{role.displayName}{!role.isActive?" (غیرفعال)":""}</span>)}</div>
         </div>)}
       </InfoSection>
 
