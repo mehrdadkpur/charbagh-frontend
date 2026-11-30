@@ -56,8 +56,6 @@
  * without changing component class names.
  */
 :root {
-  color-scheme: light;
-
   --brand-primary: #088370;
   --brand-primary-hover: #066d5e;
   --brand-primary-active: #05594e;
