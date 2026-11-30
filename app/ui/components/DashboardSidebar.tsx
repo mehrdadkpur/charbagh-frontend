@@ -774,7 +774,7 @@ export default function DashboardSidebar() {
                                 }
                                 className={`
                                   group/item relative flex
-                                  min-h-10 items-center gap-3
+                                  min-h-11 items-center gap-3
                                   rounded-xl px-3 py-2.5
                                   text-sm transition-all duration-150
                                   focus-visible:outline-none
