@@ -22,7 +22,7 @@ export const SITE_PALETTES: SitePalette[] = [
       mango100: "#fef9ee", mango200: "#fef2de", mango300: "#fdeccd", mango400: "#fbe2b8",
       mango500: "#f9d99f", mango600: "#f8d18c", mango700: "#fbd28a", mango800: "#f8ce80", mango900: "#facc79",
       surfacePage: "#ffffff", surfaceSubtle: "#f7faf9", surfaceRaised: "#ffffff", surfaceMuted: "#eef3f1",
-      contentPrimary: "#152422", contentSecondary: "#536461", contentMuted: "#7b8986",
+      contentPrimary: "#152422", contentSecondary: "#536461", contentMuted: "#5f6e68",
       borderDefault: "#dce7e4", borderStrong: "#b8ccc7",
       greenDark: "#152422"
     }
@@ -40,7 +40,7 @@ export const SITE_PALETTES: SitePalette[] = [
       mango100: "#FBF5EC", mango200: "#F5EBDD", mango300: "#EEDFCB", mango400: "#E7D2B8",
       mango500: "#DFC3A3", mango600: "#D6A77A", mango700: "#D09B6A", mango800: "#C58F60", mango900: "#B77D4F",
       surfacePage: "#fbfcf9", surfaceSubtle: "#f2f5ef", surfaceRaised: "#ffffff", surfaceMuted: "#e8eee5",
-      contentPrimary: "#26352B", contentSecondary: "#526354", contentMuted: "#778578",
+      contentPrimary: "#26352B", contentSecondary: "#526354", contentMuted: "#5b6b59",
       borderDefault: "#dce5d8", borderStrong: "#b7c7b4",
       greenDark: "#26352B"
     }
@@ -58,7 +58,7 @@ export const SITE_PALETTES: SitePalette[] = [
       mango100: "#E9FBF2", mango200: "#D6F7E8", mango300: "#B9EED5", mango400: "#91E0BC",
       mango500: "#5EBE97", mango600: "#45A982", mango700: "#2E946D", mango800: "#174D38", mango900: "#0E3B2E",
       surfacePage: "#f4fbf7", surfaceSubtle: "#eaf7f0", surfaceRaised: "#ffffff", surfaceMuted: "#d6f7e8",
-      contentPrimary: "#071D16", contentSecondary: "#174D38", contentMuted: "#47705d",
+      contentPrimary: "#071D16", contentSecondary: "#174D38", contentMuted: "#3f6651",
       borderDefault: "#c3e5d2", borderStrong: "#8ec7a9",
       greenDark: "#071D16"
     }
