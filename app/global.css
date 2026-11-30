@@ -71,14 +71,14 @@
   --surface-muted: var(--palette-surface-muted, #eef3f1);
   --content-primary: var(--palette-content-primary, #152422);
   --content-secondary: var(--palette-content-secondary, #536461);
-  --content-muted: var(--palette-content-muted, #7b8986);
+  --content-muted: var(--palette-content-muted, #5f6e68);
   --border-default: var(--palette-border-default, #dce7e4);
   --border-strong: var(--palette-border-strong, #b8ccc7);
 
-  --status-success: #16845b;
-  --status-warning: #b7791f;
-  --status-danger: #c2413b;
-  --status-info: #2875b9;
+  --status-success: #126b4a;
+  --status-warning: #875407;
+  --status-danger: #a82f2a;
+  --status-info: #1f5f95;
   --status-success-solid: #126b4a;
   --status-warning-solid: #875407;
   --status-danger-solid: #a82f2a;
