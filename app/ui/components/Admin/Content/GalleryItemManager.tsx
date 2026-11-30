@@ -51,26 +51,26 @@ export default function GalleryItemManager({ mediaType, title, basePath }: Props
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">{title}</h1>
         <div className="flex gap-2">
-          <Link href="/dashboard/galleries" className="rounded-lg bg-gray-200 px-4 py-2 dark:bg-gray-700">مدیریت گالری‌ها</Link>
-          <Link href={`${basePath}/add-${mediaType === 1 ? "photo" : "video"}`} className="rounded-lg bg-blue-600 px-4 py-2 text-white">افزودن {mediaType === 1 ? "تصویر" : "ویدئو"}</Link>
+          <Link href="/dashboard/galleries" className="rounded-lg bg-surface-muted px-4 py-2 dark:bg-surface-muted">مدیریت گالری‌ها</Link>
+          <Link href={`${basePath}/add-${mediaType === 1 ? "photo" : "video"}`} className="rounded-lg bg-elf px-4 py-2 text-white">افزودن {mediaType === 1 ? "تصویر" : "ویدئو"}</Link>
         </div>
       </div>
-      {galleries.length === 0 && !loading && <p className="rounded-xl bg-amber-50 p-4 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">ابتدا یک گالری بسازید، سپس رسانه را به آن اضافه کنید.</p>}
+      {galleries.length === 0 && !loading && <p className="rounded-xl bg-status-warning-bg p-4 text-status-warning dark:bg-status-warning-bg dark:text-status-warning">ابتدا یک گالری بسازید، سپس رسانه را به آن اضافه کنید.</p>}
       <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="جست‌وجوی عنوان، توضیحات یا آدرس" className="w-full rounded-xl border bg-transparent p-3" />
-      {loading ? <p className="py-10 text-center">در حال دریافت رسانه‌ها...</p> : filtered.length === 0 ? <p className="py-10 text-center text-gray-500">رسانه‌ای پیدا نشد.</p> : (
-        <div className="overflow-x-auto rounded-xl border dark:border-gray-700">
+      {loading ? <p className="py-10 text-center">در حال دریافت رسانه‌ها...</p> : filtered.length === 0 ? <p className="py-10 text-center text-content-muted">رسانه‌ای پیدا نشد.</p> : (
+        <div className="overflow-x-auto rounded-xl border border-border-default">
           <table className="w-full text-sm">
-            <thead className="bg-gray-100 dark:bg-gray-800"><tr><th className="p-3 text-right">عنوان</th><th className="p-3 text-right">گالری</th><th className="p-3 text-right">آدرس فایل</th><th className="p-3 text-right">ترتیب</th><th className="p-3">عملیات</th></tr></thead>
+            <thead className="bg-surface-subtle dark:bg-surface-raised"><tr><th className="p-3 text-right">عنوان</th><th className="p-3 text-right">گالری</th><th className="p-3 text-right">آدرس فایل</th><th className="p-3 text-right">ترتیب</th><th className="p-3">عملیات</th></tr></thead>
             <tbody>{filtered.map((item) => (
-              <tr key={item.id} className="border-t dark:border-gray-700">
+              <tr key={item.id} className="border-t border-border-default">
                 <td className="p-3 font-semibold">{item.title || "بدون عنوان"}</td>
                 <td className="p-3">{galleryNames.get(item.galleryId) ?? "گالری نامشخص"}</td>
                 <td className="max-w-xs truncate p-3" dir="ltr">{item.fileUrl}</td>
                 <td className="p-3">{item.sortOrder}</td>
                 <td className="p-3"><div className="flex justify-center gap-2">
-                  <Link href={`${basePath}/${item.id}`} className="rounded-lg bg-emerald-700 px-3 py-2 text-white">مشاهده</Link>
-                  <Link href={`${basePath}/${item.id}/edit-${mediaType === 1 ? "photo" : "video"}`} className="rounded-lg bg-amber-600 px-3 py-2 text-white">ویرایش</Link>
-                  <button onClick={() => void remove(item)} className="rounded-lg bg-red-700 px-3 py-2 text-white">حذف</button>
+                  <Link href={`${basePath}/${item.id}`} className="rounded-lg bg-elf px-3 py-2 text-white">مشاهده</Link>
+                  <Link href={`${basePath}/${item.id}/edit-${mediaType === 1 ? "photo" : "video"}`} className="rounded-lg bg-surface-muted px-3 py-2 text-white">ویرایش</Link>
+                  <button onClick={() => void remove(item)} className="rounded-lg bg-status-danger px-3 py-2 text-white">حذف</button>
                 </div></td>
               </tr>
             ))}</tbody>
