@@ -26,7 +26,7 @@ export default function CourseBooks({ course, books }: Props) {
 
       {/* Empty state */}
       {books.length === 0 ? (
-        <div className="flex items-center justify-center h-96 text-lg text-gray-500">
+        <div className="flex items-center justify-center h-96 text-lg text-content-muted">
           هنوز کتابی برای این دوره ثبت نشده است.
         </div>
       ) : (
@@ -37,7 +37,7 @@ export default function CourseBooks({ course, books }: Props) {
               href={`/dashboard/instruments/${instrumentId}/View/courses/${course.id}/View/books/${book.id}/View`}
               className="group"
             >
-              <div className="h-full rounded-xl border border-gray-400 bg-white dark:bg-gray-800 shadow-sm hover:shadow-lg transition p-4 flex flex-col">
+              <div className="h-full rounded-xl border border-border-strong bg-white dark:bg-surface-raised shadow-sm hover:shadow-lg transition p-4 flex flex-col">
                 {/* Image */}
                 {book.book_img && (
                   <div className="h-44 rounded-lg overflow-hidden mb-4">
@@ -57,7 +57,7 @@ export default function CourseBooks({ course, books }: Props) {
                 </h2>
 
                 {/* Meta */}
-                <div className="mt-auto text-sm text-gray-600 dark:text-gray-300">
+                <div className="mt-auto text-sm text-content-secondary dark:text-content-secondary">
                   تعداد موسیقی‌ها:{" "}
                   <span className="font-DanaDemiBold">
                     {book.songs?.length ?? 0}
@@ -73,7 +73,7 @@ export default function CourseBooks({ course, books }: Props) {
       <div className="flex justify-center mt-12">
         <Link
           href={`/dashboard/instruments/${instrumentId}/View/courses/${course.id}/View`}
-          className="px-6 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm transition"
+          className="px-6 py-2 rounded-lg bg-status-danger-solid hover:brightness-95 text-white text-sm transition"
         >
           بازگشت
         </Link>
