@@ -52,7 +52,7 @@ export default function InstrumentCourses() {
 
       {/* Empty state */}
       {courses.length === 0 ? (
-        <div className="flex items-center justify-center h-96 text-lg text-gray-500">
+        <div className="flex items-center justify-center h-96 text-lg text-content-muted">
           هنوز دوره‌ای برای این ساز ثبت نشده است.
         </div>
       ) : (
@@ -63,7 +63,7 @@ export default function InstrumentCourses() {
               href={`/dashboard/instruments/${instrumentId}/View/courses/${course.id}/View`}
               className="group"
             >
-              <div className="h-full rounded-xl border border-gray-400 bg-white dark:bg-gray-800 shadow-sm hover:shadow-lg transition p-4 flex flex-col">
+              <div className="h-full rounded-xl border border-border-default bg-surface-raised dark:bg-surface-raised shadow-sm hover:shadow-lg transition p-4 flex flex-col">
                 {/* Image */}
                 {course.course_img && (
                   <div className="h-44 rounded-lg overflow-hidden mb-4">
@@ -83,7 +83,7 @@ export default function InstrumentCourses() {
                 </h2>
 
                 {/* Info */}
-                <div className="text-sm text-gray-600 dark:text-gray-300 space-y-3 flex-1">
+                <div className="text-sm text-content-secondary dark:text-content-secondary space-y-3 flex-1">
                   <div className="flex justify-between">
                     <span>تاریخ شروع</span>
                     <span className="font-DanaDemiBold">
@@ -93,7 +93,7 @@ export default function InstrumentCourses() {
 
                   <div className="flex justify-between items-center">
                     <span>وضعیت</span>
-                    <span className="px-2 py-0.5 rounded-md text-xs bg-blue-100 text-blue-700">
+                    <span className="px-2 py-0.5 rounded-md text-xs bg-status-info-bg text-status-info">
                       {StatusHelper(course.status)}
                     </span>
                   </div>
@@ -118,7 +118,7 @@ export default function InstrumentCourses() {
       <div className="flex justify-center mt-12">
         <Link
           href={`/dashboard/instruments/${instrumentId}/View`}
-          className="px-6 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm transition"
+          className="px-6 py-2 rounded-lg bg-status-danger-solid hover:brightness-95 text-white text-sm transition"
         >
           بازگشت
         </Link>
