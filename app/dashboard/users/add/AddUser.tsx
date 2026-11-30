@@ -228,14 +228,14 @@ const AddUser = () => {
     if (nationalitiesError && nationalities.length === 0) {
         return (
             <div className="flex flex-col items-center justify-center gap-4 p-8">
-                <p className="text-red-600">
+                <p className="text-status-danger">
                     {nationalitiesError}
                 </p>
 
                 <button
                     type="button"
                     onClick={() => window.location.reload()}
-                    className="rounded-lg bg-blue-600 px-4 py-2 text-white"
+                    className="rounded-lg bg-elf px-4 py-2 text-white"
                 >
                     تلاش مجدد
                 </button>
