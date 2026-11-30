@@ -160,6 +160,8 @@ export default function EducationResourceManager({ config }: { config: Education
 
     const dialog=dialogRef.current;
     if(!dialog)return;
+    const previousOverflow=document.body.style.overflow;
+    document.body.style.overflow="hidden";
     const getFocusable=()=>Array.from(dialog.querySelectorAll<HTMLElement>(
       'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
     )).filter(element=>element.offsetParent!==null);
@@ -182,7 +184,7 @@ export default function EducationResourceManager({ config }: { config: Education
     };
 
     document.addEventListener("keydown",handleKeyDown);
-    return()=>document.removeEventListener("keydown",handleKeyDown);
+    return()=>{document.removeEventListener("keydown",handleKeyDown);document.body.style.overflow=previousOverflow;};
   },[isDialogOpen]);
 
   const submit=async(event:FormEvent<HTMLFormElement>)=>{
