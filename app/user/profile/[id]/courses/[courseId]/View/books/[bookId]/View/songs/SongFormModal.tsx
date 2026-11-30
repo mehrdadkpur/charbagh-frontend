@@ -64,7 +64,7 @@ const submit = async () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center">
-      <div className="bg-white dark:bg-gray-900 w-full max-w-lg rounded-2xl p-6 space-y-4 shadow-xl">
+      <div className="bg-white dark:bg-surface-page w-full max-w-lg rounded-2xl p-6 space-y-4 shadow-xl">
 
         <h2 className="text-lg font-bold">
           {song ? 'ویرایش موسیقی' : 'افزودن موسیقی'}
@@ -93,7 +93,7 @@ const submit = async () => {
         <div className="flex justify-end gap-3 pt-4">
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-gray-300 rounded-lg"
+            className="px-4 py-2 bg-surface-muted rounded-lg"
           >
             انصراف
           </button>
@@ -101,7 +101,7 @@ const submit = async () => {
           <button
             disabled={loading}
             onClick={submit}
-            className="px-5 py-2 bg-blue-600 text-white rounded-lg"
+            className="px-5 py-2 bg-elf text-white rounded-lg"
           >
             ذخیره
           </button>
