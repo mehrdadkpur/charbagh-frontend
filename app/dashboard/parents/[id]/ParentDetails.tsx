@@ -46,7 +46,7 @@ function getAvailableActions(status: number) {
           label: "فعال‌سازی",
           icon: CheckCircle2,
           className:
-            "border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40",
+            "border-status-success/30 text-status-success hover:bg-status-success-bg dark:border-status-success/30 dark:text-status-success dark:hover:bg-status-success-bg",
         },
         {
           key: "block" as const,
@@ -82,7 +82,7 @@ function getAvailableActions(status: number) {
           label: "فعال‌سازی مجدد",
           icon: CheckCircle2,
           className:
-            "border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40",
+            "border-status-success/30 text-status-success hover:bg-status-success-bg dark:border-status-success/30 dark:text-status-success dark:hover:bg-status-success-bg",
         },
         {
           key: "block" as const,
@@ -100,7 +100,7 @@ function getAvailableActions(status: number) {
           label: "رفع مسدودی",
           icon: RotateCcw,
           className:
-            "border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40",
+            "border-status-success/30 text-status-success hover:bg-status-success-bg dark:border-status-success/30 dark:text-status-success dark:hover:bg-status-success-bg",
         },
       ];
 
@@ -163,31 +163,31 @@ function ChildCard({ child }: { child: IParentStudentDetails }) {
   return (
     <Link
       href={`/dashboard/students/${child.studentId}`}
-      className="group block rounded-xl border border-gray-200 p-4 transition hover:border-elf/40 hover:bg-elf/[0.03] dark:border-gray-700 dark:hover:bg-elf/10"
+      className="group block rounded-xl border border-border-default p-4 transition hover:border-elf/40 hover:bg-elf/[0.03] border-border-default dark:hover:bg-elf/10"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <AdminProfileAvatar firstName={child.firstName} lastName={child.lastName} imageUrl={child.profileImageUrl} size="2xl" shape="rounded" />
           <div className="min-w-0">
-            <h3 className="truncate font-semibold text-gray-900 group-hover:text-elf dark:text-white">
+            <h3 className="truncate font-semibold text-content-primary group-hover:text-elf dark:text-content-primary">
               {child.firstName} {child.lastName}
             </h3>
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
               کد هنرآموزی: {child.studentCode}
             </p>
           </div>
         </div>
-        <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${child.status === 1 ? "bg-status-success/10 text-status-success" : child.status === 0 ? "bg-status-warning/10 text-status-warning" : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"}`}>
+        <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${child.status === 1 ? "bg-status-success/10 text-status-success" : child.status === 0 ? "bg-status-warning/10 text-status-warning" : "bg-surface-muted text-content-secondary dark:bg-surface-raised dark:text-content-secondary"}`}>
           {getStudentStatusLabel(child.status)}
         </span>
       </div>
-      <div className="mt-4 grid grid-cols-1 gap-3 border-t border-gray-100 pt-3 text-sm dark:border-gray-800 sm:grid-cols-2">
-        <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-          <CalendarDays size={16} className="text-gray-400" />
+      <div className="mt-4 grid grid-cols-1 gap-3 border-t border-border-default pt-3 text-sm dark:border-gray-800 sm:grid-cols-2">
+        <div className="flex items-center gap-2 text-content-secondary dark:text-content-secondary">
+          <CalendarDays size={16} className="text-content-muted" />
           <span className="text-xs">تاریخ تولد: {formatStudentDate(child.birthDate)}</span>
         </div>
-        <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-          <UserRound size={16} className="text-gray-400" />
+        <div className="flex items-center gap-2 text-content-secondary dark:text-content-secondary">
+          <UserRound size={16} className="text-content-muted" />
           <span className="text-xs">نسبت: {getRelationshipLabel(child.relationship)}</span>
         </div>
       </div>
@@ -198,9 +198,9 @@ function ChildCard({ child }: { child: IParentStudentDetails }) {
 function ParentDetailsSkeleton() {
   return (
     <div className="animate-pulse space-y-5">
-      <div className="h-40 rounded-2xl bg-gray-200 dark:bg-gray-800" />
-      <div className="h-56 rounded-2xl bg-gray-200 dark:bg-gray-800" />
-      <div className="h-48 rounded-2xl bg-gray-200 dark:bg-gray-800" />
+      <div className="h-40 rounded-2xl bg-surface-muted dark:bg-surface-raised" />
+      <div className="h-56 rounded-2xl bg-surface-muted dark:bg-surface-raised" />
+      <div className="h-48 rounded-2xl bg-surface-muted dark:bg-surface-raised" />
     </div>
   );
 }
@@ -293,14 +293,14 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
       buttonsStyling: false,
       customClass: {
         popup:
-          "rounded-2xl border border-gray-200 dark:border-gray-700 dark:bg-gray-900",
-        title: "text-lg font-semibold dark:text-white",
-        htmlContainer: "text-sm dark:text-gray-300",
+          "rounded-2xl border border-border-default border-border-default dark:bg-surface-page",
+        title: "text-lg font-semibold dark:text-content-primary",
+        htmlContainer: "text-sm dark:text-content-secondary",
         actions: "gap-2",
         confirmButton:
           "rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white",
         cancelButton:
-          "rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-200",
+          "rounded-xl bg-surface-muted px-4 py-2.5 text-sm font-semibold text-content-secondary dark:bg-surface-raised dark:text-content-primary",
       },
     });
 
@@ -324,9 +324,9 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
         buttonsStyling: false,
         customClass: {
           popup:
-            "rounded-2xl border border-gray-200 dark:border-gray-700 dark:bg-gray-900",
-          title: "text-lg font-semibold dark:text-white",
-          htmlContainer: "text-sm dark:text-gray-300",
+            "rounded-2xl border border-border-default border-border-default dark:bg-surface-page",
+          title: "text-lg font-semibold dark:text-content-primary",
+          htmlContainer: "text-sm dark:text-content-secondary",
           confirmButton:
             "rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white",
         },
@@ -358,7 +358,7 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
       className={adminPageContainerClassName}
     >
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+      <div className="flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
         <Link href="/dashboard" className="transition hover:text-elf">
           داشبورد
         </Link>
@@ -374,7 +374,7 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
 
         <span>/</span>
 
-        <span className="text-gray-700 dark:text-gray-200">
+        <span className="text-content-secondary dark:text-content-primary">
           جزئیات والد
         </span>
       </div>
@@ -382,14 +382,14 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
       {loading ? (
         <ParentDetailsSkeleton />
       ) : error || !parent ? (
-        <div className="rounded-2xl border border-gray-200 bg-white px-5 py-14 text-center dark:border-gray-800 dark:bg-gray-900">
+        <div className="rounded-2xl border border-border-default bg-surface-raised px-5 py-14 text-center dark:border-gray-800 dark:bg-surface-page">
           <AlertCircle className="mx-auto text-status-danger" size={30} />
 
-          <h2 className="mt-4 font-semibold text-gray-900 dark:text-white">
+          <h2 className="mt-4 font-semibold text-content-primary dark:text-content-primary">
             دریافت اطلاعات والد ناموفق بود
           </h2>
 
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm text-content-muted dark:text-content-muted">
             {error ?? "والد موردنظر پیدا نشد."}
           </p>
 
@@ -405,17 +405,17 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
       ) : (
         <>
           {/* Profile Header */}
-          <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-6">
+          <section className="rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm dark:border-gray-800 dark:bg-surface-page sm:p-6">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-4">
                 <ParentAvatar parent={parent} />
 
                 <div className="min-w-0">
-                  <h1 className="text-lg font-bold text-gray-900 dark:text-white sm:text-2xl">
+                  <h1 className="text-lg font-bold text-content-primary dark:text-content-primary sm:text-2xl">
                     {parent.firstName} {parent.lastName}
                   </h1>
 
-                  <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                  <p className="mt-1 text-sm text-content-muted dark:text-content-muted">
                      شماره ملی: {parent.nationalIdentificationNumber}
                   </p>
 
@@ -472,14 +472,14 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
           <DetailSection title="فرزندان و هنرآموزان تحت سرپرستی" icon={GraduationCap}>
             {!parent.children?.length ? (
               <div className="py-8 text-center">
-                <GraduationCap size={30} className="mx-auto mb-3 text-gray-400" />
-                <p className="text-sm text-gray-500 dark:text-gray-400">
+                <GraduationCap size={30} className="mx-auto mb-3 text-content-muted" />
+                <p className="text-sm text-content-muted dark:text-content-muted">
                   هنوز هیچ هنرآموزی به این والد یا سرپرست متصل نشده است.
                 </p>
               </div>
             ) : (
               <>
-                <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
+                <p className="mb-4 text-sm text-content-muted dark:text-content-muted">
                   تعداد فرزندان و هنرآموزان متصل‌شده: {parent.children.length.toLocaleString("fa-IR")}
                 </p>
                 <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
@@ -502,12 +502,12 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
 
             </div>
 
-            <div className="mt-6 border-t border-gray-100 pt-5 dark:border-gray-800">
-              <p className="text-xs text-gray-500 dark:text-gray-400">
+            <div className="mt-6 border-t border-border-default pt-5 dark:border-gray-800">
+              <p className="text-xs text-content-muted dark:text-content-muted">
                 بیوگرافی
               </p>
 
-              <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-gray-700 dark:text-gray-300">
+              <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-content-secondary dark:text-content-secondary">
                 {parent.bio || "بیوگرافی ثبت نشده است."}
               </p>
             </div>
@@ -516,7 +516,7 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
       )}
 
       {busy && (
-        <div className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 shadow-lg dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200">
+        <div className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-xl border border-border-default bg-surface-raised px-4 py-3 text-sm text-content-secondary shadow-lg border-border-default dark:bg-surface-page dark:text-content-primary">
           <LoaderCircle size={17} className="animate-spin text-elf" />
           در حال اجرای عملیات...
         </div>
