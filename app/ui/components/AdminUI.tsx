@@ -80,10 +80,10 @@ interface AdminStatusBadgeProps {
 }
 
 const statusStyles: Record<number, string> = {
-  0: "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/20",
-  1: "bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-elf-400 dark:ring-emerald-400/20",
-  2: "bg-orange-50 text-orange-700 ring-orange-600/20 dark:bg-orange-400/10 dark:text-orange-300 dark:ring-orange-400/20",
-  3: "bg-red-50 text-red-700 ring-red-600/20 dark:bg-red-400/10 dark:text-red-300 dark:ring-red-400/20",
+  0: "bg-status-warning/10 text-status-warning ring-status-warning/25",
+  1: "bg-status-success/10 text-status-success ring-status-success/25",
+  2: "bg-status-info/10 text-status-info ring-status-info/25",
+  3: "bg-status-danger/10 text-status-danger ring-status-danger/25",
 };
 
 const defaultStatusLabels: Record<number, string> = {
