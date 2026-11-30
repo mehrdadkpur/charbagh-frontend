@@ -75,7 +75,7 @@ export default function CourseImage({ bookId, imagePath, onUpdated,}: Props) {
       <label className="absolute bottom-4 left-1/2 -translate-x-1/2">
         <span
           className={`px-4 py-2 rounded-lg text-white text-sm cursor-pointer transition
-          ${uploading ? 'bg-gray-400' : 'bg-sky-600 hover:bg-sky-700'}`}
+          ${uploading ? 'bg-surface-muted' : 'bg-sky-600 hover:bg-sky-700'}`}
         >
           {uploading ? 'در حال آپلود...' : 'تغییر عکس'}
           <input
