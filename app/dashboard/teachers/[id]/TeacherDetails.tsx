@@ -343,7 +343,7 @@ export default function TeacherDetails({
           <button
             type="button"
             onClick={() => void loadTeacher()}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20"
           >
             <RefreshCw size={16} />
             تلاش مجدد
