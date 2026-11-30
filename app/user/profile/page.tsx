@@ -119,13 +119,13 @@ export default function ProfileDashboard() {
     label: string;
     value: React.ReactNode;
   }) => (
-    <div className="flex items-start gap-3 p-3 rounded-md bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800">
-      <div className="w-10 h-10 flex items-center justify-center rounded-md bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-200 shadow-sm">
+    <div className="flex items-start gap-3 p-3 rounded-md bg-surface-subtle dark:bg-surface-page border border-border-default border-border-default">
+      <div className="w-10 h-10 flex items-center justify-center rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary shadow-sm">
         {icon ?? <UserIcon className="w-5 h-5" />}
       </div>
       <div className="min-w-0">
-        <div className="text-sm text-gray-500 dark:text-gray-300">{label}</div>
-        <div className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate">{value ?? '-'}</div>
+        <div className="text-sm text-content-muted dark:text-content-secondary">{label}</div>
+        <div className="text-sm font-medium text-content-primary dark:text-content-primary truncate">{value ?? '-'}</div>
       </div>
     </div>
   );
@@ -133,9 +133,9 @@ export default function ProfileDashboard() {
   if (loading) return <Loading />;
 
   if (error)
-    return <div className="text-center mt-20 text-red-600">{error}</div>;
+    return <div className="text-center mt-20 text-status-danger">{error}</div>;
 
-  if (!user) return <div className="text-center mt-20 text-gray-600">کاربر یافت نشد</div>;
+  if (!user) return <div className="text-center mt-20 text-content-secondary">کاربر یافت نشد</div>;
 
   console.log(user);
   
@@ -144,9 +144,9 @@ export default function ProfileDashboard() {
       <AuthGuard />
       {/* Header card */}
       <div className="bg-transparent mb-6">
-        <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-6 transform -translate-y-6">
+        <div className="bg-white dark:bg-surface-page rounded-2xl shadow-md p-6 transform -translate-y-6">
           <div className="flex flex-col md:flex-row items-center gap-4">
-            <div className="w-28 h-28 rounded-full ring-2 ring-white dark:ring-gray-900 overflow-hidden bg-gray-100 shadow">
+            <div className="w-28 h-28 rounded-full ring-2 ring-white dark:ring-gray-900 overflow-hidden bg-surface-muted shadow">
               <Image
                 width={128}
                 height={128}
@@ -157,11 +157,11 @@ export default function ProfileDashboard() {
             </div>
 
             <div className="flex flex-col gap-3">
-              <h1 className="text-md font-semibold text-gray-800 dark:text-gray-100 leading-tight">
+              <h1 className="text-md font-semibold text-content-primary dark:text-content-primary leading-tight">
                 {user.firstname} {user.lastname}
               </h1>
 
-              <div className="mt-1 text-sm text-gray-500 dark:text-gray-300">
+              <div className="mt-1 text-sm text-content-muted dark:text-content-secondary">
                 <UserRoleDisplay roles={user.roles} />
               </div>
 
@@ -180,7 +180,7 @@ export default function ProfileDashboard() {
 
               <button
                 onClick={handleLogout}
-                className="inline-flex items-center gap-2 px-3 py-2 bg-red-500 text-white dark:text-gray-300 rounded-md text-sm border border-transparent hover:bg-red-700 dark:hover:bg-gray-800"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-status-danger text-white dark:text-content-secondary rounded-md text-sm border border-transparent hover:bg-status-danger dark:hover:bg-gray-800"
                 aria-label="خروج"
               >
                 <ArrowRightCircleIcon className="w-4 h-4" />
@@ -193,13 +193,13 @@ export default function ProfileDashboard() {
           <div className="mt-5 flex gap-3 overflow-x-auto py-1">
             <Link
               href={`/user/profile/${user.id}/blogs`}
-              className="flex flex-col items-center justify-center text-sm text-gray-500 dark:text-gray-300 gap-1 p-3 min-w-[140px] bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-lg shadow-sm"
+              className="flex flex-col items-center justify-center text-sm text-content-muted dark:text-content-secondary gap-1 p-3 min-w-[140px] bg-white dark:bg-surface-raised border border-border-default border-border-default rounded-lg shadow-sm"
             >
               پست های من
             </Link>
             <Link
               href={`/user/profile/${user.id}/courses`}
-              className="flex flex-col items-center justify-center text-sm text-gray-500 dark:text-gray-300 gap-1 p-3 min-w-[140px] bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-lg shadow-sm"
+              className="flex flex-col items-center justify-center text-sm text-content-muted dark:text-content-secondary gap-1 p-3 min-w-[140px] bg-white dark:bg-surface-raised border border-border-default border-border-default rounded-lg shadow-sm"
             >
               دوره های من  
             </Link>
@@ -211,25 +211,25 @@ export default function ProfileDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left column */}
         <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm">
-            <div className="text-sm font-semibold text-gray-700 dark:text-gray-100 mb-3">اطلاعات تماس</div>
+          <div className="p-4 rounded-xl bg-white dark:bg-surface-page border border-border-default border-border-default shadow-sm">
+            <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-3">اطلاعات تماس</div>
             <div className="flex flex-col gap-2">
-              <InfoRow icon={<PhoneIcon className="w-5 h-5 text-gray-500 dark:text-gray-300" />} label="موبایل" value={user.mobile} />
-              <InfoRow icon={<EnvelopeIcon className="w-5 h-5 text-gray-500 dark:text-gray-300" />} label="ایمیل" value={user.email} />
-              <InfoRow icon={<MapPinIcon className="w-5 h-5 text-gray-500 dark:text-gray-300" />} label="آدرس" value={user.address} />
+              <InfoRow icon={<PhoneIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="موبایل" value={user.mobile} />
+              <InfoRow icon={<EnvelopeIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="ایمیل" value={user.email} />
+              <InfoRow icon={<MapPinIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="آدرس" value={user.address} />
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm">
-            <div className="text-sm font-semibold text-gray-700 dark:text-gray-100 mb-2">خلاصه</div>
-            <div className="text-sm text-gray-600 dark:text-gray-300">
+          <div className="p-4 rounded-xl bg-white dark:bg-surface-page border border-border-default border-border-default shadow-sm">
+            <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-2">خلاصه</div>
+            <div className="text-sm text-content-secondary dark:text-content-secondary">
               <div className="flex justify-between">
-                <span className="text-gray-500">شماره ملی</span>
-                <span className="font-medium text-gray-800 dark:text-gray-100">{user.nationality_number || '-'}</span>
+                <span className="text-content-muted">شماره ملی</span>
+                <span className="font-medium text-content-primary dark:text-content-primary">{user.nationality_number || '-'}</span>
               </div>
               <div className="flex justify-between mt-2">
-                <span className="text-gray-500">تاریخ تولد</span>
-                <span className="font-medium text-gray-800 dark:text-gray-100">{ShamsiDate(user.birthdate)}</span>
+                <span className="text-content-muted">تاریخ تولد</span>
+                <span className="font-medium text-content-primary dark:text-content-primary">{ShamsiDate(user.birthdate)}</span>
               </div>
             </div>
           </div>
@@ -237,35 +237,35 @@ export default function ProfileDashboard() {
 
         {/* Right column */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm">
-            <div className="text-sm font-semibold text-gray-700 dark:text-gray-100 mb-4">اطلاعات تکمیلی</div>
+          <div className="p-4 rounded-xl bg-white dark:bg-surface-page border border-border-default border-border-default shadow-sm">
+            <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-4">اطلاعات تکمیلی</div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <InfoRow icon={<IdentificationIcon className="w-5 h-5 text-gray-500 dark:text-gray-300" />} label="شماره شناسایی" value={user.identity_number} />
-              <InfoRow icon={<UserIcon className="w-5 h-5 text-gray-500 dark:text-gray-300" />} label="جنسیت" value={getUserGender(user.gender)} />
-              <InfoRow icon={<CalendarDaysIcon className="w-5 h-5 text-gray-500 dark:text-gray-300" />} label="تاریخ ثبت نام" value={ShamsiDate(user.registry_date)} />
-              <InfoRow icon={<BanknotesIcon className="w-5 h-5 text-gray-500 dark:text-gray-300" />} label="عضویت / نقش" value={<UserRoleDisplay roles={user.roles} />} />
+              <InfoRow icon={<IdentificationIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="شماره شناسایی" value={user.identity_number} />
+              <InfoRow icon={<UserIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="جنسیت" value={getUserGender(user.gender)} />
+              <InfoRow icon={<CalendarDaysIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="تاریخ ثبت نام" value={ShamsiDate(user.registry_date)} />
+              <InfoRow icon={<BanknotesIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="عضویت / نقش" value={<UserRoleDisplay roles={user.roles} />} />
             </div>
 
             <div className="mt-4 border-t pt-4">
-              <div className="text-sm font-semibold text-gray-700 dark:text-gray-100 mb-2">بیوگرافی</div>
-              <div className="text-sm text-gray-600 dark:text-gray-300">{user.bio || 'هیچ بیوگرافی‌ای ثبت نشده است.'}</div>
+              <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-2">بیوگرافی</div>
+              <div className="text-sm text-content-secondary dark:text-content-secondary">{user.bio || 'هیچ بیوگرافی‌ای ثبت نشده است.'}</div>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm">
-            <div className="text-sm font-semibold text-gray-700 dark:text-gray-100 mb-3">دوره‌ها و سازها</div>
+          <div className="p-4 rounded-xl bg-white dark:bg-surface-page border border-border-default border-border-default shadow-sm">
+            <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-3">دوره‌ها و سازها</div>
             <div className="grid grid-cols-1 gap-3">
               <div>
-                <div className="text-xs text-gray-500 mb-2">دوره‌ها</div>
-                <div className="text-sm text-gray-700 dark:text-gray-200">
+                <div className="text-xs text-content-muted mb-2">دوره‌ها</div>
+                <div className="text-sm text-content-secondary dark:text-content-primary">
                   {user.courses?.length ? user.courses.map((c: any) => c.course_name).join('، ') : 'دوره‌ای ثبت نام نشده'}
                 </div>
               </div>
 
               <div>
-                <div className="text-xs text-gray-500 mb-2">سازها</div>
-                <div className="text-sm text-gray-700 dark:text-gray-200">
+                <div className="text-xs text-content-muted mb-2">سازها</div>
+                <div className="text-sm text-content-secondary dark:text-content-primary">
                   {user.instruments?.length ? user.instruments.map((i: any) => i.instrument_name).join('، ') : 'ساز ثبت نشده'}
                 </div>
               </div>
