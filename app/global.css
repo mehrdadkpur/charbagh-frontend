@@ -79,6 +79,10 @@
   --status-warning: #b7791f;
   --status-danger: #c2413b;
   --status-info: #2875b9;
+  --status-success-solid: #126b4a;
+  --status-warning-solid: #875407;
+  --status-danger-solid: #a82f2a;
+  --status-info-solid: #1f5f95;
   --status-success-bg: #e8f5ee;
   --status-warning-bg: #fff6e5;
   --status-danger-bg: #fff0ef;
@@ -123,6 +127,10 @@
   --status-warning: #f4c46c;
   --status-danger: #ff8e86;
   --status-info: #7db9ef;
+  --status-success-solid: #1d7653;
+  --status-warning-solid: #85520c;
+  --status-danger-solid: #a5322d;
+  --status-info-solid: #235f91;
   --status-success-bg: #153b2c;
   --status-warning-bg: #3a2d17;
   --status-danger-bg: #402321;
@@ -167,6 +175,10 @@
   --color-status-warning: var(--status-warning);
   --color-status-danger: var(--status-danger);
   --color-status-info: var(--status-info);
+  --color-status-success-solid: var(--status-success-solid);
+  --color-status-warning-solid: var(--status-warning-solid);
+  --color-status-danger-solid: var(--status-danger-solid);
+  --color-status-info-solid: var(--status-info-solid);
   --color-status-success-bg: var(--status-success-bg);
   --color-status-warning-bg: var(--status-warning-bg);
   --color-status-danger-bg: var(--status-danger-bg);
