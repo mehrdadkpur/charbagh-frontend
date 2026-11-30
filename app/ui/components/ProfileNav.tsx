@@ -199,7 +199,7 @@ export default function ProfileNav() {
         dir="rtl"
         className="
           flex items-center gap-2 rounded-2xl
-          border border-border-default bg-white p-1.5
+          border border-border-default bg-surface-raised p-1.5
           shadow-sm
           border-border-default dark:bg-surface-page
         "
@@ -207,20 +207,20 @@ export default function ProfileNav() {
         <Link
           href="/login"
           className="
-            inline-flex min-h-10 items-center gap-2
+            inline-flex min-h-11 items-center gap-2
             rounded-xl bg-elf px-4 py-2
             text-sm font-semibold text-white
             transition-colors hover:bg-elf/90
             focus-visible:outline-none focus-visible:ring-2
             focus-visible:ring-elf/50 focus-visible:ring-offset-2
-            dark:focus-visible:ring-offset-gray-950
+            dark:focus-visible:ring-offset-surface-page
           "
         >
           <LogIn size={17} />
           <span>ورود</span>
         </Link>
 
-        <div className="flex size-10 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-gray-900">
+        <div className="flex size-11 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-surface-muted">
           <Theme />
         </div>
       </div>
@@ -239,7 +239,7 @@ export default function ProfileNav() {
       className="
         relative z-50 flex items-center gap-2
         rounded-2xl border border-border-default
-        bg-white p-1.5 shadow-sm
+        bg-surface-raised p-1.5 shadow-sm
         border-border-default dark:bg-surface-page
       "
     >
@@ -250,7 +250,7 @@ export default function ProfileNav() {
             href="/dashboard"
             aria-label="ورود به داشبورد"
             title="داشبورد"
-            className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-elf/10 text-elf ring-1 ring-elf/15 transition hover:ring-2 hover:ring-elf/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:bg-elf/15"
+            className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-elf/10 text-elf ring-1 ring-elf/15 transition hover:ring-2 hover:ring-elf/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:bg-elf/15"
           >
             {showProfileImage ? (
               <Image
@@ -273,7 +273,7 @@ export default function ProfileNav() {
             aria-expanded={isOpen}
             aria-haspopup="menu"
             aria-label="گزینه خروج از حساب"
-            className="group flex min-h-10 items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:hover:bg-gray-900"
+            className="group flex min-h-11 items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:hover:bg-surface-muted"
           >
             <span className="hidden min-w-0 text-right sm:block sm:max-w-32 lg:max-w-40">
               <span className="block truncate text-sm font-bold text-content-primary dark:text-content-primary">
@@ -298,7 +298,7 @@ export default function ProfileNav() {
               fixed left-3 right-3 top-[4.5rem] z-[70] w-auto
               overflow-hidden rounded-2xl
               sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-3 sm:w-64
-              border border-border-default bg-white
+              border border-border-default bg-surface-raised
               shadow-xl shadow-gray-900/10
               ring-1 ring-black/2
               border-border-default dark:bg-surface-page
@@ -325,7 +325,7 @@ export default function ProfileNav() {
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-content-primary dark:text-white">
+                  <p className="truncate text-sm font-bold text-content-primary dark:text-content-primary">
                     {displayName}
                   </p>
                   <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
@@ -381,12 +381,12 @@ export default function ProfileNav() {
       </div>
 
       {/* Notifications */}
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-gray-900">
+      <div className="flex size-11 shrink-0 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-surface-muted">
         <Notifications />
       </div>
 
       {/* Theme */}
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-gray-900">
+      <div className="flex size-11 shrink-0 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-surface-muted">
         <Theme />
       </div>
     </div>
