@@ -369,7 +369,7 @@ function SidebarSkeleton() {
     >
       {Array.from({ length: 5 }).map((_, groupIndex) => (
         <div key={groupIndex} className="space-y-3">
-          <div className="h-4 w-32 animate-pulse rounded bg-gray-200 dark:bg-surface-muted" />
+          <div className="h-4 w-32 animate-pulse rounded bg-surface-muted dark:bg-surface-muted" />
 
           {Array.from({
             length: groupIndex === 1 ? 4 : 2,
@@ -665,7 +665,7 @@ export default function DashboardSidebar() {
                 transition-colors hover:brightness-95
                 focus-visible:outline-none focus-visible:ring-2
                 focus-visible:ring-status-danger focus-visible:ring-offset-2
-                dark:focus-visible:ring-offset-gray-950
+                dark:focus-visible:ring-offset-surface-page
               "
             >
               <RefreshCw size={15} />
@@ -715,7 +715,7 @@ export default function DashboardSidebar() {
                         ${
                           activeItemExists
                             ? "bg-elf/10 text-elf dark:bg-elf/15"
-                            : "bg-surface-muted text-content-muted group-hover:bg-surface-muted dark:bg-surface-muted dark:text-content-muted dark:group-hover:bg-gray-800"
+                            : "bg-surface-muted text-content-muted group-hover:bg-surface-muted dark:bg-surface-muted dark:text-content-muted dark:group-hover:bg-surface-muted"
                         }
                       `}
                     >
@@ -842,7 +842,7 @@ export default function DashboardSidebar() {
             href="/dashboard/profile"
             aria-label="رفتن به صفحه پروفایل"
             title="پروفایل کاربر"
-            className="group relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-elf/10 text-elf ring-1 ring-elf/20 transition duration-200 hover:-translate-y-0.5 hover:ring-2 hover:ring-elf/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf focus-visible:ring-offset-2 dark:bg-elf/15 dark:focus-visible:ring-offset-gray-900"
+            className="group relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-elf/10 text-elf ring-1 ring-elf/20 transition duration-200 hover:-translate-y-0.5 hover:ring-2 hover:ring-elf/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf focus-visible:ring-offset-2 dark:bg-elf/15 dark:focus-visible:ring-offset-surface-page"
           >
             {currentUser?.profileImageUrl && !profileImageFailed ? (
               <img
