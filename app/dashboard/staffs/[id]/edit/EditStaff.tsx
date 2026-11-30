@@ -96,9 +96,9 @@ export default function EditStaff({ staffId }: EditStaffProps) {
         buttonsStyling: false,
         customClass: {
           popup:
-            "rounded-2xl border border-gray-200 dark:border-gray-700 dark:bg-gray-900",
-          title: "text-lg font-semibold dark:text-white",
-          htmlContainer: "text-sm dark:text-gray-300",
+            "rounded-2xl border border-border-default dark:border-border-default dark:bg-surface-page",
+          title: "text-lg font-semibold dark:text-content-primary",
+          htmlContainer: "text-sm dark:text-content-secondary",
           confirmButton:
             "rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white",
         },
@@ -138,11 +138,11 @@ export default function EditStaff({ staffId }: EditStaffProps) {
     return (
       <section
         dir="rtl"
-        className="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-8 text-center dark:border-gray-800 dark:bg-gray-900"
+        className="mx-auto max-w-3xl rounded-2xl border border-border-default bg-surface-raised p-8 text-center dark:border-border-default dark:bg-surface-page"
       >
         <AlertCircle className="mx-auto text-status-danger" size={32} />
 
-        <p className="mt-4 text-sm text-gray-600 dark:text-gray-300">
+        <p className="mt-4 text-sm text-content-secondary dark:text-content-secondary">
           {error ?? "کارمند موردنظر پیدا نشد."}
         </p>
 
@@ -162,7 +162,7 @@ export default function EditStaff({ staffId }: EditStaffProps) {
       dir="rtl"
       className="mx-auto w-full max-w-4xl space-y-6 px-3 pb-8 sm:px-5 lg:px-8"
     >
-      <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+      <div className="flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
         <Link href="/dashboard" className="transition hover:text-elf">
           داشبورد
         </Link>
@@ -187,17 +187,17 @@ export default function EditStaff({ staffId }: EditStaffProps) {
 
         <span>/</span>
 
-        <span className="text-gray-700 dark:text-gray-200">
+        <span className="text-content-secondary dark:text-content-primary">
           ویرایش
         </span>
       </div>
 
       <header>
-        <h1 className="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
+        <h1 className="text-xl font-bold text-content-primary dark:text-content-primary sm:text-2xl">
           ویرایش اطلاعات کارمند
         </h1>
 
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+        <p className="mt-2 text-sm text-content-muted dark:text-content-muted">
           {staff.firstName} {staff.lastName}
           <span className="mx-2">·</span>
           کد پرسنلی: {staff.personnelCode}
@@ -206,21 +206,21 @@ export default function EditStaff({ staffId }: EditStaffProps) {
 
       <form
         onSubmit={handleSubmit}
-        className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900"
+        className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm dark:border-border-default dark:bg-surface-page"
       >
-        <div className="border-b border-gray-100 p-4 dark:border-gray-800 sm:p-6">
+        <div className="border-b border-border-default p-4 dark:border-border-default sm:p-6">
           <div className="mb-5 flex items-center gap-2">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-emerald-300">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-elf/10 text-elf dark:text-elf-400">
               <CalendarDays size={19} />
             </div>
 
-            <h2 className="font-semibold text-gray-900 dark:text-white">
+            <h2 className="font-semibold text-content-primary dark:text-content-primary">
               اطلاعات استخدام
             </h2>
           </div>
 
           <div className="max-w-md">
-            <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label className="mb-2 block text-sm font-medium text-content-secondary dark:text-content-secondary">
               تاریخ استخدام
               <span className="mr-1 text-status-danger">*</span>
             </label>
@@ -232,10 +232,10 @@ export default function EditStaff({ staffId }: EditStaffProps) {
           </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-3 bg-gray-50/70 p-4 dark:bg-gray-950/40 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="flex flex-col-reverse gap-3 bg-surface-subtle p-4 dark:bg-surface-page sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <Link
             href={`/dashboard/staffs/${staff.id}`}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-surface-raised px-5 text-sm font-medium text-content-secondary transition hover:bg-surface-subtle dark:border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
           >
             <ArrowRight size={17} />
             بازگشت
