@@ -50,24 +50,86 @@
   }
 }
 
+/*
+ * Charbagh design tokens
+ * Keep semantic roles separate from palette names so themes can be swapped
+ * without changing component class names.
+ */
+:root {
+  color-scheme: light;
+
+  --brand-primary: #088370;
+  --brand-primary-hover: #066d5e;
+  --brand-primary-active: #05594e;
+  --brand-primary-foreground: #ffffff;
+  --brand-secondary: #f9bf58;
+  --brand-secondary-hover: #f2ad36;
+  --brand-secondary-foreground: #39280b;
+
+  --surface-page: #ffffff;
+  --surface-subtle: #f7faf9;
+  --surface-raised: #ffffff;
+  --content-primary: #152422;
+  --content-secondary: #536461;
+  --content-muted: #7b8986;
+  --border-default: #dce7e4;
+  --border-strong: #b8ccc7;
+
+  --status-success: #16845b;
+  --status-warning: #b7791f;
+  --status-danger: #c2413b;
+  --status-info: #2875b9;
+
+  /* Primary brand scale: Elf / teal-green */
+  --elf-100: #e6f3f1;
+  --elf-200: #cee6e2;
+  --elf-300: #b5dad4;
+  --elf-400: #8bc8be;
+  --elf-500: #63b5a8;
+  --elf-600: #4ba99a;
+  --elf-700: #52a89b;
+  --elf-800: #429f92;
+  --elf-900: #399c8d;
+
+  /* Secondary accent scale: Mango / warm amber */
+  --mango-100: #fef9ee;
+  --mango-200: #fef2de;
+  --mango-300: #fdeccd;
+  --mango-400: #fbe2b8;
+  --mango-500: #f9d99f;
+  --mango-600: #f8d18c;
+  --mango-700: #fbd28a;
+  --mango-800: #f8ce80;
+  --mango-900: #facc79;
+
+  --green-dark: #152422;
+}
+
 @theme {
+  /* Legacy utility aliases retained for existing components. */
+  --color-elf-100: var(--elf-100);
+  --color-elf-200: var(--elf-200);
+  --color-elf-300: var(--elf-300);
+  --color-elf-400: var(--elf-400);
+  --color-elf-500: var(--elf-500);
+  --color-elf-600: var(--elf-600);
+  --color-elf-700: var(--elf-700);
+  --color-elf-800: var(--elf-800);
+  --color-elf-900: var(--elf-900);
+  --color-elf: var(--brand-primary);
 
-  --color-elf-100: #E6F3F1;
-  --color-elf-200: #CEE6E2;
-  --color-elf-300: #B5DAD4;
-  --color-elf-700: #52A89B;
-  --color-elf-900: #399C8D;
-  --color-elf: #088370;
+  --color-mango-100: var(--mango-100);
+  --color-mango-200: var(--mango-200);
+  --color-mango-300: var(--mango-300);
+  --color-mango-400: var(--mango-400);
+  --color-mango-500: var(--mango-500);
+  --color-mango-600: var(--mango-600);
+  --color-mango-700: var(--mango-700);
+  --color-mango-800: var(--mango-800);
+  --color-mango-900: var(--mango-900);
+  --color-mango: var(--brand-secondary);
 
-  --color-mango-100: #FEF9EE;
-  --color-mango-200: #FEF2DE;
-  --color-mango-300: #FDECCD;
-  --color-mango-400: #02A991;
-  --color-mango-700: #FBD28A;
-  --color-mango-900: #FACC79;
-  --color-mango: #F9BF58;
-
-  --color-greenDark: #152422;
+  --color-greenDark: var(--green-dark);
 
   --font-Dana: "Dana", sans-serif;
   --font-DanaMedium: "DanaMedium", sans-serif;
@@ -76,17 +138,14 @@
   --font-MorabbaMedium: "MorabbaMedium", sans-serif;
   --font-MorabbaBold: "MorabbaBold", sans-serif;
 
-
   --breakpoint-xs: 480px;
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1240px;
 
-  --container-max-width: 100%; 
+  --container-max-width: 100%;
   --container-padding: 1rem;
   --container-padding-lg: 0.625rem;
-  --container-center: true; 
-
+  --container-center: true;
 }
-
