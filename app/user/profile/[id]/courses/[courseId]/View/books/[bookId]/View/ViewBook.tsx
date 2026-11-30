@@ -77,7 +77,7 @@ export default function ViewBook({book , course , setBook}: Props) {
 
       <Link
         href={`/user/profile/${id}/courses/${course.id}/View/books`}
-        className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm flex justify-center"
+        className="bg-status-danger-solid hover:brightness-95 text-white px-4 py-2 rounded-lg text-sm flex justify-center"
       >
         بازگشت به کتاب ها
       </Link>
