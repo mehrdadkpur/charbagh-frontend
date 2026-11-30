@@ -187,7 +187,7 @@ export default function DashboardContent() {
       dir="rtl"
       className="mx-auto w-full max-w-[1600px] space-y-7 px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8"
     >
-      <section className="relative isolate overflow-hidden rounded-[1.75rem] border border-elf/20 bg-gradient-to-l from-elf via-[#087568] to-[#064f49] px-5 py-7 text-white shadow-xl shadow-elf/10 sm:px-8 sm:py-9 lg:px-10">
+      <section className="relative isolate overflow-hidden rounded-[1.75rem] border border-elf/20 bg-gradient-to-l from-elf via-[var(--brand-primary-hover)] to-[var(--brand-primary-active)] px-5 py-7 text-white shadow-xl shadow-elf/10 sm:px-8 sm:py-9 lg:px-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-16 -top-24 size-72 rounded-full border-[36px] border-white/[0.06]"
