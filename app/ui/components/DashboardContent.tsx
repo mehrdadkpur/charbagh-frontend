@@ -7,18 +7,31 @@ import {
   ArrowLeft,
   BookOpen,
   Building2,
+  CalendarDays,
   FileText,
   GraduationCap,
   Music2,
+  UserRound,
   Users,
   Wallet,
 } from "lucide-react";
 import StatCard from "@/app/ui/components/DashboardStats";
 import { fetchStats } from "@/lib/requests";
 import toast from "react-hot-toast";
-import { IStats } from "@/lib/types";
+import type { IStats } from "@/lib/types";
 import { apiFetch } from "@/lib/apiFetch";
-import { extractPermissions, hasPermission, toPermissionKeys, type PermissionResponse } from "@/lib/dashboardPermissions";
+import {
+  extractPermissions,
+  hasPermission,
+  toPermissionKeys,
+  type PermissionResponse,
+} from "@/lib/dashboardPermissions";
+
+type DashboardUser = {
+  firstName?: string | null;
+  lastName?: string | null;
+  fullName?: string | null;
+};
 
 const shortcuts = [
   {
@@ -71,10 +84,47 @@ const shortcuts = [
   },
 ];
 
+function readDashboardUser(): DashboardUser | null {
+  try {
+    const rawUser = localStorage.getItem("user");
+    if (!rawUser) return null;
+
+    const parsed = JSON.parse(rawUser) as DashboardUser;
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function getTodayLabel(): string {
+  return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(new Date());
+}
+
 export default function DashboardContent() {
   const [stats, setStats] = useState<IStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [permissionKeys, setPermissionKeys] = useState<Set<string>>(() => new Set());
+  const [user, setUser] = useState<DashboardUser | null>(null);
+  const [todayLabel, setTodayLabel] = useState("");
+
+  useEffect(() => {
+    setUser(readDashboardUser());
+    setTodayLabel(getTodayLabel());
+
+    const syncUser = () => setUser(readDashboardUser());
+    window.addEventListener("storage", syncUser);
+    window.addEventListener("charbagh:user-updated", syncUser);
+
+    return () => {
+      window.removeEventListener("storage", syncUser);
+      window.removeEventListener("charbagh:user-updated", syncUser);
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -98,7 +148,6 @@ export default function DashboardContent() {
           toPermissionKeys(extractPermissions(permissionsResult.value)),
         );
       } else {
-        // در صورت خطا، دسترسی‌های سریع به‌صورت پیش‌فرض مخفی می‌مانند.
         setPermissionKeys(new Set());
         toast.error("دریافت مجوزهای دسترسی سریع ناموفق بود.");
       }
@@ -112,42 +161,100 @@ export default function DashboardContent() {
     };
   }, []);
 
+  const firstName = user?.firstName?.trim();
+  const displayName =
+    firstName ||
+    user?.fullName?.trim()?.split(/\s+/)[0] ||
+    "کاربر";
+
   const statCards = [
-    { title: "شعبه‌ها", count: stats?.totalBranches, icon: <Building2 size={23} /> },
-    { title: "کاربران", count: stats?.totalUsers, icon: <Users size={23} /> },
-    { title: "مدرسان", count: stats?.totalTeachers, icon: <GraduationCap size={23} /> },
-    { title: "هنرجویان", count: stats?.totalStudents, icon: <Users size={23} /> },
-    { title: "کارکنان", count: stats?.totalStaffs, icon: <Users size={23} /> },
-    { title: "کتاب‌ها", count: stats?.totalBooks, icon: <BookOpen size={23} /> },
-    { title: "مقالات", count: stats?.totalBlogs, icon: <FileText size={23} /> },
-    { title: "سازها", count: stats?.totalInstruments, icon: <Music2 size={23} /> },
+    { title: "شعبه‌ها", count: stats?.totalBranches, icon: <Building2 size={22} /> },
+    { title: "کاربران", count: stats?.totalUsers, icon: <Users size={22} /> },
+    { title: "مدرسان", count: stats?.totalTeachers, icon: <GraduationCap size={22} /> },
+    { title: "هنرجویان", count: stats?.totalStudents, icon: <Users size={22} /> },
+    { title: "کارکنان", count: stats?.totalStaffs, icon: <Users size={22} /> },
+    { title: "کتاب‌ها", count: stats?.totalBooks, icon: <BookOpen size={22} /> },
+    { title: "مقالات", count: stats?.totalBlogs, icon: <FileText size={22} /> },
+    { title: "سازها", count: stats?.totalInstruments, icon: <Music2 size={22} /> },
   ];
 
+  const availableShortcuts = shortcuts.filter((item) =>
+    hasPermission(permissionKeys, item.module, item.actions),
+  );
+
   return (
-    <div dir="rtl" className="mx-auto w-full max-w-[1600px] space-y-8 px-4 py-6 sm:px-6 lg:px-8">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-l from-elf to-[#075f54] px-5 py-7 text-white shadow-lg shadow-elf/15 sm:px-8 sm:py-9">
-        <div className="relative z-10 max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90">
-            <Activity size={14} />
-            پنل مدیریت چهارباغ
-          </span>
-          <h1 className="mt-4 text-2xl font-extrabold sm:text-3xl">به داشبورد مدیریت خوش آمدید</h1>
-          <p className="mt-3 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
-            از این بخش می‌توانید به قسمت‌های مختلف سامانه دسترسی داشته باشید و وضعیت کلی آموزشگاه را دنبال کنید.
-          </p>
+    <div
+      dir="rtl"
+      className="mx-auto w-full max-w-[1600px] space-y-7 px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8"
+    >
+      <section className="relative isolate overflow-hidden rounded-[1.75rem] border border-elf/20 bg-gradient-to-l from-elf via-[#087568] to-[#064f49] px-5 py-7 text-white shadow-xl shadow-elf/10 sm:px-8 sm:py-9 lg:px-10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-16 -top-24 size-72 rounded-full border-[36px] border-white/[0.06]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 left-1/3 size-64 rounded-full bg-white/[0.04] blur-2xl"
+        />
+        <Music2
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-9 -left-3 size-44 -rotate-12 text-white/[0.08] sm:-bottom-12 sm:left-8 sm:size-60"
+        />
+
+        <div className="relative z-10 flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-sm">
+              <Activity size={14} />
+              فضای مدیریت چهارباغ
+            </span>
+            <h1 className="mt-5 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+              سلام {displayName}، خوش آمدید
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-white/80 sm:text-base">
+              نمایی یکپارچه از وضعیت آموزشگاه و دسترسی سریع به بخش‌های مدیریتی در اختیار شماست.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 text-sm font-medium text-white/95 backdrop-blur-sm">
+              <CalendarDays size={17} />
+              <span>{todayLabel || "امروز"}</span>
+            </div>
+            <Link
+              href="/dashboard/profile"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-elf shadow-sm transition hover:-translate-y-0.5 hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-elf"
+            >
+              <UserRound size={17} />
+              پروفایل من
+              <ArrowLeft size={15} />
+            </Link>
+          </div>
         </div>
-        <Music2 aria-hidden="true" className="absolute -left-5 -bottom-10 size-48 rotate-[-18deg] text-white/10 sm:size-64" />
       </section>
 
       <section aria-labelledby="dashboard-stats-title">
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="dashboard-stats-title" className="text-lg font-bold text-gray-900 dark:text-white">خلاصه وضعیت سامانه</h2>
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">آمار دریافت‌شده از اطلاعات ثبت‌شده در سامانه</p>
+            <div className="flex items-center gap-2">
+              <span className="size-1.5 rounded-full bg-elf" />
+              <p className="text-xs font-semibold text-elf dark:text-elf">گزارش مدیریتی</p>
+            </div>
+            <h2
+              id="dashboard-stats-title"
+              className="mt-1.5 text-lg font-extrabold text-gray-900 dark:text-white sm:text-xl"
+            >
+              خلاصه وضعیت سامانه
+            </h2>
+            <p className="mt-1 text-xs leading-6 text-gray-500 dark:text-gray-400">
+              آخرین آمار ثبت‌شده در سامانه چهارباغ
+            </p>
           </div>
-          <span className="rounded-full bg-gray-100 px-3 py-1.5 text-xs text-gray-500 dark:bg-gray-800 dark:text-gray-400">آمار کلی</span>
+          <span className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-500 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-400">
+            آمار کلی
+          </span>
         </div>
-        <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 xl:grid-cols-4">
+
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
           {statCards.map((item) => (
             <StatCard
               key={item.title}
@@ -162,36 +269,68 @@ export default function DashboardContent() {
 
       <section aria-labelledby="dashboard-shortcuts-title">
         <div className="mb-4">
-          <h2 id="dashboard-shortcuts-title" className="text-lg font-bold text-gray-900 dark:text-white">دسترسی سریع</h2>
-          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">ورود مستقیم به بخش‌های پرکاربرد مدیریت</p>
-        </div>
-        {loading ? (
-          <p className="rounded-2xl border border-dashed border-gray-200 px-4 py-6 text-center text-sm text-gray-500 dark:border-gray-800 dark:text-gray-400">
-            در حال بررسی دسترسی‌های شما...
+          <div className="flex items-center gap-2">
+            <span className="size-1.5 rounded-full bg-elf" />
+            <p className="text-xs font-semibold text-elf dark:text-elf">میانبرهای کاربردی</p>
+          </div>
+          <h2
+            id="dashboard-shortcuts-title"
+            className="mt-1.5 text-lg font-extrabold text-gray-900 dark:text-white sm:text-xl"
+          >
+            دسترسی سریع
+          </h2>
+          <p className="mt-1 text-xs leading-6 text-gray-500 dark:text-gray-400">
+            ورود مستقیم به بخش‌هایی که مجوز استفاده از آن‌ها را دارید
           </p>
-        ) : shortcuts.some((item) => hasPermission(permissionKeys, item.module, item.actions)) ? (
+        </div>
+
+        {loading ? (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {shortcuts.filter((item) => hasPermission(permissionKeys, item.module, item.actions)).map(({ title, description, href, icon: Icon }) => (
+            {Array.from({ length: 6 }).map((_, index) => (
+              <div
+                key={index}
+                className="h-[88px] animate-pulse rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950"
+              />
+            ))}
+          </div>
+        ) : availableShortcuts.length > 0 ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {availableShortcuts.map(({ title, description, href, icon: Icon }) => (
               <Link
                 key={href}
                 href={href}
-                className="group flex min-w-0 items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-elf/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:border-gray-800 dark:bg-gray-950 dark:hover:border-elf/50"
+                className="group flex min-w-0 items-center gap-4 rounded-2xl border border-gray-200/90 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-elf/40 hover:shadow-lg hover:shadow-elf/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:border-gray-800 dark:bg-gray-950 dark:hover:border-elf/50 sm:p-5"
               >
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-elf/10 text-elf transition-colors group-hover:bg-elf group-hover:text-white dark:bg-elf/15">
-                  <Icon size={22} />
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf transition-all duration-200 group-hover:bg-elf group-hover:text-white dark:bg-elf/15">
+                  <Icon size={21} strokeWidth={1.9} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-gray-800 dark:text-gray-100">{title}</span>
-                  <span className="mt-1 block text-xs leading-5 text-gray-500 dark:text-gray-400">{description}</span>
+                  <span className="block truncate text-sm font-bold text-gray-800 dark:text-gray-100">
+                    {title}
+                  </span>
+                  <span className="mt-1 block text-xs leading-5 text-gray-500 dark:text-gray-400">
+                    {description}
+                  </span>
                 </span>
-                <ArrowLeft size={17} className="shrink-0 text-gray-400 transition-transform group-hover:-translate-x-1 group-hover:text-elf" />
+                <ArrowLeft
+                  size={17}
+                  className="shrink-0 text-gray-400 transition-all group-hover:-translate-x-1 group-hover:text-elf"
+                />
               </Link>
             ))}
           </div>
         ) : (
-          <p className="rounded-2xl border border-dashed border-gray-200 px-4 py-6 text-center text-sm text-gray-500 dark:border-gray-800 dark:text-gray-400">
-            در حال حاضر دسترسی سریع فعالی برای حساب شما وجود ندارد.
-          </p>
+          <div className="rounded-2xl border border-dashed border-gray-200 bg-white/60 px-4 py-8 text-center dark:border-gray-800 dark:bg-gray-950/50">
+            <span className="mx-auto flex size-11 items-center justify-center rounded-xl bg-gray-100 text-gray-400 dark:bg-gray-900">
+              <Activity size={20} />
+            </span>
+            <p className="mt-3 text-sm font-semibold text-gray-700 dark:text-gray-200">
+              میانبر فعالی برای حساب شما وجود ندارد
+            </p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+              برای دسترسی به این بخش‌ها با مدیر سامانه تماس بگیرید.
+            </p>
+          </div>
         )}
       </section>
     </div>
