@@ -99,29 +99,29 @@ export default function ShamsiDatePicker({
   };
 
   return (
-    <div dir="rtl" className="flex w-full items-center gap-2">
+    <div dir="rtl" className="flex w-full min-w-0 items-center gap-2">
       <div className="min-w-0 flex-1">
-      <DatePicker
-        value={selectedDate}
-        minDate={minDate ? parseInitialDate(minDate) ?? undefined : undefined}
-        maxDate={maxDate ? parseInitialDate(maxDate) ?? undefined : undefined}
-        onChange={handleDateChange}
-        calendar={persian}
-        locale={persian_fa}
-        calendarPosition="bottom-right"
-        format="YYYY/MM/DD"
-        placeholder="انتخاب تاریخ"
-        editable={false}
-        disabled={disabled}
-        inputClass="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 px-3 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
-        containerClassName="w-full"
-      />
+        <DatePicker
+          value={selectedDate}
+          minDate={minDate ? parseInitialDate(minDate) ?? undefined : undefined}
+          maxDate={maxDate ? parseInitialDate(maxDate) ?? undefined : undefined}
+          onChange={handleDateChange}
+          calendar={persian}
+          locale={persian_fa}
+          calendarPosition="bottom-right"
+          format="YYYY/MM/DD"
+          placeholder="انتخاب تاریخ"
+          editable={false}
+          disabled={disabled}
+          inputClass="h-12 w-full rounded-xl border border-border-default bg-surface-muted px-3 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:ring-4 focus:ring-elf/15 disabled:cursor-not-allowed disabled:opacity-60"
+          containerClassName="w-full"
+        />
       </div>
       {selectedDate && !disabled && (
         <button
           type="button"
           onClick={clearDate}
-          className="shrink-0 rounded-lg border border-gray-200 px-3 py-2 text-xs text-gray-600 transition hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+          className="min-h-11 shrink-0 rounded-xl border border-border-default bg-surface-raised px-3 py-2 text-xs text-content-secondary transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf"
         >
           پاک کردن
         </button>
