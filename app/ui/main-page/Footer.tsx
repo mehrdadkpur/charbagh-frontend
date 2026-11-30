@@ -13,14 +13,14 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#25403c] pt-10 text-[#F6F4EE]">
+    <footer className="bg-greenDark pt-10 text-white">
       <div className="container mx-auto grid gap-10 px-4 pb-10 md:grid-cols-3">
         <div className="flex flex-col items-center gap-4 text-center md:items-start md:text-right">
           <Link href="/" aria-label="صفحه اصلی آموزشگاه موسیقی چهارباغ">
             <Image width={76} height={76} src="/images/logo.png" alt="لوگوی آموزشگاه موسیقی چهارباغ" />
           </Link>
           <h2 className="text-2xl font-MorabbaBold">آموزشگاه موسیقی چهارباغ</h2>
-          <p className="max-w-sm text-sm leading-8 text-[#f6f4eeb3]">
+          <p className="max-w-sm text-sm leading-8 text-white/70">
             برای آشنایی با دوره‌ها، سازها و مدرسین، بخش‌های مختلف سایت را ببینید یا درخواست مشاوره ثبت کنید.
           </p>
         </div>
@@ -40,7 +40,7 @@ export default function Footer() {
           <h3 className="mb-5 text-lg font-DanaDemiBold text-mango">اطلاعات تماس</h3>
           <dl className="space-y-4 text-sm leading-7 text-[#f6f4eeb3]">
             <div>
-              <dt className="text-[#f6f4ee80]">نشانی</dt>
+              <dt className="text-white/50">نشانی</dt>
               <dd>اصفهان، مبارکه، بلوار شریعتی، نبش کوچه پست</dd>
             </div>
             <div>
@@ -55,7 +55,7 @@ export default function Footer() {
         </address>
       </div>
 
-      <div className="bg-[#203734] px-4 py-5 text-center text-xs leading-7 text-[#f6f4ee80]">
+      <div className="bg-greenDark/90 px-4 py-5 text-center text-xs leading-7 text-[#f6f4ee80]">
         تمام حقوق مادی و معنوی این سایت متعلق به <span className="text-mango">آموزشگاه موسیقی چهارباغ</span> است.
         <p className="mt-1">طراحی و توسعه توسط <a className="hover:text-mango" href="https://www.instagram.com/mkpur69" target="_blank" rel="noreferrer">مهرداد کهن‌پور</a></p>
       </div>
