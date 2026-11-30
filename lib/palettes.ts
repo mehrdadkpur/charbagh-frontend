@@ -21,6 +21,9 @@ export const SITE_PALETTES: SitePalette[] = [
       elf500: "#63b5a8", elf600: "#4ba99a", elf700: "#52a89b", elf800: "#429f92", elf900: "#399c8d",
       mango100: "#fef9ee", mango200: "#fef2de", mango300: "#fdeccd", mango400: "#fbe2b8",
       mango500: "#f9d99f", mango600: "#f8d18c", mango700: "#fbd28a", mango800: "#f8ce80", mango900: "#facc79",
+      surfacePage: "#ffffff", surfaceSubtle: "#f7faf9", surfaceRaised: "#ffffff", surfaceMuted: "#eef3f1",
+      contentPrimary: "#152422", contentSecondary: "#536461", contentMuted: "#7b8986",
+      borderDefault: "#dce7e4", borderStrong: "#b8ccc7",
       greenDark: "#152422"
     }
   },
@@ -36,6 +39,9 @@ export const SITE_PALETTES: SitePalette[] = [
       elf500: "#8FA98C", elf600: "#718F74", elf700: "#526B57", elf800: "#3F5745", elf900: "#344638",
       mango100: "#FBF5EC", mango200: "#F5EBDD", mango300: "#EEDFCB", mango400: "#E7D2B8",
       mango500: "#DFC3A3", mango600: "#D6A77A", mango700: "#D09B6A", mango800: "#C58F60", mango900: "#B77D4F",
+      surfacePage: "#fbfcf9", surfaceSubtle: "#f2f5ef", surfaceRaised: "#ffffff", surfaceMuted: "#e8eee5",
+      contentPrimary: "#26352B", contentSecondary: "#526354", contentMuted: "#778578",
+      borderDefault: "#dce5d8", borderStrong: "#b7c7b4",
       greenDark: "#26352B"
     }
   },
@@ -51,6 +57,9 @@ export const SITE_PALETTES: SitePalette[] = [
       elf500: "#45A982", elf600: "#2E946D", elf700: "#2E7D5B", elf800: "#174D38", elf900: "#0E3B2E",
       mango100: "#E9FBF2", mango200: "#D6F7E8", mango300: "#B9EED5", mango400: "#91E0BC",
       mango500: "#5EBE97", mango600: "#45A982", mango700: "#2E946D", mango800: "#174D38", mango900: "#0E3B2E",
+      surfacePage: "#f4fbf7", surfaceSubtle: "#eaf7f0", surfaceRaised: "#ffffff", surfaceMuted: "#d6f7e8",
+      contentPrimary: "#071D16", contentSecondary: "#174D38", contentMuted: "#47705d",
+      borderDefault: "#c3e5d2", borderStrong: "#8ec7a9",
       greenDark: "#071D16"
     }
   }
@@ -69,6 +78,10 @@ export function applyPalette(paletteId: string) {
   set("--brand-secondary-hover", t.secondaryHover);
   set("--brand-secondary-foreground", t.secondaryForeground);
   set("--green-dark", t.greenDark);
+  for (const key of ["surfacePage", "surfaceSubtle", "surfaceRaised", "surfaceMuted", "contentPrimary", "contentSecondary", "contentMuted", "borderDefault", "borderStrong"]) {
+    const cssName = key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+    set(`--palette-${cssName}`, t[key]);
+  }
   for (const [key, value] of Object.entries(t)) {
     if (key.startsWith("elf") || key.startsWith("mango")) {
       const prefix = key.startsWith("elf") ? "--elf-" : "--mango-";
