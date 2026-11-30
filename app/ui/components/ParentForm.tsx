@@ -154,7 +154,7 @@ export default function ParentForm({
           type="button"
           onClick={() => router.back()}
           disabled={submitting}
-          className="min-h-11 rounded-xl border border-gray-200 px-5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+          className="min-h-11 rounded-xl border border-border-default bg-surface-raised px-5 text-sm font-semibold text-content-secondary transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf disabled:opacity-50 dark:border-border-default dark:text-content-primary"
         >
           انصراف
         </button>
@@ -165,7 +165,7 @@ export default function ParentForm({
             submitting || permissionLoading || !canSubmit ||
             !selectedUser.nationalIdentificationNumber?.trim()
           }
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <LoaderCircle size={17} className="animate-spin" />
