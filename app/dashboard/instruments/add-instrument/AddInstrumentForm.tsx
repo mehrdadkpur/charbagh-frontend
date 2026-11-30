@@ -90,7 +90,7 @@ const AddInstrumentForm = () => {
       };
 
     return (
-        <form onSubmit={handleSubmit} className="container mx-auto bg-white dark:bg-gray-900 rounded-xl shadow-lg p-6 space-y-6 font-DanaMedium">
+        <form onSubmit={handleSubmit} className="container mx-auto bg-white dark:bg-surface-page rounded-xl shadow-lg p-6 space-y-6 font-DanaMedium">
         <div className="relative">
           <div className="w-full h-64 rounded-3xl overflow-hidden ring-2 ring-sky-500 shadow">
             {imagePreview && (
@@ -126,10 +126,10 @@ const AddInstrumentForm = () => {
             required
             value={fields.instrument_name}
             onChange={handleChange}
-            className="peer w-full h-12 px-3 pt-7 border border-gray-300 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="peer w-full h-12 px-3 pt-7 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-primary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
             placeholder=" "
           />
-          <label htmlFor="blog_title" className="absolute right-3 top-2 text-sm text-gray-500 dark:text-gray-400 peer-focus:text-sky-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
+          <label htmlFor="blog_title" className="absolute right-3 top-2 text-sm text-content-muted dark:text-content-muted peer-focus:text-sky-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
           نام ساز
           </label>
         </div>
@@ -138,7 +138,7 @@ const AddInstrumentForm = () => {
             name="instrumentType"
             value={fields.instrumentType}
             onChange={handleChange}
-            className="peer w-full h-12 px-1 border border-gray-300 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="peer w-full h-12 px-1 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-primary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
           >
             <option value="100">نوع ساز را انتخاب کنید</option>
             <option value="0">زهی</option>
@@ -154,7 +154,7 @@ const AddInstrumentForm = () => {
             name="originType"
             value={fields.originType}
             onChange={handleChange}
-            className="peer w-full h-12 px-1 border border-gray-300 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="peer w-full h-12 px-1 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-primary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
           >
             <option value="100">مبدا ساز را انتخاب کنید</option>
             <option value="0">غربی</option>
@@ -169,16 +169,16 @@ const AddInstrumentForm = () => {
               required
               value={fields.instrument_description}
               onChange={handleChange}
-              className="peer w-full h-50 px-3 pt-7 border border-gray-300 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="peer w-full h-50 px-3 pt-7 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-primary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
               placeholder=" "
             />
-            <label htmlFor="blog_text" className="absolute right-3 top-2 text-sm text-gray-500 dark:text-gray-400 peer-focus:text-sky-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
+            <label htmlFor="blog_text" className="absolute right-3 top-2 text-sm text-content-muted dark:text-content-muted peer-focus:text-sky-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
               درباره ساز
             </label>
         </div>
       <div className="flex flex-col gap-y-3 w-full">
-        <button className="w-full p-3 bg-green-600 text-white rounded-lg">ثبت ساز</button>
-        <Link href="/dashboard/instruments" className="w-full p-3 bg-red-600 text-white text-center rounded-lg">
+        <button className="w-full p-3 bg-elf text-white rounded-lg">ثبت ساز</button>
+        <Link href="/dashboard/instruments" className="w-full rounded-xl bg-surface-muted p-3 text-center text-content-primary">
           انصراف
         </Link>
       </div>
