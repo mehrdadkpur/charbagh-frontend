@@ -71,7 +71,7 @@ const AddBookForm = () => {
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <form
         onSubmit={handleSubmit}
-        className="bg-white dark:bg-gray-900 w-full max-w-xl rounded-2xl p-6 space-y-5 shadow-xl"
+        className="bg-white dark:bg-surface-page w-full max-w-xl rounded-2xl p-6 space-y-5 shadow-xl"
       >
         <h2 className="text-lg font-bold text-center">
           افزودن کتاب جدید
@@ -82,7 +82,7 @@ const AddBookForm = () => {
           value={fields.book_name}
           onChange={handleChange}
           placeholder="نام کتاب"
-          className="w-full p-3 border rounded-lg bg-gray-50 dark:bg-gray-800"
+          className="w-full p-3 border rounded-lg bg-surface-subtle dark:bg-surface-raised"
           required
         />
 
@@ -91,7 +91,7 @@ const AddBookForm = () => {
           value={fields.book_description}
           onChange={handleChange}
           placeholder="توضیحات کتاب"
-          className="w-full p-3 border rounded-lg bg-gray-50 dark:bg-gray-800 min-h-[120px]"
+          className="w-full p-3 border rounded-lg bg-surface-subtle dark:bg-surface-raised min-h-[120px]"
           required
         />
 
@@ -104,14 +104,14 @@ const AddBookForm = () => {
         <div className="flex justify-end gap-3 pt-4">
           <Link
             href={`/user/profile/${id}/courses/${courseId}/View/books`}
-            className="px-4 py-2 bg-gray-300 rounded-lg"
+            className="px-4 py-2 bg-surface-muted rounded-lg"
           >
             انصراف
           </Link>
 
           <button
             type="submit"
-            className="px-5 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+            className="px-5 py-2 bg-elf text-white rounded-lg hover:bg-elf/90"
           >
             ذخیره کتاب
           </button>
