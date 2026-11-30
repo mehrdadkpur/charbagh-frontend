@@ -9,7 +9,7 @@ export const metadata = {
 
 const PhotoGalleryPage = () => {
     return ( 
-        <div className="bg-[#F6F4EE] dark:bg-gray-900">
+        <div className="bg-[#F6F4EE] dark:bg-surface-page">
             <RoutesHeader pageTitle={'گالری'} boldText={'گالـــــری'} Highlight={' عکس های برتر'}/>
             <PhotoGallery/>
             <Image width={1920} height={134} src="/images/shapes/footer-1.png" alt="footer" />
