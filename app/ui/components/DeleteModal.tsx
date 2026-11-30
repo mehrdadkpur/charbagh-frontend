@@ -18,9 +18,13 @@ const DeleteModal = ({ onDelete }: DeleteModalProps) => {
       showCancelButton: true,
       confirmButtonText: 'بله، حذف کن',
       cancelButtonText: 'نه، لغو کن',
+      buttonsStyling: false,
       customClass: {
-        confirmButton: 'bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded',
-        cancelButton: 'bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded',
+        popup: 'rounded-2xl bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100',
+        title: 'text-gray-900 dark:text-white',
+        htmlContainer: 'text-gray-600 dark:text-gray-300',
+        confirmButton: 'rounded-xl bg-status-danger px-4 py-2.5 font-semibold text-white hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-status-danger/20',
+        cancelButton: 'rounded-xl bg-gray-100 px-4 py-2.5 font-semibold text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700',
       },
       reverseButtons: true,
     }).then(async (result) => {
@@ -48,7 +52,7 @@ const DeleteModal = ({ onDelete }: DeleteModalProps) => {
   return (
     <button
       onClick={showConfirmation}
-      className="text-red-600 hover:text-red-700 font-DanaDemiBold"
+      className="font-DanaDemiBold text-status-danger transition-colors hover:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger/30"
     >
       حذف
     </button>
