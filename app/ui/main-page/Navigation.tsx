@@ -48,8 +48,8 @@ const Navigation = () => {
             href={item.href}
             className={`relative px-2 py-1 text-sm lg:text-base font-medium transition-colors duration-200 
               ${pathname.startsWith(item.href)
-                ? "text-mango dark:text-mango-900"
-                : "text-gray-900 dark:text-gray-300 hover:text-mango dark:hover:text-mango"}
+                ? "text-mango"
+                : "text-white/90 hover:text-mango focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mango/60 dark:text-white/90 dark:hover:text-mango"}
             `}
           >
             {item.label}
