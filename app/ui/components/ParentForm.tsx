@@ -141,10 +141,10 @@ export default function ParentForm({
         )}
       </section>
 
-      {!permissionLoading && !canSubmit && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">مجوز لازم برای این عملیات را ندارید.</p>}
+      {!permissionLoading && !canSubmit && <p role="alert" className="rounded-xl border border-status-warning/25 bg-status-warning/10 px-4 py-3 text-sm text-status-warning dark:border-status-warning/30 dark:bg-status-warning/10 dark:text-status-warning">مجوز لازم برای این عملیات را ندارید.</p>}
 
       {formError && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300">
+        <div className="rounded-xl border border-status-danger/25 bg-status-danger/10 px-4 py-3 text-sm text-status-danger dark:border-status-danger/30 dark:bg-status-danger/10 dark:text-status-danger">
           {formError}
         </div>
       )}
