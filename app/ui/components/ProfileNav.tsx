@@ -184,10 +184,10 @@ export default function ProfileNav() {
         className="flex items-center gap-3"
         aria-label="در حال دریافت اطلاعات کاربر"
       >
-        <div className="size-9 animate-pulse rounded-xl bg-gray-200 dark:bg-gray-800" />
+        <div className="size-9 animate-pulse rounded-xl bg-surface-muted dark:bg-surface-raised" />
         <div className="hidden space-y-2 sm:block">
-          <div className="h-3 w-20 animate-pulse rounded bg-gray-200 dark:bg-gray-800" />
-          <div className="h-2.5 w-14 animate-pulse rounded bg-gray-100 dark:bg-gray-800" />
+          <div className="h-3 w-20 animate-pulse rounded bg-surface-muted dark:bg-surface-raised" />
+          <div className="h-2.5 w-14 animate-pulse rounded bg-surface-muted dark:bg-surface-raised" />
         </div>
       </div>
     );
@@ -199,9 +199,9 @@ export default function ProfileNav() {
         dir="rtl"
         className="
           flex items-center gap-2 rounded-2xl
-          border border-gray-200 bg-white p-1.5
+          border border-border-default bg-white p-1.5
           shadow-sm
-          dark:border-gray-800 dark:bg-gray-950
+          border-border-default dark:bg-surface-page
         "
       >
         <Link
@@ -220,7 +220,7 @@ export default function ProfileNav() {
           <span>ورود</span>
         </Link>
 
-        <div className="flex size-10 items-center justify-center rounded-xl text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-900">
+        <div className="flex size-10 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-gray-900">
           <Theme />
         </div>
       </div>
@@ -238,9 +238,9 @@ export default function ProfileNav() {
       dir="rtl"
       className="
         relative z-50 flex items-center gap-2
-        rounded-2xl border border-gray-200/80
+        rounded-2xl border border-border-default
         bg-white p-1.5 shadow-sm
-        dark:border-gray-800 dark:bg-gray-950
+        border-border-default dark:bg-surface-page
       "
     >
       {/* Profile menu */}
@@ -273,19 +273,19 @@ export default function ProfileNav() {
             aria-expanded={isOpen}
             aria-haspopup="menu"
             aria-label="گزینه خروج از حساب"
-            className="group flex min-h-10 items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:hover:bg-gray-900"
+            className="group flex min-h-10 items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:hover:bg-gray-900"
           >
             <span className="hidden min-w-0 text-right sm:block sm:max-w-32 lg:max-w-40">
-              <span className="block truncate text-sm font-bold text-gray-800 dark:text-gray-100">
+              <span className="block truncate text-sm font-bold text-content-primary dark:text-content-primary">
                 {displayName}
               </span>
-              <span className="mt-0.5 block text-[11px] text-gray-500 dark:text-gray-400">
+              <span className="mt-0.5 block text-[11px] text-content-muted dark:text-content-muted">
                 حساب کاربری
               </span>
             </span>
             <ChevronDown
               size={15}
-              className={isOpen ? "shrink-0 rotate-180 text-gray-400 transition-transform duration-200" : "shrink-0 text-gray-400 transition-transform duration-200"}
+              className={isOpen ? "shrink-0 rotate-180 text-content-muted transition-transform duration-200" : "shrink-0 text-content-muted transition-transform duration-200"}
             />
           </button>
         </div>
@@ -298,15 +298,15 @@ export default function ProfileNav() {
               fixed left-3 right-3 top-[4.5rem] z-[70] w-auto
               overflow-hidden rounded-2xl
               sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-3 sm:w-64
-              border border-gray-200 bg-white
+              border border-border-default bg-white
               shadow-xl shadow-gray-900/10
               ring-1 ring-black/2
-              dark:border-gray-800 dark:bg-gray-950
+              border-border-default dark:bg-surface-page
               dark:shadow-black/30
             "
           >
             {/* User summary */}
-            <div className="border-b border-gray-100 bg-gray-50/80 p-4 dark:border-gray-800 dark:bg-gray-900/60">
+            <div className="border-b border-border-default bg-surface-subtle/80 p-4 border-border-default dark:bg-surface-page/60">
               <div className="flex items-center gap-3">
                 <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-elf/10 text-elf dark:bg-elf/15">
                   {showProfileImage ? (
@@ -325,16 +325,16 @@ export default function ProfileNav() {
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-gray-900 dark:text-white">
+                  <p className="truncate text-sm font-bold text-content-primary dark:text-white">
                     {displayName}
                   </p>
-                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                  <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
                     حساب کاربری چار باغ
                   </p>
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center gap-2 text-[11px] text-gray-500 dark:text-gray-400">
+              <div className="mt-3 flex items-center gap-2 text-[11px] text-content-muted dark:text-content-muted">
                 <span className="size-1.5 rounded-full bg-elf" />
                 حساب شما فعال است
               </div>
@@ -350,15 +350,15 @@ export default function ProfileNav() {
                 className="
                   group flex min-h-11 w-full items-center
                   gap-3 rounded-xl px-3 py-2.5
-                  text-sm text-red-600 transition-colors
-                  hover:bg-red-50
+                  text-sm text-status-danger transition-colors
+                  hover:bg-status-danger-bg
                   focus-visible:outline-none
-                  focus-visible:ring-2 focus-visible:ring-red-500/50
+                  focus-visible:ring-2 focus-visible:ring-status-danger/40
                   disabled:cursor-not-allowed disabled:opacity-60
-                  dark:text-red-400 dark:hover:bg-red-950/30
+                  dark:text-status-danger dark:hover:bg-status-danger-bg
                 "
               >
-                <span className="flex size-8 items-center justify-center rounded-lg bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-status-danger-bg text-status-danger dark:bg-status-danger-bg dark:text-status-danger">
                   {loggingOut ? (
                     <LoaderCircle
                       size={17}
@@ -381,12 +381,12 @@ export default function ProfileNav() {
       </div>
 
       {/* Notifications */}
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-900">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-gray-900">
         <Notifications />
       </div>
 
       {/* Theme */}
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-900">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-gray-900">
         <Theme />
       </div>
     </div>
