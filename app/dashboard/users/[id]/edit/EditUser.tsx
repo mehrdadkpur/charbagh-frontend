@@ -201,14 +201,14 @@ const EditUser = () => {
         dir="rtl"
         className="flex min-h-[60vh] items-center justify-center px-4"
       >
-        <div className="w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-raised p-6 text-center shadow-sm dark:border-border-default dark:bg-surface-page">
           <AlertCircle className="mx-auto mb-3 text-status-danger" size={32} />
 
-          <h1 className="font-DanaDemiBold text-lg text-gray-900 dark:text-white">
+          <h1 className="font-DanaDemiBold text-lg text-content-primary dark:text-content-primary">
             خطا در دریافت اطلاعات
           </h1>
 
-          <p className="mt-2 text-sm leading-7 text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm leading-7 text-content-muted dark:text-content-muted">
             {error ?? "کاربر موردنظر پیدا نشد."}
           </p>
 
@@ -227,22 +227,22 @@ const EditUser = () => {
   return (
     <main
       dir="rtl"
-      className="min-h-screen bg-gray-50 px-4 py-6 dark:bg-gray-950 sm:px-6 lg:px-8"
+      className="min-h-screen bg-surface-subtle px-4 py-6 dark:bg-surface-page sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-5xl">
         <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+            <div className="mb-2 flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
               <span>کاربران</span>
               <span>/</span>
               <span>ویرایش کاربر</span>
             </div>
 
-            <h1 className="font-MorabbaMedium text-2xl text-gray-900 dark:text-white sm:text-3xl">
+            <h1 className="font-MorabbaMedium text-2xl text-content-primary dark:text-content-primary sm:text-3xl">
               ویرایش مشخصات کاربر
             </h1>
 
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-sm text-content-muted dark:text-content-muted">
               اطلاعات شخصی و ملیت کاربر را ویرایش کنید.
             </p>
           </div>
@@ -250,7 +250,7 @@ const EditUser = () => {
           <button
             type="button"
             onClick={() => router.push(`/dashboard/users/${id}`)}
-            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+            className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-surface-raised px-4 py-2.5 text-sm text-content-secondary hover:bg-surface-muted dark:border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
           >
             <ArrowRight size={17} />
             بازگشت به پروفایل
