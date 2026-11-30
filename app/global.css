@@ -52,10 +52,11 @@
 
 /*
  * Charbagh design tokens
- * Keep semantic roles separate from palette names so themes can be swapped
- * without changing component class names.
+ * Semantic roles keep component styling consistent across all three palettes
+ * and independent from the light/dark appearance preference.
  */
 :root {
+  color-scheme: light;
   --brand-primary: #088370;
   --brand-primary-hover: #066d5e;
   --brand-primary-active: #05594e;
@@ -67,6 +68,7 @@
   --surface-page: #ffffff;
   --surface-subtle: #f7faf9;
   --surface-raised: #ffffff;
+  --surface-muted: #eef3f1;
   --content-primary: #152422;
   --content-secondary: #536461;
   --content-muted: #7b8986;
@@ -77,14 +79,11 @@
   --status-warning: #b7791f;
   --status-danger: #c2413b;
   --status-info: #2875b9;
-
-  /* Status surfaces remain semantic and independent from brand palettes. */
   --status-success-bg: #e8f5ee;
   --status-warning-bg: #fff6e5;
   --status-danger-bg: #fff0ef;
   --status-info-bg: #edf5fc;
 
-  /* Primary brand scale: Elf / teal-green */
   --elf-100: #e6f3f1;
   --elf-200: #cee6e2;
   --elf-300: #b5dad4;
@@ -95,7 +94,6 @@
   --elf-800: #429f92;
   --elf-900: #399c8d;
 
-  /* Secondary accent scale: Mango / warm amber */
   --mango-100: #fef9ee;
   --mango-200: #fef2de;
   --mango-300: #fdeccd;
@@ -110,14 +108,38 @@
 }
 
 .dark {
+  color-scheme: dark;
+  --surface-page: #0b1512;
+  --surface-subtle: #101d19;
+  --surface-raised: #14231e;
+  --surface-muted: #1b2d26;
+  --content-primary: #f3f7f5;
+  --content-secondary: #c0cec8;
+  --content-muted: #91a39b;
+  --border-default: #293d35;
+  --border-strong: #3d594d;
+
   --status-success: #6bd3a0;
   --status-warning: #f4c46c;
   --status-danger: #ff8e86;
   --status-info: #7db9ef;
+  --status-success-bg: #153b2c;
+  --status-warning-bg: #3a2d17;
+  --status-danger-bg: #402321;
+  --status-info-bg: #1c3448;
 }
 
 @theme {
-  /* Legacy utility aliases retained for existing components. */
+  --color-surface-page: var(--surface-page);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-muted: var(--surface-muted);
+  --color-content-primary: var(--content-primary);
+  --color-content-secondary: var(--content-secondary);
+  --color-content-muted: var(--content-muted);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
   --color-elf-100: var(--elf-100);
   --color-elf-200: var(--elf-200);
   --color-elf-300: var(--elf-300);
@@ -145,6 +167,10 @@
   --color-status-warning: var(--status-warning);
   --color-status-danger: var(--status-danger);
   --color-status-info: var(--status-info);
+  --color-status-success-bg: var(--status-success-bg);
+  --color-status-warning-bg: var(--status-warning-bg);
+  --color-status-danger-bg: var(--status-danger-bg);
+  --color-status-info-bg: var(--status-info-bg);
 
   --font-Dana: "Dana", sans-serif;
   --font-DanaMedium: "DanaMedium", sans-serif;
