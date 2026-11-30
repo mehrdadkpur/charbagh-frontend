@@ -3,7 +3,7 @@ import Navigation from "./Navigation";
 
 const Header = () => {
   return (
-    <section className="w-full bg-gray-50 dark:bg-gray-900">
+    <section className="w-full bg-surface-subtle">
       <div className="w-full bg-elf dark:bg-greenDark">
         <div className="flex flex-col">
           <Navigation />
@@ -11,7 +11,7 @@ const Header = () => {
             <div className="flex w-full items-center justify-center py-3 text-center md:w-1/2 md:py-8">
               <h1 className="w-full max-w-xl text-2xl font-MorabbaBold leading-relaxed text-white sm:text-3xl md:text-4xl lg:text-5xl">
                 الهـام بخشیـــدن به زندگـی با{" "}
-                <span className="mt-2 inline-block rounded-xl bg-mango px-3 py-1.5 text-elf dark:bg-mango-900 dark:text-greenDark">
+                <span className="mt-2 inline-block rounded-xl bg-mango px-3 py-1.5 text-greenDark">
                   موسیقی
                 </span>
               </h1>
