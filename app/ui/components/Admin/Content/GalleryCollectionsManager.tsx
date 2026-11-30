@@ -107,8 +107,8 @@ export default function GalleryCollectionsManager() {
               <div className="flex flex-wrap gap-2">
                 {gallery.status === 1 && <button onClick={() => startEdit(gallery)} className="rounded-lg bg-surface-muted px-3 py-2 text-sm text-content-primary">ویرایش</button>}
                 {gallery.status === 1 && <button onClick={() => void changeStatus(gallery, "publish")} className="rounded-lg bg-elf px-3 py-2 text-sm text-white">انتشار</button>}
-                {gallery.status === 2 && <button onClick={() => void changeStatus(gallery, "unpublish")} className="rounded-lg bg-status-warning px-3 py-2 text-sm text-white">لغو انتشار</button>}
-                {gallery.status !== 3 && <button onClick={() => void changeStatus(gallery, "archive")} className="rounded-lg bg-status-danger px-3 py-2 text-sm text-white">بایگانی</button>}
+                {gallery.status === 2 && <button onClick={() => void changeStatus(gallery, "unpublish")} className="rounded-lg bg-status-warning-solid px-3 py-2 text-sm text-white">لغو انتشار</button>}
+                {gallery.status !== 3 && <button onClick={() => void changeStatus(gallery, "archive")} className="rounded-lg bg-status-danger-solid px-3 py-2 text-sm text-white">بایگانی</button>}
                 {gallery.status === 3 && <button onClick={() => void changeStatus(gallery, "restore")} className="rounded-lg bg-elf px-3 py-2 text-sm text-white">بازیابی</button>}
               </div>
             </article>
