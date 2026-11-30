@@ -14,9 +14,9 @@ export default function CourseCard({ course }: { course: PublicBook }) {
   return (
     <Link
       href={`/courses/${course.id}`}
-      className="group flex w-full max-w-[400px] flex-col rounded-2xl bg-white p-5 shadow-md transition hover:-translate-y-1 hover:shadow-xl dark:bg-gray-800"
+      className="group flex w-full max-w-[400px] flex-col rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
     >
-      <div className="flex h-48 items-center justify-center overflow-hidden rounded-xl bg-[#F6F4EE] dark:bg-gray-700">
+      <div className="flex h-48 items-center justify-center overflow-hidden rounded-xl bg-surface-subtle">
         <Image
           src={resolveImage(course.coverImageUrl)}
           alt={`جلد کتاب ${course.title}`}
@@ -27,10 +27,10 @@ export default function CourseCard({ course }: { course: PublicBook }) {
         />
       </div>
       <div className="mt-5 space-y-2 text-center">
-        <h2 className="text-lg font-DanaDemiBold text-gray-800 dark:text-gray-100">{course.title}</h2>
-        {course.author && <p className="text-sm text-gray-600 dark:text-gray-300">نویسنده: {course.author}</p>}
-        {course.publisher && <p className="text-xs text-gray-500 dark:text-gray-400">ناشر: {course.publisher}</p>}
-        <p className="pt-2 text-sm font-semibold text-elf dark:text-mango">مشاهده جزئیات کتاب</p>
+        <h2 className="text-lg font-DanaDemiBold text-content-primary">{course.title}</h2>
+        {course.author && <p className="text-sm text-content-secondary">نویسنده: {course.author}</p>}
+        {course.publisher && <p className="text-xs text-content-muted">ناشر: {course.publisher}</p>}
+        <p className="pt-2 text-sm font-semibold text-elf">مشاهده جزئیات کتاب</p>
       </div>
     </Link>
   );
