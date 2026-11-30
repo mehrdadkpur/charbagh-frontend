@@ -14,7 +14,7 @@ export default async function CoursesPage() {
   const activeBooks = books.filter((book) => book.isActive);
 
   return (
-    <section className="relative w-full bg-[#F6F4EE] dark:bg-gray-900">
+    <section className="relative w-full bg-[#F6F4EE] dark:bg-surface-page">
       <RoutesHeader pageTitle="منابع آموزشی" boldText="کتاب‌ها و منابع" Highlight="یادگیری موسیقی" />
       <div className="container mx-auto px-4">
         {activeBooks.length ? (
@@ -22,7 +22,7 @@ export default async function CoursesPage() {
             {activeBooks.map((book) => <CourseCard key={book.id} course={book} />)}
           </div>
         ) : (
-          <div className="my-16 rounded-2xl bg-white p-10 text-center text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+          <div className="my-16 rounded-2xl bg-white p-10 text-center text-content-secondary dark:bg-surface-raised dark:text-content-secondary">
             در حال حاضر منبع آموزشی فعالی برای نمایش وجود ندارد.
           </div>
         )}
