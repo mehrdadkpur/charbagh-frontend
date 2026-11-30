@@ -11,7 +11,7 @@ const baseClassName =
 export const SuccessButton = ({ name, btntype }: ButtonProps) => (
   <button
     {...btntype}
-    className={`${baseClassName} bg-status-success text-white hover:brightness-95 focus-visible:ring-status-success/20 ${btntype?.className ?? ""}`}
+    className={`${baseClassName} bg-status-success-solid text-white hover:brightness-95 focus-visible:ring-status-success/20 ${btntype?.className ?? ""}`}
   >
     {name}
   </button>
@@ -21,7 +21,7 @@ export const GrayButton = ({ name, btntype }: ButtonProps) => (
   <button
     type="button"
     {...btntype}
-    className={`${baseClassName} bg-gray-600 text-white hover:bg-gray-700 focus-visible:ring-gray-500/20 ${btntype?.className ?? ""}`}
+    className={`${baseClassName} bg-surface-muted text-content-primary hover:bg-surface-subtle focus-visible:ring-elf/20 ${btntype?.className ?? ""}`}
   >
     {name}
   </button>
@@ -31,7 +31,7 @@ export const DangerButton = ({ name, btntype }: ButtonProps) => (
   <button
     type="button"
     {...btntype}
-    className={`${baseClassName} bg-status-danger text-white hover:brightness-95 focus-visible:ring-status-danger/20 ${btntype?.className ?? ""}`}
+    className={`${baseClassName} bg-status-danger-solid text-white hover:brightness-95 focus-visible:ring-status-danger/20 ${btntype?.className ?? ""}`}
   >
     {name}
   </button>
@@ -41,7 +41,7 @@ export const WarningButton = ({ name, btntype }: ButtonProps) => (
   <button
     type="button"
     {...btntype}
-    className={`${baseClassName} bg-status-warning text-white hover:brightness-95 focus-visible:ring-status-warning/20 ${btntype?.className ?? ""}`}
+    className={`${baseClassName} bg-status-warning-solid text-white hover:brightness-95 focus-visible:ring-status-warning/20 ${btntype?.className ?? ""}`}
   >
     {name}
   </button>
