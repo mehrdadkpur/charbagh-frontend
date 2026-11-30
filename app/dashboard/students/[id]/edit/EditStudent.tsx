@@ -135,7 +135,7 @@ export default function EditStudent({ studentId }: EditStudentProps) {
         dir="rtl"
         className="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-8 text-center dark:border-gray-800 dark:bg-gray-900"
       >
-        <AlertCircle className="mx-auto text-red-500" size={32} />
+        <AlertCircle className="mx-auto text-status-danger" size={32} />
 
         <p className="mt-4 text-sm text-gray-600 dark:text-gray-300">
           {error ?? "هنرآموز موردنظر پیدا نشد."}
@@ -217,7 +217,7 @@ export default function EditStudent({ studentId }: EditStudentProps) {
           <div className="max-w-md">
             <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
               تاریخ ثبت نام
-              <span className="mr-1 text-red-500">*</span>
+              <span className="mr-1 text-status-danger">*</span>
             </label>
 
             <ShamsiDatePicker
