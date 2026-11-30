@@ -34,7 +34,7 @@ export interface IUser {
 
 function CourseCardSkeleton() {
   return (
-    <div className="rounded-xl border bg-white dark:bg-gray-800 p-4 animate-pulse">
+    <div className="rounded-xl border bg-white dark:bg-surface-raised p-4 animate-pulse">
       <div className="h-44 bg-gray-200 dark:bg-gray-700 rounded-lg mb-4" />
       <div className="h-5 bg-gray-200 dark:bg-gray-700 rounded mb-3" />
       <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2 w-2/3" />
@@ -127,7 +127,7 @@ export default function UserCourses() {
       )}
 
       {!loading && courses.length === 0 && (
-        <div className="flex items-center justify-center h-96 text-lg text-gray-500">
+        <div className="flex items-center justify-center h-96 text-lg text-content-muted">
           {isTeacher
             ? "تا حالا دوره‌ای ثبت نکردی."
             : "تا حالا در دوره‌ای ثبت‌نام نکردی."}
@@ -142,7 +142,7 @@ export default function UserCourses() {
     onClick={() =>
       router.push(`/user/profile/${id}/courses/${course.courseId}/View`)
     }
-    className="relative group cursor-pointer h-full rounded-xl border border-gray-400 bg-white dark:bg-gray-800 shadow-sm hover:shadow-lg transition"
+    className="relative group cursor-pointer h-full rounded-xl border border-gray-400 bg-white dark:bg-surface-raised shadow-sm hover:shadow-lg transition"
   >
     {/* Delete button */}
     {isTeacher && (
@@ -152,7 +152,7 @@ export default function UserCourses() {
           handleDeleteConfirm(course.courseId);
         }}
         className="absolute top-3 right-3 z-20 flex items-center justify-center w-8 h-8 rounded-full
-                   bg-red-100 text-red-600 hover:bg-red-600 hover:text-white transition
+                   bg-status-danger-bg text-status-danger hover:bg-status-danger hover:text-white transition
                    sm:opacity-0 sm:group-hover:opacity-100"
         aria-label="حذف دوره"
       >
@@ -177,7 +177,7 @@ export default function UserCourses() {
         دوره {course.course_name}
       </h2>
 
-      <div className="text-sm text-gray-600 dark:text-gray-300 space-y-2 flex-1">
+      <div className="text-sm text-content-secondary dark:text-content-secondary space-y-2 flex-1">
         <div className="flex justify-between">
           <span>نقش</span>
           <span className="font-DanaDemiBold">
@@ -187,14 +187,14 @@ export default function UserCourses() {
 
         <div className="flex justify-between items-center">
           <span>وضعیت</span>
-          <span className="px-2 py-0.5 rounded-md text-xs bg-blue-100 text-blue-700">
+          <span className="px-2 py-0.5 rounded-md text-xs bg-status-info-bg text-status-info">
             {StatusHelper(course.status)}
           </span>
         </div>
 
         <div className="flex justify-between items-center">
           <span>تعداد هنرجو</span>
-          <span className="px-2 py-0.5 rounded-md text-xs bg-blue-100 text-blue-700">
+          <span className="px-2 py-0.5 rounded-md text-xs bg-status-info-bg text-status-info">
             {course.students.length}
           </span>
         </div>
@@ -217,7 +217,7 @@ export default function UserCourses() {
       <div className="flex justify-center mt-12">
         <Link
           href="/user/profile"
-          className="px-6 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm transition"
+          className="px-6 py-2 rounded-lg bg-red-600 hover:bg-status-danger text-white text-sm transition"
         >
           بازگشت
         </Link>
