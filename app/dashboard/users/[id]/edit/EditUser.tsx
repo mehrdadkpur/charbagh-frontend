@@ -215,7 +215,7 @@ const EditUser = () => {
           <button
             type="button"
             onClick={() => setRetryKey((value) => value + 1)}
-            className="mt-5 rounded-xl bg-elf px-5 py-2.5 text-sm text-white hover:bg-elf/90"
+            className="mt-5 min-h-11 rounded-xl bg-elf px-5 py-2.5 text-sm text-white transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20"
           >
             تلاش مجدد
           </button>
@@ -250,7 +250,7 @@ const EditUser = () => {
           <button
             type="button"
             onClick={() => router.push(`/dashboard/users/${id}`)}
-            className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-surface-raised px-4 py-2.5 text-sm text-content-secondary hover:bg-surface-muted dark:border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-default bg-surface-raised px-4 py-2.5 text-sm text-content-secondary transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf dark:border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
           >
             <ArrowRight size={17} />
             بازگشت به پروفایل
