@@ -252,17 +252,17 @@ export default function EditBranchPage() {
   };
 
   const inputClass = (hasError?: boolean) =>
-    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-500 ${
+    `w-full rounded-xl border bg-white px-4 py-3 text-sm text-content-primary outline-none transition placeholder:text-content-muted dark:bg-surface-page dark:text-content-primary dark:placeholder:text-content-muted ${
       hasError
-        ? "border-red-300 focus:border-red-400 focus:ring-4 focus:ring-red-100 dark:border-red-800 dark:focus:ring-red-950"
-        : "border-gray-200 focus:border-elf-700 focus:ring-4 focus:ring-elf-100 dark:border-gray-700 dark:focus:border-elf-300 dark:focus:ring-elf-900"
+        ? "border-status-danger/50 focus:border-status-danger focus:ring-4 focus:ring-status-danger/10 dark:border-status-danger/50 dark:focus:ring-status-danger/10"
+        : "border-border-default focus:border-elf-700 focus:ring-4 focus:ring-elf-100 border-border-default dark:focus:border-elf-300 dark:focus:ring-elf-900"
     }`;
 
   const FieldError = ({ message }: { message?: string }) => {
     if (!message) return null;
 
     return (
-      <p className="mt-2 flex items-center gap-1.5 text-sm text-red-600 dark:text-red-400">
+      <p className="mt-2 flex items-center gap-1.5 text-sm text-status-danger dark:text-status-danger">
         <AlertCircle size={15} />
         {message}
       </p>
@@ -274,7 +274,7 @@ export default function EditBranchPage() {
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${
         isActive
           ? "bg-elf-100 text-elf-900 dark:bg-elf-900 dark:text-elf-100"
-          : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+          : "bg-surface-muted text-content-secondary dark:bg-surface-raised dark:text-content-secondary"
       }`}
     >
       {isActive ? <CheckCircle2 size={14} /> : <PowerOff size={14} />}
@@ -287,9 +287,9 @@ export default function EditBranchPage() {
     return (
       <div
         dir="rtl"
-        className="flex min-h-[420px] items-center justify-center bg-gray-50 dark:bg-gray-950"
+        className="flex min-h-[420px] items-center justify-center bg-surface-subtle dark:bg-surface-page"
       >
-        <div className="flex flex-col items-center gap-3 text-gray-500 dark:text-gray-400">
+        <div className="flex flex-col items-center gap-3 text-content-muted dark:text-content-muted">
           <Loader2
             className="animate-spin text-elf-700 dark:text-elf-300"
             size={34}
@@ -305,17 +305,17 @@ export default function EditBranchPage() {
     return (
       <div
         dir="rtl"
-        className="mx-auto max-w-3xl bg-gray-50 p-6 dark:bg-gray-950"
+        className="mx-auto max-w-3xl bg-surface-subtle p-6 dark:bg-surface-page"
       >
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 dark:border-red-900 dark:bg-red-950/40">
-          <div className="flex items-center gap-3 text-red-700 dark:text-red-300">
+        <div className="rounded-2xl border border-status-danger/30 bg-status-danger-bg p-6 dark:border-status-danger/30 dark:bg-status-danger-bg">
+          <div className="flex items-center gap-3 text-status-danger dark:text-status-danger">
             <AlertCircle size={24} />
             <h2 className="font-semibold">
               دریافت اطلاعات شعبه ناموفق بود
             </h2>
           </div>
 
-          <p className="mt-3 text-sm text-red-600 dark:text-red-300">
+          <p className="mt-3 text-sm text-status-danger dark:text-status-danger">
             {error}
           </p>
 
@@ -330,7 +330,7 @@ export default function EditBranchPage() {
 
             <Link
               href={BRANCHES_ROUTE}
-              className="rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+              className="rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
             >
               بازگشت به شعب
             </Link>
@@ -344,19 +344,19 @@ export default function EditBranchPage() {
     return (
       <div
         dir="rtl"
-        className="mx-auto max-w-3xl bg-gray-50 p-6 dark:bg-gray-950"
+        className="mx-auto max-w-3xl bg-surface-subtle p-6 dark:bg-surface-page"
       >
-        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center dark:border-gray-800 dark:bg-gray-900">
+        <div className="rounded-2xl border border-border-default bg-white p-8 text-center border-border-default dark:bg-surface-page">
           <Building2
-            className="mx-auto text-gray-400 dark:text-gray-500"
+            className="mx-auto text-content-muted dark:text-content-muted"
             size={40}
           />
 
-          <h2 className="mt-4 text-lg font-semibold text-gray-800 dark:text-gray-100">
+          <h2 className="mt-4 text-lg font-semibold text-content-primary dark:text-content-primary">
             شعبه موردنظر پیدا نشد
           </h2>
 
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm text-content-muted dark:text-content-muted">
             ممکن است شعبه حذف شده باشد یا شناسه آن معتبر نباشد.
           </p>
 
@@ -375,12 +375,12 @@ export default function EditBranchPage() {
   return (
     <div
       dir="rtl"
-      className="mx-auto max-w-5xl space-y-6 bg-gray-50 p-4 dark:bg-gray-950 sm:p-6"
+      className="mx-auto max-w-5xl space-y-6 bg-surface-subtle p-4 dark:bg-surface-page sm:p-6"
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+          <div className="mb-2 flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
             <Link
               href={BRANCHES_ROUTE}
               className="transition hover:text-elf-700 dark:hover:text-elf-300"
@@ -397,11 +397,11 @@ export default function EditBranchPage() {
             </div>
 
             <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+              <h1 className="text-2xl font-bold text-content-primary dark:text-content-primary">
                 ویرایش شعبه
               </h1>
 
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-1 text-sm text-content-muted dark:text-content-muted">
                 اطلاعات و وضعیت شعبه {branch.name} را مدیریت کنید.
               </p>
             </div>
@@ -410,7 +410,7 @@ export default function EditBranchPage() {
 
         <Link
           href={BRANCHES_ROUTE}
-          className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+          className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
         >
           <ArrowRight size={16} />
           بازگشت به شعب
@@ -419,14 +419,14 @@ export default function EditBranchPage() {
 
       {/* Alerts */}
       {error && (
-        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+        <div className="flex items-start gap-3 rounded-xl border border-status-danger/30 bg-status-danger-bg p-4 text-sm text-status-danger dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger">
           <AlertCircle size={19} className="mt-0.5 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700 dark:border-green-900 dark:bg-green-950/40 dark:text-green-300">
+        <div className="flex items-start gap-3 rounded-xl border border-status-success/30 bg-status-success-bg p-4 text-sm text-status-success dark:border-status-success/30 dark:bg-status-success-bg dark:text-status-success">
           <CheckCircle2 size={19} className="mt-0.5 shrink-0" />
           <span>{success}</span>
         </div>
@@ -434,19 +434,19 @@ export default function EditBranchPage() {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Main Form */}
-        <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
-          <div className="border-b border-gray-100 bg-gray-50/70 px-6 py-5 dark:border-gray-800 dark:bg-gray-800/50">
+        <section className="overflow-hidden rounded-2xl border border-border-default bg-white shadow-sm border-border-default dark:bg-surface-page">
+          <div className="border-b border-border-default bg-surface-subtle px-6 py-5 border-border-default dark:bg-surface-raised">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-white p-2.5 text-elf-900 shadow-sm dark:bg-gray-800 dark:text-elf-300">
+              <div className="rounded-xl bg-white p-2.5 text-elf-900 shadow-sm dark:bg-surface-raised dark:text-elf-300">
                 <Building2 size={21} />
               </div>
 
               <div>
-                <h2 className="font-semibold text-gray-900 dark:text-gray-100">
+                <h2 className="font-semibold text-content-primary dark:text-content-primary">
                   اطلاعات اصلی شعبه
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                <p className="mt-1 text-sm text-content-muted dark:text-content-muted">
                   مشخصات شعبه را ویرایش کنید.
                 </p>
               </div>
@@ -458,11 +458,11 @@ export default function EditBranchPage() {
             <div>
               <label
                 htmlFor="name"
-                className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                className="mb-2 flex items-center gap-2 text-sm font-medium text-content-secondary dark:text-content-secondary"
               >
-                <Building2 size={16} className="text-gray-400" />
+                <Building2 size={16} className="text-content-muted" />
                 نام شعبه
-                <span className="text-red-500">*</span>
+                <span className="text-status-danger">*</span>
               </label>
 
               <input
@@ -482,11 +482,11 @@ export default function EditBranchPage() {
             <div>
               <label
                 htmlFor="code"
-                className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                className="mb-2 flex items-center gap-2 text-sm font-medium text-content-secondary dark:text-content-secondary"
               >
-                <Hash size={16} className="text-gray-400" />
+                <Hash size={16} className="text-content-muted" />
                 کد شعبه
-                <span className="text-xs font-normal text-gray-400">
+                <span className="text-xs font-normal text-content-muted">
                   (اختیاری)
                 </span>
               </label>
@@ -508,11 +508,11 @@ export default function EditBranchPage() {
             <div>
               <label
                 htmlFor="phoneNumber"
-                className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                className="mb-2 flex items-center gap-2 text-sm font-medium text-content-secondary dark:text-content-secondary"
               >
-                <Phone size={16} className="text-gray-400" />
+                <Phone size={16} className="text-content-muted" />
                 شماره تماس
-                <span className="text-xs font-normal text-gray-400">
+                <span className="text-xs font-normal text-content-muted">
                   (اختیاری)
                 </span>
               </label>
@@ -536,11 +536,11 @@ export default function EditBranchPage() {
             <div className="md:col-span-2">
               <label
                 htmlFor="address"
-                className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
+                className="mb-2 flex items-center gap-2 text-sm font-medium text-content-secondary dark:text-content-secondary"
               >
-                <MapPin size={16} className="text-gray-400" />
+                <MapPin size={16} className="text-content-muted" />
                 آدرس شعبه
-                <span className="text-xs font-normal text-gray-400">
+                <span className="text-xs font-normal text-content-muted">
                   (اختیاری)
                 </span>
               </label>
@@ -562,7 +562,7 @@ export default function EditBranchPage() {
         </section>
 
         {/* Branch Status */}
-        <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <section className="rounded-2xl border border-border-default bg-white p-6 shadow-sm border-border-default dark:bg-surface-page">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <div className="rounded-xl bg-elf-100 p-2.5 text-elf-900 dark:bg-elf-900 dark:text-elf-100">
@@ -570,11 +570,11 @@ export default function EditBranchPage() {
               </div>
 
               <div>
-                <h2 className="font-semibold text-gray-900 dark:text-gray-100">
+                <h2 className="font-semibold text-content-primary dark:text-content-primary">
                   وضعیت شعبه
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                <p className="mt-1 text-sm text-content-muted dark:text-content-muted">
                   وضعیت فعالیت این شعبه را مدیریت کنید.
                 </p>
 
@@ -590,7 +590,7 @@ export default function EditBranchPage() {
               disabled={changingStatus}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60 ${
                 branch.isActive
-                  ? "border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300 dark:hover:bg-red-950"
+                  ? "border border-status-danger/30 bg-status-danger-bg text-status-danger hover:bg-red-100 dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger dark:hover:bg-red-950"
                   : "bg-elf-900 text-white hover:bg-elf-700 dark:bg-elf-700 dark:hover:bg-elf-900"
               }`}
             >
@@ -618,10 +618,10 @@ export default function EditBranchPage() {
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-default bg-white p-4 shadow-sm border-border-default dark:bg-surface-page">
           <Link
             href={BRANCHES_ROUTE}
-            className="rounded-xl px-4 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+            className="rounded-xl px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-surface-muted"
           >
             انصراف
           </Link>
@@ -631,7 +631,7 @@ export default function EditBranchPage() {
               type="button"
               onClick={handleReset}
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+              className="inline-flex items-center gap-2 rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50 border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
             >
               <RotateCcw size={16} />
               بازگردانی تغییرات
