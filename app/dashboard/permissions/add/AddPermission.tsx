@@ -238,7 +238,7 @@ export default function AddPermission() {
 
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+          <div className="mb-2 flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
             <Link
               href="/dashboard"
               className="transition hover:text-elf-700 dark:hover:text-elf-300"
@@ -257,23 +257,23 @@ export default function AddPermission() {
 
             <span>/</span>
 
-            <span className="text-gray-700 dark:text-gray-200">
+            <span className="text-content-secondary dark:text-content-primary">
               افزودن مجوز
             </span>
           </div>
 
-          <h1 className="text-2xl font-MorabbaBold text-gray-900 dark:text-white">
+          <h1 className="text-2xl font-MorabbaBold text-content-primary dark:text-white">
             افزودن مجوز جدید
           </h1>
 
-          <p className="mt-2 text-sm leading-7 text-gray-500 dark:text-gray-400">
+          <p className="mt-2 text-sm leading-7 text-content-muted dark:text-content-muted">
             اطلاعات مجوز جدید را وارد کنید تا در سیستم ثبت شود.
           </p>
         </div>
 
         <Link
           href={PERMISSIONS_ROUTE}
-          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800 sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-border-default bg-white px-4 py-3 text-sm text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted sm:self-auto"
         >
           <ArrowRight size={17} />
           بازگشت به فهرست
@@ -282,17 +282,17 @@ export default function AddPermission() {
 
       {/* Information */}
 
-      <div className="flex items-start gap-3 rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4 dark:border-indigo-900/40 dark:bg-indigo-950/20">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
+      <div className="flex items-start gap-3 rounded-2xl border border-elf/20 bg-elf/10 p-4 dark:border-elf/30 dark:bg-elf/15">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/100/10 dark:text-elf-400">
           <Info size={19} />
         </div>
 
         <div>
-          <p className="text-sm font-DanaDemiBold text-indigo-900 dark:text-indigo-300">
+          <p className="text-sm font-DanaDemiBold text-elf dark:text-elf-400">
             درباره ایجاد مجوز
           </p>
 
-          <p className="mt-1 text-xs leading-7 text-indigo-800/80 dark:text-indigo-300/80">
+          <p className="mt-1 text-xs leading-7 text-elf/80 dark:text-elf-400/80">
             مجوزها مشخص می‌کنند کاربران از طریق نقش‌های اختصاص‌یافته
             به چه بخش‌ها و عملیات‌هایی دسترسی دارند. مجوزهای سیستمی
             برای ساختار اصلی برنامه در نظر گرفته شده‌اند و قابل ویرایش نیستند.
@@ -303,21 +303,21 @@ export default function AddPermission() {
       {/* Form */}
 
       <form onSubmit={handleSubmit}>
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div className="overflow-hidden rounded-2xl border border-border-default bg-white shadow-sm border-border-default dark:bg-surface-page">
 
           {/* Form Header */}
 
-          <div className="flex items-center gap-3 border-b border-gray-100 px-5 py-5 dark:border-gray-800 sm:px-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400">
+          <div className="flex items-center gap-3 border-b border-border-default px-5 py-5 border-border-default sm:px-6">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-elf/10 text-elf dark:bg-elf/100/10 dark:text-elf-400">
               <ShieldCheck size={23} />
             </div>
 
             <div>
-              <h2 className="font-DanaDemiBold text-gray-900 dark:text-white">
+              <h2 className="font-DanaDemiBold text-content-primary dark:text-white">
                 اطلاعات مجوز
               </h2>
 
-              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+              <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
                 فیلدهای ستاره‌دار الزامی هستند.
               </p>
             </div>
@@ -332,16 +332,16 @@ export default function AddPermission() {
             <div className="space-y-2">
               <label
                 htmlFor="module"
-                className="block text-sm font-DanaDemiBold text-gray-700 dark:text-gray-200"
+                className="block text-sm font-DanaDemiBold text-content-secondary dark:text-content-primary"
               >
                 نام ماژول
-                <span className="mr-1 text-red-500">*</span>
+                <span className="mr-1 text-status-danger">*</span>
               </label>
 
               <div className="relative">
                 <Layers3
                   size={18}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-content-muted"
                 />
 
                 <input
@@ -354,11 +354,11 @@ export default function AddPermission() {
                   value={fields.module}
                   onChange={handleChange}
                   placeholder="مثلاً Students"
-                  className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 pr-11 pl-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:focus:bg-gray-900"
+                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/100/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-gray-900"
                 />
               </div>
 
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-content-muted">
                 نام بخشی از سیستم که این مجوز به آن تعلق دارد.
               </p>
             </div>
@@ -368,16 +368,16 @@ export default function AddPermission() {
             <div className="space-y-2">
               <label
                 htmlFor="name"
-                className="block text-sm font-DanaDemiBold text-gray-700 dark:text-gray-200"
+                className="block text-sm font-DanaDemiBold text-content-secondary dark:text-content-primary"
               >
                 نام فنی مجوز
-                <span className="mr-1 text-red-500">*</span>
+                <span className="mr-1 text-status-danger">*</span>
               </label>
 
               <div className="relative">
                 <Code2
                   size={18}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-content-muted"
                 />
 
                 <input
@@ -391,11 +391,11 @@ export default function AddPermission() {
                   value={fields.name}
                   onChange={handleChange}
                   placeholder="Students.View"
-                  className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 pr-11 pl-4 text-left text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:focus:bg-gray-900"
+                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-left text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/100/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-gray-900"
                 />
               </div>
 
-              <p className="text-xs leading-6 text-gray-400">
+              <p className="text-xs leading-6 text-content-muted">
                 یک نام یکتا و قابل تشخیص برای استفاده در منطق دسترسی سیستم.
               </p>
             </div>
@@ -405,16 +405,16 @@ export default function AddPermission() {
             <div className="space-y-2">
               <label
                 htmlFor="action"
-                className="block text-sm font-DanaDemiBold text-gray-700 dark:text-gray-200"
+                className="block text-sm font-DanaDemiBold text-content-secondary dark:text-content-primary"
               >
                 نوع عملیات
-                <span className="mr-1 text-red-500">*</span>
+                <span className="mr-1 text-status-danger">*</span>
               </label>
 
               <div className="relative">
                 <KeyRound
                   size={18}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-content-muted"
                 />
 
                 <select
@@ -423,7 +423,7 @@ export default function AddPermission() {
                   required
                   value={fields.action ?? ""}
                   onChange={handleChange}
-                  className="h-12 w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 pr-11 pl-4 text-sm text-gray-800 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:focus:bg-gray-900"
+                  className="h-12 w-full appearance-none rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/100/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-gray-900"
                 >
                   <option value="">انتخاب عملیات</option>
                   <option value="1">مشاهده</option>
@@ -437,7 +437,7 @@ export default function AddPermission() {
                 </select>
               </div>
 
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-content-muted">
                 عملیاتی که دارنده این مجوز اجازه انجام آن را خواهد داشت.
               </p>
             </div>
@@ -447,16 +447,16 @@ export default function AddPermission() {
             <div className="space-y-2">
               <label
                 htmlFor="displayName"
-                className="block text-sm font-DanaDemiBold text-gray-700 dark:text-gray-200"
+                className="block text-sm font-DanaDemiBold text-content-secondary dark:text-content-primary"
               >
                 نام نمایشی مجوز
-                <span className="mr-1 text-red-500">*</span>
+                <span className="mr-1 text-status-danger">*</span>
               </label>
 
               <div className="relative">
                 <ShieldCheck
                   size={18}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-content-muted"
                 />
 
                 <input
@@ -469,11 +469,11 @@ export default function AddPermission() {
                   value={fields.displayName}
                   onChange={handleChange}
                   placeholder="مثلاً مشاهده فهرست هنرجویان"
-                  className="h-12 w-full rounded-xl border border-gray-200 bg-gray-50 pr-11 pl-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:focus:bg-gray-900"
+                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/100/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-gray-900"
                 />
               </div>
 
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-content-muted">
                 عنوانی که در پنل مدیریت برای این مجوز نمایش داده می‌شود.
               </p>
             </div>
@@ -483,10 +483,10 @@ export default function AddPermission() {
             <div className="space-y-2">
               <label
                 htmlFor="description"
-                className="block text-sm font-DanaDemiBold text-gray-700 dark:text-gray-200"
+                className="block text-sm font-DanaDemiBold text-content-secondary dark:text-content-primary"
               >
                 توضیحات مجوز
-                <span className="mr-1 text-xs font-normal text-gray-400">
+                <span className="mr-1 text-xs font-normal text-content-muted">
                   (اختیاری)
                 </span>
               </label>
@@ -494,7 +494,7 @@ export default function AddPermission() {
               <div className="relative">
                 <FileText
                   size={18}
-                  className="absolute right-3.5 top-4 text-gray-400"
+                  className="absolute right-3.5 top-4 text-content-muted"
                 />
 
                 <textarea
@@ -505,14 +505,14 @@ export default function AddPermission() {
                   value={fields.description}
                   onChange={handleChange}
                   placeholder="توضیح مختصری درباره کاربرد این مجوز بنویسید..."
-                  className="w-full resize-y rounded-xl border border-gray-200 bg-gray-50 py-3 pr-11 pl-4 text-sm leading-7 text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:focus:bg-gray-900"
+                  className="w-full resize-y rounded-xl border border-border-default bg-surface-subtle py-3 pr-11 pl-4 text-sm leading-7 text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/100/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-gray-900"
                 />
               </div>
             </div>
 
             {/* Is System */}
 
-            <div className="rounded-xl border border-gray-200 p-4 dark:border-gray-700">
+            <div className="rounded-xl border border-border-default p-4 border-border-default">
               <label
                 htmlFor="isSystem"
                 className="flex cursor-pointer items-start gap-3"
@@ -523,22 +523,22 @@ export default function AddPermission() {
                   type="checkbox"
                   checked={fields.isSystem}
                   onChange={handleSystemChange}
-                  className="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800"
+                  className="mt-1 h-4 w-4 rounded border-border-default text-elf focus:ring-elf/100 dark:border-gray-600 dark:bg-surface-raised"
                 />
 
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <LockKeyhole
                       size={16}
-                      className="text-indigo-600 dark:text-indigo-400"
+                      className="text-elf dark:text-elf-400"
                     />
 
-                    <span className="text-sm font-DanaDemiBold text-gray-800 dark:text-gray-200">
+                    <span className="text-sm font-DanaDemiBold text-content-primary dark:text-content-primary">
                       مجوز سیستمی
                     </span>
                   </div>
 
-                  <p className="mt-1 text-xs leading-6 text-gray-500 dark:text-gray-400">
+                  <p className="mt-1 text-xs leading-6 text-content-muted dark:text-content-muted">
                     مجوز سیستمی قابل ویرایش نیست. این گزینه را فقط برای
                     مجوزهایی فعال کنید که بخشی از ساختار اصلی سیستم هستند.
                   </p>
@@ -549,10 +549,10 @@ export default function AddPermission() {
 
           {/* Form Footer */}
 
-          <div className="flex flex-col-reverse gap-3 border-t border-gray-100 bg-gray-50/70 px-5 py-4 dark:border-gray-800 dark:bg-gray-800/30 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex flex-col-reverse gap-3 border-t border-border-default bg-surface-subtle px-5 py-4 border-border-default dark:bg-surface-raised sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <Link
               href={PERMISSIONS_ROUTE}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 text-sm text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-white px-5 text-sm text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
             >
               <X size={17} />
               انصراف
@@ -561,7 +561,7 @@ export default function AddPermission() {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 text-sm font-DanaDemiBold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-elf px-6 text-sm font-DanaDemiBold text-white shadow-sm transition hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>
