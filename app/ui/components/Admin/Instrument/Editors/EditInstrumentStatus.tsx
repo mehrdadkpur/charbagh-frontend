@@ -57,7 +57,7 @@ export default function EditInstrumentStatus({
             وضعیت:
         </label>
         <select
-          className="w-2/3 h-12 border p-3 bg-gray-50 dark:bg-gray-700"
+          className="w-2/3 h-12 border p-3 bg-surface-subtle dark:bg-surface-muted"
           value={value}
           onChange={(e) => setValue(Number(e.target.value))}
         >
@@ -72,7 +72,7 @@ export default function EditInstrumentStatus({
         <button
           disabled={loading}
           onClick={submit}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+          className="px-4 py-2 bg-elf text-white rounded-lg"
         >
           {loading ? 'در حال ذخیره...' : 'ذخیره'}
         </button>
