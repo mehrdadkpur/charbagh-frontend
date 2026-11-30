@@ -45,9 +45,9 @@ const ThemeSwitcher = () => {
       className="flex size-11 shrink-0 items-center justify-center rounded-xl text-content-secondary transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 disabled:cursor-wait"
     >
       {isDark ? (
-        <Moon size={19} className="text-mango" aria-hidden="true" />
+        <Moon size={19} className="text-elf" aria-hidden="true" />
       ) : (
-        <Sun size={20} className="text-mango" aria-hidden="true" />
+        <Sun size={20} className="text-elf" aria-hidden="true" />
       )}
     </button>
   );
