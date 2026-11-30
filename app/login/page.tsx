@@ -162,8 +162,8 @@ export default function LoginPage() {
       dir="rtl"
       className="
         relative flex min-h-screen items-center justify-center
-        overflow-hidden bg-gray-50 px-4 py-10 text-gray-900
-        dark:bg-gray-950 dark:text-gray-100
+        overflow-hidden bg-surface-subtle px-4 py-10 text-content-primary
+        dark:bg-surface-page dark:text-content-primary
       "
     >
       <div
@@ -173,16 +173,16 @@ export default function LoginPage() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-24 size-80 rounded-full bg-amber-400/10 blur-3xl"
+        className="pointer-events-none absolute -bottom-32 -left-24 size-80 rounded-full bg-mango/10 blur-3xl"
       />
 
       <section
         className="
           relative w-full max-w-md rounded-3xl
-          border border-gray-200/80 bg-white p-6
+          border border-border-default bg-white p-6
           shadow-xl shadow-gray-900/5
           sm:p-9
-          dark:border-gray-800 dark:bg-gray-900
+          border-border-default dark:bg-surface-page
           dark:shadow-black/20
         "
       >
@@ -206,7 +206,7 @@ export default function LoginPage() {
             ورود به حساب کاربری
           </h1>
 
-          <p className="mt-3 text-sm leading-7 text-gray-500 dark:text-gray-400">
+          <p className="mt-3 text-sm leading-7 text-content-muted dark:text-content-muted">
             برای ادامه، شماره موبایل و رمز عبور خود را وارد کنید.
           </p>
         </div>
@@ -223,7 +223,7 @@ export default function LoginPage() {
             <div className="relative">
               <Phone
                 size={18}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-content-muted"
                 aria-hidden="true"
               />
 
@@ -240,21 +240,21 @@ export default function LoginPage() {
                 disabled={loading}
                 aria-invalid={Boolean(formData.mobile) && !isValidMobile(mobile)}
                 className="
-                  w-full rounded-xl border border-gray-200
-                  bg-gray-50 py-3.5 pe-11 ps-4 text-sm
+                  w-full rounded-xl border border-border-default
+                  bg-surface-subtle py-3.5 pe-11 ps-4 text-sm
                   outline-none transition
-                  placeholder:text-gray-400
+                  placeholder:text-content-muted
                   focus:border-elf focus:bg-white
                   focus:ring-4 focus:ring-elf/10
                   disabled:cursor-not-allowed disabled:opacity-60
-                  dark:border-gray-700 dark:bg-gray-950
-                  dark:focus:bg-gray-950
+                  border-border-default dark:bg-surface-page
+                  dark:focus:bg-surface-page
                 "
               />
             </div>
 
             {formData.mobile && !isValidMobile(mobile) && (
-              <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
+              <p className="mt-2 text-xs text-mango dark:text-mango">
                 شماره موبایل را با فرمت ۱۱ رقمی وارد کنید.
               </p>
             )}
@@ -280,7 +280,7 @@ export default function LoginPage() {
             <div className="relative">
               <LockKeyhole
                 size={18}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-content-muted"
                 aria-hidden="true"
               />
 
@@ -295,15 +295,15 @@ export default function LoginPage() {
                 required
                 disabled={loading}
                 className="
-                  w-full rounded-xl border border-gray-200
-                  bg-gray-50 py-3.5 pe-11 ps-12 text-sm
+                  w-full rounded-xl border border-border-default
+                  bg-surface-subtle py-3.5 pe-11 ps-12 text-sm
                   outline-none transition
-                  placeholder:text-gray-400
+                  placeholder:text-content-muted
                   focus:border-elf focus:bg-white
                   focus:ring-4 focus:ring-elf/10
                   disabled:cursor-not-allowed disabled:opacity-60
-                  dark:border-gray-700 dark:bg-gray-950
-                  dark:focus:bg-gray-950
+                  border-border-default dark:bg-surface-page
+                  dark:focus:bg-surface-page
                 "
               />
 
@@ -320,11 +320,11 @@ export default function LoginPage() {
                 className="
                   absolute left-2 top-1/2 flex size-9
                   -translate-y-1/2 items-center justify-center
-                  rounded-lg text-gray-400 transition
-                  hover:bg-gray-100 hover:text-gray-700
+                  rounded-lg text-content-muted transition
+                  hover:bg-surface-muted hover:text-content-secondary
                   focus-visible:outline-none
                   focus-visible:ring-2 focus-visible:ring-elf/50
-                  dark:hover:bg-gray-800 dark:hover:text-gray-200
+                  dark:hover:bg-surface-raised dark:hover:text-content-primary
                 "
               >
                 {showPassword ? (
@@ -340,11 +340,11 @@ export default function LoginPage() {
             <div
               role="alert"
               className="
-                rounded-xl border border-red-200
-                bg-red-50 px-4 py-3 text-sm leading-6
-                text-red-700
-                dark:border-red-900/60 dark:bg-red-950/30
-                dark:text-red-300
+                rounded-xl border border-status-danger/30
+                bg-status-danger-bg px-4 py-3 text-sm leading-6
+                text-status-danger
+                dark:border-status-danger/30 dark:bg-status-danger-bg
+                dark:text-status-danger
               "
             >
               {error}
@@ -381,8 +381,8 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-6 rounded-xl bg-gray-50 px-4 py-4 text-center dark:bg-gray-950">
-          <p className="text-sm text-gray-600 dark:text-gray-300">
+        <div className="mt-6 rounded-xl bg-surface-subtle px-4 py-4 text-center dark:bg-surface-page">
+          <p className="text-sm text-content-secondary dark:text-content-secondary">
             حساب کاربری ندارید؟{" "}
             <Link
               href="/register"
@@ -393,10 +393,10 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <div className="mt-6 border-t border-gray-100 pt-5 text-center dark:border-gray-800">
+        <div className="mt-6 border-t border-border-default pt-5 text-center border-border-default">
           <Link
             href="/"
-            className="text-sm text-gray-500 transition hover:text-elf dark:text-gray-400"
+            className="text-sm text-content-muted transition hover:text-elf dark:text-content-muted"
           >
             بازگشت به صفحه اصلی
           </Link>
