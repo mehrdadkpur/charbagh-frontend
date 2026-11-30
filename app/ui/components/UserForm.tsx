@@ -63,7 +63,7 @@ interface UserFormProps {
 const EMPTY_VALUE = "ثبت نشده است";
 
 const inputClassName =
-  "h-12 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-elf focus:ring-4 focus:ring-elf/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white dark:placeholder:text-gray-500";
+  "h-12 w-full rounded-xl border border-border-default bg-surface-muted px-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:ring-4 focus:ring-elf/15 dark:border-border-default dark:bg-surface-page dark:text-content-primary dark:placeholder:text-content-muted";
 
 const UserForm = ({
   fields,
@@ -88,7 +88,7 @@ const UserForm = ({
     <form onSubmit={guardedSubmit} className="space-y-6">
       {/* Account summary is shown only while editing an existing account. */}
       {(createdAt !== undefined || status !== undefined) && (
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-7">
+      <section className="rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm dark:border-border-default dark:bg-surface-page sm:p-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-DanaDemiBold text-base text-gray-900 dark:text-white">
@@ -297,10 +297,10 @@ const UserForm = ({
       {!permissionLoading && !canSubmit && <p role="alert" className="rounded-xl border border-status-warning/25 bg-status-warning/10 px-4 py-3 text-sm text-status-warning dark:border-status-warning/30 dark:bg-status-warning/10 dark:text-status-warning">مجوز لازم برای {permissionAction === "Create" ? "ایجاد" : "ویرایش"} کاربر را ندارید.</p>}
 
       {/* Form actions */}
-      <div className="sticky bottom-3 z-10 flex flex-col-reverse gap-3 rounded-2xl border border-gray-200 bg-white/95 p-4 shadow-lg backdrop-blur sm:flex-row sm:justify-end dark:border-gray-800 dark:bg-gray-900/95">
+      <div className="sticky bottom-3 z-10 flex flex-col-reverse gap-3 rounded-2xl border border-gray-200 bg-surface-raised/95 p-4 shadow-lg backdrop-blur sm:flex-row sm:justify-end dark:border-gray-800 dark:bg-surface-page/95">
         <Link
           href="/dashboard/users"
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-gray-200 px-6 text-sm font-DanaMedium text-gray-700 transition hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-surface-raised px-6 text-sm font-DanaMedium text-content-secondary transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf dark:border-border-default dark:text-content-primary"
         >
           <X size={17} />
           انصراف
@@ -309,7 +309,7 @@ const UserForm = ({
         <button
           type="submit"
           disabled={loading || permissionLoading || !canSubmit}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-elf px-7 text-sm font-DanaMedium text-white transition hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-7 text-sm font-DanaMedium text-white transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Save size={17} />
           {loading ? "در حال ذخیره..." : "ذخیره تغییرات"}
