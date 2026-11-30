@@ -109,7 +109,7 @@ export default function AdminResetPasswordPage() {
         </p>
       </header>
 
-      <section className="space-y-4 rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
+      <section className="space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm border-border-default dark:bg-surface-page">
         <label className="block space-y-2">
           <span className="text-sm font-semibold text-content-secondary dark:text-content-primary">کد ملی کاربر</span>
           <input
@@ -141,7 +141,7 @@ export default function AdminResetPasswordPage() {
       </section>
 
       {user && (
-        <section className="space-y-4 rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
+        <section className="space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm border-border-default dark:bg-surface-page">
           <div className="flex items-center gap-2 text-sm font-bold text-content-primary dark:text-white">
             <ShieldCheck size={18} className="text-status-success" />
             حساب کاربری پیدا شد
@@ -178,7 +178,7 @@ export default function AdminResetPasswordPage() {
             <div className="space-y-3 rounded-xl border border-status-warning/30 bg-status-warning-bg p-4">
               <p className="text-sm font-bold text-status-warning dark:text-status-warning">رمز موقت جدید — فقط همین یک‌بار نمایش داده می‌شود</p>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <code dir="ltr" className="min-w-0 flex-1 break-all rounded-lg bg-white px-3 py-3 text-center text-sm text-content-primary dark:bg-surface-page dark:text-content-primary">
+                <code dir="ltr" className="min-w-0 flex-1 break-all rounded-lg bg-surface-raised px-3 py-3 text-center text-sm text-content-primary dark:bg-surface-page dark:text-content-primary">
                   {temporaryPassword}
                 </code>
                 <button
