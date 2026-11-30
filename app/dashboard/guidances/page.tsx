@@ -56,18 +56,18 @@ export default function GuidancesPage() {
   return (
     <main dir="rtl" className="mx-auto mt-6 w-full max-w-7xl space-y-5 px-4 pb-10">
       <h1 className="text-2xl font-bold">درخواست‌های پشتیبانی و مشاوره</h1>
-      <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="جست‌وجوی نام یا شماره همراه" className="w-full rounded-xl border bg-transparent p-3" />
-      {loading ? <p className="py-10 text-center">در حال دریافت درخواست‌ها...</p> : filtered.length === 0 ? <p className="py-10 text-center text-gray-500">درخواستی پیدا نشد.</p> : (
-        <div className="overflow-x-auto rounded-xl border dark:border-gray-700">
+      <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="جست‌وجوی نام یا شماره همراه" className="min-h-11 w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" />
+      {loading ? <p className="py-10 text-center">در حال دریافت درخواست‌ها...</p> : filtered.length === 0 ? <p className="py-10 text-center text-content-muted">درخواستی پیدا نشد.</p> : (
+        <div className="overflow-x-auto rounded-xl border border-border-default">
           <table className="w-full text-sm">
-            <thead className="bg-gray-100 dark:bg-gray-800"><tr><th className="p-3 text-right">نام و نام خانوادگی</th><th className="p-3 text-right">موبایل</th><th className="p-3 text-right">تاریخ ثبت</th><th className="p-3 text-right">وضعیت</th><th className="p-3">عملیات</th></tr></thead>
+            <thead className="bg-surface-subtle"><tr><th className="p-3 text-right">نام و نام خانوادگی</th><th className="p-3 text-right">موبایل</th><th className="p-3 text-right">تاریخ ثبت</th><th className="p-3 text-right">وضعیت</th><th className="p-3">عملیات</th></tr></thead>
             <tbody>{filtered.map((contact) => (
-              <tr key={contact.id} className="border-t dark:border-gray-700">
+              <tr key={contact.id} className="border-t border-border-default">
                 <td className="p-3">{contact.fullName}</td>
                 <td className="p-3" dir="ltr">{contact.mobile}</td>
                 <td className="p-3">{ShamsiDate(contact.createdAt)}</td>
                 <td className="p-3">{statusLabels[contact.status]}</td>
-                <td className="p-3 text-center"><button disabled={busyId === contact.id} onClick={() => void changeStatus(contact)} className="rounded-lg bg-emerald-700 px-3 py-2 text-white disabled:opacity-50">{busyId === contact.id ? "در حال ثبت..." : nextAction[contact.status]?.label ?? "—"}</button></td>
+                <td className="p-3 text-center"><button disabled={busyId === contact.id} onClick={() => void changeStatus(contact)} className="rounded-lg bg-elf px-3 py-2 text-white transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:opacity-50">{busyId === contact.id ? "در حال ثبت..." : nextAction[contact.status]?.label ?? "—"}</button></td>
               </tr>
             ))}</tbody>
           </table>
