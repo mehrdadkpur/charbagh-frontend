@@ -103,17 +103,17 @@ export default function GalleryItemForm({ mediaType, itemId }: Props) {
   return (
     <main dir="rtl" className="mx-auto mt-6 w-full max-w-3xl space-y-5 px-4 pb-10">
       <h1 className="text-center text-2xl font-bold">{isEdit ? "ویرایش رسانه" : mediaType === 1 ? "افزودن تصویر" : "افزودن ویدئو"}</h1>
-      {galleries.length === 0 && <p className="rounded-xl bg-amber-50 p-4 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">ابتدا باید یک گالری فعال ایجاد کنید. <Link className="underline" href="/dashboard/galleries">مدیریت گالری‌ها</Link></p>}
-      {!permissionLoading && !canSubmit && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">مجوز لازم برای این عملیات را ندارید.</p>}
-      <form onSubmit={submit} className="space-y-4 rounded-2xl border bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
+      {galleries.length === 0 && <p className="rounded-xl bg-status-warning-bg p-4 text-status-warning dark:bg-status-warning-bg dark:text-status-warning">ابتدا باید یک گالری فعال ایجاد کنید. <Link className="underline" href="/dashboard/galleries">مدیریت گالری‌ها</Link></p>}
+      {!permissionLoading && !canSubmit && <p role="alert" className="rounded-xl border border-status-warning/30 bg-status-warning-bg p-3 text-sm text-status-warning  dark:bg-status-warning-bg dark:text-status-warning">مجوز لازم برای این عملیات را ندارید.</p>}
+      <form onSubmit={submit} className="space-y-4 rounded-2xl border bg-white p-6 border-border-default dark:bg-surface-page">
         {!isEdit && <label className="block space-y-2"><span className="text-sm">گالری مقصد</span><select required value={galleryId} onChange={(event) => setGalleryId(event.target.value)} className="w-full rounded-lg border bg-transparent p-3"><option value="">انتخاب گالری</option>{galleries.map((gallery) => <option key={gallery.id} value={gallery.id}>{gallery.title}</option>)}</select></label>}
         <label className="block space-y-2"><span className="text-sm">عنوان</span><input value={title} onChange={(event) => setTitle(event.target.value)} className="w-full rounded-lg border bg-transparent p-3" /></label>
         <label className="block space-y-2"><span className="text-sm">توضیحات</span><textarea rows={3} value={description} onChange={(event) => setDescription(event.target.value)} className="w-full rounded-lg border bg-transparent p-3" /></label>
         <label className="block space-y-2"><span className="text-sm">آدرس فایل {mediaType === 1 ? "تصویر" : "ویدئو"}</span><input required type="url" value={fileUrl} onChange={(event) => setFileUrl(event.target.value)} placeholder="https://..." dir="ltr" className="w-full rounded-lg border bg-transparent p-3" /></label>
         <label className="block space-y-2"><span className="text-sm">آدرس تصویر بندانگشتی (اختیاری)</span><input type="url" value={thumbnailUrl} onChange={(event) => setThumbnailUrl(event.target.value)} placeholder="https://..." dir="ltr" className="w-full rounded-lg border bg-transparent p-3" /></label>
         <label className="block space-y-2"><span className="text-sm">ترتیب نمایش</span><input type="number" min="0" value={sortOrder} onChange={(event) => setSortOrder(event.target.value)} className="w-full rounded-lg border bg-transparent p-3" /></label>
-        <p className="text-xs leading-6 text-gray-500">در بک‌اند فعلی endpoint بارگذاری فایل تعریف نشده است؛ آدرس فایل باید از قبل در دسترس باشد.</p>
-        <div className="flex gap-3"><button disabled={saving || permissionLoading || !canSubmit || (!isEdit && galleries.length === 0)} className="rounded-lg bg-blue-600 px-5 py-3 text-white disabled:opacity-50">{saving ? "در حال ذخیره..." : "ذخیره"}</button><Link href={`/dashboard/galleries/${mediaType === 1 ? "photos" : "videos"}`} className="rounded-lg bg-gray-200 px-5 py-3 dark:bg-gray-700">انصراف</Link></div>
+        <p className="text-xs leading-6 text-content-muted">در بک‌اند فعلی endpoint بارگذاری فایل تعریف نشده است؛ آدرس فایل باید از قبل در دسترس باشد.</p>
+        <div className="flex gap-3"><button disabled={saving || permissionLoading || !canSubmit || (!isEdit && galleries.length === 0)} className="rounded-lg bg-elf px-5 py-3 text-white disabled:opacity-50">{saving ? "در حال ذخیره..." : "ذخیره"}</button><Link href={`/dashboard/galleries/${mediaType === 1 ? "photos" : "videos"}`} className="rounded-lg bg-surface-muted px-5 py-3 dark:bg-surface-muted">انصراف</Link></div>
       </form>
     </main>
   );
