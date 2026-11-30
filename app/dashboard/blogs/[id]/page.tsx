@@ -43,21 +43,21 @@ export default function BlogDetailsPage() {
     <main dir="rtl" className="mx-auto mt-6 w-full max-w-4xl space-y-5 px-4 pb-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">جزئیات مقاله</h1>
-        <Link href="/dashboard/blogs" className="rounded-xl bg-gray-200 px-4 py-2 dark:bg-gray-700">بازگشت</Link>
+        <Link href="/dashboard/blogs" className="rounded-xl bg-surface-muted px-4 py-2 dark:bg-surface-muted">بازگشت</Link>
       </div>
       {blog.imageUrl && <img src={blog.imageUrl} alt={blog.title} className="max-h-80 w-full rounded-2xl object-cover" />}
-      <section className="space-y-4 rounded-2xl border bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
+      <section className="space-y-4 rounded-2xl border bg-white p-6 border-border-default dark:bg-surface-page">
         <h2 className="text-xl font-bold">{blog.title}</h2>
-        <p className="text-sm text-gray-500">نویسنده: {blog.firstName} {blog.lastName} · وضعیت: {statusLabels[blog.status]}</p>
+        <p className="text-sm text-content-muted">نویسنده: {blog.firstName} {blog.lastName} · وضعیت: {statusLabels[blog.status]}</p>
         <p className="whitespace-pre-wrap leading-8">{blog.text}</p>
-        <p className="text-xs text-gray-500">ایجاد: {ShamsiDateTime(blog.createdAt)} {blog.updatedAt ? `· آخرین ویرایش: ${ShamsiDateTime(blog.updatedAt)}` : ""}</p>
+        <p className="text-xs text-content-muted">ایجاد: {ShamsiDateTime(blog.createdAt)} {blog.updatedAt ? `· آخرین ویرایش: ${ShamsiDateTime(blog.updatedAt)}` : ""}</p>
       </section>
       <div className="flex flex-wrap gap-3">
-        {blog.status === 1 && <Link href={`/dashboard/blogs/${id}/edit`} className="rounded-xl bg-amber-600 px-4 py-3 text-white">ویرایش</Link>}
-        {blog.status === 1 && <button disabled={busy} onClick={() => void changeStatus("publish")} className="rounded-xl bg-emerald-700 px-4 py-3 text-white">انتشار</button>}
-        {blog.status === 2 && <button disabled={busy} onClick={() => void changeStatus("unpublish")} className="rounded-xl bg-amber-600 px-4 py-3 text-white">لغو انتشار</button>}
-        {blog.status !== 3 && <button disabled={busy} onClick={() => void changeStatus("archive")} className="rounded-xl bg-red-700 px-4 py-3 text-white">بایگانی</button>}
-        {blog.status === 3 && <button disabled={busy} onClick={() => void changeStatus("restore")} className="rounded-xl bg-blue-700 px-4 py-3 text-white">بازیابی از بایگانی</button>}
+        {blog.status === 1 && <Link href={`/dashboard/blogs/${id}/edit`} className="rounded-xl bg-surface-muted px-4 py-3 text-content-primary">ویرایش</Link>}
+        {blog.status === 1 && <button disabled={busy} onClick={() => void changeStatus("publish")} className="rounded-xl bg-status-success-solid px-4 py-3 text-white">انتشار</button>}
+        {blog.status === 2 && <button disabled={busy} onClick={() => void changeStatus("unpublish")} className="rounded-xl bg-surface-muted px-4 py-3 text-content-primary">لغو انتشار</button>}
+        {blog.status !== 3 && <button disabled={busy} onClick={() => void changeStatus("archive")} className="rounded-xl bg-status-danger-solid px-4 py-3 text-white">بایگانی</button>}
+        {blog.status === 3 && <button disabled={busy} onClick={() => void changeStatus("restore")} className="rounded-xl bg-elf px-4 py-3 text-white">بازیابی از بایگانی</button>}
       </div>
     </main>
   );
