@@ -291,7 +291,7 @@ export default function EditPermission() {
             <button
               type="button"
               onClick={loadPermission}
-              className="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-red-700"
+              className="rounded-xl bg-status-danger-solid px-4 py-2.5 text-sm font-medium text-white transition hover:brightness-95"
             >
               تلاش مجدد
             </button>
@@ -652,7 +652,7 @@ export default function EditPermission() {
         {/* Permission Type */}
         <section className="rounded-2xl border border-border-default bg-white p-6 shadow-sm border-border-default dark:bg-surface-page">
           <div className="flex items-start gap-3">
-            <div className="rounded-xl bg-status-warning-bg p-2.5 text-status-warning dark:bg-amber-950/50 dark:text-status-warning">
+            <div className="rounded-xl bg-status-warning-bg p-2.5 text-status-warning dark:bg-status-warning-bg dark:text-status-warning">
               <LockKeyhole size={21} />
             </div>
 
@@ -713,7 +713,7 @@ export default function EditPermission() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-elf px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-elf/100 dark:hover:bg-indigo-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-elf px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-elf/100 dark:hover:bg-elf/90"
             >
               {saving ? (
                 <Loader2 size={17} className="animate-spin" />
