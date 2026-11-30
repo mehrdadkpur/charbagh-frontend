@@ -103,17 +103,17 @@ function getAvailableActions(status: number) {
     case STUDENT_STATUS.Pending:
       return [
         { key: "activate" as const, label: "فعال‌سازی", icon: CheckCircle2, className: "border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40" },
-        { key: "block" as const, label: "مسدودسازی", icon: Ban, className: "border-red-200 text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/40" },
+        { key: "block" as const, label: "مسدودسازی", icon: Ban, className: "border-status-danger/30 text-status-danger hover:bg-status-danger/10 dark:border-status-danger/30 dark:hover:bg-status-danger/10" },
       ];
     case STUDENT_STATUS.Active:
       return [
-        { key: "suspend" as const, label: "تعلیق هنرآموز", icon: PauseCircle, className: "border-amber-200 text-amber-700 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-400 dark:hover:bg-amber-950/40" },
-        { key: "block" as const, label: "مسدودسازی", icon: Ban, className: "border-red-200 text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/40" },
+        { key: "suspend" as const, label: "تعلیق هنرآموز", icon: PauseCircle, className: "border-status-warning/30 text-status-warning hover:bg-status-warning/10 dark:border-status-warning/30 dark:hover:bg-status-warning/10" },
+        { key: "block" as const, label: "مسدودسازی", icon: Ban, className: "border-status-danger/30 text-status-danger hover:bg-status-danger/10 dark:border-status-danger/30 dark:hover:bg-status-danger/10" },
       ];
     case STUDENT_STATUS.Suspended:
       return [
         { key: "activate" as const, label: "فعال‌سازی مجدد", icon: CheckCircle2, className: "border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40" },
-        { key: "block" as const, label: "مسدودسازی", icon: Ban, className: "border-red-200 text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/40" },
+        { key: "block" as const, label: "مسدودسازی", icon: Ban, className: "border-status-danger/30 text-status-danger hover:bg-status-danger/10 dark:border-status-danger/30 dark:hover:bg-status-danger/10" },
       ];
     case STUDENT_STATUS.Blocked:
       return [{ key: "unblock" as const, label: "رفع مسدودی", icon: RotateCcw, className: "border-emerald-200 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950/40" }];
@@ -331,7 +331,7 @@ export default function StudentDetails({ studentId }: { studentId: string }) {
 
       {loading ? <StudentDetailsSkeleton /> : error || !student ? (
         <div className="rounded-2xl border border-gray-200 bg-white px-5 py-14 text-center dark:border-gray-800 dark:bg-gray-900">
-          <AlertCircle className="mx-auto text-red-500" size={30} />
+          <AlertCircle className="mx-auto text-status-danger" size={30} />
           <h2 className="mt-4 font-semibold text-gray-900 dark:text-white">دریافت اطلاعات هنرآموز ناموفق بود</h2>
           <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{error ?? "هنرآموز موردنظر پیدا نشد."}</p>
           <button type="button" onClick={() => void loadStudent()} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white"><RefreshCw size={16} />تلاش مجدد</button>
@@ -385,14 +385,14 @@ export default function StudentDetails({ studentId }: { studentId: string }) {
             ) : parentsLoading ? (
               <div className="animate-pulse space-y-3 p-5"><div className="h-16 rounded-xl bg-gray-100 dark:bg-gray-800" /><div className="h-16 rounded-xl bg-gray-100 dark:bg-gray-800" /></div>
             ) : parentsError ? (
-              <div className="px-5 py-12 text-center"><AlertCircle size={27} className="mx-auto text-red-500" /><p className="mt-3 text-sm text-gray-600 dark:text-gray-300">{parentsError}</p><button type="button" onClick={() => void loadParents()} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white"><RefreshCw size={15} />تلاش مجدد</button></div>
+              <div className="px-5 py-12 text-center"><AlertCircle size={27} className="mx-auto text-status-danger" /><p className="mt-3 text-sm text-gray-600 dark:text-gray-300">{parentsError}</p><button type="button" onClick={() => void loadParents()} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white"><RefreshCw size={15} />تلاش مجدد</button></div>
             ) : parents.length === 0 ? (
               <div className="px-5 py-12 text-center"><UsersRound size={28} className="mx-auto text-gray-400" /><h3 className="mt-3 font-semibold text-gray-900 dark:text-white">هنوز والدی متصل نشده است</h3><p className="mt-2 text-sm text-gray-500 dark:text-gray-400">برای ثبت ارتباط، از گزینه اتصال والد استفاده کنید.</p></div>
             ) : (
               <div className="divide-y divide-gray-100 dark:divide-gray-800">
                 {parents.map((item) => <article key={item.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                   <div className="flex min-w-0 items-center gap-3"><ParentAvatar parent={item.parent} /><div className="min-w-0"><Link href={`/dashboard/parents/${item.parent.id}`} className="block truncate font-semibold text-gray-900 transition hover:text-elf dark:text-white dark:hover:text-emerald-300">{item.parent.firstName} {item.parent.lastName}</Link><div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-gray-400"><span>کد ملی: {item.parent.nationalIdentificationNumber || "ثبت نشده"}</span>{item.parent.mobile && <span className="inline-flex items-center gap-1"><Phone size={12} />{item.parent.mobile}</span>}</div></div></div>
-                  <div className="flex items-center justify-between gap-3 sm:justify-end"><span className="rounded-full bg-elf/10 px-3 py-1.5 text-xs font-medium text-elf dark:text-emerald-300">{relationshipLabel(item.relationship)}</span>{can("StudentParents", ["Delete"]) && <button type="button" disabled={parentBusy} onClick={() => void disconnectParent(item)} title="قطع ارتباط" className="inline-flex size-9 items-center justify-center rounded-lg border border-red-200 text-red-600 transition hover:bg-red-50 disabled:opacity-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/30"><Unlink size={16} /></button>}</div>
+                  <div className="flex items-center justify-between gap-3 sm:justify-end"><span className="rounded-full bg-elf/10 px-3 py-1.5 text-xs font-medium text-elf dark:text-emerald-300">{relationshipLabel(item.relationship)}</span>{can("StudentParents", ["Delete"]) && <button type="button" disabled={parentBusy} onClick={() => void disconnectParent(item)} title="قطع ارتباط" className="inline-flex size-9 items-center justify-center rounded-lg border border-red-200 text-status-danger transition hover:bg-red-50 disabled:opacity-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/30"><Unlink size={16} /></button>}</div>
                 </article>)}
               </div>
             )}
