@@ -836,7 +836,7 @@ const handleAddUser = async () => {
                           type="button"
                           disabled={busy}
                           onClick={() => void handleRemoveUser(user)}
-                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-status-danger transition hover:bg-status-danger-bg disabled:opacity-50 dark:hover:bg-red-950/30"
+                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-status-danger transition hover:bg-status-danger-bg disabled:opacity-50 dark:hover:bg-status-danger-bg"
                         >
                           <Trash2 size={14} />
                           حذف تخصیص
@@ -851,7 +851,7 @@ const handleAddUser = async () => {
                               ? "ابتدا عضویت کاربر در شعبه را فعال کنید."
                               : "فعال‌سازی مجدد تخصیص نقش"
                           }
-                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-status-success transition hover:bg-status-success-bg disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-emerald-950/30"
+                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-status-success transition hover:bg-status-success-bg disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-status-success-bg"
                         >
                           <RotateCcw size={14} />
                           فعال‌سازی مجدد
@@ -963,7 +963,7 @@ const handleAddUser = async () => {
                         type="button"
                         disabled={busy}
                         onClick={() => void handleRemovePermission(permission)}
-                        className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-lg px-3 py-2 text-xs text-status-danger transition hover:bg-status-danger-bg disabled:opacity-50 dark:hover:bg-red-950/30 sm:self-center"
+                        className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-lg px-3 py-2 text-xs text-status-danger transition hover:bg-status-danger-bg disabled:opacity-50 dark:hover:bg-status-danger-bg sm:self-center"
                       >
                         <Trash2 size={14} />
                         گرفتن مجوز
@@ -1036,7 +1036,7 @@ const handleAddUser = async () => {
           )}
 
           {searchedUser && (
-            <div className="mt-5 rounded-xl border border-emerald-200 bg-status-success-bg p-4 dark:border-emerald-900 dark:bg-status-success-bg">
+            <div className="mt-5 rounded-xl border border-status-success/30 bg-status-success-bg p-4 dark:border-status-success/30 dark:bg-status-success-bg">
               <div className="mb-3 flex items-center justify-between gap-2">
                 <span className="font-DanaDemiBold text-status-success dark:text-status-success">
                   کاربر پیدا شد
