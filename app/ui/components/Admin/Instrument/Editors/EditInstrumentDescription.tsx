@@ -69,7 +69,7 @@ export default function EditInstrumentDescription({
         <button
           disabled={loading}
           onClick={submit}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+          className="px-4 py-2 bg-elf text-white rounded-lg"
         >
           {loading ? 'در حال ذخیره...' : 'ذخیره'}
         </button>
