@@ -105,7 +105,7 @@ export default function ViewCourse({course, setCourse, instrumentName}: Props) {
 
       <Link
         href={`/dashboard/instruments/${instrumentId}/View/courses`}
-        className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm flex justify-center"
+        className="bg-status-danger hover:brightness-95 text-white px-4 py-2 rounded-lg text-sm flex justify-center"
       >
         بازگشت به دوره‌ها
       </Link>
