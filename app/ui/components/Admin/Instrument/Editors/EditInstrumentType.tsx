@@ -57,7 +57,7 @@ export default function EditInstrumentType({
             name="instrumentType"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            className="peer w-full h-12 px-1 border border-gray-300 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="peer w-full h-12 px-1 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-primary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
           >
             <option value="100">نوع ساز را انتخاب کنید</option>
             <option value="0">زهی</option>
@@ -72,7 +72,7 @@ export default function EditInstrumentType({
         <button
           disabled={loading}
           onClick={submit}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+          className="px-4 py-2 bg-elf text-white rounded-lg"
         >
           {loading ? 'در حال ذخیره...' : 'ذخیره'}
         </button>
