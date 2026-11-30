@@ -241,15 +241,15 @@ export default function DashboardContent() {
             </div>
             <h2
               id="dashboard-stats-title"
-              className="mt-1.5 text-lg font-extrabold text-gray-900 dark:text-white sm:text-xl"
+              className="mt-1.5 text-lg font-extrabold text-content-primary dark:text-white sm:text-xl"
             >
               خلاصه وضعیت سامانه
             </h2>
-            <p className="mt-1 text-xs leading-6 text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-xs leading-6 text-content-muted dark:text-content-muted">
               آخرین آمار ثبت‌شده در سامانه چهارباغ
             </p>
           </div>
-          <span className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-500 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-400">
+          <span className="rounded-full border border-border-default bg-white px-3 py-1.5 text-xs font-medium text-content-muted border-border-default dark:bg-surface-page dark:text-content-muted">
             آمار کلی
           </span>
         </div>
@@ -275,11 +275,11 @@ export default function DashboardContent() {
           </div>
           <h2
             id="dashboard-shortcuts-title"
-            className="mt-1.5 text-lg font-extrabold text-gray-900 dark:text-white sm:text-xl"
+            className="mt-1.5 text-lg font-extrabold text-content-primary dark:text-white sm:text-xl"
           >
             دسترسی سریع
           </h2>
-          <p className="mt-1 text-xs leading-6 text-gray-500 dark:text-gray-400">
+          <p className="mt-1 text-xs leading-6 text-content-muted dark:text-content-muted">
             ورود مستقیم به بخش‌هایی که مجوز استفاده از آن‌ها را دارید
           </p>
         </div>
@@ -289,7 +289,7 @@ export default function DashboardContent() {
             {Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="h-[88px] animate-pulse rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950"
+                className="h-[88px] animate-pulse rounded-2xl border border-border-default bg-white border-border-default dark:bg-surface-page"
               />
             ))}
           </div>
@@ -299,35 +299,35 @@ export default function DashboardContent() {
               <Link
                 key={href}
                 href={href}
-                className="group flex min-w-0 items-center gap-4 rounded-2xl border border-gray-200/90 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-elf/40 hover:shadow-lg hover:shadow-elf/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:border-gray-800 dark:bg-gray-950 dark:hover:border-elf/50 sm:p-5"
+                className="group flex min-w-0 items-center gap-4 rounded-2xl border border-border-default bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-elf/40 hover:shadow-lg hover:shadow-elf/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 border-border-default dark:bg-surface-page dark:hover:border-elf/50 sm:p-5"
               >
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf transition-all duration-200 group-hover:bg-elf group-hover:text-white dark:bg-elf/15">
                   <Icon size={21} strokeWidth={1.9} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-gray-800 dark:text-gray-100">
+                  <span className="block truncate text-sm font-bold text-content-primary dark:text-content-primary">
                     {title}
                   </span>
-                  <span className="mt-1 block text-xs leading-5 text-gray-500 dark:text-gray-400">
+                  <span className="mt-1 block text-xs leading-5 text-content-muted dark:text-content-muted">
                     {description}
                   </span>
                 </span>
                 <ArrowLeft
                   size={17}
-                  className="shrink-0 text-gray-400 transition-all group-hover:-translate-x-1 group-hover:text-elf"
+                  className="shrink-0 text-content-muted transition-all group-hover:-translate-x-1 group-hover:text-elf"
                 />
               </Link>
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-gray-200 bg-white/60 px-4 py-8 text-center dark:border-gray-800 dark:bg-gray-950/50">
-            <span className="mx-auto flex size-11 items-center justify-center rounded-xl bg-gray-100 text-gray-400 dark:bg-gray-900">
+          <div className="rounded-2xl border border-dashed border-border-default bg-white/60 px-4 py-8 text-center border-border-default dark:bg-surface-page">
+            <span className="mx-auto flex size-11 items-center justify-center rounded-xl bg-surface-muted text-content-muted dark:bg-surface-page">
               <Activity size={20} />
             </span>
-            <p className="mt-3 text-sm font-semibold text-gray-700 dark:text-gray-200">
+            <p className="mt-3 text-sm font-semibold text-content-secondary dark:text-content-primary">
               میانبر فعالی برای حساب شما وجود ندارد
             </p>
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
               برای دسترسی به این بخش‌ها با مدیر سامانه تماس بگیرید.
             </p>
           </div>
