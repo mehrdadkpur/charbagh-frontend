@@ -176,9 +176,9 @@ export default function BannersPage() {
                   <p className="text-xs text-content-muted">ترتیب: {banner.sortOrder} · شروع: {banner.startsAt ? ShamsiDate(banner.startsAt) : "بدون محدودیت"} · پایان: {banner.endsAt ? ShamsiDate(banner.endsAt) : "بدون محدودیت"}</p>
                   <div className="flex flex-wrap gap-2">
                     {banner.status !== 3 && canUpdate && <button onClick={() => edit(banner)} className="rounded-lg border border-border-default bg-surface-muted px-3 py-2 text-sm text-content-primary transition hover:bg-surface-subtle">ویرایش</button>}
-                    {banner.status === 1 && canPublish && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"publish")} className="rounded-lg bg-status-success px-3 py-2 text-sm text-white">انتشار</button>}
-                    {banner.status === 2 && canPublish && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"unpublish")} className="rounded-lg bg-status-warning px-3 py-2 text-sm text-white">لغو انتشار</button>}
-                    {banner.status !== 3 && canArchive && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"archive")} className="rounded-lg bg-status-danger px-3 py-2 text-sm text-white">بایگانی</button>}
+                    {banner.status === 1 && canPublish && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"publish")} className="rounded-lg bg-status-success-solid px-3 py-2 text-sm text-white">انتشار</button>}
+                    {banner.status === 2 && canPublish && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"unpublish")} className="rounded-lg bg-status-warning-solid px-3 py-2 text-sm text-white">لغو انتشار</button>}
+                    {banner.status !== 3 && canArchive && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"archive")} className="rounded-lg bg-status-danger-solid px-3 py-2 text-sm text-white">بایگانی</button>}
                     {banner.status === 3 && canUpdate && <button disabled={busyId===banner.id} onClick={() => void changeStatus(banner,"restore")} className="rounded-lg bg-elf px-3 py-2 text-sm text-white">بازیابی</button>}
                   </div>
                 </div>
