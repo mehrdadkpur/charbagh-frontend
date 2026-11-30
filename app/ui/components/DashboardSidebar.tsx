@@ -635,20 +635,20 @@ export default function DashboardSidebar() {
           <div
             role="alert"
             className="
-              mx-1 rounded-2xl border border-red-200
-              bg-red-50 p-4
-              dark:border-red-900/60 dark:bg-red-950/30
+              mx-1 rounded-2xl border border-status-danger/30
+              bg-status-danger-bg p-4
+              dark:border-status-danger/30 dark:bg-status-danger-bg
             "
           >
-            <span className="mb-3 flex size-10 items-center justify-center rounded-xl bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-300">
+            <span className="mb-3 flex size-10 items-center justify-center rounded-xl bg-status-danger-bg text-status-danger dark:bg-status-danger-bg dark:text-status-danger">
               <CircleAlert size={20} />
             </span>
 
-            <p className="text-sm font-semibold text-red-800 dark:text-red-300">
+            <p className="text-sm font-semibold text-status-danger dark:text-status-danger">
               دریافت مجوزها ناموفق بود
             </p>
 
-            <p className="mt-2 wrap-break-word text-xs leading-6 text-red-700 dark:text-red-400">
+            <p className="mt-2 wrap-break-word text-xs leading-6 text-status-danger dark:text-status-danger">
               {error}
             </p>
 
@@ -660,11 +660,11 @@ export default function DashboardSidebar() {
               className="
                 mt-4 inline-flex w-full items-center
                 justify-center gap-2 rounded-xl
-                bg-red-600 px-3 py-2.5 text-sm
+                bg-status-danger-solid px-3 py-2.5 text-sm
                 font-semibold text-white
-                transition-colors hover:bg-red-700
+                transition-colors hover:brightness-95
                 focus-visible:outline-none focus-visible:ring-2
-                focus-visible:ring-red-500 focus-visible:ring-offset-2
+                focus-visible:ring-status-danger focus-visible:ring-offset-2
                 dark:focus-visible:ring-offset-gray-950
               "
             >
