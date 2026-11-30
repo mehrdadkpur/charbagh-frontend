@@ -136,8 +136,8 @@ function StatusBadge({ active }: { active: boolean }) {
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-DanaDemiBold ${
         active
-          ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
-          : "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
+          ? "bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-status-success"
+          : "bg-status-warning-bg text-status-warning dark:bg-status-warning-bg dark:text-status-warning"
       }`}
     >
       {active ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
@@ -151,7 +151,7 @@ function SystemBadge({ system }: { system: boolean }) {
     <span
       className={`rounded-full px-3 py-1 text-xs font-DanaDemiBold ${
         system
-          ? "bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-400"
+          ? "bg-elf/10 text-elf dark:bg-elf/15 dark:text-elf-400"
           : "bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400"
       }`}
     >
@@ -612,9 +612,9 @@ const handleAddUser = async () => {
 
   if (error || !role) {
     return (
-      <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center dark:border-red-900/50 dark:bg-red-950/20">
-        <AlertCircle className="mx-auto text-red-500" size={30} />
-        <p className="mt-3 text-sm text-red-600 dark:text-red-400">
+      <div className="rounded-2xl border border-status-danger/30 bg-status-danger-bg p-6 text-center dark:border-status-danger/30 dark:bg-status-danger-bg">
+        <AlertCircle className="mx-auto text-status-danger" size={30} />
+        <p className="mt-3 text-sm text-status-danger dark:text-status-danger">
           {error ?? "نقش موردنظر پیدا نشد."}
         </p>
 
@@ -637,7 +637,7 @@ const handleAddUser = async () => {
         <div className="flex items-start gap-3">
           <Link
             href="/dashboard/roles"
-            className="mt-1 rounded-xl border border-gray-200 p-2 text-gray-500 transition hover:bg-gray-100 dark:border-gray-800 dark:hover:bg-gray-800"
+            className="mt-1 rounded-xl border border-border-default p-2 text-content-muted transition hover:bg-surface-muted border-border-default dark:hover:bg-surface-muted"
             title="بازگشت به نقش‌ها"
           >
             <ArrowRight size={19} />
@@ -645,7 +645,7 @@ const handleAddUser = async () => {
 
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-DanaDemiBold text-xl text-gray-900 dark:text-white sm:text-2xl">
+              <h1 className="font-DanaDemiBold text-xl text-content-primary dark:text-white sm:text-2xl">
                 {role.displayName}
               </h1>
               <StatusBadge active={role.isActive} />
@@ -654,13 +654,13 @@ const handleAddUser = async () => {
 
             <p
               dir="ltr"
-              className="mt-2 text-right text-sm text-gray-400"
+              className="mt-2 text-right text-sm text-content-muted"
             >
               {role.name}
             </p>
 
             {role.description && (
-              <p className="mt-2 max-w-2xl text-sm leading-7 text-gray-500 dark:text-gray-400">
+              <p className="mt-2 max-w-2xl text-sm leading-7 text-content-muted dark:text-content-muted">
                 {role.description}
               </p>
             )}
@@ -674,8 +674,8 @@ const handleAddUser = async () => {
             onClick={() => void handleStatusChange()}
             className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm text-white transition disabled:opacity-50 ${
               role.isActive
-                ? "bg-amber-600 hover:bg-amber-700"
-                : "bg-emerald-600 hover:bg-emerald-700"
+                ? "bg-status-warning-solid hover:brightness-95"
+                : "bg-status-success-solid hover:brightness-95"
             }`}
           >
             {role.isActive ? <ShieldOff size={16} /> : <ShieldCheck size={16} />}
@@ -684,7 +684,7 @@ const handleAddUser = async () => {
 
           <Link
             href={`/dashboard/roles/${role.id}/edit`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-700 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm text-content-secondary transition hover:bg-surface-subtle border-border-default dark:text-content-primary dark:hover:bg-surface-muted"
           >
             <Pencil size={16} />
             ویرایش نقش
@@ -721,10 +721,10 @@ const handleAddUser = async () => {
       </div>
 
       {/* Role information */}
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+      <section className="rounded-2xl border border-border-default bg-white p-5 border-border-default dark:bg-surface-page">
         <div className="mb-4 flex items-center gap-2">
           <Info size={19} className="text-elf" />
-          <h2 className="font-DanaDemiBold text-gray-900 dark:text-white">
+          <h2 className="font-DanaDemiBold text-content-primary dark:text-white">
             اطلاعات نقش
           </h2>
         </div>
@@ -738,14 +738,14 @@ const handleAddUser = async () => {
       </section>
 
       {/* Users */}
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+      <section className="rounded-2xl border border-border-default bg-white p-5 border-border-default dark:bg-surface-page">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="flex items-center gap-2 font-DanaDemiBold text-gray-900 dark:text-white">
+            <h2 className="flex items-center gap-2 font-DanaDemiBold text-content-primary dark:text-white">
               <Users className="text-elf" size={19} />
               کاربران این نقش
             </h2>
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
               تخصیص نقش به کاربران در هر شعبه به‌صورت مستقل مدیریت می‌شود.
             </p>
           </div>
@@ -764,7 +764,7 @@ const handleAddUser = async () => {
         <div className="relative mt-5 max-w-md">
           <Search
             size={17}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-content-muted"
           />
           <input
             value={userSearch}
@@ -773,14 +773,14 @@ const handleAddUser = async () => {
               setUserPage(1);
             }}
             placeholder="جست‌وجوی نام، موبایل یا شعبه..."
-            className="w-full rounded-xl border border-gray-200 bg-white py-2.5 pr-10 pl-3 text-sm outline-none transition focus:border-elf dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+            className="w-full rounded-xl border border-border-default bg-white py-2.5 pr-10 pl-3 text-sm outline-none transition focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
           />
         </div>
 
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[760px] text-right text-sm">
             <thead>
-              <tr className="border-b border-gray-100 text-xs text-gray-500 dark:border-gray-800">
+              <tr className="border-b border-border-default text-xs text-content-muted border-border-default">
                 <th className="px-3 py-3 font-medium">کاربر</th>
                 <th className="px-3 py-3 font-medium">موبایل</th>
                 <th className="px-3 py-3 font-medium">شعبه</th>
@@ -798,35 +798,35 @@ const handleAddUser = async () => {
                 return (
                   <tr
                     key={user.userBranchRoleId}
-                    className="border-b border-gray-50 last:border-0 dark:border-gray-800/70"
+                    className="border-b border-border-default last:border-0 border-border-default/70"
                   >
                     <td className="px-3 py-4">
-                      <div className="font-DanaDemiBold text-gray-800 dark:text-white">
+                      <div className="font-DanaDemiBold text-content-primary dark:text-white">
                         {user.firstName} {user.lastName}
                       </div>
-                      <div className="mt-1 text-xs text-gray-400">
+                      <div className="mt-1 text-xs text-content-muted">
                         {user.email || "بدون ایمیل"}
                       </div>
                     </td>
 
-                    <td dir="ltr" className="px-3 py-4 text-right text-gray-500">
+                    <td dir="ltr" className="px-3 py-4 text-right text-content-muted">
                       {user.mobile}
                     </td>
 
-                    <td className="px-3 py-4 text-gray-600 dark:text-gray-300">
+                    <td className="px-3 py-4 text-content-secondary dark:text-content-secondary">
                       {user.branchName}
                     </td>
 
                     <td className="px-3 py-4">
                       <StatusBadge active={active} />
                       {!user.isUserBranchActive && (
-                        <p className="mt-1 text-xs text-amber-600">
+                        <p className="mt-1 text-xs text-status-warning">
                           عضویت کاربر در شعبه غیرفعال است.
                         </p>
                       )}
                     </td>
 
-                    <td className="px-3 py-4 text-xs text-gray-500">
+                    <td className="px-3 py-4 text-xs text-content-muted">
                       {formatDate(user.assignedAt)}
                     </td>
 
@@ -836,7 +836,7 @@ const handleAddUser = async () => {
                           type="button"
                           disabled={busy}
                           onClick={() => void handleRemoveUser(user)}
-                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-red-600 transition hover:bg-red-50 disabled:opacity-50 dark:hover:bg-red-950/30"
+                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-status-danger transition hover:bg-status-danger-bg disabled:opacity-50 dark:hover:bg-red-950/30"
                         >
                           <Trash2 size={14} />
                           حذف تخصیص
@@ -851,7 +851,7 @@ const handleAddUser = async () => {
                               ? "ابتدا عضویت کاربر در شعبه را فعال کنید."
                               : "فعال‌سازی مجدد تخصیص نقش"
                           }
-                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-emerald-600 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-emerald-950/30"
+                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-status-success transition hover:bg-status-success-bg disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-emerald-950/30"
                         >
                           <RotateCcw size={14} />
                           فعال‌سازی مجدد
@@ -864,7 +864,7 @@ const handleAddUser = async () => {
 
               {paginatedUsers.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-10 text-center text-sm text-gray-400">
+                  <td colSpan={6} className="py-10 text-center text-sm text-content-muted">
                     کاربری با این مشخصات پیدا نشد.
                   </td>
                 </tr>
@@ -881,14 +881,14 @@ const handleAddUser = async () => {
       </section>
 
       {/* Permissions */}
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+      <section className="rounded-2xl border border-border-default bg-white p-5 border-border-default dark:bg-surface-page">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="flex items-center gap-2 font-DanaDemiBold text-gray-900 dark:text-white">
+            <h2 className="flex items-center gap-2 font-DanaDemiBold text-content-primary dark:text-white">
               <LockKeyhole className="text-elf" size={19} />
               مجوزهای نقش
             </h2>
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
               مجوزها بر اساس ماژول دسته‌بندی شده‌اند.
             </p>
           </div>
@@ -907,7 +907,7 @@ const handleAddUser = async () => {
         {permissionsByModule.length === 0 ? (
           <div className="py-12 text-center">
             <Shield className="mx-auto text-gray-300" size={34} />
-            <p className="mt-3 text-sm text-gray-500">
+            <p className="mt-3 text-sm text-content-muted">
               هنوز مجوزی برای این نقش ثبت نشده است.
             </p>
           </div>
@@ -916,13 +916,13 @@ const handleAddUser = async () => {
             {permissionsByModule.map(([module, permissions]) => (
               <div
                 key={module}
-                className="overflow-hidden rounded-xl border border-gray-100 dark:border-gray-800"
+                className="overflow-hidden rounded-xl border border-border-default border-border-default"
               >
-                <div className="flex items-center justify-between bg-gray-50 px-4 py-3 dark:bg-gray-800/50">
-                  <h3 dir="ltr" className="text-sm font-DanaDemiBold text-gray-800 dark:text-white">
+                <div className="flex items-center justify-between bg-surface-subtle px-4 py-3 dark:bg-surface-raised">
+                  <h3 dir="ltr" className="text-sm font-DanaDemiBold text-content-primary dark:text-white">
                     {module}
                   </h3>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-content-muted">
                     {formatNumber(permissions.length)} مجوز
                   </span>
                 </div>
@@ -935,25 +935,25 @@ const handleAddUser = async () => {
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-DanaDemiBold text-gray-800 dark:text-white">
+                          <span className="text-sm font-DanaDemiBold text-content-primary dark:text-white">
                             {permission.displayName}
                           </span>
-                          <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+                          <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[11px] text-content-secondary dark:bg-surface-raised dark:text-content-secondary">
                             {actionLabels[permission.action] ?? "نامشخص"}
                           </span>
                           {permission.isSystem && (
-                            <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] text-violet-700 dark:bg-violet-900/30 dark:text-violet-400">
+                            <span className="rounded-full bg-elf/10 px-2 py-0.5 text-[11px] text-elf dark:bg-elf/15 dark:text-elf-400">
                               سیستمی
                             </span>
                           )}
                         </div>
 
-                        <p dir="ltr" className="mt-1 text-left text-xs text-gray-400">
+                        <p dir="ltr" className="mt-1 text-left text-xs text-content-muted">
                           {permission.name}
                         </p>
 
                         {permission.description && (
-                          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                          <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
                             {permission.description}
                           </p>
                         )}
@@ -963,7 +963,7 @@ const handleAddUser = async () => {
                         type="button"
                         disabled={busy}
                         onClick={() => void handleRemovePermission(permission)}
-                        className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-lg px-3 py-2 text-xs text-red-600 transition hover:bg-red-50 disabled:opacity-50 dark:hover:bg-red-950/30 sm:self-center"
+                        className="inline-flex shrink-0 items-center justify-center gap-1.5 self-start rounded-lg px-3 py-2 text-xs text-status-danger transition hover:bg-status-danger-bg disabled:opacity-50 dark:hover:bg-red-950/30 sm:self-center"
                       >
                         <Trash2 size={14} />
                         گرفتن مجوز
@@ -986,13 +986,13 @@ const handleAddUser = async () => {
             setShowAddUser(false);
           }}
         >
-          <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mb-4 text-sm text-content-muted dark:text-content-muted">
             ابتدا کد ملی کاربر را وارد و جستجو کنید.
           </p>
 
           <label
             htmlFor="role-user-national-code"
-            className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+            className="mb-2 block text-sm font-medium text-content-secondary dark:text-content-secondary"
           >
             کد ملی
           </label>
@@ -1012,7 +1012,7 @@ const handleAddUser = async () => {
                 }
               }}
               placeholder="مثلاً ۱۲۳۴۵۶۷۸۹۰"
-              className="min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-3 py-3 text-center tracking-widest text-sm outline-none focus:border-elf dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+              className="min-w-0 flex-1 rounded-xl border border-border-default bg-white px-3 py-3 text-center tracking-widest text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
             />
             <button
               type="button"
@@ -1024,48 +1024,48 @@ const handleAddUser = async () => {
               {searchingUser ? "در حال جستجو..." : "جستجو"}
             </button>
           </div>
-          <div className="mt-1.5 flex justify-between text-xs text-gray-400">
+          <div className="mt-1.5 flex justify-between text-xs text-content-muted">
             <span>کد ملی باید ۱۰ رقم باشد.</span>
             <span dir="ltr">{nationalCode.length}/10</span>
           </div>
 
           {userSearchError && (
-            <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 dark:border-red-900 dark:bg-red-950/20 dark:text-red-400">
+            <div className="mt-4 rounded-lg border border-status-danger/30 bg-status-danger-bg px-4 py-3 text-sm text-status-danger dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger">
               {userSearchError}
             </div>
           )}
 
           {searchedUser && (
-            <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900 dark:bg-emerald-950/20">
+            <div className="mt-5 rounded-xl border border-emerald-200 bg-status-success-bg p-4 dark:border-emerald-900 dark:bg-status-success-bg">
               <div className="mb-3 flex items-center justify-between gap-2">
-                <span className="font-DanaDemiBold text-emerald-800 dark:text-emerald-300">
+                <span className="font-DanaDemiBold text-status-success dark:text-status-success">
                   کاربر پیدا شد
                 </span>
                 <StatusBadge active={searchedUser.status === 1} />
               </div>
               <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                 <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">نام و نام خانوادگی</p>
-                  <p className="mt-1 font-medium text-gray-900 dark:text-white">
+                  <p className="text-xs text-content-muted dark:text-content-muted">نام و نام خانوادگی</p>
+                  <p className="mt-1 font-medium text-content-primary dark:text-white">
                     {searchedUser.firstName} {searchedUser.lastName}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">کد ملی</p>
-                  <p dir="ltr" className="mt-1 text-right font-medium text-gray-900 dark:text-white">
+                  <p className="text-xs text-content-muted dark:text-content-muted">کد ملی</p>
+                  <p dir="ltr" className="mt-1 text-right font-medium text-content-primary dark:text-white">
                     {searchedUser.nationalIdentificationNumber}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">شماره موبایل</p>
-                  <p dir="ltr" className="mt-1 text-right font-medium text-gray-900 dark:text-white">
+                  <p className="text-xs text-content-muted dark:text-content-muted">شماره موبایل</p>
+                  <p dir="ltr" className="mt-1 text-right font-medium text-content-primary dark:text-white">
                     {searchedUser.mobile || "—"}
                   </p>
                 </div>
                 {searchedUser.email && (
                   <div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">ایمیل</p>
-                    <p className="mt-1 font-medium text-gray-900 dark:text-white">{searchedUser.email}</p>
+                    <p className="text-xs text-content-muted dark:text-content-muted">ایمیل</p>
+                    <p className="mt-1 font-medium text-content-primary dark:text-white">{searchedUser.email}</p>
                   </div>
                 )}
               </div>
@@ -1076,7 +1076,7 @@ const handleAddUser = async () => {
             <div className="mt-4">
               <label
                 htmlFor="role-user-branch"
-                className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+                className="mb-2 block text-sm font-medium text-content-secondary dark:text-content-secondary"
               >
                 شعبه موردنظر
               </label>
@@ -1084,7 +1084,7 @@ const handleAddUser = async () => {
                 id="role-user-branch"
                 value={selectedUserBranchId}
                 onChange={(event) => setSelectedUserBranchId(event.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm outline-none focus:border-elf dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                className="w-full rounded-xl border border-border-default bg-white p-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
               >
                 <option value="">انتخاب شعبه</option>
                 {availableUserBranches.map((item) => (
@@ -1115,20 +1115,20 @@ const handleAddUser = async () => {
           <div className="relative mb-3">
             <Search
               size={16}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-content-muted"
             />
             <input
               value={permissionSearch}
               onChange={(e) => setPermissionSearch(e.target.value)}
               placeholder="جست‌وجوی مجوز یا ماژول..."
-              className="w-full rounded-xl border border-gray-200 bg-white py-3 pr-10 pl-3 text-sm outline-none focus:border-elf dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+              className="w-full rounded-xl border border-border-default bg-white py-3 pr-10 pl-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
             />
           </div>
 
           <select
             value={selectedPermissionId}
             onChange={(e) => setSelectedPermissionId(e.target.value)}
-            className="w-full rounded-xl border border-gray-200 bg-white p-3 text-sm outline-none focus:border-elf dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+            className="w-full rounded-xl border border-border-default bg-white p-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
           >
             <option value="">انتخاب مجوز</option>
             {unassignedPermissions.map((permission) => (
@@ -1140,7 +1140,7 @@ const handleAddUser = async () => {
           </select>
 
           {unassignedPermissions.length === 0 && (
-            <p className="mt-3 text-xs text-gray-500">
+            <p className="mt-3 text-xs text-content-muted">
               مجوز جدیدی برای افزودن پیدا نشد.
             </p>
           )}
@@ -1170,19 +1170,19 @@ function SummaryCard({
   color: "blue" | "emerald" | "violet" | "amber";
 }) {
   const colors = {
-    blue: "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400",
-    emerald: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400",
-    violet: "bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-400",
-    amber: "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400",
+    blue: "bg-status-info-bg text-status-info dark:bg-status-info-bg dark:text-status-info",
+    emerald: "bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-status-success",
+    violet: "bg-elf/10 text-elf dark:bg-elf/15 dark:text-elf-400",
+    amber: "bg-status-warning-bg text-status-warning dark:bg-status-warning-bg dark:text-status-warning",
   };
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
+    <div className="rounded-2xl border border-border-default bg-white p-5 border-border-default dark:bg-surface-page">
       <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${colors[color]}`}>
         {icon}
       </div>
-      <p className="text-sm text-gray-500 dark:text-gray-400">{title}</p>
-      <p className="mt-2 font-DanaDemiBold text-2xl text-gray-900 dark:text-white">
+      <p className="text-sm text-content-muted dark:text-content-muted">{title}</p>
+      <p className="mt-2 font-DanaDemiBold text-2xl text-content-primary dark:text-white">
         {formatNumber(value)}
       </p>
     </div>
@@ -1199,11 +1199,11 @@ function InfoItem({
   dir?: "ltr" | "rtl";
 }) {
   return (
-    <div className="rounded-xl bg-gray-50 p-3 dark:bg-gray-800/50">
-      <p className="text-xs text-gray-500">{label}</p>
+    <div className="rounded-xl bg-surface-subtle p-3 dark:bg-surface-raised">
+      <p className="text-xs text-content-muted">{label}</p>
       <p
         dir={dir}
-        className="mt-2 wrap-break-word text-sm font-DanaDemiBold text-gray-800 dark:text-white"
+        className="mt-2 wrap-break-word text-sm font-DanaDemiBold text-content-primary dark:text-white"
       >
         {value}
       </p>
@@ -1227,15 +1227,15 @@ function Modal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-lg rounded-2xl border border-gray-200 bg-white p-5 shadow-xl dark:border-gray-800 dark:bg-gray-900">
+      <div className="w-full max-w-lg rounded-2xl border border-border-default bg-white p-5 shadow-xl border-border-default dark:bg-surface-page">
         <div className="mb-5 flex items-center justify-between">
-          <h3 className="font-DanaDemiBold text-gray-900 dark:text-white">
+          <h3 className="font-DanaDemiBold text-content-primary dark:text-white">
             {title}
           </h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+            className="rounded-lg p-2 text-content-muted hover:bg-surface-muted dark:hover:bg-surface-muted"
           >
             <XCircle size={19} />
           </button>
@@ -1264,7 +1264,7 @@ function ModalActions({
       <button
         type="button"
         onClick={onCancel}
-        className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-600 dark:border-gray-700 dark:text-gray-300"
+        className="rounded-xl border border-border-default px-4 py-2.5 text-sm text-content-secondary border-border-default dark:text-content-secondary"
       >
         انصراف
       </button>
@@ -1294,17 +1294,17 @@ function Pagination({
   if (totalPages <= 1) return null;
 
   return (
-    <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-4 dark:border-gray-800">
+    <div className="mt-4 flex items-center justify-between border-t border-border-default pt-4 border-border-default">
       <button
         type="button"
         disabled={currentPage === 1}
         onClick={() => onChange(currentPage - 1)}
-        className="rounded-lg border border-gray-200 px-3 py-2 text-xs disabled:opacity-40 dark:border-gray-700"
+        className="rounded-lg border border-border-default px-3 py-2 text-xs disabled:opacity-40 border-border-default"
       >
         قبلی
       </button>
 
-      <span className="text-xs text-gray-500">
+      <span className="text-xs text-content-muted">
         صفحه {formatNumber(currentPage)} از {formatNumber(totalPages)}
       </span>
 
@@ -1312,7 +1312,7 @@ function Pagination({
         type="button"
         disabled={currentPage === totalPages}
         onClick={() => onChange(currentPage + 1)}
-        className="rounded-lg border border-gray-200 px-3 py-2 text-xs disabled:opacity-40 dark:border-gray-700"
+        className="rounded-lg border border-border-default px-3 py-2 text-xs disabled:opacity-40 border-border-default"
       >
         بعدی
       </button>
