@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, Music2, X } from "lucide-react";
 import Link from "next/link";
@@ -10,18 +10,60 @@ import DashboardHeader from "./DashboardHeader";
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const mobileMenuPanelRef = useRef<HTMLElement | null>(null);
+  const wasMobileMenuOpen = useRef(false);
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!mobileMenuOpen) {
+      if (wasMobileMenuOpen.current) mobileMenuTriggerRef.current?.focus();
+      wasMobileMenuOpen.current = false;
+      return;
+    }
+
+    wasMobileMenuOpen.current = true;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const panel = mobileMenuPanelRef.current;
+    const getFocusable = () =>
+      Array.from(
+        panel?.querySelectorAll<HTMLElement>(
+          'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter((element) => element.offsetParent !== null);
+
+    const focusable = getFocusable();
+    (focusable[0] ?? panel)?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileMenuOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMobileMenuOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const current = getFocusable();
+      if (current.length === 0) {
+        event.preventDefault();
+        panel?.focus();
+        return;
+      }
+      const first = current[0];
+      const last = current[current.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !panel?.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !panel?.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
+
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
@@ -46,6 +88,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
       <div className="min-h-screen md:hidden">
         <header className="sticky top-0 z-40 flex min-h-16 items-center justify-between gap-2 border-b border-border-default bg-surface-raised/95 px-2 shadow-sm backdrop-blur-xl sm:gap-3 sm:px-5">
           <button
+            ref={mobileMenuTriggerRef}
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="باز کردن منوی مدیریت"
@@ -79,6 +122,8 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           />
           <aside
             id="dashboard-mobile-sidebar"
+            ref={mobileMenuPanelRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label="منوی مدیریت"
@@ -88,7 +133,6 @@ export default function DashboardShell({ children }: { children: React.ReactNode
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="بستن منو"
-              autoFocus
               className="absolute left-3 top-3 z-20 flex size-11 items-center justify-center rounded-xl bg-surface-raised text-content-secondary shadow-sm transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf dark:text-content-primary"
             >
               <X size={19} aria-hidden="true" />
