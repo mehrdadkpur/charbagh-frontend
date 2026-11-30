@@ -38,17 +38,17 @@ export default function ViewSongs({ instrument, course, book, songs , setSongs }
 
       {/* ===== Songs List ===== */}
       {songs.length === 0 ? (
-        <p className="text-center text-gray-500">موسیقی‌ای ثبت نشده</p>
+        <p className="text-center text-content-muted">موسیقی‌ای ثبت نشده</p>
       ) : (
         <div className="space-y-3">
           {songs.map(song => (
             <div
               key={song.id}
-              className="flex items-center justify-between bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm hover:shadow transition"
+              className="flex items-center justify-between bg-white dark:bg-surface-raised p-4 rounded-xl shadow-sm hover:shadow transition"
             >
               <div className="flex flex-col">
                 <span className="font-semibold">{song.song_title}</span>
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-content-muted">
                   {song.song_artist}
                 </span>
               </div>
@@ -59,7 +59,7 @@ export default function ViewSongs({ instrument, course, book, songs , setSongs }
                     setPlayerSong(song)
                     setPlayerOpen(true)
                   }}
-                  className="p-2 rounded-full bg-green-100 hover:bg-green-200 text-green-700"
+                  className="p-2 rounded-full bg-status-success-bg hover:bg-status-success-bg text-status-success"
                 >
                   <Play size={18} />
                 </button>
@@ -72,7 +72,7 @@ export default function ViewSongs({ instrument, course, book, songs , setSongs }
       {/* ===== Back ===== */}
       <Link
         href={`/dashboard/instruments/${instrument.id}/View/courses/${course.id}/View/books`}
-        className="block text-center bg-gray-200 hover:bg-gray-300 py-2 rounded-lg"
+        className="block text-center bg-surface-muted hover:bg-surface-muted py-2 rounded-lg"
       >
         بازگشت
       </Link>
