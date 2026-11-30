@@ -53,7 +53,7 @@ function getAvailableActions(status: number) {
           label: "مسدودسازی",
           icon: Ban,
           className:
-            "border-red-200 text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/40",
+            "border-status-danger/30 text-status-danger hover:bg-status-danger/10 dark:border-status-danger/30 dark:hover:bg-status-danger/10",
         },
       ];
 
@@ -64,14 +64,14 @@ function getAvailableActions(status: number) {
           label: "تعلیق والد",
           icon: PauseCircle,
           className:
-            "border-amber-200 text-amber-700 hover:bg-amber-50 dark:border-amber-800 dark:text-amber-400 dark:hover:bg-amber-950/40",
+            "border-status-warning/30 text-status-warning hover:bg-status-warning/10 dark:border-status-warning/30 dark:hover:bg-status-warning/10",
         },
         {
           key: "block" as const,
           label: "مسدودسازی",
           icon: Ban,
           className:
-            "border-red-200 text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/40",
+            "border-status-danger/30 text-status-danger hover:bg-status-danger/10 dark:border-status-danger/30 dark:hover:bg-status-danger/10",
         },
       ];
 
@@ -89,7 +89,7 @@ function getAvailableActions(status: number) {
           label: "مسدودسازی",
           icon: Ban,
           className:
-            "border-red-200 text-red-700 hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950/40",
+            "border-status-danger/30 text-status-danger hover:bg-status-danger/10 dark:border-status-danger/30 dark:hover:bg-status-danger/10",
         },
       ];
 
@@ -177,7 +177,7 @@ function ChildCard({ child }: { child: IParentStudentDetails }) {
             </p>
           </div>
         </div>
-        <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${child.status === 1 ? "bg-green-50 text-green-700 dark:bg-green-400/10 dark:text-green-300" : child.status === 0 ? "bg-amber-50 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300" : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"}`}>
+        <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${child.status === 1 ? "bg-status-success/10 text-status-success" : child.status === 0 ? "bg-status-warning/10 text-status-warning" : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"}`}>
           {getStudentStatusLabel(child.status)}
         </span>
       </div>
@@ -383,7 +383,7 @@ export default function ParentDetails({parentId,}: {parentId: string;}) {
         <ParentDetailsSkeleton />
       ) : error || !parent ? (
         <div className="rounded-2xl border border-gray-200 bg-white px-5 py-14 text-center dark:border-gray-800 dark:bg-gray-900">
-          <AlertCircle className="mx-auto text-red-500" size={30} />
+          <AlertCircle className="mx-auto text-status-danger" size={30} />
 
           <h2 className="mt-4 font-semibold text-gray-900 dark:text-white">
             دریافت اطلاعات والد ناموفق بود
