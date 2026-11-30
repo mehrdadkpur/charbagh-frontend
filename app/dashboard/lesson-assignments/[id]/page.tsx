@@ -111,5 +111,5 @@ export default function LessonAssignmentDetailsPage() {
   </main>;
 }
 
-function Info({label,value}:{label:string;value:string}) { return <div className="min-w-0 rounded-xl bg-surface-subtle p-3 "><p className="text-xs text-content-muted">{label}</p><p className="mt-1 break-words text-sm font-medium text-gray-900 text-content-primary">{value}</p></div>; }
+function Info({label,value}:{label:string;value:string}) { return <div className="min-w-0 rounded-xl bg-surface-subtle p-3 "><p className="text-xs text-content-muted">{label}</p><p className="mt-1 break-words text-sm font-medium text-content-primary">{value}</p></div>; }
 function Card({icon,title,primary,secondary}:{icon:ReactNode;title:string;primary:string;secondary:string}) { return <section className="rounded-2xl border bg-surface-raised p-4 border-border-default "><div className="flex items-center gap-2 text-content-muted">{icon}<span className="text-sm">{title}</span></div><p className="mt-3 font-bold text-content-primary">{primary}</p><p className="mt-1 text-xs text-content-muted">{secondary}</p></section>; }
