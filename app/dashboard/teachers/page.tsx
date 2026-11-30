@@ -80,13 +80,13 @@ function TeacherSkeleton() {
       {Array.from({ length: 5 }).map((_, index) => (
         <div
           key={index}
-          className="flex items-center gap-3 rounded-xl border border-gray-200 p-4 dark:border-gray-800"
+          className="flex items-center gap-3 rounded-xl border border-border-default p-4 dark:border-border-default"
         >
-          <div className="size-11 rounded-full bg-gray-200 dark:bg-gray-800" />
+          <div className="size-11 rounded-full bg-surface-muted dark:bg-surface-raised" />
 
           <div className="flex-1 space-y-2">
-            <div className="h-3 w-36 rounded bg-gray-200 dark:bg-gray-800" />
-            <div className="h-3 w-24 rounded bg-gray-200 dark:bg-gray-800" />
+            <div className="h-3 w-36 rounded bg-surface-muted dark:bg-surface-raised" />
+            <div className="h-3 w-24 rounded bg-surface-muted dark:bg-surface-raised" />
           </div>
         </div>
       ))}
@@ -197,29 +197,29 @@ export default function TeachersPage() {
       {/* Header */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+          <div className="flex items-center gap-2 text-sm text-content-muted dark:text-content-muted">
             <Link href="/dashboard" className="hover:text-elf">
               داشبورد
             </Link>
 
             <span>/</span>
 
-            <span className="text-gray-700 dark:text-gray-200">
+            <span className="text-content-secondary dark:text-content-primary">
               مدرس‌ها
             </span>
           </div>
 
           <div className="mt-3 flex items-center gap-3">
-            <div className="flex size-12 items-center justify-center rounded-2xl bg-elf/10 text-elf dark:text-emerald-300">
+            <div className="flex size-12 items-center justify-center rounded-2xl bg-elf/10 text-elf dark:text-elf-400">
               <UsersRound size={24} />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
+              <h1 className="text-xl font-bold text-content-primary dark:text-content-primary sm:text-2xl">
                 مدیریت مدرس‌ها
               </h1>
 
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-1 text-sm text-content-muted dark:text-content-muted">
                 مدیریت اطلاعات حرفه‌ای و وضعیت همکاری مدرس‌ها
               </p>
             </div>
@@ -268,12 +268,12 @@ export default function TeachersPage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900 sm:p-5">
+      <div className="rounded-2xl border border-border-default bg-white p-4 shadow-sm dark:border-border-default dark:bg-surface-page sm:p-5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_240px]">
           <div>
             <label
               htmlFor="teacher-search"
-              className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+              className="mb-2 block text-sm font-medium text-content-secondary dark:text-content-secondary"
             >
               جست‌وجو
             </label>
@@ -281,7 +281,7 @@ export default function TeachersPage() {
             <div className="relative">
               <Search
                 size={18}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-content-muted"
               />
 
               <input
@@ -292,7 +292,7 @@ export default function TeachersPage() {
                   setCurrentPage(1);
                 }}
                 placeholder="نام، نام خانوادگی یا کد پرسنلی..."
-                className="h-11 w-full rounded-xl border border-gray-200 bg-white pr-10 pl-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-elf focus:ring-4 focus:ring-elf/10 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                className="h-11 w-full rounded-xl border border-border-default bg-white pr-10 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:ring-4 focus:ring-elf/10 dark:border-border-default dark:bg-surface-page dark:text-content-primary"
               />
             </div>
           </div>
@@ -300,7 +300,7 @@ export default function TeachersPage() {
           <div>
             <label
               htmlFor="teacher-status"
-              className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+              className="mb-2 block text-sm font-medium text-content-secondary dark:text-content-secondary"
             >
               وضعیت مدرس
             </label>
@@ -313,7 +313,7 @@ export default function TeachersPage() {
                   setSelectedStatus(event.target.value);
                   setCurrentPage(1);
                 }}
-                className="h-11 w-full appearance-none rounded-xl border border-gray-200 bg-white px-3 pl-9 text-sm text-gray-800 outline-none focus:border-elf focus:ring-4 focus:ring-elf/10 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200"
+                className="h-11 w-full appearance-none rounded-xl border border-border-default bg-white px-3 pl-9 text-sm text-content-primary outline-none focus:border-elf focus:ring-4 focus:ring-elf/10 dark:border-border-default dark:bg-surface-page dark:text-content-primary"
               >
                 {STATUS_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -324,14 +324,14 @@ export default function TeachersPage() {
 
               <ChevronDown
                 size={16}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-content-muted"
               />
             </div>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 dark:border-gray-800">
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border-default pt-4 dark:border-border-default">
+          <p className="text-xs text-content-muted dark:text-content-muted">
             {loading
               ? "در حال دریافت اطلاعات..."
               : `${formatNumber(filteredTeachers.length)} نتیجه از ${formatNumber(teachers.length)} مدرس`}
@@ -342,7 +342,7 @@ export default function TeachersPage() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-content-secondary hover:bg-surface-muted dark:text-content-secondary dark:hover:bg-surface-muted"
               >
                 <X size={14} />
                 پاک کردن فیلترها
@@ -353,7 +353,7 @@ export default function TeachersPage() {
               type="button"
               onClick={() => void loadTeachers()}
               disabled={loading}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-gray-200 px-3 text-xs font-medium text-gray-600 hover:bg-elf/5 hover:text-elf disabled:opacity-50 dark:border-gray-700 dark:text-gray-300"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border-default px-3 text-xs font-medium text-content-secondary hover:bg-elf/5 hover:text-elf disabled:opacity-50 dark:border-border-default dark:text-content-secondary"
             >
               <RefreshCw
                 size={14}
@@ -366,14 +366,14 @@ export default function TeachersPage() {
       </div>
 
       {/* Teachers List */}
-      <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900">
-        <div className="flex items-center justify-between border-b border-gray-100 px-4 py-4 dark:border-gray-800 sm:px-5">
-          <h2 className="font-semibold text-gray-900 dark:text-white">
+      <div className="overflow-hidden rounded-2xl border border-border-default bg-white shadow-sm dark:border-border-default dark:bg-surface-page">
+        <div className="flex items-center justify-between border-b border-border-default px-4 py-4 dark:border-border-default sm:px-5">
+          <h2 className="font-semibold text-content-primary dark:text-content-primary">
             فهرست مدرس‌ها
           </h2>
 
           {!loading && !error && (
-            <span className="text-xs text-gray-500 dark:text-gray-400">
+            <span className="text-xs text-content-muted dark:text-content-muted">
               صفحه {formatNumber(currentPage)} از {formatNumber(totalPages)}
             </span>
           )}
@@ -383,13 +383,13 @@ export default function TeachersPage() {
           <TeacherSkeleton />
         ) : error ? (
           <div className="flex flex-col items-center px-5 py-14 text-center">
-            <AlertCircle size={28} className="text-red-500" />
+            <AlertCircle size={28} className="text-status-danger" />
 
-            <h3 className="mt-4 font-semibold text-gray-900 dark:text-white">
+            <h3 className="mt-4 font-semibold text-content-primary dark:text-content-primary">
               دریافت مدرس‌ها ناموفق بود
             </h3>
 
-            <p className="mt-2 max-w-lg text-sm leading-6 text-gray-500 dark:text-gray-400">
+            <p className="mt-2 max-w-lg text-sm leading-6 text-content-muted dark:text-content-muted">
               {error}
             </p>
 
@@ -404,15 +404,15 @@ export default function TeachersPage() {
           </div>
         ) : filteredTeachers.length === 0 ? (
           <div className="flex flex-col items-center px-5 py-14 text-center">
-            <UsersRound size={28} className="text-gray-400" />
+            <UsersRound size={28} className="text-content-muted" />
 
-            <h3 className="mt-4 font-semibold text-gray-900 dark:text-white">
+            <h3 className="mt-4 font-semibold text-content-primary dark:text-content-primary">
               {hasFilters
                 ? "نتیجه‌ای پیدا نشد"
                 : "هنوز مدرسی ثبت نشده است"}
             </h3>
 
-            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-2 text-sm text-content-muted dark:text-content-muted">
               {hasFilters
                 ? "عبارت جست‌وجو یا فیلتر را تغییر بده."
                 : "برای شروع، اولین مدرس را ثبت کن."}
@@ -443,7 +443,7 @@ export default function TeachersPage() {
               {paginatedTeachers.map((teacher) => (
                 <article
                   key={teacher.id}
-                  className="rounded-2xl border border-gray-200 p-4 dark:border-gray-800"
+                  className="rounded-2xl border border-border-default p-4 dark:border-border-default"
                 >
                   <div className="flex items-center gap-3">
                     <TeacherAvatar teacher={teacher} />
@@ -451,12 +451,12 @@ export default function TeachersPage() {
                     <div className="min-w-0 flex-1">
                       <Link
                         href={`/dashboard/teachers/${teacher.id}`}
-                        className="block truncate font-semibold text-gray-900 transition hover:text-elf dark:text-white dark:hover:text-emerald-300"
+                        className="block truncate font-semibold text-content-primary transition hover:text-elf dark:text-content-primary dark:hover:text-elf-400"
                       >
                         {teacher.firstName} {teacher.lastName}
                       </Link>
 
-                      <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                      <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
                         کد پرسنلی: {teacher.personnelCode}
                       </p>
                     </div>
@@ -470,7 +470,7 @@ export default function TeachersPage() {
             {/* Desktop Table */}
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[650px] text-right text-sm">
-                <thead className="bg-gray-50 text-xs font-semibold text-gray-500 dark:bg-gray-800/60 dark:text-gray-400">
+                <thead className="bg-surface-subtle text-xs font-semibold text-content-muted dark:bg-surface-raised dark:text-content-muted">
                   <tr>
                     <th className="px-4 py-4">مدرس</th>
                     <th className="px-4 py-4">کد پرسنلی</th>
@@ -482,7 +482,7 @@ export default function TeachersPage() {
                   {paginatedTeachers.map((teacher) => (
                     <tr
                       key={teacher.id}
-                      className="border-b border-gray-100 last:border-0 hover:bg-gray-50/80 dark:border-gray-800 dark:hover:bg-gray-800/40"
+                      className="border-b border-border-default last:border-0 hover:bg-surface-subtle/80 dark:border-border-default dark:hover:bg-surface-muted"
                     >
                       <td className="px-4 py-4">
                         <div className="flex items-center gap-3">
@@ -490,14 +490,14 @@ export default function TeachersPage() {
 
                           <Link
                             href={`/dashboard/teachers/${teacher.id}`}
-                            className="font-semibold text-gray-900 transition hover:text-elf dark:text-white dark:hover:text-emerald-300"
+                            className="font-semibold text-content-primary transition hover:text-elf dark:text-content-primary dark:hover:text-elf-400"
                           >
                             {teacher.firstName} {teacher.lastName}
                           </Link>
                         </div>
                       </td>
 
-                      <td className="px-4 py-4 font-medium text-gray-700 dark:text-gray-300">
+                      <td className="px-4 py-4 font-medium text-content-secondary dark:text-content-secondary">
                         {teacher.personnelCode}
                       </td>
 
