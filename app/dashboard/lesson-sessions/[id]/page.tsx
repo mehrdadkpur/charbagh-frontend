@@ -126,5 +126,5 @@ export default function LessonSessionDetailsPage() {
 }
 
 function Info({label,value}:{label:string;value:string}) {
-  return <div className="min-w-0 rounded-xl bg-surface-subtle p-3 "><p className="text-xs text-content-muted">{label}</p><p className="mt-1 break-words text-sm font-medium text-gray-900 text-content-primary">{value}</p></div>;
+  return <div className="min-w-0 rounded-xl bg-surface-subtle p-3 "><p className="text-xs text-content-muted">{label}</p><p className="mt-1 break-words text-sm font-medium text-content-primary">{value}</p></div>;
 }
