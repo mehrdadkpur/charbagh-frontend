@@ -122,13 +122,13 @@ export default function UsersPage() {
         />
       </section>
 
-      <section className="rounded-2xl border border-border-default bg-white p-4 shadow-sm dark:border-border-default dark:bg-surface-page sm:p-5">
+      <section className="rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm dark:border-border-default dark:bg-surface-page sm:p-5">
         <div className="grid gap-3 sm:grid-cols-[1fr_220px]">
           <label className="relative block">
             <span className="sr-only">جست‌وجوی کاربران</span>
             <Search size={18} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-content-muted" />
             <input value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="نام، نام خانوادگی، ایمیل یا کد ملی..." className="h-11 w-full rounded-xl border border-border-default bg-white pr-10 pl-10 text-sm outline-none focus:border-elf focus:ring-4 focus:ring-elf/10 dark:border-border-default dark:bg-surface-page dark:text-content-primary" />
-            {query && <button type="button" onClick={() => { setQuery(""); setPage(1); }} aria-label="پاک کردن جست‌وجو" className="absolute left-3 top-1/2 -translate-y-1/2 text-content-muted"><X size={16} /></button>}
+            {query && <button type="button" onClick={() => { setQuery(""); setPage(1); }} aria-label="پاک کردن جست‌وجو" className="absolute left-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-lg text-content-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf"><X size={16} /></button>}
           </label>
           <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} className="h-11 rounded-xl border border-border-default bg-white px-3 text-sm outline-none focus:border-elf dark:border-border-default dark:bg-surface-page dark:text-content-primary">
             {STATUS_OPTIONS.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
@@ -147,7 +147,7 @@ export default function UsersPage() {
         ) : error ? (
           <div className="flex flex-col items-center gap-3 px-5 py-14 text-center">
             <AlertCircle className="text-status-danger" size={28} /><p className="text-sm text-content-secondary dark:text-content-secondary">{error}</p>
-            <button type="button" onClick={() => void loadUsers()} className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm dark:border-border-default"><RefreshCw size={15} />تلاش دوباره</button>
+            <button type="button" onClick={() => void loadUsers()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-default px-4 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf"><RefreshCw size={15} />تلاش دوباره</button>
           </div>
         ) : filtered.length === 0 ? (
           <div className="px-5 py-14 text-center">
@@ -158,7 +158,7 @@ export default function UsersPage() {
           </div>
         ) : (
           <>
-            <div className="hidden overflow-x-auto md:block">
+            <div role="region" aria-label="جدول فهرست کاربران" tabIndex={0} className="hidden overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30 md:block">
               <table className="w-full min-w-[680px] text-right">
                 <thead className="bg-surface-subtle text-xs text-content-muted dark:bg-surface-raised dark:text-content-muted"><tr><th className="px-5 py-4">کاربر</th><th className="px-5 py-4">ایمیل</th><th className="px-5 py-4">کد ملی</th><th className="px-5 py-4">وضعیت</th></tr></thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
