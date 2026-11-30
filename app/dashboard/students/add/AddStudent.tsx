@@ -125,24 +125,24 @@ const handleCreateStudent = async (values: ICreateStudentRequest) => {
     <div className="mx-auto w-full max-w-5xl space-y-6 p-4 sm:p-6">
       {/* Page Header */}
       <div>
-        <h1 className="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
+        <h1 className="text-xl font-bold text-content-primary dark:text-white sm:text-2xl">
           ایجاد هنراموز جدید
         </h1>
 
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+        <p className="mt-2 text-sm text-content-muted dark:text-content-muted">
           ابتدا کاربر موردنظر را با کد ملی پیدا کنید، سپس اطلاعات
           حرفه‌ای هنراموز را ثبت کنید.
         </p>
       </div>
 
       {/* National Code Search */}
-      <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900 sm:p-5">
+      <section className="rounded-xl border border-border-default bg-surface-raised p-4 shadow-sm border-border-default dark:bg-surface-page sm:p-5">
         <div className="mb-4">
-          <h2 className="font-semibold text-gray-900 dark:text-white">
+          <h2 className="font-semibold text-content-primary dark:text-white">
             جستجوی کاربر
           </h2>
 
-          <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+          <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
             فقط کاربرانی که کد ملی معتبر دارند قابل انتخاب هستند.
           </p>
         </div>
@@ -151,7 +151,7 @@ const handleCreateStudent = async (values: ICreateStudentRequest) => {
           <div className="w-full sm:max-w-xs">
             <label
               htmlFor="nationalCode"
-              className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
+              className="mb-2 block text-sm font-medium text-content-secondary dark:text-content-secondary"
             >
               کد ملی
             </label>
@@ -175,10 +175,10 @@ const handleCreateStudent = async (values: ICreateStudentRequest) => {
                 }
               }}
               placeholder="مثلاً ۱۲۳۴۵۶۷۸۹۰"
-              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-center tracking-widest text-gray-900 outline-none transition placeholder:tracking-normal placeholder:text-gray-400 focus:border-elf-500 focus:ring-2 focus:ring-elf-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+              className="w-full rounded-lg border border-border-default bg-surface-raised px-3 py-2.5 text-center tracking-widest text-content-primary outline-none transition placeholder:tracking-normal placeholder:text-content-muted focus:border-elf-500 focus:ring-2 focus:ring-elf-500/20 border-border-default dark:bg-surface-raised dark:text-white"
             />
 
-            <div className="mt-1.5 flex justify-between text-xs text-gray-400">
+            <div className="mt-1.5 flex justify-between text-xs text-content-muted">
               <span>۱۰ رقم</span>
               <span dir="ltr">{nationalCode.length}/10</span>
             </div>
@@ -214,7 +214,7 @@ const handleCreateStudent = async (values: ICreateStudentRequest) => {
         </div>
 
         {searchError && (
-          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 dark:border-red-900 dark:bg-red-950/20 dark:text-red-400">
+          <div className="mt-4 rounded-lg border border-status-danger/30 bg-status-danger-bg px-4 py-3 text-sm text-status-danger dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger">
             {searchError}
           </div>
         )}
@@ -222,9 +222,9 @@ const handleCreateStudent = async (values: ICreateStudentRequest) => {
 
       {/* Selected User */}
       {selectedUser && (
-        <section className="rounded-xl border border-green-200 bg-green-50 p-4 dark:border-green-900 dark:bg-green-950/20 sm:p-5">
+        <section className="rounded-xl border border-status-success/30 bg-status-success-bg p-4 dark:border-status-success/30 dark:bg-status-success-bg sm:p-5">
           <div className="mb-4 flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-status-success-bg text-status-success dark:bg-status-success-bg dark:text-status-success">
               <svg
                 className="h-4 w-4"
                 viewBox="0 0 24 24"
@@ -236,40 +236,40 @@ const handleCreateStudent = async (values: ICreateStudentRequest) => {
               </svg>
             </span>
 
-            <h2 className="font-semibold text-green-800 dark:text-green-300">
+            <h2 className="font-semibold text-status-success dark:text-status-success">
               کاربر پیدا شد
             </h2>
           </div>
 
           <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <p className="text-gray-500 dark:text-gray-400">
+              <p className="text-content-muted dark:text-content-muted">
                 نام و نام خانوادگی
               </p>
-              <p className="mt-1 font-medium text-gray-900 dark:text-white">
+              <p className="mt-1 font-medium text-content-primary dark:text-white">
                 {selectedUser.firstName} {selectedUser.lastName}
               </p>
             </div>
 
             <div>
-              <p className="text-gray-500 dark:text-gray-400">
+              <p className="text-content-muted dark:text-content-muted">
                 کد ملی
               </p>
               <p
                 dir="ltr"
-                className="mt-1 text-right font-medium text-gray-900 dark:text-white"
+                className="mt-1 text-right font-medium text-content-primary dark:text-white"
               >
                 {selectedUser.nationalIdentificationNumber}
               </p>
             </div>
 
             <div>
-              <p className="text-gray-500 dark:text-gray-400">
+              <p className="text-content-muted dark:text-content-muted">
                 شماره موبایل
               </p>
               <p
                 dir="ltr"
-                className="mt-1 text-right font-medium text-gray-900 dark:text-white"
+                className="mt-1 text-right font-medium text-content-primary dark:text-white"
               >
                 {selectedUser.mobile}
               </p>
@@ -277,10 +277,10 @@ const handleCreateStudent = async (values: ICreateStudentRequest) => {
 
             {selectedUser.email && (
               <div>
-                <p className="text-gray-500 dark:text-gray-400">
+                <p className="text-content-muted dark:text-content-muted">
                   ایمیل
                 </p>
-                <p className="mt-1 font-medium text-gray-900 dark:text-white">
+                <p className="mt-1 font-medium text-content-primary dark:text-white">
                   {selectedUser.email}
                 </p>
               </div>
@@ -293,7 +293,7 @@ const handleCreateStudent = async (values: ICreateStudentRequest) => {
       {selectedUser && (
         <section className="space-y-4">
           {submitError && (
-            <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 dark:border-red-900 dark:bg-red-950/20 dark:text-red-400">
+            <div className="rounded-lg border border-status-danger/30 bg-status-danger-bg px-4 py-3 text-sm text-status-danger dark:border-status-danger/30 dark:bg-status-danger-bg dark:text-status-danger">
               {submitError}
             </div>
           )}
@@ -305,7 +305,7 @@ const handleCreateStudent = async (values: ICreateStudentRequest) => {
           />
 
           {saving && (
-            <p className="text-center text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-center text-xs text-content-muted dark:text-content-muted">
               در حال ثبت اطلاعات هنرآموز...
             </p>
           )}
