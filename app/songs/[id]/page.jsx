@@ -57,7 +57,7 @@ const Songs = () => {
     if (!instruments) return <ErrorHandling message="خطا در دریافت اطلاعات ساز" />; 
 
     return (
-        <div className="w-full bg-[#F6F4EE] dark:bg-gray-900 dark:text-gray-50">
+        <div className="w-full bg-surface-page text-content-primary">
             <RoutesHeader pageTitle="مجله موسیقی" boldText="کتاب ها و موسیقی های" Highlight="آموزشی" />
             <div className="container">
                 <div className="w-full flex flex-col justify-center">
@@ -84,7 +84,7 @@ const Songs = () => {
                             <div key={book.id} className="w-full flex flex-col rounded-lg">
                                 <div
                                     onClick={() => handleBookClick(book.id)}
-                                    className="flex justify-between items-center p-4 cursor-pointer dark:hover:bg-gray-500 md:hover:bg-slate-200 rounded-xl"
+                                    className="flex justify-between items-center p-4 cursor-pointer hover:bg-surface-muted rounded-xl"
                                     role="button"
                                     aria-expanded={selectedBookId === book.id}
                                 >
@@ -102,7 +102,7 @@ const Songs = () => {
                                             <div
                                                 key={song.id}
                                                 onClick={() => handleSongClick(song)}
-                                                className="w-full flex flex-col mt-2 cursor-pointer md:hover:bg-slate-200 rounded-xl shadow-sm"
+                                                className="w-full flex flex-col mt-2 cursor-pointer hover:bg-surface-muted rounded-xl shadow-sm"
                                             >
                                                 <div className="w-full h-10 md:h-auto flex justify-between items-center px-4 py-2">
                                                     <div className="w-1/3">{song.song_title}</div>
@@ -124,7 +124,7 @@ const Songs = () => {
                     </div>
 
                     <div className="w-full mt-5 flex justify-center items-center font-DanaDemiBold">
-                        <Link href="/songs" className="bg-red-500 px-3 py-1.5 rounded-lg text-white hover:bg-red-800 transition-colors">
+                        <Link href="/songs" className="bg-surface-muted px-3 py-1.5 rounded-lg text-content-primary hover:bg-surface-subtle transition-colors">
                             بازگشت
                         </Link>
                     </div>
