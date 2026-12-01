@@ -12,7 +12,7 @@ export default async function GalleryPage() {
   const { galleries } = await fetchGalleries();
 
   return (
-    <section className="bg-[#F6F4EE] dark:bg-surface-page">
+    <section className="bg-surface-page">
       <RoutesHeader pageTitle="گالری" boldText="گالـــــری" Highlight="تصاویر و ویدئوها" />
       <div className="container mx-auto px-4 py-8">
         {!galleries?.length ? (
@@ -21,8 +21,8 @@ export default async function GalleryPage() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {galleries.map((gallery) => (
               <Link key={gallery.id} href={`/galleries/${gallery.id}`} className="rounded-xl bg-white p-4 shadow transition hover:shadow-xl dark:bg-surface-raised">
-                <div className="relative mb-4 h-48 overflow-hidden rounded-xl bg-gray-100 dark:bg-surface-muted">
-                  {gallery.coverImageUrl ? <Image fill src={gallery.coverImageUrl} alt={gallery.title} unoptimized={gallery.coverImageUrl.startsWith("http")} className="object-cover" /> : <div className="flex h-full items-center justify-center text-gray-400">بدون تصویر کاور</div>}
+                <div className="relative mb-4 h-48 overflow-hidden rounded-xl bg-surface-subtle">
+                  {gallery.coverImageUrl ? <Image fill src={gallery.coverImageUrl} alt={gallery.title} unoptimized={gallery.coverImageUrl.startsWith("http")} className="object-cover" /> : <div className="flex h-full items-center justify-center text-content-muted">بدون تصویر کاور</div>}
                 </div>
                 <h2 className="font-bold">{gallery.title}</h2>
                 {gallery.description && <p className="mt-2 line-clamp-2 text-sm text-content-muted">{gallery.description}</p>}
