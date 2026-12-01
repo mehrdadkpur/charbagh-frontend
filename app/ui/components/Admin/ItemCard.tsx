@@ -12,7 +12,7 @@ export function ItemCard({
     return (
       <div
         onClick={onClick}
-        className="cursor-pointer bg-white dark:bg-gray-900 rounded-xl shadow-sm hover:shadow-md transition p-4 flex items-center gap-4"
+        className="cursor-pointer bg-surface-raised border border-border-default rounded-xl shadow-sm hover:shadow-md transition p-4 flex items-center gap-4"
       >
         <div className="text-elf dark:text-elf-400">
           {icon}
