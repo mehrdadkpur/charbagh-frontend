@@ -44,7 +44,7 @@ export default function ViewSongs({ instrument, course, book, songs , setSongs }
           {songs.map(song => (
             <div
               key={song.id}
-              className="flex items-center justify-between bg-white dark:bg-surface-raised p-4 rounded-xl shadow-sm hover:shadow transition"
+              className="flex items-center justify-between bg-surface-raised border border-border-default p-4 rounded-xl shadow-sm hover:shadow transition"
             >
               <div className="flex flex-col">
                 <span className="font-semibold">{song.song_title}</span>
@@ -72,7 +72,7 @@ export default function ViewSongs({ instrument, course, book, songs , setSongs }
       {/* ===== Back ===== */}
       <Link
         href={`/dashboard/instruments/${instrument.id}/View/courses/${course.id}/View/books`}
-        className="block text-center bg-surface-muted hover:bg-surface-muted py-2 rounded-lg"
+        className="block text-center bg-surface-muted hover:bg-surface-subtle text-content-primary py-2 rounded-lg"
       >
         بازگشت
       </Link>
