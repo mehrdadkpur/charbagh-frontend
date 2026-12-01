@@ -46,10 +46,10 @@ export default function BookDetailsPage() {
     <section className="w-full bg-surface-page">
       <RoutesHeader pageTitle="منابع آموزشی" boldText="جزئیات کتاب" Highlight={book.title} />
       <main className="container mx-auto grid gap-8 px-4 pb-16 md:grid-cols-[minmax(240px,360px)_1fr] md:items-start">
-        <div className="flex min-h-[280px] items-center justify-center rounded-3xl bg-white p-6 shadow-sm dark:bg-surface-raised">
+        <div className="flex min-h-[280px] items-center justify-center rounded-3xl bg-surface-raised p-6 shadow-sm dark:bg-surface-raised">
           <Image src={imageUrl} alt={`جلد کتاب ${book.title}`} width={320} height={380} unoptimized={imageUrl.startsWith("http")} className="max-h-[380px] w-auto object-contain" priority />
         </div>
-        <div className="space-y-5 rounded-3xl bg-white p-6 shadow-sm dark:bg-surface-raised md:p-9">
+        <div className="space-y-5 rounded-3xl bg-surface-raised p-6 shadow-sm dark:bg-surface-raised md:p-9">
           <h1 className="text-2xl font-MorabbaBold md:text-4xl">{book.title}</h1>
           {book.englishTitle && <p dir="ltr" className="text-left text-content-muted">{book.englishTitle}</p>}
           <dl className="space-y-4 text-sm leading-7">
