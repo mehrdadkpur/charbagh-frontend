@@ -82,7 +82,7 @@ export default function EditRolePage() {
                     title: "ویرایش غیرمجاز",
                     text: "نقش‌های سیستمی قابل ویرایش نیستند.",
                     confirmButtonText: "مشاهده جزئیات نقش",
-                    confirmButtonColor: "#64748b",
+                    confirmButtonColor: "var(--surface-muted)",
                 });
 
                 router.replace(`/dashboard/roles/${data.id}`);
@@ -170,8 +170,8 @@ export default function EditRolePage() {
             showCancelButton: true,
             confirmButtonText: "بله، ذخیره شود",
             cancelButtonText: "انصراف",
-            confirmButtonColor: "#16a34a",
-            cancelButtonColor: "#64748b",
+            confirmButtonColor: "var(--status-success-solid)",
+            cancelButtonColor: "var(--surface-muted)",
             reverseButtons: true,
         });
 
@@ -203,7 +203,7 @@ export default function EditRolePage() {
                 title: "تغییرات ذخیره شد",
                 text: "اطلاعات نقش با موفقیت به‌روزرسانی شد.",
                 confirmButtonText: "مشاهده نقش",
-                confirmButtonColor: "#16a34a",
+                confirmButtonColor: "var(--status-success-solid)",
             });
 
             router.push(`/dashboard/roles/${role.id}`);
