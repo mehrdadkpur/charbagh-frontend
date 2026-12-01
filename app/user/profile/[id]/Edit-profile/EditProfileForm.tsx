@@ -177,7 +177,7 @@ const EditProfileForm = () => {
   if (loading) return <Loading />;
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-4xl mx-auto bg-white dark:bg-surface-page rounded-xl shadow-lg p-6 space-y-6 font-Dana">
+    <form onSubmit={handleSubmit} className="max-w-4xl mx-auto bg-surface-raised border border-border-default rounded-xl shadow-lg p-6 space-y-6 font-Dana">
       {/* Header */}
       <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
         <div className="relative">
