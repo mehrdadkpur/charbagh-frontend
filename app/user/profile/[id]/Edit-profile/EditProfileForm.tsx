@@ -181,11 +181,11 @@ const EditProfileForm = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
         <div className="relative">
-          <div className="w-28 h-28 rounded-full overflow-hidden ring-2 ring-sky-500 dark:ring-sky-700 shadow-lg bg-surface-muted">
+          <div className="w-28 h-28 rounded-full overflow-hidden ring-2 ring-elf/40 shadow-lg bg-surface-muted">
             <Image priority width={112} height={112} src={`${imagePreview}` || '/uploads/images/profiles/avatar.png'} alt="پروفایل" className="w-full h-full object-cover" />
           </div>
           <label className="absolute -bottom-2 left-1/2 -translate-x-1/2">
-            <span className="cursor-pointer inline-flex items-center gap-2 px-3 py-1 rounded-md bg-sky-600 text-white text-xs shadow hover:bg-sky-700 transition">
+            <span className="cursor-pointer inline-flex items-center gap-2 px-3 py-1 rounded-md bg-elf text-white text-xs shadow hover:brightness-95 transition">
               تغییر عکس
               <input type="file" accept="image/*" className="hidden" onChange={handlePhotoSelect} />
             </span>
@@ -229,7 +229,7 @@ const EditProfileForm = () => {
             name="mobile"
             value={fields.mobile}
             onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
             placeholder="مثال: 0912xxxxxxx"
           />
         </div>
@@ -241,7 +241,7 @@ const EditProfileForm = () => {
             type="email"
             value={fields.email}
             onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
             placeholder="you@example.com"
           />
         </div>
@@ -252,7 +252,7 @@ const EditProfileForm = () => {
             name="address"
             value={fields.address}
             onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
             placeholder="آدرس محل سکونت"
           />
         </div>
@@ -266,7 +266,7 @@ const EditProfileForm = () => {
             cols={10}
             value={fields.bio}
             onChange={handleChange}
-            className="w-2/3 h-48 px-3 border border-border-default border-border-default rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-2/3 h-48 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
             placeholder="چند کلمه درباره خودتان"
           />
         </div>
@@ -278,7 +278,7 @@ const EditProfileForm = () => {
             type="password"
             value={fields.password ?? ""}
             onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
             placeholder="اگر می‌خواهید رمز را تغییر دهید وارد کنید"
           />
         </div>
@@ -320,7 +320,7 @@ const EditProfileForm = () => {
         >
           {loading ? 'در حال ثبت...' : 'ثبت تغییرات'}
         </button>
-        <Link href="/user/profile" className="px-6 py-3 bg-red-600 hover:bg-status-danger text-white rounded-md shadow">
+        <Link href="/user/profile" className="px-6 py-3 bg-surface-muted hover:bg-surface-subtle text-content-primary rounded-md shadow">
           انصراف
         </Link>
       </div>
