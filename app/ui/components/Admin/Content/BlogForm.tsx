@@ -125,7 +125,7 @@ export default function BlogForm({ blogId }: Props) {
         <p className="text-xs leading-6 text-content-muted">در API فعلی بارگذاری فایل وجود ندارد؛ تصویر از طریق آدرس URL ثبت می‌شود.</p>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap">
           <button disabled={saving || permissionLoading || !canSubmit} className="min-h-11 rounded-xl bg-elf px-6 py-3 font-semibold text-white disabled:opacity-50">{saving ? "در حال ذخیره..." : "ذخیره"}</button>
-          <Link href={blogId ? `/dashboard/blogs/${blogId}` : "/dashboard/blogs"} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-muted px-6 py-3 text-content-primary dark:bg-surface-muted dark:text-white">انصراف</Link>
+          <Link href={blogId ? `/dashboard/blogs/${blogId}` : "/dashboard/blogs"} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-muted px-6 py-3 text-content-primary dark:bg-surface-muted dark:text-content-primary">انصراف</Link>
         </div>
       </form>
     </main>
