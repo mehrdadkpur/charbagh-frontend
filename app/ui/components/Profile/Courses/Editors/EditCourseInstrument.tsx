@@ -79,7 +79,7 @@ export default function EditCourseInstrument({
       <select
         value={selectedId}
         onChange={(e) => setSelectedId(e.target.value)}
-        className="w-full p-3 border rounded-lg"
+        className="w-full rounded-lg border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:outline-none focus:ring-2 focus:ring-elf"
       >
         <option value="">انتخاب ساز</option>
         {instruments.map((instrument) => (
