@@ -9,7 +9,7 @@ export function Modal({
   }) {
     return (
       <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
-        <div className="bg-white rounded-xl p-6 w-full max-w-md space-y-4">
+        <div className="bg-surface-raised border border-border-default text-content-primary rounded-xl p-6 w-full max-w-md space-y-4">
           <h2 className="text-lg font-bold">{title}</h2>
           {children}
         </div>
@@ -28,13 +28,13 @@ export function Modal({
   }) {
     return (
       <div className="flex justify-end gap-3 pt-4">
-        <button onClick={onCancel} className="px-4 py-2 bg-surface-muted rounded">
+        <button onClick={onCancel} className="px-4 py-2 bg-surface-muted text-content-primary hover:bg-surface-subtle rounded">
           انصراف
         </button>
         <button
           disabled={loading}
           onClick={onSubmit}
-          className="px-4 py-2 bg-elf text-white rounded"
+          className="px-4 py-2 bg-elf text-white hover:brightness-95 disabled:opacity-50 rounded"
         >
           {loading ? 'در حال ذخیره...' : 'ذخیره'}
         </button>
