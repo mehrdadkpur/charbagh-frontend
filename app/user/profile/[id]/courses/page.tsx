@@ -35,10 +35,10 @@ export interface IUser {
 function CourseCardSkeleton() {
   return (
     <div className="rounded-xl border bg-white dark:bg-surface-raised p-4 animate-pulse">
-      <div className="h-44 bg-gray-200 dark:bg-gray-700 rounded-lg mb-4" />
-      <div className="h-5 bg-gray-200 dark:bg-gray-700 rounded mb-3" />
-      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2 w-2/3" />
-      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2" />
+      <div className="h-44 bg-surface-subtle rounded-lg mb-4" />
+      <div className="h-5 bg-surface-subtle rounded mb-3" />
+      <div className="h-4 bg-surface-subtle rounded mb-2 w-2/3" />
+      <div className="h-4 bg-surface-subtle rounded w-1/2" />
     </div>
   );
 }
@@ -81,8 +81,8 @@ export default function UserCourses() {
         text: "این عملیات قابل بازگشت نیست!",
         icon: "warning",
         showCancelButton: true,
-        confirmButtonColor: "#dc2626",
-        cancelButtonColor: "#2563eb",
+        confirmButtonColor: "var(--status-danger-solid)",
+        cancelButtonColor: "var(--surface-muted)",
         confirmButtonText: "بله، حذف کن",
         cancelButtonText: "لغو",
       });
@@ -142,7 +142,7 @@ export default function UserCourses() {
     onClick={() =>
       router.push(`/user/profile/${id}/courses/${course.courseId}/View`)
     }
-    className="relative group cursor-pointer h-full rounded-xl border border-gray-400 bg-white dark:bg-surface-raised shadow-sm hover:shadow-lg transition"
+    className="relative group cursor-pointer h-full rounded-xl border border-border-default bg-surface-raised shadow-sm hover:shadow-lg transition"
   >
     {/* Delete button */}
     {isTeacher && (
@@ -217,7 +217,7 @@ export default function UserCourses() {
       <div className="flex justify-center mt-12">
         <Link
           href="/user/profile"
-          className="px-6 py-2 rounded-lg bg-red-600 hover:bg-status-danger text-white text-sm transition"
+          className="px-6 py-2 rounded-lg bg-surface-muted hover:bg-surface-subtle text-content-primary text-sm transition"
         >
           بازگشت
         </Link>
