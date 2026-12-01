@@ -43,7 +43,7 @@ export default function BookDetailsPage() {
   const imageUrl = resolveImage(book.coverImageUrl);
 
   return (
-    <section className="w-full bg-[#F6F4EE] dark:bg-surface-page">
+    <section className="w-full bg-surface-page">
       <RoutesHeader pageTitle="منابع آموزشی" boldText="جزئیات کتاب" Highlight={book.title} />
       <main className="container mx-auto grid gap-8 px-4 pb-16 md:grid-cols-[minmax(240px,360px)_1fr] md:items-start">
         <div className="flex min-h-[280px] items-center justify-center rounded-3xl bg-white p-6 shadow-sm dark:bg-surface-raised">
