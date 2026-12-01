@@ -102,25 +102,25 @@ export default function BlogForm({ blogId }: Props) {
     <main dir="rtl" className="mx-auto mt-6 w-full max-w-4xl space-y-5 px-4 pb-10">
       <h1 className="text-center text-2xl font-bold">{isEdit ? "ویرایش مقاله" : "ایجاد مقاله جدید"}</h1>
       {!permissionLoading && !canSubmit && <p role="alert" className="rounded-xl border border-status-warning/30 bg-status-warning-bg p-3 text-sm text-status-warning dark:border-status-warning/30 dark:bg-status-warning-bg dark:text-status-warning">مجوز لازم برای این عملیات را ندارید.</p>}
-      <form onSubmit={submit} className="space-y-5 rounded-2xl border border-border-default bg-white p-4 shadow-sm sm:p-6 border-border-default dark:bg-surface-page">
+      <form onSubmit={submit} className="space-y-5 rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm sm:p-6">
         <label className="block space-y-2">
           <span className="text-sm font-semibold">دسته‌بندی</span>
-          <select value={categoryId} onChange={(event) => setCategoryId(event.target.value)} required className="w-full rounded-xl border bg-transparent p-3">
+          <select value={categoryId} onChange={(event) => setCategoryId(event.target.value)} required className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10">
             <option value="">انتخاب دسته‌بندی</option>
             {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
           </select>
         </label>
         <label className="block space-y-2">
           <span className="text-sm font-semibold">عنوان مقاله</span>
-          <input value={title} onChange={(event) => setTitle(event.target.value)} required maxLength={200} className="w-full rounded-xl border bg-transparent p-3" />
+          <input value={title} onChange={(event) => setTitle(event.target.value)} required maxLength={200} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" />
         </label>
         <label className="block space-y-2">
           <span className="text-sm font-semibold">متن مقاله</span>
-          <textarea value={content} onChange={(event) => setContent(event.target.value)} required rows={12} className="w-full rounded-xl border bg-transparent p-3" />
+          <textarea value={content} onChange={(event) => setContent(event.target.value)} required rows={12} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" />
         </label>
         <label className="block space-y-2">
           <span className="text-sm font-semibold">آدرس تصویر (اختیاری)</span>
-          <input value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} type="url" placeholder="https://..." className="w-full rounded-xl border bg-transparent p-3" />
+          <input value={imageUrl} onChange={(event) => setImageUrl(event.target.value)} type="url" placeholder="https://..." className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:border-elf focus:outline-none focus:ring-4 focus:ring-elf/10" />
         </label>
         <p className="text-xs leading-6 text-content-muted">در API فعلی بارگذاری فایل وجود ندارد؛ تصویر از طریق آدرس URL ثبت می‌شود.</p>
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap">
