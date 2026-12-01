@@ -102,7 +102,7 @@ const AddBlogForm = () => {
         };
 
     return (
-      <form onSubmit={handleSubmit} className="max-w-3xl mx-auto bg-white dark:bg-surface-page rounded-xl shadow-lg p-6 space-y-6 font-DanaMedium">
+      <form onSubmit={handleSubmit} className="max-w-3xl mx-auto bg-surface-raised border border-border-default rounded-xl shadow-lg p-6 space-y-6 font-DanaMedium">
         <div className="flex items-center gap-4">
           <div className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-elf/40">
             <Image width={64} height={64} src={imagePreview} alt="نویسنده" className="w-full h-full object-cover" />
