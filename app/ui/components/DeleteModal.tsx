@@ -20,11 +20,11 @@ const DeleteModal = ({ onDelete }: DeleteModalProps) => {
       cancelButtonText: 'نه، لغو کن',
       buttonsStyling: false,
       customClass: {
-        popup: 'rounded-2xl bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100',
-        title: 'text-gray-900 dark:text-white',
-        htmlContainer: 'text-gray-600 dark:text-gray-300',
+        popup: 'rounded-2xl border border-border-default bg-surface-raised text-content-primary',
+        title: 'text-content-primary',
+        htmlContainer: 'text-content-secondary',
         confirmButton: 'rounded-xl bg-status-danger px-4 py-2.5 font-semibold text-white hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-status-danger/20',
-        cancelButton: 'rounded-xl bg-gray-100 px-4 py-2.5 font-semibold text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700',
+        cancelButton: 'rounded-xl bg-surface-muted px-4 py-2.5 font-semibold text-content-primary hover:bg-surface-subtle',
       },
       reverseButtons: true,
     }).then(async (result) => {
