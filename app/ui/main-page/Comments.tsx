@@ -14,7 +14,7 @@ const Comments = async () => {
   const comments  = await fetchComments();  
   
   return (
-    <section className="bg-[#F0EEE6] dark:bg-surface-page">  
+    <section className="bg-surface-page">  
         <div className="flex flex-col items-center gap-16">
           {/* Header */}
           <div className="pt-3 text-center">
