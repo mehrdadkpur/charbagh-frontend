@@ -20,7 +20,7 @@ const highlights = [
 
 export default function Achievements() {
   return (
-    <section className="w-full bg-[#F6F4EE] dark:bg-[#25403c]">
+    <section className="w-full bg-surface-page">
       <div className="container mx-auto px-4 py-14">
         <p className="pb-3 text-center text-sm font-DanaMedium text-elf dark:text-mango">تجربه یادگیری در چهارباغ</p>
         <h2 className="mb-10 text-center text-3xl font-MorabbaBold text-content-primary dark:text-content-primary md:text-5xl">
