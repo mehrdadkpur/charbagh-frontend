@@ -22,7 +22,7 @@ export default async function CoursesPage() {
             {activeBooks.map((book) => <CourseCard key={book.id} course={book} />)}
           </div>
         ) : (
-          <div className="my-16 rounded-2xl bg-white p-10 text-center text-content-secondary dark:bg-surface-raised dark:text-content-secondary">
+          <div className="my-16 rounded-2xl bg-surface-raised p-10 text-center text-content-secondary dark:bg-surface-raised dark:text-content-secondary">
             در حال حاضر منبع آموزشی فعالی برای نمایش وجود ندارد.
           </div>
         )}
