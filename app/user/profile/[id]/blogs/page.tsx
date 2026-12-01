@@ -43,8 +43,8 @@ export default function UserBlogs() {
       text: "این عملیات قابل بازگشت نیست!",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#d33",
-      cancelButtonColor: "#3085d6",
+      confirmButtonColor: "var(--status-danger-solid)",
+      cancelButtonColor: "var(--surface-muted)",
       confirmButtonText: "بله، حذف کن",
       cancelButtonText: "لغو",
     })
@@ -80,7 +80,7 @@ export default function UserBlogs() {
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {blogs.map(blog => (
-          <div key={blog.id} className="border border-gray-300 border-border-default rounded-xl shadow-sm bg-white dark:bg-surface-raised p-4 flex flex-col justify-between">
+          <div key={blog.id} className="border border-border-default rounded-xl shadow-sm bg-surface-raised p-4 flex flex-col justify-between">
             {blog.blog_img && (
               <div className="w-full h-48 overflow-hidden rounded-xl mb-4">
                 <Image
@@ -133,7 +133,7 @@ export default function UserBlogs() {
               </Link>
               <button
                 onClick={() => handleDeleteConfirm(blog.id)}
-                className="bg-red-600 hover:bg-status-danger text-white px-4 py-2 rounded-lg text-sm"
+                className="bg-status-danger-solid hover:brightness-95 text-white px-4 py-2 rounded-lg text-sm"
               >
                 حذف
               </button>
@@ -142,7 +142,7 @@ export default function UserBlogs() {
         ))}
       </div>
       <div className='flex justify-center mt-10'>
-        <Link href={`/user/profile`} className="bg-red-600 hover:bg-status-danger text-white px-4 py-2 rounded-lg text-sm"> بازگشت </Link>
+        <Link href={`/user/profile`} className="bg-status-danger-solid hover:brightness-95 text-white px-4 py-2 rounded-lg text-sm"> بازگشت </Link>
       </div>
     </div>
   )
