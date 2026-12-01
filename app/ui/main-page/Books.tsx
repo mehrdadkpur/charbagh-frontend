@@ -9,7 +9,7 @@ export default async function Books() {
   const activeBooks = books.filter((book) => book.isActive);
 
   return (
-    <section className="flex w-full flex-col justify-between bg-[#F6F4EE] pt-3 dark:bg-surface-page">
+    <section className="flex w-full flex-col justify-between bg-surface-page pt-3">
       <div className="container mx-auto px-4">
         <div className="flex w-full flex-col items-center">
           <div className="w-full max-w-2xl text-center">
