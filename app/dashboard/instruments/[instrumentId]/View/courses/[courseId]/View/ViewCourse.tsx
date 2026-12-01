@@ -45,7 +45,7 @@ export default function ViewCourse({course, setCourse, instrumentName}: Props) {
 
       {/* ===== Course Image ===== */}
       <div className="relative">
-      <div className="w-full h-64 rounded-3xl overflow-hidden ring-2 ring-sky-500 shadow">
+      <div className="w-full h-64 rounded-3xl overflow-hidden ring-2 ring-elf/40 shadow">
         {course.course_img && (
           <Image
             src={`${API_BASE_URL}${course.course_img}`}
@@ -105,7 +105,7 @@ export default function ViewCourse({course, setCourse, instrumentName}: Props) {
 
       <Link
         href={`/dashboard/instruments/${instrumentId}/View/courses`}
-        className="bg-status-danger hover:brightness-95 text-white px-4 py-2 rounded-lg text-sm flex justify-center"
+        className="bg-surface-muted hover:bg-surface-subtle text-content-primary px-4 py-2 rounded-lg text-sm flex justify-center transition"
       >
         بازگشت به دوره‌ها
       </Link>
