@@ -262,7 +262,7 @@ export default function AddPermission() {
             </span>
           </div>
 
-          <h1 className="text-2xl font-MorabbaBold text-content-primary dark:text-white">
+          <h1 className="text-2xl font-MorabbaBold text-content-primary dark:text-content-primary">
             افزودن مجوز جدید
           </h1>
 
@@ -273,7 +273,7 @@ export default function AddPermission() {
 
         <Link
           href={PERMISSIONS_ROUTE}
-          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-border-default bg-white px-4 py-3 text-sm text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-border-default bg-surface-raised px-4 py-3 text-sm text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted sm:self-auto"
         >
           <ArrowRight size={17} />
           بازگشت به فهرست
@@ -303,7 +303,7 @@ export default function AddPermission() {
       {/* Form */}
 
       <form onSubmit={handleSubmit}>
-        <div className="overflow-hidden rounded-2xl border border-border-default bg-white shadow-sm border-border-default dark:bg-surface-page">
+        <div className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm border-border-default dark:bg-surface-page">
 
           {/* Form Header */}
 
@@ -313,7 +313,7 @@ export default function AddPermission() {
             </div>
 
             <div>
-              <h2 className="font-DanaDemiBold text-content-primary dark:text-white">
+              <h2 className="font-DanaDemiBold text-content-primary dark:text-content-primary">
                 اطلاعات مجوز
               </h2>
 
@@ -354,7 +354,7 @@ export default function AddPermission() {
                   value={fields.module}
                   onChange={handleChange}
                   placeholder="مثلاً Students"
-                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-surface-page"
+                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-content-primary dark:focus:bg-surface-page"
                 />
               </div>
 
@@ -391,7 +391,7 @@ export default function AddPermission() {
                   value={fields.name}
                   onChange={handleChange}
                   placeholder="Students.View"
-                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-left text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-surface-page"
+                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-left text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-content-primary dark:focus:bg-surface-page"
                 />
               </div>
 
@@ -423,7 +423,7 @@ export default function AddPermission() {
                   required
                   value={fields.action ?? ""}
                   onChange={handleChange}
-                  className="h-12 w-full appearance-none rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-surface-page"
+                  className="h-12 w-full appearance-none rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-content-primary dark:focus:bg-surface-page"
                 >
                   <option value="">انتخاب عملیات</option>
                   <option value="1">مشاهده</option>
@@ -469,7 +469,7 @@ export default function AddPermission() {
                   value={fields.displayName}
                   onChange={handleChange}
                   placeholder="مثلاً مشاهده فهرست هنرجویان"
-                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-surface-page"
+                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-content-primary dark:focus:bg-surface-page"
                 />
               </div>
 
@@ -505,7 +505,7 @@ export default function AddPermission() {
                   value={fields.description}
                   onChange={handleChange}
                   placeholder="توضیح مختصری درباره کاربرد این مجوز بنویسید..."
-                  className="w-full resize-y rounded-xl border border-border-default bg-surface-subtle py-3 pr-11 pl-4 text-sm leading-7 text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-surface-page"
+                  className="w-full resize-y rounded-xl border border-border-default bg-surface-subtle py-3 pr-11 pl-4 text-sm leading-7 text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-content-primary dark:focus:bg-surface-page"
                 />
               </div>
             </div>
@@ -552,7 +552,7 @@ export default function AddPermission() {
           <div className="flex flex-col-reverse gap-3 border-t border-border-default bg-surface-subtle px-5 py-4 border-border-default dark:bg-surface-raised sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <Link
               href={PERMISSIONS_ROUTE}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-white px-5 text-sm text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-surface-raised px-5 text-sm text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary dark:hover:bg-surface-muted"
             >
               <X size={17} />
               انصراف
