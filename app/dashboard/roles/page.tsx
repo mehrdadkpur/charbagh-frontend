@@ -347,8 +347,8 @@ export default function Roles() {
         ? "بله، فعال شود"
         : "بله، غیرفعال شود",
       cancelButtonText: "انصراف",
-      confirmButtonColor: isActivating ? "#059669" : "#d97706",
-      cancelButtonColor: "#6b7280",
+      confirmButtonColor: isActivating ? "var(--status-success-solid)" : "var(--status-warning-solid)",
+      cancelButtonColor: "var(--surface-muted)",
       reverseButtons: true,
     });
 
@@ -613,7 +613,7 @@ export default function Roles() {
                     </tr>
                   </thead>
 
-                  <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                  <tbody className="divide-y divide-border-default">
                     {paginatedRoles.map((role) => (
                       <tr
                         key={role.id}
