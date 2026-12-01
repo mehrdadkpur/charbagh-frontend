@@ -42,7 +42,7 @@ export default function TeacherDetailsPage() {
   const imageUrl = resolveImage(teacher.profileImageUrl);
 
   return (
-    <section className="bg-[#F6F4EE] dark:bg-surface-page">
+    <section className="bg-surface-page">
       <RoutesHeader pageTitle="مدرسین" boldText="آشنایی با مدرس" Highlight={`${teacher.firstName} ${teacher.lastName}`} />
       <main className="container mx-auto grid gap-8 px-4 pb-16 md:grid-cols-[280px_1fr] md:items-start">
         <div className="flex justify-center rounded-3xl bg-white p-5 shadow-sm dark:bg-surface-raised">
