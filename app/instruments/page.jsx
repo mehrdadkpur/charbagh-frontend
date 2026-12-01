@@ -22,7 +22,7 @@ export default async function InstrumentsPage() {
             {activeInstruments.map((instrument) => <InstrumentCard instrument={instrument} key={instrument.id} />)}
           </div>
         ) : (
-          <p className="my-16 rounded-2xl bg-white p-10 text-center text-content-muted dark:bg-surface-raised">در حال حاضر سازی برای نمایش وجود ندارد.</p>
+          <p className="my-16 rounded-2xl bg-surface-raised p-10 text-center text-content-muted dark:bg-surface-raised">در حال حاضر سازی برای نمایش وجود ندارد.</p>
         )}
       </div>
       <Image width={1920} height={134} src="/images/shapes/footer-1.png" alt="" className="w-full" />
