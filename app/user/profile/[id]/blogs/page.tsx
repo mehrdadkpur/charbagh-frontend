@@ -142,7 +142,7 @@ export default function UserBlogs() {
         ))}
       </div>
       <div className='flex justify-center mt-10'>
-        <Link href={`/user/profile`} className="bg-status-danger-solid hover:brightness-95 text-white px-4 py-2 rounded-lg text-sm"> بازگشت </Link>
+        <Link href={`/user/profile`} className="bg-surface-muted hover:bg-surface-subtle text-content-primary px-4 py-2 rounded-lg text-sm"> بازگشت </Link>
       </div>
     </div>
   )
