@@ -215,7 +215,7 @@ export default function BranchesPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
+        <div className="rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm border-border-default dark:bg-surface-page">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-content-muted dark:text-content-muted">
@@ -231,7 +231,7 @@ export default function BranchesPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
+        <div className="rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm border-border-default dark:bg-surface-page">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-content-muted dark:text-content-muted">
@@ -247,7 +247,7 @@ export default function BranchesPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page">
+        <div className="rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm border-border-default dark:bg-surface-page">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-content-muted dark:text-content-muted">
@@ -281,7 +281,7 @@ export default function BranchesPage() {
       )}
 
       {/* List */}
-      <section className="overflow-hidden rounded-2xl border border-border-default bg-white shadow-sm border-border-default dark:bg-surface-page">
+      <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm border-border-default dark:bg-surface-page">
         {/* Filters */}
         <div className="flex flex-col gap-4 border-b border-border-default p-5 border-border-default lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-md">
@@ -295,7 +295,7 @@ export default function BranchesPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="جستجو در نام، کد، تلفن یا آدرس..."
-              className="w-full rounded-xl border border-border-default bg-white py-3 pl-4 pr-10 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf-700 focus:ring-4 focus:ring-elf-100 border-border-default dark:bg-surface-page dark:text-content-primary dark:placeholder:text-content-muted dark:focus:border-elf-300 dark:focus:ring-elf-900"
+              className="w-full rounded-xl border border-border-default bg-surface-raised py-3 pl-4 pr-10 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf-700 focus:ring-4 focus:ring-elf-100 border-border-default dark:bg-surface-page dark:text-content-primary dark:placeholder:text-content-muted dark:focus:border-elf-300 dark:focus:ring-elf-900"
             />
           </div>
 
@@ -385,7 +385,7 @@ export default function BranchesPage() {
                           </div>
                             <Link
                               href={`/dashboard/branches/${branch.id}`}
-                              className="block truncate font-DanaDemiBold text-content-primary transition hover:text-elf dark:text-white dark:hover:text-elf-400"
+                              className="block truncate font-DanaDemiBold text-content-primary transition hover:text-elf dark:text-content-primary dark:hover:text-elf-400"
                             >
                               {branch.name}
                             </Link>
