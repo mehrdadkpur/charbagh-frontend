@@ -103,7 +103,7 @@ export default function AdminResetPasswordPage() {
         <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl bg-elf/10 text-elf">
           <KeyRound size={26} />
         </div>
-        <h1 className="text-2xl font-bold text-content-primary dark:text-white">بازیابی رمز عبور کاربران</h1>
+        <h1 className="text-2xl font-bold text-content-primary dark:text-content-primary">بازیابی رمز عبور کاربران</h1>
         <p className="mt-2 text-sm leading-7 text-content-muted dark:text-content-muted">
           کد ملی کاربر را جست‌وجو کنید و در صورت داشتن مجوز مدیریتی، برای حساب او رمز موقت جدید بسازید.
         </p>
@@ -142,26 +142,26 @@ export default function AdminResetPasswordPage() {
 
       {user && (
         <section className="space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm border-border-default dark:bg-surface-page">
-          <div className="flex items-center gap-2 text-sm font-bold text-content-primary dark:text-white">
+          <div className="flex items-center gap-2 text-sm font-bold text-content-primary dark:text-content-primary">
             <ShieldCheck size={18} className="text-status-success" />
             حساب کاربری پیدا شد
           </div>
           <dl className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-surface-subtle p-3 dark:bg-surface-page">
               <dt className="text-xs text-content-muted">نام و نام خانوادگی</dt>
-              <dd className="mt-1 text-sm font-semibold text-content-primary dark:text-white">{user.firstName} {user.lastName}</dd>
+              <dd className="mt-1 text-sm font-semibold text-content-primary dark:text-content-primary">{user.firstName} {user.lastName}</dd>
             </div>
             <div className="rounded-xl bg-surface-subtle p-3 dark:bg-surface-page">
               <dt className="text-xs text-content-muted">کد ملی</dt>
-              <dd className="mt-1 text-sm font-semibold text-content-primary dark:text-white">{user.nationalIdentificationNumber}</dd>
+              <dd className="mt-1 text-sm font-semibold text-content-primary dark:text-content-primary">{user.nationalIdentificationNumber}</dd>
             </div>
             <div className="rounded-xl bg-surface-subtle p-3 dark:bg-surface-page">
               <dt className="text-xs text-content-muted">شماره همراه</dt>
-              <dd className="mt-1 text-sm text-content-primary dark:text-white">{user.mobile}</dd>
+              <dd className="mt-1 text-sm text-content-primary dark:text-content-primary">{user.mobile}</dd>
             </div>
             <div className="rounded-xl bg-surface-subtle p-3 dark:bg-surface-page">
               <dt className="text-xs text-content-muted">ایمیل</dt>
-              <dd className="mt-1 text-sm text-content-primary dark:text-white">{user.email || "ثبت نشده"}</dd>
+              <dd className="mt-1 text-sm text-content-primary dark:text-content-primary">{user.email || "ثبت نشده"}</dd>
             </div>
           </dl>
 
