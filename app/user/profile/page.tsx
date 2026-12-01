@@ -146,7 +146,7 @@ export default function ProfileDashboard() {
       <div className="bg-transparent mb-6">
         <div className="bg-white dark:bg-surface-page rounded-2xl shadow-md p-6 transform -translate-y-6">
           <div className="flex flex-col md:flex-row items-center gap-4">
-            <div className="w-28 h-28 rounded-full ring-2 ring-white dark:ring-gray-900 overflow-hidden bg-surface-muted shadow">
+            <div className="w-28 h-28 rounded-full ring-2 ring-border-default overflow-hidden bg-surface-muted shadow">
               <Image
                 width={128}
                 height={128}
@@ -171,7 +171,7 @@ export default function ProfileDashboard() {
             <div className="mr-auto flex items-center gap-2">
               <Link
                 href={`/user/profile/${user.id}/Edit-profile`}
-                className="inline-flex items-center gap-2 px-3 py-2 bg-sky-600 text-white rounded-md text-sm shadow-sm hover:bg-sky-700"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-elf text-white rounded-md text-sm shadow-sm hover:brightness-95"
                 aria-label="ویرایش پروفایل"
               >
                 <PencilIcon className="w-4 h-4" />
@@ -180,7 +180,7 @@ export default function ProfileDashboard() {
 
               <button
                 onClick={handleLogout}
-                className="inline-flex items-center gap-2 px-3 py-2 bg-status-danger text-white dark:text-content-secondary rounded-md text-sm border border-transparent hover:bg-status-danger dark:hover:bg-gray-800"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-status-danger-solid text-white rounded-md text-sm border border-transparent hover:brightness-95"
                 aria-label="خروج"
               >
                 <ArrowRightCircleIcon className="w-4 h-4" />
