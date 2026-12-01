@@ -56,7 +56,7 @@ export default function GalleryItemManager({ mediaType, title, basePath }: Props
         </div>
       </div>
       {galleries.length === 0 && !loading && <p className="rounded-xl bg-status-warning-bg p-4 text-status-warning dark:bg-status-warning-bg dark:text-status-warning">ابتدا یک گالری بسازید، سپس رسانه را به آن اضافه کنید.</p>}
-      <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="جست‌وجوی عنوان، توضیحات یا آدرس" className="w-full rounded-xl border bg-transparent p-3" />
+      <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="جست‌وجوی عنوان، توضیحات یا آدرس" className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:outline-none focus:ring-2 focus:ring-elf" />
       {loading ? <p className="py-10 text-center">در حال دریافت رسانه‌ها...</p> : filtered.length === 0 ? <p className="py-10 text-center text-content-muted">رسانه‌ای پیدا نشد.</p> : (
         <div className="overflow-x-auto rounded-xl border border-border-default">
           <table className="w-full text-sm">
@@ -69,8 +69,8 @@ export default function GalleryItemManager({ mediaType, title, basePath }: Props
                 <td className="p-3">{item.sortOrder}</td>
                 <td className="p-3"><div className="flex justify-center gap-2">
                   <Link href={`${basePath}/${item.id}`} className="rounded-lg bg-elf px-3 py-2 text-white">مشاهده</Link>
-                  <Link href={`${basePath}/${item.id}/edit-${mediaType === 1 ? "photo" : "video"}`} className="rounded-lg bg-surface-muted px-3 py-2 text-white">ویرایش</Link>
-                  <button onClick={() => void remove(item)} className="rounded-lg bg-status-danger px-3 py-2 text-white">حذف</button>
+                  <Link href={`${basePath}/${item.id}/edit-${mediaType === 1 ? "photo" : "video"}`} className="rounded-lg bg-surface-muted px-3 py-2 text-content-primary hover:bg-surface-subtle">ویرایش</Link>
+                  <button onClick={() => void remove(item)} className="rounded-lg bg-status-danger-solid px-3 py-2 text-white">حذف</button>
                 </div></td>
               </tr>
             ))}</tbody>
