@@ -60,11 +60,11 @@ export default function PublicGalleryDetailsPage() {
 
   if (loading) return <p role="status" className="p-12 text-center">در حال دریافت گالری...</p>;
   if (failed || !gallery) {
-    return <section className="bg-[#F6F4EE] py-20 text-center dark:bg-surface-page"><p className="mb-5">گالری پیدا نشد یا در حال حاضر در دسترس نیست.</p><Link href="/galleries" className="text-elf underline dark:text-mango">بازگشت به گالری‌ها</Link></section>;
+    return <section className="bg-surface-page py-20 text-center"><p className="mb-5">گالری پیدا نشد یا در حال حاضر در دسترس نیست.</p><Link href="/galleries" className="text-elf underline dark:text-mango">بازگشت به گالری‌ها</Link></section>;
   }
 
   return (
-    <section className="bg-[#F6F4EE] pb-12 dark:bg-surface-page">
+    <section className="bg-surface-page pb-12">
       <RoutesHeader pageTitle="گالری" boldText="مجموعه" Highlight={gallery.title} />
       <main className="container mx-auto space-y-6 px-4 py-8">
         {gallery.description && <p className="mx-auto max-w-3xl text-center leading-8 text-content-secondary dark:text-content-secondary">{gallery.description}</p>}
@@ -75,13 +75,13 @@ export default function PublicGalleryDetailsPage() {
               return (
                 <article key={item.id} className="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-surface-raised">
                   {item.mediaType === 1 ? (
-                    <div className="relative aspect-video bg-gray-100 dark:bg-surface-muted"><Image fill src={item.fileUrl} alt={item.title || "تصویر گالری"} unoptimized className="object-contain" /></div>
+                    <div className="relative aspect-video bg-surface-subtle"><Image fill src={item.fileUrl} alt={item.title || "تصویر گالری"} unoptimized className="object-contain" /></div>
                   ) : video?.kind === "file" ? (
                     <video src={video.url} controls preload="metadata" poster={item.thumbnailUrl || undefined} className="aspect-video w-full bg-black" />
                   ) : video?.kind === "embed" ? (
                     <div className="aspect-video bg-black"><iframe src={video.url} title={item.title || "ویدئوی گالری"} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /></div>
                   ) : (
-                    <div className="flex aspect-video items-center justify-center bg-gray-100 dark:bg-surface-muted"><a href={item.fileUrl} target="_blank" rel="noreferrer" className="text-sm font-semibold text-elf underline dark:text-mango">مشاهده ویدئو</a></div>
+                    <div className="flex aspect-video items-center justify-center bg-surface-subtle"><a href={item.fileUrl} target="_blank" rel="noreferrer" className="text-sm font-semibold text-elf underline dark:text-mango">مشاهده ویدئو</a></div>
                   )}
                   <div className="p-4"><h2 className="font-bold">{item.title || "بدون عنوان"}</h2>{item.description && <p className="mt-2 text-sm leading-7 text-content-muted dark:text-content-secondary">{item.description}</p>}</div>
                 </article>
