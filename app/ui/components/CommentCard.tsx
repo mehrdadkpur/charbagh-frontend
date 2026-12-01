@@ -6,7 +6,7 @@ import Image from "next/image"
 
 const CommentCard = ({ comment }: { comment: IComment }) => (
   
-  <div className=" w-[400px] py-4 bg-white rounded-xl flex justify-center items-center flex-col gap-y-6 ">
+  <div className=" w-[400px] py-4 bg-surface-raised border border-border-default rounded-xl flex justify-center items-center flex-col gap-y-6 ">
       <div className=" w-30 h-30 "> 
           <Image width={120} height={120} className="rounded-full" src={comment.user.user_img} alt="img" /> 
       </div>
