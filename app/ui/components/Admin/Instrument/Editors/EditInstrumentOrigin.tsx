@@ -57,7 +57,7 @@ export default function EditInstrumentType({
             name="originType"
             value={value}
             onChange={(e) => setValue(Number(e.target.value))}
-            className="peer w-full h-12 px-1 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-primary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="peer w-full h-12 px-1 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-primary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
           >
             <option value="" disabled>مبدا ساز را انتخاب کنید</option>
             <option value="0">غربی</option>
