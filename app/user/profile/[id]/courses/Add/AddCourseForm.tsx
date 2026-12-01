@@ -103,7 +103,7 @@ const AddCourseForm = () => {
           text: 'دوره با موفقیت ثبت شد.',
           icon: 'success',
           confirmButtonText: 'باشه',
-          confirmButtonColor: '#10B981',
+          confirmButtonColor: 'var(--status-success-solid)',
         });
         router.push(`/user/profile/${id}/courses`);
         router.refresh();
