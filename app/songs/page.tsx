@@ -16,7 +16,7 @@ function InstrumentCard({ instrument }: { instrument: Instrument }) {
     <div className="w-full h-52 rounded-3xl border shadow-sm hover:shadow-xl transition">
       <Link
         href={`/songs/${instrument.id}`}
-        className="w-full h-full flex justify-center items-center text-greenDark rounded-3xl dark:hover:bg-gray-800"
+        className="w-full h-full flex justify-center items-center text-elf rounded-3xl hover:bg-surface-muted"
       >
         <div className="flex items-center gap-x-5 text-lg font-Dana">
           <div className="w-32 h-32 flex items-center justify-center">
@@ -29,10 +29,10 @@ function InstrumentCard({ instrument }: { instrument: Instrument }) {
             />
           </div>
           <div>
-            <h2 className="font-DanaDemiBold dark:text-gray-50">
+            <h2 className="font-DanaDemiBold dark:text-content-primary">
               {instrument.instrument_name}
             </h2>
-            <h5 className="text-greenDark/70 font-Dana text-sm dark:text-gray-500">
+            <h5 className="text-content-secondary font-Dana text-sm">
               بی کلام
             </h5>
           </div>
@@ -46,7 +46,7 @@ export default async function SongsCategories() {
   const { instruments } = await fetchInstruments();
 
   return (
-    <div className="w-full bg-[#F6F4EE] dark:bg-gray-900">
+    <div className="w-full bg-surface-page">
       <AuthGuard />
       <RoutesHeader
         pageTitle="مجله موسیقی"
@@ -56,7 +56,7 @@ export default async function SongsCategories() {
 
       <section className="container mx-auto px-4">
         <header className="pb-10 text-center">
-          <h2 className="text-3xl font-DanaDemiBold text-greenDark dark:text-gray-50">
+          <h2 className="text-3xl font-DanaDemiBold text-elf dark:text-content-primary">
             ساز مورد نظرتان را انتخاب کنید
           </h2>
         </header>
