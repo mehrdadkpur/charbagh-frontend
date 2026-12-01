@@ -34,7 +34,7 @@ export interface IUser {
 
 function CourseCardSkeleton() {
   return (
-    <div className="rounded-xl border bg-white dark:bg-surface-raised p-4 animate-pulse">
+    <div className="rounded-xl border bg-surface-subtle p-4 animate-pulse">
       <div className="h-44 bg-surface-subtle rounded-lg mb-4" />
       <div className="h-5 bg-surface-subtle rounded mb-3" />
       <div className="h-4 bg-surface-subtle rounded mb-2 w-2/3" />
