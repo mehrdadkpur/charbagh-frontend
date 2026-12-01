@@ -372,7 +372,7 @@ export default function BranchesPage() {
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                <tbody className="divide-y divide-border-default">
                   {paginatedBranches.map((branch) => (
                     <tr
                       key={branch.id}
@@ -471,7 +471,7 @@ export default function BranchesPage() {
                       type="button"
                       disabled={processingId === branch.id}
                       onClick={() => handleStatusChange(branch)}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-surface-muted px-3 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-muted disabled:opacity-50 dark:bg-surface-raised dark:text-content-primary dark:hover:bg-gray-700"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-surface-muted px-3 py-2.5 text-sm font-medium text-content-secondary transition hover:bg-surface-muted disabled:opacity-50 dark:bg-surface-raised dark:text-content-primary dark:hover:bg-surface-subtle"
                     >
                       {processingId === branch.id ? (
                         <Loader2 size={15} className="animate-spin" />
