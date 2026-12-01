@@ -73,7 +73,7 @@ export default function PublicGalleryDetailsPage() {
             {items.map((item) => {
               const video = item.mediaType === 2 ? getVideoSource(item.fileUrl) : null;
               return (
-                <article key={item.id} className="overflow-hidden rounded-2xl bg-white shadow-sm dark:bg-surface-raised">
+                <article key={item.id} className="overflow-hidden rounded-2xl bg-surface-raised shadow-sm dark:bg-surface-raised">
                   {item.mediaType === 1 ? (
                     <div className="relative aspect-video bg-surface-subtle"><Image fill src={item.fileUrl} alt={item.title || "تصویر گالری"} unoptimized className="object-contain" /></div>
                   ) : video?.kind === "file" ? (
