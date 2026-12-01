@@ -9,7 +9,7 @@ const Teachers = async () => {
   
   return (
     <section>
-      <div className="relative w-full flex justify-between items-center flex-col bg-[#018A75] dark:bg-surface-page overflow-hidden group">
+      <div className="relative w-full flex justify-between items-center flex-col bg-elf dark:bg-surface-page overflow-hidden group">
         <div className="z-50">
           <Image
             src="/images/shapes/sug.png"
