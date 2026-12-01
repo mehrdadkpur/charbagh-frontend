@@ -104,7 +104,7 @@ const AddBlogForm = () => {
     return (
       <form onSubmit={handleSubmit} className="max-w-3xl mx-auto bg-white dark:bg-surface-page rounded-xl shadow-lg p-6 space-y-6 font-DanaMedium">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-sky-500 dark:ring-sky-700">
+          <div className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-elf/40">
             <Image width={64} height={64} src={imagePreview} alt="نویسنده" className="w-full h-full object-cover" />
           </div>
           <div>
@@ -118,10 +118,10 @@ const AddBlogForm = () => {
             required
             value={fields.blog_title}
             onChange={handleChange}
-            className="peer w-full h-12 px-3 pt-5 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-gray-900 dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="peer w-full h-12 px-3 pt-5 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
             placeholder=" "
           />
-          <label htmlFor="blog_title" className="absolute right-3 top-2 text-sm text-content-muted dark:text-content-muted peer-focus:text-sky-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
+          <label htmlFor="blog_title" className="absolute right-3 top-2 text-sm text-content-muted dark:text-content-muted peer-focus:text-elf peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
             موضوع بلاگ
           </label>
         </div>
@@ -131,10 +131,10 @@ const AddBlogForm = () => {
             required
             value={fields.blog_text}
             onChange={handleChange}
-            className="peer w-full h-40 px-3 pt-5 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-gray-900 dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="peer w-full h-40 px-3 pt-5 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
             placeholder=" "
           />
-          <label htmlFor="blog_text" className="absolute right-3 top-2 text-sm text-content-muted dark:text-content-muted peer-focus:text-sky-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
+          <label htmlFor="blog_text" className="absolute right-3 top-2 text-sm text-content-muted dark:text-content-muted peer-focus:text-elf peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
             متن بلاگ
           </label>
         </div>
