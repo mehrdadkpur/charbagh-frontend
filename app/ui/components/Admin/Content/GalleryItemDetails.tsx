@@ -38,7 +38,7 @@ export default function GalleryItemDetails({ mediaType }: Props) {
     <main dir="rtl" className="mx-auto mt-6 w-full max-w-4xl space-y-5 px-4 pb-10">
       <div className="flex items-center justify-between gap-3"><h1 className="text-2xl font-bold">جزئیات {mediaType === 1 ? "تصویر" : "ویدئو"}</h1><Link href={`/dashboard/galleries/${mediaType === 1 ? "photos" : "videos"}`} className="rounded-lg bg-surface-muted px-4 py-2 dark:bg-surface-muted">بازگشت</Link></div>
       {mediaType === 1 ? <img src={item.fileUrl} alt={item.title ?? "تصویر گالری"} className="max-h-[520px] w-full rounded-2xl object-contain" /> : <div className="aspect-video overflow-hidden rounded-2xl bg-black"><iframe src={item.fileUrl} title={item.title ?? "ویدئوی گالری"} className="h-full w-full" allowFullScreen /></div>}
-      <section className="space-y-3 rounded-2xl border bg-white p-5 border-border-default dark:bg-surface-page">
+      <section className="space-y-3 rounded-2xl border border-border-default bg-surface-raised p-5">
         <h2 className="text-xl font-bold">{item.title || "بدون عنوان"}</h2>
         <p className="text-sm text-content-muted">گالری: {gallery?.title ?? "نامشخص"}</p>
         <p className="leading-7">{item.description || "بدون توضیحات"}</p>
