@@ -59,7 +59,7 @@ export default function EditInstrumentName({
       <input
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className="w-full p-3 border rounded-lg"
+        className="w-full rounded-lg border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:outline-none focus:ring-2 focus:ring-elf"
         placeholder="نام ساز"
       />
 
