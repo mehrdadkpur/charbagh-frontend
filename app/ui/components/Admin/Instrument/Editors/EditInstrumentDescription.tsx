@@ -61,7 +61,7 @@ export default function EditInstrumentDescription({
         value={value}
         onChange={(e) => setValue(e.target.value)}
         rows={6}
-        className="w-full p-3 border rounded-lg resize-none"
+        className="w-full rounded-lg border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:outline-none focus:ring-2 focus:ring-elf resize-none"
         placeholder="توضیحات ساز"
       />
 
