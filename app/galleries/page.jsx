@@ -20,7 +20,7 @@ export default async function GalleryPage() {
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {galleries.map((gallery) => (
-              <Link key={gallery.id} href={`/galleries/${gallery.id}`} className="rounded-xl bg-white p-4 shadow transition hover:shadow-xl dark:bg-surface-raised">
+              <Link key={gallery.id} href={`/galleries/${gallery.id}`} className="rounded-xl bg-surface-raised p-4 shadow transition hover:shadow-xl dark:bg-surface-raised">
                 <div className="relative mb-4 h-48 overflow-hidden rounded-xl bg-surface-subtle">
                   {gallery.coverImageUrl ? <Image fill src={gallery.coverImageUrl} alt={gallery.title} unoptimized={gallery.coverImageUrl.startsWith("http")} className="object-cover" /> : <div className="flex h-full items-center justify-center text-content-muted">بدون تصویر کاور</div>}
                 </div>
