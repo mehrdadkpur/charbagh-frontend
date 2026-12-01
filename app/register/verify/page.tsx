@@ -213,7 +213,7 @@ export default function VerifyRegistrationPage() {
       dir="rtl"
       className="flex min-h-screen items-center justify-center bg-surface-page px-4 py-8 text-content-primary dark:bg-surface-page dark:text-content-primary"
     >
-      <section className="w-full max-w-md rounded-3xl border border-border-default bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-8 border-border-default dark:bg-surface-page dark:shadow-black/20">
+      <section className="w-full max-w-md rounded-3xl border border-border-default bg-surface-raised p-6 shadow-xl shadow-emerald-950/5 sm:p-8 border-border-default dark:bg-surface-page dark:shadow-black/20">
         <div className="mb-7 flex flex-col items-center text-center">
           <Image
             src="/images/logo.png"
@@ -228,7 +228,7 @@ export default function VerifyRegistrationPage() {
             <MessageSquareText size={25} />
           </span>
 
-          <h1 className="text-2xl font-extrabold text-content-primary dark:text-white">
+          <h1 className="text-2xl font-extrabold text-content-primary dark:text-content-primary">
             تأیید شماره موبایل
           </h1>
 
@@ -273,7 +273,7 @@ export default function VerifyRegistrationPage() {
               maxLength={6}
               required
               disabled={loading}
-              className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-4 text-center text-xl font-bold tracking-[0.5em] outline-none transition focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/10 disabled:opacity-60 border-border-default dark:bg-surface-raised dark:focus:bg-surface-raised"
+              className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-4 text-center text-xl font-bold tracking-[0.5em] outline-none transition focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 disabled:opacity-60 border-border-default dark:bg-surface-raised dark:focus:bg-surface-raised"
             />
 
             <p className="mt-2 text-xs text-content-muted dark:text-content-muted">
