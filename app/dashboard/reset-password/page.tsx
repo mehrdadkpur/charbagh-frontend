@@ -63,7 +63,7 @@ export default function AdminResetPasswordPage() {
       showCancelButton: true,
       confirmButtonText: "بازیابی رمز عبور",
       cancelButtonText: "انصراف",
-      confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue("--status-warning").trim() || "#b7791f",
+      confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue("--status-warning").trim() || "var(--status-warning)",
     });
 
     if (!confirmation.isConfirmed) return;
