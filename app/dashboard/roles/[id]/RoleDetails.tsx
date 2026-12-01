@@ -296,7 +296,7 @@ export default function RoleDetails({ roleId }: { roleId: string }) {
       showCancelButton: true,
       confirmButtonText: activating ? "فعال شود" : "غیرفعال شود",
       cancelButtonText: "انصراف",
-      confirmButtonColor: activating ? "#059669" : "#d97706",
+      confirmButtonColor: activating ? "var(--status-success-solid)" : "var(--status-warning-solid)",
       reverseButtons: true,
     });
 
@@ -448,7 +448,7 @@ const handleAddUser = async () => {
       showCancelButton: true,
       confirmButtonText: "بله، حذف شود",
       cancelButtonText: "انصراف",
-      confirmButtonColor: "#dc2626",
+      confirmButtonColor: "var(--status-danger-solid)",
       reverseButtons: true,
     });
 
@@ -497,7 +497,7 @@ const handleAddUser = async () => {
       showCancelButton: true,
       confirmButtonText: "بله، فعال شود",
       cancelButtonText: "انصراف",
-      confirmButtonColor: "#16a34a",
+      confirmButtonColor: "var(--status-success-solid)",
       reverseButtons: true,
     });
 
@@ -570,7 +570,7 @@ const handleAddUser = async () => {
       showCancelButton: true,
       confirmButtonText: "بله، لغو شود",
       cancelButtonText: "انصراف",
-      confirmButtonColor: "#dc2626",
+      confirmButtonColor: "var(--status-danger-solid)",
       reverseButtons: true,
     });
 
@@ -906,7 +906,7 @@ const handleAddUser = async () => {
 
         {permissionsByModule.length === 0 ? (
           <div className="py-12 text-center">
-            <Shield className="mx-auto text-gray-300" size={34} />
+            <Shield className="mx-auto text-content-muted" size={34} />
             <p className="mt-3 text-sm text-content-muted">
               هنوز مجوزی برای این نقش ثبت نشده است.
             </p>
@@ -927,7 +927,7 @@ const handleAddUser = async () => {
                   </span>
                 </div>
 
-                <div className="divide-y divide-gray-100 dark:divide-gray-800">
+                <div className="divide-y divide-border-default">
                   {permissions.map((permission) => (
                     <div
                       key={permission.id}
