@@ -44,10 +44,10 @@ export default function InstrumentDetailsPage() {
     <section className="w-full bg-surface-page">
       <RoutesHeader pageTitle="سازشناسی" boldText="آشنایی با ساز" Highlight={instrument.name} />
       <main className="container mx-auto grid gap-8 px-4 pb-16 md:grid-cols-[minmax(240px,380px)_1fr] md:items-center">
-        <div className="flex min-h-[280px] items-center justify-center rounded-3xl bg-white p-6 shadow-sm dark:bg-surface-raised">
+        <div className="flex min-h-[280px] items-center justify-center rounded-3xl bg-surface-raised p-6 shadow-sm dark:bg-surface-raised">
           <Image src={imageUrl} alt={`ساز ${instrument.name}`} width={360} height={360} unoptimized={imageUrl.startsWith("http")} className="max-h-[360px] w-auto object-contain" priority />
         </div>
-        <div className="rounded-3xl bg-white p-6 shadow-sm dark:bg-surface-raised md:p-9">
+        <div className="rounded-3xl bg-surface-raised p-6 shadow-sm dark:bg-surface-raised md:p-9">
           {instrument.englishName && <p dir="ltr" className="mb-3 text-left text-sm text-content-muted">{instrument.englishName}</p>}
           <h1 className="mb-5 text-3xl font-MorabbaBold">{instrument.name}</h1>
           <p className="whitespace-pre-line text-base leading-9 text-content-secondary dark:text-content-secondary">{instrument.description || "توضیحات این ساز هنوز ثبت نشده است."}</p>
