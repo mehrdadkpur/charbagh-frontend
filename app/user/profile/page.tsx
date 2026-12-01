@@ -144,7 +144,7 @@ export default function ProfileDashboard() {
       <AuthGuard />
       {/* Header card */}
       <div className="bg-transparent mb-6">
-        <div className="bg-white dark:bg-surface-page rounded-2xl shadow-md p-6 transform -translate-y-6">
+        <div className="bg-surface-raised border border-border-default rounded-2xl shadow-md p-6 transform -translate-y-6">
           <div className="flex flex-col md:flex-row items-center gap-4">
             <div className="w-28 h-28 rounded-full ring-2 ring-border-default overflow-hidden bg-surface-muted shadow">
               <Image
