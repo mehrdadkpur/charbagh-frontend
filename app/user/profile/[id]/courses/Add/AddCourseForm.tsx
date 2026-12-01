@@ -122,7 +122,7 @@ const AddCourseForm = () => {
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <form
         onSubmit={handleSubmit}
-        className="bg-white dark:bg-surface-page w-full max-w-xl rounded-2xl p-6 space-y-5 shadow-xl"
+        className="bg-surface-raised border border-border-default w-full max-w-xl rounded-2xl p-6 space-y-5 shadow-xl"
       >
         <h2 className="text-lg font-bold text-center">
           افزودن دوره جدید
