@@ -78,7 +78,7 @@ function SummaryCard({ title, value, icon: Icon, hint }: { title: string; value:
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-sm text-content-muted ">{title}</p>
-          <p className="mt-3 text-2xl font-bold text-content-primary dark:text-white">{money(value)}</p>
+          <p className="mt-3 text-2xl font-bold text-content-primary dark:text-content-primary">{money(value)}</p>
           <p className="mt-1 text-xs text-content-muted">{hint}</p>
         </div>
         <span className="rounded-xl bg-elf/10 p-3 text-elf"><Icon size={22} /></span>
@@ -127,7 +127,7 @@ export default function FinancialReportsPage() {
     <main dir="rtl" className="mx-auto w-full max-w-[1600px] space-y-6 px-3 py-6 sm:px-5 lg:px-8">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-content-primary dark:text-white">گزارش‌های مالی</h1>
+          <h1 className="text-2xl font-bold text-content-primary dark:text-content-primary">گزارش‌های مالی</h1>
           <p className="mt-1 text-sm text-content-muted">نمای کلی درآمد، وصول مطالبات و وضعیت بدهی هنرجویان</p>
         </div>
         <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf disabled:cursor-not-allowed disabled:opacity-50">
@@ -159,7 +159,7 @@ export default function FinancialReportsPage() {
         </section>
 
         <section className="rounded-2xl border border-border-default bg-surface-raised p-5  ">
-          <h2 className="font-bold text-content-primary dark:text-white">روند وصول ماهانه</h2>
+          <h2 className="font-bold text-content-primary dark:text-content-primary">روند وصول ماهانه</h2>
           <p className="mt-1 text-xs text-content-muted">تجمیع جریان نقدی خالص بر اساس ماه تقویمی</p>
           {report.monthlyPayments.length === 0 ? <p className="py-10 text-center text-sm text-content-muted">در این بازه پرداختی ثبت نشده است.</p> :
             <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{report.monthlyPayments.map(item => <div key={item.month} className="rounded-xl bg-surface-subtle p-3 ">
@@ -171,7 +171,7 @@ export default function FinancialReportsPage() {
 
         <section className="grid gap-5 xl:grid-cols-2">
           <div className="rounded-2xl border border-border-default bg-surface-raised p-5  ">
-            <h2 className="font-bold text-content-primary dark:text-white">روند وصول روزانه</h2>
+            <h2 className="font-bold text-content-primary dark:text-content-primary">روند وصول روزانه</h2>
             <p className="mt-1 text-xs text-content-muted">مجموع پرداخت‌هایی که در هر روز ثبت شده‌اند</p>
             {report.dailyPayments.length === 0 ? <p className="py-10 text-center text-sm text-content-muted">در این بازه پرداختی ثبت نشده است.</p> :
               <div className="mt-5 space-y-3">{report.dailyPayments.map(item => <div key={item.date} className="grid grid-cols-1 items-center gap-1 text-xs sm:grid-cols-[92px_minmax(0,1fr)_110px] sm:gap-3">
@@ -181,11 +181,11 @@ export default function FinancialReportsPage() {
               </div>)}</div>}
           </div>
           <div className="rounded-2xl border border-border-default bg-surface-raised p-5  ">
-            <h2 className="font-bold text-content-primary dark:text-white">مبلغ خدمات به تفکیک شرح</h2>
+            <h2 className="font-bold text-content-primary dark:text-content-primary">مبلغ خدمات به تفکیک شرح</h2>
             <p className="mt-1 text-xs text-content-muted">مبلغ خالص ردیف‌ها پس از تخصیص متناسب تخفیف فاکتور</p>
             {report.serviceRevenue.length === 0 ? <p className="py-10 text-center text-sm text-content-muted">اطلاعاتی برای نمایش وجود ندارد.</p> :
               <div className="mt-5 space-y-4">{report.serviceRevenue.map(item => <div key={item.serviceName}>
-                <div className="mb-1 flex justify-between gap-3 text-sm"><span className="text-content-secondary ">{item.serviceName}</span><span className="font-semibold text-content-primary dark:text-white">{money(item.amount)}</span></div>
+                <div className="mb-1 flex justify-between gap-3 text-sm"><span className="text-content-secondary ">{item.serviceName}</span><span className="font-semibold text-content-primary dark:text-content-primary">{money(item.amount)}</span></div>
                 <div className="h-2.5 overflow-hidden rounded-full bg-surface-subtle "><div className="h-full rounded-full bg-elf" style={{ width: `${item.amount / maxService * 100}%` }} /></div>
                 <p className="mt-1 text-[11px] text-content-muted">{money(item.quantity)} واحد</p>
               </div>)}</div>}
@@ -194,21 +194,21 @@ export default function FinancialReportsPage() {
 
         <section className="grid gap-5 xl:grid-cols-2">
           <div className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised  ">
-            <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-white">بدهکارترین هنرجویان</h2><p className="mt-1 text-xs text-content-muted">مانده تمام فاکتورهای باز هر هنرجو</p></div>
+            <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">بدهکارترین هنرجویان</h2><p className="mt-1 text-xs text-content-muted">مانده تمام فاکتورهای باز هر هنرجو</p></div>
             {report.studentBalances.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">هنرجوی بدهکار وجود ندارد.</p> : <div role="region" aria-label="جدول بدهکارترین هنرآموزان" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[420px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">هنرجو</th><th className="px-4 py-3">فاکتور باز</th><th className="px-4 py-3">مانده بدهی</th></tr></thead><tbody className="divide-y divide-border-default">{report.studentBalances.map(row => <tr key={row.studentId}><td className="px-4 py-3 text-content-primary ">{row.studentName}</td><td className="px-4 py-3">{money(row.invoiceCount)}</td><td className="px-4 py-3 font-semibold text-status-danger">{money(row.remainingAmount)}</td></tr>)}</tbody></table></div>}
           </div>
           <div className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised  ">
-            <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-white">فاکتورهای تسویه‌نشده</h2><p className="mt-1 text-xs text-content-muted">فاکتورهای پرداخت‌نشده یا دارای پرداخت ناقص</p></div>
+            <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">فاکتورهای تسویه‌نشده</h2><p className="mt-1 text-xs text-content-muted">فاکتورهای پرداخت‌نشده یا دارای پرداخت ناقص</p></div>
             {report.outstandingInvoices.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">فاکتور تسویه‌نشده‌ای وجود ندارد.</p> : <div role="region" aria-label="جدول فاکتورهای تسویه‌نشده" tabIndex={0} className="max-h-[420px] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[500px] text-right text-sm"><thead className="sticky top-0 bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">هنرجو</th><th className="px-4 py-3">تاریخ</th><th className="px-4 py-3">مانده</th></tr></thead><tbody className="divide-y divide-border-default">{report.outstandingInvoices.map(row => <tr key={row.invoiceId}><td className="px-4 py-3 text-content-primary ">{row.studentName}</td><td className="px-4 py-3 text-content-muted">{dateText(row.invoiceDate)}</td><td className="px-4 py-3 font-semibold text-status-danger">{money(row.remainingAmount)}</td></tr>)}</tbody></table></div>}
           </div>
         </section>
 
         <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised  ">
-          <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-white">پرداخت‌های بازه انتخابی</h2><p className="mt-1 text-xs text-content-muted">مبنای محاسبه مبلغ وصول‌شده در این گزارش</p></div>
+          <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">پرداخت‌های بازه انتخابی</h2><p className="mt-1 text-xs text-content-muted">مبنای محاسبه مبلغ وصول‌شده در این گزارش</p></div>
           {report.payments.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">پرداختی در این بازه ثبت نشده است.</p> : <div role="region" aria-label="جدول پرداخت‌های بازه انتخابی" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[620px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">تاریخ پرداخت</th><th className="px-4 py-3">شناسه فاکتور</th><th className="px-4 py-3">مبلغ</th><th className="px-4 py-3">شماره پیگیری</th><th className="px-4 py-3">توضیحات</th></tr></thead><tbody className="divide-y divide-border-default">{report.payments.map(row => <tr key={row.id}><td className="px-4 py-3">{dateText(row.paymentDate)}</td><td className="px-4 py-3 font-mono text-xs">{row.invoiceId}</td><td className="px-4 py-3 font-semibold">{money(row.amount)}</td><td className="px-4 py-3">{row.referenceNumber || "—"}</td><td className="px-4 py-3">{row.note || "—"}</td></tr>)}</tbody></table></div>}
         </section>
         <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised  ">
-          <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-white">بازپرداخت‌های موفق</h2><p className="mt-1 text-xs text-content-muted">این مبالغ از وصول خالص و روند جریان نقدی کسر شده‌اند</p></div>
+          <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">بازپرداخت‌های موفق</h2><p className="mt-1 text-xs text-content-muted">این مبالغ از وصول خالص و روند جریان نقدی کسر شده‌اند</p></div>
           {report.refunds.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">بازپرداخت موفقی در این بازه ثبت نشده است.</p> : <div role="region" aria-label="جدول بازپرداخت‌های موفق" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[560px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">تاریخ بازپرداخت</th><th className="px-4 py-3">شناسه پرداخت</th><th className="px-4 py-3">مبلغ</th><th className="px-4 py-3">شماره پیگیری</th><th className="px-4 py-3">شرح</th></tr></thead><tbody className="divide-y divide-border-default">{report.refunds.map(row => <tr key={row.id}><td className="px-4 py-3">{dateText(row.transactionDate)}</td><td className="px-4 py-3 font-mono text-xs">{row.paymentId}</td><td className="px-4 py-3 font-semibold text-status-danger">{money(row.amount)}</td><td className="px-4 py-3">{row.referenceNumber || "—"}</td><td className="px-4 py-3">{row.description || "—"}</td></tr>)}</tbody></table></div>}
         </section>
         <p className="text-xs leading-6 text-content-muted">مبالغ بر اساس واحد پولی ذخیره‌شده در سامانه نمایش داده می‌شوند. فاکتورهای پیش‌نویس و لغوشده از مبلغ فاکتورهای قطعی و خدمات حذف شده‌اند. بازپرداخت‌های موفق از وصول خالص کسر می‌شوند. مانده مطالبات و بدهی هنرجویان، وضعیت فعلی تمام فاکتورهای باز را نشان می‌دهد و به بازه تاریخ محدود نیست.</p>
