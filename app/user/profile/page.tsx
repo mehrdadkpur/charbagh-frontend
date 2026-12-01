@@ -120,7 +120,7 @@ export default function ProfileDashboard() {
     value: React.ReactNode;
   }) => (
     <div className="flex items-start gap-3 p-3 rounded-md bg-surface-subtle dark:bg-surface-page border border-border-default border-border-default">
-      <div className="w-10 h-10 flex items-center justify-center rounded-md bg-white dark:bg-surface-raised text-content-secondary dark:text-content-primary shadow-sm">
+      <div className="w-10 h-10 flex items-center justify-center rounded-md bg-surface-raised dark:bg-surface-raised text-content-secondary dark:text-content-primary shadow-sm">
         {icon ?? <UserIcon className="w-5 h-5" />}
       </div>
       <div className="min-w-0">
@@ -193,13 +193,13 @@ export default function ProfileDashboard() {
           <div className="mt-5 flex gap-3 overflow-x-auto py-1">
             <Link
               href={`/user/profile/${user.id}/blogs`}
-              className="flex flex-col items-center justify-center text-sm text-content-muted dark:text-content-secondary gap-1 p-3 min-w-[140px] bg-white dark:bg-surface-raised border border-border-default border-border-default rounded-lg shadow-sm"
+              className="flex flex-col items-center justify-center text-sm text-content-muted dark:text-content-secondary gap-1 p-3 min-w-[140px] bg-surface-raised dark:bg-surface-raised border border-border-default border-border-default rounded-lg shadow-sm"
             >
               پست های من
             </Link>
             <Link
               href={`/user/profile/${user.id}/courses`}
-              className="flex flex-col items-center justify-center text-sm text-content-muted dark:text-content-secondary gap-1 p-3 min-w-[140px] bg-white dark:bg-surface-raised border border-border-default border-border-default rounded-lg shadow-sm"
+              className="flex flex-col items-center justify-center text-sm text-content-muted dark:text-content-secondary gap-1 p-3 min-w-[140px] bg-surface-raised dark:bg-surface-raised border border-border-default border-border-default rounded-lg shadow-sm"
             >
               دوره های من  
             </Link>
@@ -211,7 +211,7 @@ export default function ProfileDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left column */}
         <div className="space-y-4">
-          <div className="p-4 rounded-xl bg-white dark:bg-surface-page border border-border-default border-border-default shadow-sm">
+          <div className="p-4 rounded-xl bg-surface-raised dark:bg-surface-page border border-border-default border-border-default shadow-sm">
             <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-3">اطلاعات تماس</div>
             <div className="flex flex-col gap-2">
               <InfoRow icon={<PhoneIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="موبایل" value={user.mobile} />
@@ -220,7 +220,7 @@ export default function ProfileDashboard() {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-white dark:bg-surface-page border border-border-default border-border-default shadow-sm">
+          <div className="p-4 rounded-xl bg-surface-raised dark:bg-surface-page border border-border-default border-border-default shadow-sm">
             <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-2">خلاصه</div>
             <div className="text-sm text-content-secondary dark:text-content-secondary">
               <div className="flex justify-between">
@@ -237,7 +237,7 @@ export default function ProfileDashboard() {
 
         {/* Right column */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="p-4 rounded-xl bg-white dark:bg-surface-page border border-border-default border-border-default shadow-sm">
+          <div className="p-4 rounded-xl bg-surface-raised dark:bg-surface-page border border-border-default border-border-default shadow-sm">
             <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-4">اطلاعات تکمیلی</div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -253,7 +253,7 @@ export default function ProfileDashboard() {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-white dark:bg-surface-page border border-border-default border-border-default shadow-sm">
+          <div className="p-4 rounded-xl bg-surface-raised dark:bg-surface-page border border-border-default border-border-default shadow-sm">
             <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-3">دوره‌ها و سازها</div>
             <div className="grid grid-cols-1 gap-3">
               <div>
