@@ -18,7 +18,7 @@ const RoutesHeader = ({ pageTitle, boldText, Highlight }: HeaderProps) => {
         </div>
         <div className="flex flex-col items-center justify-center gap-y-6 py-2 text-center font-MorabbaBold text-2xl text-white sm:gap-y-8 sm:text-3xl md:gap-y-10 md:text-4xl lg:text-5xl xl:text-7xl">
           <span>{boldText}</span>
-          <span className="rounded-2xl bg-mango px-2 py-2 text-gray-950 sm:rounded-3xl sm:px-3 sm:py-3">
+          <span className="rounded-2xl bg-mango px-2 py-2 text-content-primary sm:rounded-3xl sm:px-3 sm:py-3">
             {Highlight}
           </span>
         </div>
