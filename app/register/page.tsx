@@ -105,7 +105,7 @@ export default function RegisterPage() {
   return (
     <main
       dir="rtl"
-      className="flex min-h-screen items-center justify-center bg-[#f6f8f5] px-4 py-8 text-content-primary dark:bg-surface-page dark:text-content-primary"
+      className="flex min-h-screen items-center justify-center bg-surface-page px-4 py-8 text-content-primary dark:bg-surface-page dark:text-content-primary"
     >
       <section className="w-full max-w-md rounded-3xl border border-border-default bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-8 border-border-default dark:bg-surface-page dark:shadow-black/20">
         <div className="mb-7 flex flex-col items-center text-center">
@@ -189,7 +189,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={!isFormValid || loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-elf px-5 py-3.5 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/25 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-content-muted dark:disabled:bg-gray-700 dark:disabled:text-content-muted"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-elf px-5 py-3.5 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/25 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-content-muted dark:disabled:bg-surface-muted dark:disabled:text-content-muted"
           >
             {loading ? (
               <>
