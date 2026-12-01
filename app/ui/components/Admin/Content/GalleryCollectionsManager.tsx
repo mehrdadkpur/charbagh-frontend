@@ -83,14 +83,14 @@ export default function GalleryCollectionsManager() {
         </div>
       </div>
 
-      <form onSubmit={submit} className="grid gap-4 rounded-2xl border bg-white p-5 border-border-default dark:bg-surface-page md:grid-cols-2">
+      <form onSubmit={submit} className="grid gap-4 rounded-2xl border border-border-default bg-surface-raised p-5 md:grid-cols-2">
         <h2 className="md:col-span-2 text-lg font-bold">{editingId ? "ویرایش گالری" : "ایجاد گالری جدید"}</h2>
-        <label className="space-y-2"><span className="block text-sm">عنوان گالری</span><input required value={title} onChange={(event) => setTitle(event.target.value)} className="w-full rounded-lg border bg-transparent p-3" /></label>
-        <label className="space-y-2"><span className="block text-sm">آدرس تصویر کاور (اختیاری)</span><input type="url" value={coverImageUrl} onChange={(event) => setCoverImageUrl(event.target.value)} className="w-full rounded-lg border bg-transparent p-3" /></label>
-        <label className="space-y-2 md:col-span-2"><span className="block text-sm">توضیحات</span><textarea rows={3} value={description} onChange={(event) => setDescription(event.target.value)} className="w-full rounded-lg border bg-transparent p-3" /></label>
+        <label className="space-y-2"><span className="block text-sm">عنوان گالری</span><input required value={title} onChange={(event) => setTitle(event.target.value)} className="w-full rounded-lg border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:outline-none focus:ring-2 focus:ring-elf" /></label>
+        <label className="space-y-2"><span className="block text-sm">آدرس تصویر کاور (اختیاری)</span><input type="url" value={coverImageUrl} onChange={(event) => setCoverImageUrl(event.target.value)} className="w-full rounded-lg border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:outline-none focus:ring-2 focus:ring-elf" /></label>
+        <label className="space-y-2 md:col-span-2"><span className="block text-sm">توضیحات</span><textarea rows={3} value={description} onChange={(event) => setDescription(event.target.value)} className="w-full rounded-lg border border-border-default bg-surface-subtle p-3 text-content-primary placeholder:text-content-muted focus:outline-none focus:ring-2 focus:ring-elf" /></label>
         <div className="md:col-span-2 flex gap-2">
           <button disabled={saving} className="rounded-lg bg-elf px-5 py-3 text-white disabled:opacity-50">{saving ? "در حال ذخیره..." : editingId ? "ثبت ویرایش" : "ایجاد گالری"}</button>
-          {editingId && <button type="button" onClick={reset} className="rounded-lg bg-surface-muted px-5 py-3 dark:bg-surface-muted">لغو ویرایش</button>}
+          {editingId && <button type="button" onClick={reset} className="rounded-lg bg-surface-muted px-5 py-3 text-content-primary hover:bg-surface-subtle">لغو ویرایش</button>}
         </div>
         <p className="md:col-span-2 text-xs text-content-muted">در API فعلی بارگذاری فایل وجود ندارد؛ کاور با URL ثبت می‌شود.</p>
       </form>
@@ -98,7 +98,7 @@ export default function GalleryCollectionsManager() {
       {loading ? <p className="py-8 text-center">در حال بارگذاری گالری‌ها...</p> : galleries.length === 0 ? <p className="py-8 text-center text-content-muted">هنوز گالری‌ای ایجاد نشده است.</p> : (
         <div className="grid gap-4 md:grid-cols-2">
           {galleries.map((gallery) => (
-            <article key={gallery.id} className="space-y-3 rounded-2xl border bg-white p-5 border-border-default dark:bg-surface-page">
+            <article key={gallery.id} className="space-y-3 rounded-2xl border border-border-default bg-surface-raised p-5">
               <div className="flex items-start justify-between gap-3">
                 <div><h3 className="font-bold">{gallery.title}</h3><p className="mt-1 text-sm text-content-muted">{gallery.description || "بدون توضیحات"}</p></div>
                 <span className="shrink-0 rounded-full bg-surface-subtle px-3 py-1 text-xs dark:bg-surface-raised">{statusLabels[gallery.status]}</span>
