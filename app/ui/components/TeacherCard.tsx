@@ -44,7 +44,7 @@ function TeacherCard({ teacher }: { teacher: PublicTeacher }) {
 export default function TeacherGrid({ teachers }: { teachers: PublicTeacher[] }) {
   const activeTeachers = teachers.filter((teacher) => teacher.status === 1);
   if (!activeTeachers.length) {
-    return <p className="col-span-full py-8 text-center text-gray-500">در حال حاضر مدرسی برای نمایش وجود ندارد.</p>;
+    return <p className="col-span-full py-8 text-center text-content-muted">در حال حاضر مدرسی برای نمایش وجود ندارد.</p>;
   }
 
   return (
