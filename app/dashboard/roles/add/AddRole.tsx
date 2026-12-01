@@ -252,7 +252,7 @@ export default function AddRole() {
                   value={fields.displayName}
                   onChange={handleChange}
                   placeholder="مثلاً مدیر شعبه"
-                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-gray-900"
+                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-surface-page"
                 />
               </div>
 
@@ -288,7 +288,7 @@ export default function AddRole() {
                   value={fields.name}
                   onChange={handleChange}
                   placeholder="BranchManager"
-                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-left text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-gray-900"
+                  className="h-12 w-full rounded-xl border border-border-default bg-surface-subtle pr-11 pl-4 text-left text-sm text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-surface-page"
                 />
               </div>
 
@@ -323,7 +323,7 @@ export default function AddRole() {
                   value={fields.description}
                   onChange={handleChange}
                   placeholder="توضیح مختصری درباره مسئولیت‌ها و کاربرد این نقش بنویسید..."
-                  className="w-full resize-y rounded-xl border border-border-default bg-surface-subtle py-3 pr-11 pl-4 text-sm leading-7 text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-gray-900"
+                  className="w-full resize-y rounded-xl border border-border-default bg-surface-subtle py-3 pr-11 pl-4 text-sm leading-7 text-content-primary outline-none transition placeholder:text-content-muted focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 border-border-default dark:bg-surface-raised dark:text-white dark:focus:bg-surface-page"
                 />
               </div>
             </div>
