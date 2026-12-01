@@ -107,7 +107,7 @@ export default function RegisterPage() {
       dir="rtl"
       className="flex min-h-screen items-center justify-center bg-surface-page px-4 py-8 text-content-primary dark:bg-surface-page dark:text-content-primary"
     >
-      <section className="w-full max-w-md rounded-3xl border border-border-default bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-8 border-border-default dark:bg-surface-page dark:shadow-black/20">
+      <section className="w-full max-w-md rounded-3xl border border-border-default bg-surface-raised p-6 shadow-xl shadow-emerald-950/5 sm:p-8 border-border-default dark:bg-surface-page dark:shadow-black/20">
         <div className="mb-7 flex flex-col items-center text-center">
           <Image
             src="/images/logo.png"
@@ -118,7 +118,7 @@ export default function RegisterPage() {
             className="mb-4 size-16 rounded-2xl object-contain"
           />
 
-          <h1 className="text-2xl font-extrabold text-content-primary dark:text-white">
+          <h1 className="text-2xl font-extrabold text-content-primary dark:text-content-primary">
             ساخت حساب کاربری
           </h1>
 
@@ -166,7 +166,7 @@ export default function RegisterPage() {
                 placeholder="09123456789"
                 required
                 disabled={loading}
-                className="w-full rounded-xl border border-border-default bg-surface-subtle py-3.5 pe-12 ps-4 text-left text-sm outline-none transition focus:border-elf focus:bg-white focus:ring-4 focus:ring-elf/10 disabled:opacity-60 border-border-default dark:bg-surface-raised dark:focus:bg-surface-raised"
+                className="w-full rounded-xl border border-border-default bg-surface-subtle py-3.5 pe-12 ps-4 text-left text-sm outline-none transition focus:border-elf focus:bg-surface-raised focus:ring-4 focus:ring-elf/10 disabled:opacity-60 border-border-default dark:bg-surface-raised dark:focus:bg-surface-raised"
               />
             </div>
 
