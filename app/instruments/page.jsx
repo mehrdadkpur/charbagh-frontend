@@ -14,7 +14,7 @@ export default async function InstrumentsPage() {
   const activeInstruments = (instruments as Instrument[]).filter((instrument) => instrument.isActive);
 
   return (
-    <section className="relative w-full bg-[#F6F4EE] dark:bg-surface-page">
+    <section className="relative w-full bg-surface-page">
       <RoutesHeader pageTitle="سازشناسی" boldText="آشنایی با سازهای" Highlight="موسیقی" />
       <div className="container mx-auto px-4">
         {activeInstruments.length ? (
