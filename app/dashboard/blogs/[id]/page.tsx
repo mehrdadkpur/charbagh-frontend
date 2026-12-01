@@ -46,7 +46,7 @@ export default function BlogDetailsPage() {
         <Link href="/dashboard/blogs" className="rounded-xl bg-surface-muted px-4 py-2 dark:bg-surface-muted">بازگشت</Link>
       </div>
       {blog.imageUrl && <img src={blog.imageUrl} alt={blog.title} className="max-h-80 w-full rounded-2xl object-cover" />}
-      <section className="space-y-4 rounded-2xl border bg-white p-6 border-border-default dark:bg-surface-page">
+      <section className="space-y-4 rounded-2xl border border-border-default bg-surface-raised p-6">
         <h2 className="text-xl font-bold">{blog.title}</h2>
         <p className="text-sm text-content-muted">نویسنده: {blog.firstName} {blog.lastName} · وضعیت: {statusLabels[blog.status]}</p>
         <p className="whitespace-pre-wrap leading-8">{blog.text}</p>
