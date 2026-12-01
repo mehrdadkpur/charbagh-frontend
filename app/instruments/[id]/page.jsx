@@ -41,7 +41,7 @@ export default function InstrumentDetailsPage() {
   const imageUrl = resolveImage(instrument.imageUrl);
 
   return (
-    <section className="w-full bg-[#F6F4EE] dark:bg-surface-page">
+    <section className="w-full bg-surface-page">
       <RoutesHeader pageTitle="سازشناسی" boldText="آشنایی با ساز" Highlight={instrument.name} />
       <main className="container mx-auto grid gap-8 px-4 pb-16 md:grid-cols-[minmax(240px,380px)_1fr] md:items-center">
         <div className="flex min-h-[280px] items-center justify-center rounded-3xl bg-white p-6 shadow-sm dark:bg-surface-raised">
