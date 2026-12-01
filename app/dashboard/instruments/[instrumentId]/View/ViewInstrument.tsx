@@ -97,7 +97,7 @@ export default function ViewInstrument({instrument, setInstrument}: Props) {
 
       <Link
         href={`/dashboard/instruments`}
-        className="bg-status-danger hover:brightness-95 text-white px-4 py-2 rounded-lg text-sm flex justify-center"
+        className="bg-surface-muted hover:bg-surface-subtle text-content-primary px-4 py-2 rounded-lg text-sm flex justify-center transition"
       >
         بازگشت به سازها
       </Link>
