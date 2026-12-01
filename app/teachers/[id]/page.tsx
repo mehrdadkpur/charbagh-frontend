@@ -45,10 +45,10 @@ export default function TeacherDetailsPage() {
     <section className="bg-surface-page">
       <RoutesHeader pageTitle="مدرسین" boldText="آشنایی با مدرس" Highlight={`${teacher.firstName} ${teacher.lastName}`} />
       <main className="container mx-auto grid gap-8 px-4 pb-16 md:grid-cols-[280px_1fr] md:items-start">
-        <div className="flex justify-center rounded-3xl bg-white p-5 shadow-sm dark:bg-surface-raised">
+        <div className="flex justify-center rounded-3xl bg-surface-raised p-5 shadow-sm dark:bg-surface-raised">
           <Image src={imageUrl} alt={`تصویر ${teacher.firstName} ${teacher.lastName}`} width={260} height={260} unoptimized={imageUrl.startsWith("http")} className="aspect-square rounded-2xl object-cover" priority />
         </div>
-        <article className="rounded-3xl bg-white p-6 shadow-sm dark:bg-surface-raised md:p-9">
+        <article className="rounded-3xl bg-surface-raised p-6 shadow-sm dark:bg-surface-raised md:p-9">
           <h1 className="mb-5 text-2xl font-DanaDemiBold">{teacher.firstName} {teacher.lastName}</h1>
           {teacher.experienceYears !== null && <p className="mb-4 text-sm text-elf dark:text-mango">{teacher.experienceYears} سال سابقه آموزشی</p>}
           {teacher.education !== null && <p className="mb-4 text-sm text-content-muted dark:text-content-muted">میزان تحصیلات: {teacher.education}</p>}
