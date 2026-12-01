@@ -8,7 +8,7 @@ const Blogs = async () => {
   const { blogs } = await fetchBlogs();  
   
   return (
-    <section className="bg-[#F6F4EE] dark:bg-[#25403c]">
+    <section className="bg-surface-page">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center gap-16">
           {/* Header */}
