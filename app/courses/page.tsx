@@ -14,7 +14,7 @@ export default async function CoursesPage() {
   const activeBooks = books.filter((book) => book.isActive);
 
   return (
-    <section className="relative w-full bg-[#F6F4EE] dark:bg-surface-page">
+    <section className="relative w-full bg-surface-page">
       <RoutesHeader pageTitle="منابع آموزشی" boldText="کتاب‌ها و منابع" Highlight="یادگیری موسیقی" />
       <div className="container mx-auto px-4">
         {activeBooks.length ? (
