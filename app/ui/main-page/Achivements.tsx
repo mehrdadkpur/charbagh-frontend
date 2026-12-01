@@ -28,9 +28,9 @@ export default function Achievements() {
         </h2>
         <div className="grid gap-5 md:grid-cols-3">
           {highlights.map((item) => (
-            <article key={item.title} className="rounded-2xl border border-elf/10 bg-white p-7 text-center shadow-sm border-border-default dark:bg-surface-raised">
+            <article key={item.title} className="rounded-2xl border border-elf/10 bg-surface-raised p-7 text-center shadow-sm border-border-default dark:bg-surface-raised">
               <span aria-hidden="true" className="mx-auto mb-5 flex size-14 items-center justify-center rounded-full bg-mango/25 text-3xl text-elf dark:text-mango">{item.icon}</span>
-              <h3 className="mb-3 text-xl font-DanaDemiBold text-content-primary dark:text-white">{item.title}</h3>
+              <h3 className="mb-3 text-xl font-DanaDemiBold text-content-primary dark:text-content-primary">{item.title}</h3>
               <p className="text-sm leading-8 text-content-secondary dark:text-content-secondary">{item.description}</p>
             </article>
           ))}
