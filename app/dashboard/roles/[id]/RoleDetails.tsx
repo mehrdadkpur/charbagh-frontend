@@ -645,7 +645,7 @@ const handleAddUser = async () => {
 
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-DanaDemiBold text-xl text-content-primary dark:text-white sm:text-2xl">
+              <h1 className="font-DanaDemiBold text-xl text-content-primary dark:text-content-primary sm:text-2xl">
                 {role.displayName}
               </h1>
               <StatusBadge active={role.isActive} />
@@ -721,10 +721,10 @@ const handleAddUser = async () => {
       </div>
 
       {/* Role information */}
-      <section className="rounded-2xl border border-border-default bg-white p-5 border-border-default dark:bg-surface-page">
+      <section className="rounded-2xl border border-border-default bg-surface-raised p-5 border-border-default dark:bg-surface-page">
         <div className="mb-4 flex items-center gap-2">
           <Info size={19} className="text-elf" />
-          <h2 className="font-DanaDemiBold text-content-primary dark:text-white">
+          <h2 className="font-DanaDemiBold text-content-primary dark:text-content-primary">
             اطلاعات نقش
           </h2>
         </div>
@@ -738,10 +738,10 @@ const handleAddUser = async () => {
       </section>
 
       {/* Users */}
-      <section className="rounded-2xl border border-border-default bg-white p-5 border-border-default dark:bg-surface-page">
+      <section className="rounded-2xl border border-border-default bg-surface-raised p-5 border-border-default dark:bg-surface-page">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="flex items-center gap-2 font-DanaDemiBold text-content-primary dark:text-white">
+            <h2 className="flex items-center gap-2 font-DanaDemiBold text-content-primary dark:text-content-primary">
               <Users className="text-elf" size={19} />
               کاربران این نقش
             </h2>
@@ -773,7 +773,7 @@ const handleAddUser = async () => {
               setUserPage(1);
             }}
             placeholder="جست‌وجوی نام، موبایل یا شعبه..."
-            className="w-full rounded-xl border border-border-default bg-white py-2.5 pr-10 pl-3 text-sm outline-none transition focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
+            className="w-full rounded-xl border border-border-default bg-surface-raised py-2.5 pr-10 pl-3 text-sm outline-none transition focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
           />
         </div>
 
@@ -801,7 +801,7 @@ const handleAddUser = async () => {
                     className="border-b border-border-default last:border-0 border-border-default/70"
                   >
                     <td className="px-3 py-4">
-                      <div className="font-DanaDemiBold text-content-primary dark:text-white">
+                      <div className="font-DanaDemiBold text-content-primary dark:text-content-primary">
                         {user.firstName} {user.lastName}
                       </div>
                       <div className="mt-1 text-xs text-content-muted">
@@ -881,10 +881,10 @@ const handleAddUser = async () => {
       </section>
 
       {/* Permissions */}
-      <section className="rounded-2xl border border-border-default bg-white p-5 border-border-default dark:bg-surface-page">
+      <section className="rounded-2xl border border-border-default bg-surface-raised p-5 border-border-default dark:bg-surface-page">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="flex items-center gap-2 font-DanaDemiBold text-content-primary dark:text-white">
+            <h2 className="flex items-center gap-2 font-DanaDemiBold text-content-primary dark:text-content-primary">
               <LockKeyhole className="text-elf" size={19} />
               مجوزهای نقش
             </h2>
@@ -919,7 +919,7 @@ const handleAddUser = async () => {
                 className="overflow-hidden rounded-xl border border-border-default border-border-default"
               >
                 <div className="flex items-center justify-between bg-surface-subtle px-4 py-3 dark:bg-surface-raised">
-                  <h3 dir="ltr" className="text-sm font-DanaDemiBold text-content-primary dark:text-white">
+                  <h3 dir="ltr" className="text-sm font-DanaDemiBold text-content-primary dark:text-content-primary">
                     {module}
                   </h3>
                   <span className="text-xs text-content-muted">
@@ -935,7 +935,7 @@ const handleAddUser = async () => {
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-DanaDemiBold text-content-primary dark:text-white">
+                          <span className="text-sm font-DanaDemiBold text-content-primary dark:text-content-primary">
                             {permission.displayName}
                           </span>
                           <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[11px] text-content-secondary dark:bg-surface-raised dark:text-content-secondary">
@@ -1012,7 +1012,7 @@ const handleAddUser = async () => {
                 }
               }}
               placeholder="مثلاً ۱۲۳۴۵۶۷۸۹۰"
-              className="min-w-0 flex-1 rounded-xl border border-border-default bg-white px-3 py-3 text-center tracking-widest text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
+              className="min-w-0 flex-1 rounded-xl border border-border-default bg-surface-raised px-3 py-3 text-center tracking-widest text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
             />
             <button
               type="button"
@@ -1046,26 +1046,26 @@ const handleAddUser = async () => {
               <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                 <div>
                   <p className="text-xs text-content-muted dark:text-content-muted">نام و نام خانوادگی</p>
-                  <p className="mt-1 font-medium text-content-primary dark:text-white">
+                  <p className="mt-1 font-medium text-content-primary dark:text-content-primary">
                     {searchedUser.firstName} {searchedUser.lastName}
                   </p>
                 </div>
                 <div>
                   <p className="text-xs text-content-muted dark:text-content-muted">کد ملی</p>
-                  <p dir="ltr" className="mt-1 text-right font-medium text-content-primary dark:text-white">
+                  <p dir="ltr" className="mt-1 text-right font-medium text-content-primary dark:text-content-primary">
                     {searchedUser.nationalIdentificationNumber}
                   </p>
                 </div>
                 <div>
                   <p className="text-xs text-content-muted dark:text-content-muted">شماره موبایل</p>
-                  <p dir="ltr" className="mt-1 text-right font-medium text-content-primary dark:text-white">
+                  <p dir="ltr" className="mt-1 text-right font-medium text-content-primary dark:text-content-primary">
                     {searchedUser.mobile || "—"}
                   </p>
                 </div>
                 {searchedUser.email && (
                   <div>
                     <p className="text-xs text-content-muted dark:text-content-muted">ایمیل</p>
-                    <p className="mt-1 font-medium text-content-primary dark:text-white">{searchedUser.email}</p>
+                    <p className="mt-1 font-medium text-content-primary dark:text-content-primary">{searchedUser.email}</p>
                   </div>
                 )}
               </div>
@@ -1084,7 +1084,7 @@ const handleAddUser = async () => {
                 id="role-user-branch"
                 value={selectedUserBranchId}
                 onChange={(event) => setSelectedUserBranchId(event.target.value)}
-                className="w-full rounded-xl border border-border-default bg-white p-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
+                className="w-full rounded-xl border border-border-default bg-surface-raised p-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
               >
                 <option value="">انتخاب شعبه</option>
                 {availableUserBranches.map((item) => (
@@ -1121,14 +1121,14 @@ const handleAddUser = async () => {
               value={permissionSearch}
               onChange={(e) => setPermissionSearch(e.target.value)}
               placeholder="جست‌وجوی مجوز یا ماژول..."
-              className="w-full rounded-xl border border-border-default bg-white py-3 pr-10 pl-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
+              className="w-full rounded-xl border border-border-default bg-surface-raised py-3 pr-10 pl-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
             />
           </div>
 
           <select
             value={selectedPermissionId}
             onChange={(e) => setSelectedPermissionId(e.target.value)}
-            className="w-full rounded-xl border border-border-default bg-white p-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-white"
+            className="w-full rounded-xl border border-border-default bg-surface-raised p-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
           >
             <option value="">انتخاب مجوز</option>
             {unassignedPermissions.map((permission) => (
@@ -1177,12 +1177,12 @@ function SummaryCard({
   };
 
   return (
-    <div className="rounded-2xl border border-border-default bg-white p-5 border-border-default dark:bg-surface-page">
+    <div className="rounded-2xl border border-border-default bg-surface-raised p-5 border-border-default dark:bg-surface-page">
       <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${colors[color]}`}>
         {icon}
       </div>
       <p className="text-sm text-content-muted dark:text-content-muted">{title}</p>
-      <p className="mt-2 font-DanaDemiBold text-2xl text-content-primary dark:text-white">
+      <p className="mt-2 font-DanaDemiBold text-2xl text-content-primary dark:text-content-primary">
         {formatNumber(value)}
       </p>
     </div>
@@ -1203,7 +1203,7 @@ function InfoItem({
       <p className="text-xs text-content-muted">{label}</p>
       <p
         dir={dir}
-        className="mt-2 wrap-break-word text-sm font-DanaDemiBold text-content-primary dark:text-white"
+        className="mt-2 wrap-break-word text-sm font-DanaDemiBold text-content-primary dark:text-content-primary"
       >
         {value}
       </p>
@@ -1227,9 +1227,9 @@ function Modal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-lg rounded-2xl border border-border-default bg-white p-5 shadow-xl border-border-default dark:bg-surface-page">
+      <div className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-raised p-5 shadow-xl border-border-default dark:bg-surface-page">
         <div className="mb-5 flex items-center justify-between">
-          <h3 className="font-DanaDemiBold text-content-primary dark:text-white">
+          <h3 className="font-DanaDemiBold text-content-primary dark:text-content-primary">
             {title}
           </h3>
           <button
