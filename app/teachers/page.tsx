@@ -13,7 +13,7 @@ export default async function TeachersPage() {
   const teachers = (await fetchTeachers()) as PublicTeacher[];
 
   return (
-    <section className="w-full bg-[#F6F4EE] dark:bg-surface-page">
+    <section className="w-full bg-surface-page">
       <RoutesHeader pageTitle="مدرسین" boldText="آشنایی با مدرسین" Highlight="آموزشگاه چهارباغ" />
       <div className="container mx-auto px-4 pb-16">
         <div className="mb-12 grid items-center gap-8 md:grid-cols-2">
