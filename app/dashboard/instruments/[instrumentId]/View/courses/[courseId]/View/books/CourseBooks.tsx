@@ -37,7 +37,7 @@ export default function CourseBooks({ course, books }: Props) {
               href={`/dashboard/instruments/${instrumentId}/View/courses/${course.id}/View/books/${book.id}/View`}
               className="group"
             >
-              <div className="h-full rounded-xl border border-border-strong bg-white dark:bg-surface-raised shadow-sm hover:shadow-lg transition p-4 flex flex-col">
+              <div className="h-full rounded-xl border border-border-default bg-surface-raised shadow-sm hover:shadow-lg transition p-4 flex flex-col">
                 {/* Image */}
                 {book.book_img && (
                   <div className="h-44 rounded-lg overflow-hidden mb-4">
@@ -73,7 +73,7 @@ export default function CourseBooks({ course, books }: Props) {
       <div className="flex justify-center mt-12">
         <Link
           href={`/dashboard/instruments/${instrumentId}/View/courses/${course.id}/View`}
-          className="px-6 py-2 rounded-lg bg-status-danger-solid hover:brightness-95 text-white text-sm transition"
+          className="px-6 py-2 rounded-lg bg-surface-muted hover:bg-surface-subtle text-content-primary text-sm transition"
         >
           بازگشت
         </Link>
