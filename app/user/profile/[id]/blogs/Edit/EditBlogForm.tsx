@@ -114,14 +114,14 @@ const EditBlogForm = () => {
 
 
     return (
-        <form onSubmit={handleSubmit} className="max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-xl shadow-lg p-6 space-y-6 font-DanaMedium">
+        <form onSubmit={handleSubmit} className="max-w-3xl mx-auto bg-surface-raised border border-border-default rounded-xl shadow-lg p-6 space-y-6 font-DanaMedium">
             <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-sky-500 dark:ring-sky-700">
+                <div className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-elf/40">
                 <Image width={64} height={64} src={`${API_BASE_URL}${fields.blog_img}`} alt="نویسنده" className="w-full h-full object-cover" />
                 </div>
                 <div>
-                <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100">{user?.firstname} {user?.lastname}</h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400">نویسنده بلاگ</p>
+                <h2 className="text-lg font-bold text-content-primary">{user?.firstname} {user?.lastname}</h2>
+                <p className="text-sm text-content-muted">نویسنده بلاگ</p>
                 </div>
             </div>
             <div className="relative">
@@ -130,10 +130,10 @@ const EditBlogForm = () => {
                 required
                 value={fields.blog_title}
                 onChange={handleChange}
-                className="peer w-full h-12 px-3 pt-5 border border-gray-300 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="peer w-full h-12 px-3 pt-5 border border-border-default rounded-md bg-surface-subtle text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
                 placeholder=" "
                 />
-                <label htmlFor="blog_title" className="absolute right-3 top-2 text-sm text-gray-500 dark:text-gray-400 peer-focus:text-sky-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
+                <label htmlFor="blog_title" className="absolute right-3 top-2 text-sm text-content-muted peer-focus:text-elf peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
                 موضوع بلاگ
                 </label>
             </div>
@@ -143,10 +143,10 @@ const EditBlogForm = () => {
                 required
                 value={fields.blog_text}
                 onChange={handleChange}
-                className="peer w-full h-40 px-3 pt-5 border border-gray-300 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="peer w-full h-40 px-3 pt-5 border border-border-default rounded-md bg-surface-subtle text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
                 placeholder=" "
                 />
-                <label htmlFor="blog_text" className="absolute right-3 top-2 text-sm text-gray-500 dark:text-gray-400 peer-focus:text-sky-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
+                <label htmlFor="blog_text" className="absolute right-3 top-2 text-sm text-content-muted peer-focus:text-elf peer-placeholder-shown:top-3 peer-placeholder-shown:text-base transition-all">
                 متن بلاگ
                 </label>
             </div>
@@ -156,13 +156,13 @@ const EditBlogForm = () => {
             <div className="flex flex-col sm:flex-row gap-3">
                 <button
                 type="submit"
-                className="flex-1 p-3 bg-green-600 hover:bg-green-700 text-white rounded-md flex items-center justify-center gap-2 transition"
+                className="flex-1 p-3 bg-status-success-solid hover:brightness-95 text-white rounded-md flex items-center justify-center gap-2 transition"
                 >
                 ویرایش پست
                 </button>
                 <Link
                 href={`/user/profile/${user?.id}/blogs`}
-                className="flex-1 p-3 bg-red-600 hover:bg-red-700 text-white rounded-md flex items-center justify-center gap-2 transition"
+                className="flex-1 p-3 bg-surface-muted hover:bg-surface-subtle text-white rounded-md flex items-center justify-center gap-2 transition"
                 >
                 انصراف
                 </Link>
