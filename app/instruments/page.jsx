@@ -2,7 +2,6 @@ import RoutesHeader from "@/app/ui/components/RoutesHeader";
 import { fetchInstruments } from "@/lib/requests";
 import InstrumentCard from "../ui/components/InstrumentCard";
 import Image from "next/image";
-import type { Instrument } from "@/lib/types";
 
 export const metadata = {
   title: "سازشناسی | آموزشگاه موسیقی چهارباغ",
@@ -11,7 +10,7 @@ export const metadata = {
 
 export default async function InstrumentsPage() {
   const { instruments } = await fetchInstruments();
-  const activeInstruments = (instruments as Instrument[]).filter((instrument) => instrument.isActive);
+  const activeInstruments = instruments.filter((instrument) => instrument.isActive);
 
   return (
     <section className="relative w-full bg-surface-page">
