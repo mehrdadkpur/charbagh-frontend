@@ -11,13 +11,14 @@ export const metadata = {
   };
 
 const Blogs = async () => {
-    const { blogs } = await fetchConfirmedBlogs();
+    const { blogs: responseBlogs } = await fetchConfirmedBlogs();
+    const blogs = responseBlogs as CmsBlog[];
     return (
         <section className="bg-surface-page">
             <RoutesHeader pageTitle={'خبرنامه'} boldText={' خبرنامه و'} Highlight={'رویدادها'}/>
             <div className="container mx-auto px-4 py-8">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 justify-items-center mb-20">
-                    {blogs?.map((blog:CmsBlog) => {
+                    {blogs?.map((blog) => {
                         return (
                             <BlogCard key={blog.id} blog={blog}/>
                         );
