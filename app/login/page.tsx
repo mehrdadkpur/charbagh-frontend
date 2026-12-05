@@ -25,6 +25,7 @@ interface LoginFormData {
 interface LoginResponse {
   userId: string;
   branchId: string;
+  activeRoleId: string;
   firstName: string;
   lastName: string;
   mobile: string;
@@ -102,6 +103,8 @@ export default function LoginPage() {
         body: JSON.stringify({
           mobile,
           password,
+          preferredBranchId: localStorage.getItem("preferredBranchId"),
+          preferredUserBranchRoleId: localStorage.getItem("preferredUserBranchRoleId"),
         }),
       });
 
@@ -126,6 +129,7 @@ export default function LoginPage() {
       localStorage.setItem("accessToken", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
       localStorage.setItem("currentBranchId", data.branchId);
+      localStorage.setItem("activeRoleId", data.activeRoleId);
 
       localStorage.setItem(
         "user",
