@@ -38,12 +38,12 @@ export function toPermissionKeys(permissions: PermissionDto[]): Set<string> {
   const result = new Set<string>();
 
   for (const permission of permissions) {
-    const module = permission.module;
+    const moduleName = permission.module;
     const action = permission.action;
 
-    if (module && action) {
+    if (moduleName && action) {
       result.add(
-        `${normalizePermissionValue(module)}.${normalizePermissionValue(action)}`,
+        `${normalizePermissionValue(moduleName)}.${normalizePermissionValue(action)}`,
       );
       continue;
     }
