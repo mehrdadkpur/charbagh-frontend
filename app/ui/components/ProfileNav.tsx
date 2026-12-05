@@ -27,6 +27,7 @@ function clearAuthentication() {
   localStorage.removeItem("refreshToken");
   localStorage.removeItem("user");
   localStorage.removeItem("currentBranchId");
+  localStorage.removeItem("activeRoleId");
 }
 
 function getDisplayName(user: IUser): string {
