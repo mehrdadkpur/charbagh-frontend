@@ -72,9 +72,25 @@ export default function ActiveContextSwitcher() {
           setActiveBranchId(available[0].branchId);
         }
 
+        const preferredRoleId = localStorage.getItem("preferredUserBranchRoleId");
+        const preferredBranchId = localStorage.getItem("preferredBranchId");
+        const hasSavedPreference = Boolean(preferredRoleId || preferredBranchId);
+        const preferenceIsAvailable = available.some(
+          (item) =>
+            item.userBranchRoleId === preferredRoleId &&
+            item.branchId === preferredBranchId,
+        );
+
+        if (hasSavedPreference && !preferenceIsAvailable) {
+          localStorage.removeItem("preferredUserBranchRoleId");
+          localStorage.removeItem("preferredBranchId");
+          localStorage.removeItem("activeContextChosen");
+        }
+
         if (
           available.length > 1 &&
-          !localStorage.getItem("activeContextChosen")
+          (!localStorage.getItem("activeContextChosen") ||
+            (hasSavedPreference && !preferenceIsAvailable))
         ) {
           setOpen(true);
         }
