@@ -21,9 +21,12 @@ interface SwitchContextResponse {
 }
 
 function readCollection(value: unknown): ActiveContext[] {
-  const data = value as { $values?: ActiveContext[] } | ActiveContext[];
-  if (Array.isArray(data)) return data;
-  return Array.isArray(data?.$values) ? data.$values : [];
+  if (Array.isArray(value)) return value as ActiveContext[];
+  if (value && typeof value === "object" && "$values" in value) {
+    const values = (value as { $values?: unknown }).$values;
+    return Array.isArray(values) ? (values as ActiveContext[]) : [];
+  }
+  return [];
 }
 
 export default function ActiveContextSwitcher() {
