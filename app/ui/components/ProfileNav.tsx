@@ -17,6 +17,7 @@ import toast from "react-hot-toast";
 
 import Notifications from "./Notifications";
 import Theme from "./Theme";
+import ActiveContextSwitcher from "./ActiveContextSwitcher";
 import { useClickOutside } from "@/app/Hooks/useClickOutside";
 import { IUser } from "@/lib/types";
 import { API_BASE_URL } from "@/lib/config";
@@ -264,6 +265,8 @@ export default function ProfileNav() {
         border-border-default dark:bg-surface-page
       "
     >
+      <ActiveContextSwitcher />
+
       {/* Profile menu */}
       <div ref={menuRef} className="relative">
         <div className="flex items-center gap-1">
