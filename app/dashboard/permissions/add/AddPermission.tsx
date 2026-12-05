@@ -99,11 +99,11 @@ export default function AddPermission() {
   // --------------------------------------------------
 
   const validate = (): boolean => {
-    const module = fields.module.trim();
+    const moduleName = fields.module.trim();
     const name = fields.name.trim();
     const displayName = fields.displayName.trim();
 
-    if (!module) {
+    if (!moduleName) {
       toast.error("نام ماژول را وارد کنید.");
       return false;
     }
@@ -123,7 +123,7 @@ export default function AddPermission() {
       return false;
     }
 
-    if (module.length > 100) {
+    if (moduleName.length > 100) {
       toast.error("نام ماژول نمی‌تواند بیشتر از ۱۰۰ کاراکتر باشد.");
       return false;
     }
