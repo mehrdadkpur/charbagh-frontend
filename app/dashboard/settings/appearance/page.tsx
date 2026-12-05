@@ -40,7 +40,7 @@ export default function AppearanceSettingsPage() {
     try {
       await apiFetch("/api/Appearance/active", {
         method: "PUT",
-        includeBranch: false,
+        includeBranch: true, // Permission authorization requires the active branch context.
         body: JSON.stringify({ paletteId: selected })
       });
       setSaved(selected);
