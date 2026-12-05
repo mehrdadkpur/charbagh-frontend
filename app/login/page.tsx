@@ -126,6 +126,14 @@ export default function LoginPage() {
         throw new Error("پاسخ سرور معتبر نیست.");
       }
 
+      const previousContextUserId = localStorage.getItem("activeContextUserId");
+      if (previousContextUserId !== data.userId) {
+        localStorage.removeItem("preferredBranchId");
+        localStorage.removeItem("preferredUserBranchRoleId");
+        localStorage.removeItem("activeContextChosen");
+      }
+      localStorage.setItem("activeContextUserId", data.userId);
+
       localStorage.setItem("accessToken", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
       localStorage.setItem("currentBranchId", data.branchId);
