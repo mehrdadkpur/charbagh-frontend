@@ -1,331 +1,182 @@
-'use client';
-import { useState, useEffect, FormEvent, ChangeEvent } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import { validateForm } from '@/lib/ValidateForm';
-import Loading from '@/app/loading';
-import toast from 'react-hot-toast';
-import { IUser } from '@/lib/types';
-import { fetchUser } from '@/lib/requests';
-import { API_BASE_URL } from '@/lib/config';
-import ShamsiDatePicker from '@/app/ui/components/ShamsiDatePicker';
-import Link from 'next/link';
-import Image from 'next/image';
+"use client";
 
-const shallowEqual = (a: any, b: any, keys: string[]) => {
-  for (const k of keys) {
-    const va = (a as any)[k] ?? '';
-    const vb = (b as any)[k] ?? '';
-    if (Array.isArray(va) || Array.isArray(vb)) {
-      if (JSON.stringify(va) !== JSON.stringify(vb)) return false;
-    } else if (va !== vb) return false;
-  }
-  return true;
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import toast from "react-hot-toast";
+import Loading from "@/app/loading";
+import { apiFetch } from "@/lib/apiFetch";
+import { API_BASE_URL } from "@/lib/config";
+
+type MyProfile = {
+  firstName: string;
+  lastName: string;
+  mobile: string;
+  email: string | null;
+  nationalIdentificationNumber: string;
+  birthDate: string | null;
+  gender: number;
+  address: string | null;
+  bio: string | null;
+  profileImageUrl: string | null;
 };
-const EditProfileForm = () => {
-  const { id } = useParams();
+
+export default function EditProfileForm() {
   const router = useRouter();
-
-  const emptyUser: IUser = {
-    id: "",
-    firstname: "",
-    lastname: "",
-    birthdate: new Date().toISOString().split('T')[0],
-    gender: 0,
-    nationality_number: "",
-    identity_number: 0,
-    registry_date: new Date().toISOString().split('T')[0],
-    mobile: "",
-    email: "",
-    address: "",
-    password: "",
-    status: 0,
-    user_img: "",
-    bio: "",
-    roles: [],
-    courses: []
-  };
-
-  const [fields, setFields] = useState<IUser>(emptyUser);
-  const [originalFields, setOriginalFields] = useState<IUser | null>(null);
-
-  const [initialDates, setInitialDates] = useState({
-    birthdate: new Date(),
-    registry_date: new Date()
-  });
-  const [file, setFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string>('');
-  const [uploading, setUploading] = useState(false);
+  const [profile, setProfile] = useState<MyProfile | null>(null);
+  const [birthDate, setBirthDate] = useState("");
+  const [gender, setGender] = useState("3");
+  const [address, setAddress] = useState("");
+  const [bio, setBio] = useState("");
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        if (!id) return;
-        const data = await fetchUser(id as string);
+    let active = true;
+    apiFetch<MyProfile>("/api/Profile/me")
+      .then((data) => {
+        if (!active) return;
+        setProfile(data);
+        setBirthDate(data.birthDate?.slice(0, 10) ?? "");
+        setGender(String(data.gender ?? 3));
+        setAddress(data.address ?? "");
+        setBio(data.bio ?? "");
+        setImagePreview(data.profileImageUrl ? `${API_BASE_URL}${data.profileImageUrl}` : `${API_BASE_URL}/uploads/images/profiles/avatar.jpg`);
+      })
+      .catch((error) => toast.error(error instanceof Error ? error.message : "دریافت اطلاعات پروفایل ناموفق بود."))
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
 
-        const formattedData = {
-          ...data,
-          birthdate: data.birthdate ? new Date(data.birthdate).toISOString().split('T')[0] : '',
-          registry_date: data.registry_date ? new Date(data.registry_date).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
-        };
-
-        setFields({...formattedData, password: ""});
-        setOriginalFields({...formattedData,password: ""});
-        
-        setInitialDates({
-          birthdate: new Date(data.birthdate || new Date()),
-          registry_date: new Date(data.registry_date || new Date())
-        });
-        setImagePreview(`${data.user_img}` || '/images/avatar.png');
-      } catch (error) {
-        console.error('Error fetching user:', error);
-        toast.error('خطا در دریافت اطلاعات کاربر');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchUserData();
-  }, [id]);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFields(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleBirthDateChange = (gregorianDate: string) => {
-    setFields(prev => ({ ...prev, birthdate: gregorianDate }));
-  };
-
-  const handlePhotoSelect = (e: ChangeEvent<HTMLInputElement>) => {
-    const selectedFile = e.target.files?.[0];
-    if (!selectedFile) return;
-
-    setFile(selectedFile);
+  const selectImage = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("حجم تصویر نباید بیشتر از ۵ مگابایت باشد.");
+      event.target.value = "";
+      return;
+    }
+    setImageFile(file);
     const reader = new FileReader();
-    reader.onloadend = () => setImagePreview(reader.result as string);
-    reader.readAsDataURL(selectedFile);
-};
-
-  const hasEdits = () => {
-    if (!originalFields) return true;
-    
-    const keysToCheck = ['mobile', 'email', 'address', 'bio', 'birthdate', 'password', 'user_img'];
-    if (file) return true;
-    if (fields.password && fields.password.trim() !== '') return true;
-    return !shallowEqual(fields, originalFields, keysToCheck);
+    reader.onloadend = () => setImagePreview(String(reader.result ?? ""));
+    reader.readAsDataURL(file);
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!profile) return;
 
-    if (!validateForm(fields.nationality_number ?? '', fields.mobile ?? '', fields.email ?? '')) {
+    const wantsPasswordChange = currentPassword.length > 0 || newPassword.length > 0;
+    if (wantsPasswordChange && (!currentPassword || !newPassword)) {
+      toast.error("برای تغییر رمز عبور، رمز فعلی و رمز جدید را هر دو وارد کنید.");
       return;
     }
-    if (!hasEdits()) {
-      toast('تغییری در اطلاعات انجام نشده است');
+    if (wantsPasswordChange && (newPassword.length < 12 || !/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword) || !/[0-9]/.test(newPassword) || !/[^A-Za-z0-9]/.test(newPassword))) {
+      toast.error("رمز جدید باید حداقل ۱۲ نویسه و شامل حروف بزرگ و کوچک، عدد و نماد باشد.");
       return;
     }
 
-    const formData = new FormData();
-    formData.append('birthdate', fields.birthdate ?? '');
-    formData.append('mobile', fields.mobile ?? '');
-    formData.append('email', fields.email ?? '');
-    formData.append('address', fields.address ?? '');
-    formData.append('bio', fields.bio ?? '');
-    formData.append('nationality_number', fields.nationality_number ?? '');
-
-    if (file) {
-      formData.append('File', file);
-    }
-
-    if (fields.password && fields.password.trim()) {
-      formData.append('password', fields.password.trim());
-    }
-
-    setUploading(true);
-    setLoading(true);
-
+    setSaving(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/User/update-user-profile/${id}`, {
-        method: 'PUT',
-        body: formData
+      await apiFetch("/api/Profile/me", {
+        method: "PUT",
+        body: JSON.stringify({
+          firstName: profile.firstName,
+          lastName: profile.lastName,
+          birthDate: birthDate || null,
+          gender: Number(gender),
+          address: address.trim() || null,
+          bio: bio.trim() || null,
+        }),
       });
 
-      if (response.status === 409) {
-        toast.error('این کد ملی قبلا ثبت شده است');
+      if (imageFile) {
+        const formData = new FormData();
+        formData.append("file", imageFile);
+        const result = await apiFetch<{ profileImageUrl: string }>("/api/profile/me/image", {
+          method: "POST",
+          body: formData,
+        });
+        setProfile((current) => current ? { ...current, profileImageUrl: result.profileImageUrl } : current);
+      }
+
+      if (wantsPasswordChange) {
+        await apiFetch("/api/Profile/change-password", {
+          method: "POST",
+          body: JSON.stringify({ currentPassword, newPassword }),
+        });
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+        localStorage.removeItem("currentBranchId");
+        localStorage.removeItem("activeRoleId");
+        toast.success("اطلاعات پروفایل ذخیره شد. برای ادامه با رمز جدید دوباره وارد شوید.");
+        router.push("/login");
         return;
       }
 
-      if (response.ok) {
-        toast.success('پروفایل با موفقیت ویرایش شد');
-        router.push('/user/profile');
-      } else {
-        const text = await response.text().catch(() => null);
-        console.error('Submit failed:', text || response.status);
-        toast.error('خطا در ثبت اطلاعات');
-      }
-    } catch (err) {
-      console.error('Form submission error:', err);
-      toast.error('خطا در ثبت اطلاعات');
+      toast.success("پروفایل با موفقیت به‌روزرسانی شد.");
+      router.push("/user/profile");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "ذخیره تغییرات ناموفق بود.");
     } finally {
-      setUploading(false);
-      setLoading(false);
+      setSaving(false);
     }
   };
 
   if (loading) return <Loading />;
+  if (!profile) return <p className="p-8 text-center text-status-danger">اطلاعات پروفایل در دسترس نیست.</p>;
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-4xl mx-auto bg-surface-raised border border-border-default rounded-xl shadow-lg p-6 space-y-6 font-Dana">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
-        <div className="relative">
-          <div className="w-28 h-28 rounded-full overflow-hidden ring-2 ring-elf/40 shadow-lg bg-surface-muted">
-            <Image priority width={112} height={112} src={`${imagePreview}` || '/uploads/images/profiles/avatar.png'} alt="پروفایل" className="w-full h-full object-cover" />
+    <main dir="rtl" className="mx-auto w-full max-w-4xl px-4 py-6">
+      <form onSubmit={submit} className="space-y-6 rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm sm:p-7">
+        <header>
+          <h1 className="text-2xl font-bold text-content-primary">ویرایش پروفایل</h1>
+          <p className="mt-1 text-sm text-content-muted">اطلاعات حساب خود را از طریق سرویس پروفایل به‌روزرسانی کنید.</p>
+        </header>
+
+        <section className="flex flex-col items-center gap-4 border-b border-border-default pb-6 sm:flex-row">
+          <div className="relative size-28 overflow-hidden rounded-full border border-border-default bg-surface-muted">
+            <Image src={imagePreview || `${API_BASE_URL}/uploads/images/profiles/avatar.jpg`} alt="تصویر پروفایل" fill unoptimized className="object-cover" />
           </div>
-          <label className="absolute -bottom-2 left-1/2 -translate-x-1/2">
-            <span className="cursor-pointer inline-flex items-center gap-2 px-3 py-1 rounded-md bg-elf text-white text-xs shadow hover:brightness-95 transition">
-              تغییر عکس
-              <input type="file" accept="image/*" className="hidden" onChange={handlePhotoSelect} />
-            </span>
+          <label className="cursor-pointer rounded-xl bg-surface-muted px-4 py-3 text-sm text-content-primary">
+            انتخاب تصویر جدید
+            <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={selectImage} />
           </label>
-        </div>
+          <p className="text-xs text-content-muted">حداکثر ۵ مگابایت؛ تصویر در سرور به WebP تبدیل می‌شود.</p>
+        </section>
 
-        <div className="flex-1 text-right">
-          <h2 className="text-2xl font-bold text-content-primary dark:text-content-primary">{fields.firstname} {fields.lastname}</h2>
-          <p className="text-sm text-content-muted dark:text-content-muted mt-1">{fields.email}</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-          </div>
+        <section className="grid gap-4 sm:grid-cols-2">
+          <ReadOnlyField label="نام" value={profile.firstName} />
+          <ReadOnlyField label="نام خانوادگی" value={profile.lastName} />
+          <ReadOnlyField label="موبایل" value={profile.mobile} />
+          <ReadOnlyField label="ایمیل" value={profile.email ?? "ثبت نشده"} />
+          <ReadOnlyField label="شماره ملی" value={profile.nationalIdentificationNumber} />
+          <label className="space-y-2 text-sm"><span className="font-semibold">تاریخ تولد</span><input type="date" value={birthDate} onChange={(event) => setBirthDate(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary" /></label>
+          <label className="space-y-2 text-sm"><span className="font-semibold">جنسیت</span><select value={gender} onChange={(event) => setGender(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary"><option value="0">خانم</option><option value="1">آقا</option><option value="2">سایر</option><option value="3">نامشخص</option></select></label>
+          <label className="space-y-2 text-sm sm:col-span-2"><span className="font-semibold">آدرس</span><input value={address} onChange={(event) => setAddress(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary" /></label>
+          <label className="space-y-2 text-sm sm:col-span-2"><span className="font-semibold">بیوگرافی</span><textarea rows={5} value={bio} onChange={(event) => setBio(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary" /></label>
+        </section>
+
+        <section className="space-y-4 rounded-xl border border-border-default p-4">
+          <div><h2 className="font-bold">تغییر رمز عبور</h2><p className="mt-1 text-xs text-content-muted">در صورت خالی گذاشتن هر دو فیلد، رمز عبور تغییر نمی‌کند.</p></div>
+          <label className="block space-y-2 text-sm"><span className="font-semibold">رمز فعلی</span><input type="password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary" /></label>
+          <label className="block space-y-2 text-sm"><span className="font-semibold">رمز جدید</span><input type="password" autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary" /></label>
+        </section>
+
+        <div className="flex flex-col-reverse gap-3 sm:flex-row">
+          <button type="submit" disabled={saving} className="min-h-11 flex-1 rounded-xl bg-elf px-5 py-3 font-semibold text-white disabled:opacity-50">{saving ? "در حال ذخیره..." : "ذخیره تغییرات"}</button>
+          <Link href="/user/profile" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-muted px-5 py-3 text-content-primary">انصراف</Link>
         </div>
-      </div>
-      {/* Grid inputs */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* firstname & lastname (disabled) */}
-        <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">نام</label>
-          <input
-            name="firstname"
-            value={fields.firstname}
-            onChange={handleChange}
-            disabled
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary"
-          />
-        </div>
-        <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">نام خانوادگی</label>
-          <input
-            name="lastname"
-            value={fields.lastname}
-            onChange={handleChange}
-            disabled
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary"
-          />
-        </div>
-        {/* mobile */}
-        <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">موبایل</label>
-          <input
-            name="mobile"
-            value={fields.mobile}
-            onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
-            placeholder="مثال: 0912xxxxxxx"
-          />
-        </div>
-        {/* email */}
-        <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">ایمیل</label>
-          <input
-            name="email"
-            type="email"
-            value={fields.email}
-            onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
-            placeholder="you@example.com"
-          />
-        </div>
-        {/* address */}
-        <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">آدرس</label>
-          <input
-            name="address"
-            value={fields.address}
-            onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
-            placeholder="آدرس محل سکونت"
-          />
-        </div>
-        {/* bio */}
-        <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">بیوگرافی</label>
-          <textarea
-            name="bio"
-            rows={10}
-            required
-            cols={10}
-            value={fields.bio}
-            onChange={handleChange}
-            className="w-2/3 h-48 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
-            placeholder="چند کلمه درباره خودتان"
-          />
-        </div>
-        {/* password (optional) */}
-        <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">رمز عبور (اختیاری)</label>
-          <input
-            name="password"
-            type="password"
-            value={fields.password ?? ""}
-            onChange={handleChange}
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary focus:outline-none focus:ring-2 focus:ring-elf"
-            placeholder="اگر می‌خواهید رمز را تغییر دهید وارد کنید"
-          />
-        </div>
-        {/* birthdate aligned */}
-        <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">تاریخ تولد</label>
-          <div className="w-2/3">
-            <ShamsiDatePicker onChange={handleBirthDateChange} initialDate={initialDates.birthdate} />
-          </div>
-        </div>
-        {/* identity / nationality (read only if present) */}
-        <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">شماره ملی</label>
-          <input
-            name="nationality_number"
-            value={fields.nationality_number}
-            onChange={handleChange}
-            disabled
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary"
-          />
-        </div>
-        <div className="w-full flex items-center gap-x-3">
-          <label className="w-1/3 text-sm text-content-secondary dark:text-content-secondary">شماره شناسایی</label>
-          <input
-            name="identity_number"
-            value={fields.identity_number}
-            onChange={handleChange}
-            disabled
-            className="w-2/3 h-12 px-3 border border-border-default border-border-default rounded-md bg-surface-subtle dark:bg-surface-raised text-content-secondary dark:text-content-primary"
-          />
-        </div>
-      </div>
-      {/* Actions */}
-      <div className="flex items-center justify-center gap-4 mt-4">
-        <button
-          type="submit"
-          disabled={loading || uploading}
-          className="px-6 py-3 bg-elf hover:bg-elf/90 text-white rounded-md shadow transition disabled:opacity-60"
-        >
-          {loading ? 'در حال ثبت...' : 'ثبت تغییرات'}
-        </button>
-        <Link href="/user/profile" className="px-6 py-3 bg-surface-muted hover:bg-surface-subtle text-content-primary rounded-md shadow">
-          انصراف
-        </Link>
-      </div>
-    </form>
+      </form>
+    </main>
   );
-};
+}
 
-export default EditProfileForm;
+function ReadOnlyField({ label, value }: { label: string; value: string }) {
+  return <label className="space-y-2 text-sm"><span className="font-semibold">{label}</span><input readOnly value={value} className="w-full rounded-xl border border-border-default bg-surface-muted p-3 text-content-secondary" /></label>;
+}
