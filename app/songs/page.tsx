@@ -21,8 +21,8 @@ function InstrumentCard({ instrument }: { instrument: Instrument }) {
         <div className="flex items-center gap-x-5 text-lg font-Dana">
           <div className="w-32 h-32 flex items-center justify-center">
             <Image
-              src={`${API_BASE_URL}${instrument.instrument_img}`}
-              alt={instrument.instrument_name}
+              src={`${API_BASE_URL}${instrument.imageUrl}`}
+              alt={instrument.name}
               width={128}
               height={128}
               className="w-32 h-40 object-contain transition-transform duration-500 group-hover:scale-110"
