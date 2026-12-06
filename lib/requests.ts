@@ -196,7 +196,7 @@ export async function fetchFullInstrument (id:number){
 }
 export async function fetchComments() {
     
-    const res = await fetch(`${apiDomain}/api/comments` , {
+    const res = await fetch(`${apiDomain}/api/Comments/approved` , {
         method: 'GET',
         cache: 'no-store',
         headers: {
