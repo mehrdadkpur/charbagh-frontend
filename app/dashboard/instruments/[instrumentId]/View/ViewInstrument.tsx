@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { Instrument } from '@/lib/types'
 import {
   BookOpen,
   Calendar,
@@ -24,9 +23,20 @@ import EditInstrumentType from '@/app/ui/components/Admin/Instrument/Editors/Edi
 import EditInstrumentOrigin from '@/app/ui/components/Admin/Instrument/Editors/EditInstrumentOrigin'
 import { OriginHelper, TypeHelper } from '@/helper/InstrumentTypeHelper'
 
+interface LegacyInstrument {
+  id: string
+  instrument_img: string
+  instrument_name: string
+  instrument_description: string
+  status: number
+  instrumentType: number
+  originType: number
+  courses: Array<{ course_name: string }>
+}
+
 interface Props {
-  instrument: Instrument
-  setInstrument: Dispatch<SetStateAction<Instrument | null>>
+  instrument: LegacyInstrument
+  setInstrument: Dispatch<SetStateAction<LegacyInstrument | null>>
 }
 
 export default function ViewInstrument({instrument, setInstrument}: Props) {
