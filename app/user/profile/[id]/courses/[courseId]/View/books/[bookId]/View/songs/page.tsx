@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
-export default function LegacySongsPage() {
-  redirect("/dashboard/book-items");
+export default async function LegacySongsPage({ params }: { params: Promise<{ id: string; courseId: string }> }) {
+  const { id, courseId } = await params;
+  redirect(`/user/profile/${id}/courses/${courseId}/View`);
 }
