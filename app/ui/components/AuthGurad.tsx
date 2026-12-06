@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { apiFetch } from "@/lib/apiFetch";
+import { ApiError } from "@/helper/ApiError";
 
 export default function AuthGuard() {
   const router = useRouter();
@@ -11,14 +12,22 @@ export default function AuthGuard() {
   useEffect(() => {
     let active = true;
 
+    if (!localStorage.getItem("accessToken")) {
+      router.replace("/login");
+      toast.error("برای ادامه ابتدا وارد حساب خود شوید.");
+      return () => { active = false; };
+    }
+
     apiFetch("/api/Profile/me").catch((error) => {
       if (!active) return;
-      router.replace("/login");
-      toast.error(
-        error instanceof Error && error.message
-          ? "نشست شما معتبر نیست؛ لطفاً دوباره وارد شوید."
-          : "برای ادامه ابتدا وارد حساب خود شوید."
-      );
+
+      if (error instanceof ApiError && error.status === 401) {
+        router.replace("/login");
+        toast.error("نشست شما منقضی شده است؛ لطفاً دوباره وارد شوید.");
+        return;
+      }
+
+      toast.error(error instanceof Error ? error.message : "بررسی نشست کاربری ناموفق بود.");
     });
 
     return () => {
