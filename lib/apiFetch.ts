@@ -6,6 +6,56 @@ export interface ApiFetchOptions extends Omit<RequestInit, "headers"> {
   includeBranch?: boolean;
 }
 
+let refreshPromise: Promise<boolean> | null = null;
+
+async function refreshAccessToken(): Promise<boolean> {
+  if (refreshPromise) return refreshPromise;
+
+  refreshPromise = (async () => {
+    const refreshToken = localStorage.getItem("refreshToken");
+    if (!refreshToken) return false;
+
+    const baseUrl = API_BASE_URL.replace(/\\/+$/, "");
+    const branchId = localStorage.getItem("currentBranchId");
+    const userBranchRoleId = localStorage.getItem("activeRoleId");
+
+    try {
+      const response = await fetch(`${baseUrl}/api/auth/refresh`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          refreshToken,
+          branchId,
+          userBranchRoleId,
+        }),
+        cache: "no-store",
+      });
+
+      if (!response.ok) return false;
+
+      const data = (await response.json()) as {
+        accessToken?: string;
+        refreshToken?: string;
+      };
+
+      if (!data.accessToken || !data.refreshToken) return false;
+
+      localStorage.setItem("accessToken", data.accessToken);
+      localStorage.setItem("refreshToken", data.refreshToken);
+      return true;
+    } catch {
+      return false;
+    }
+  })().finally(() => {
+    refreshPromise = null;
+  });
+
+  return refreshPromise;
+}
+
 export class ApiError extends Error {
   constructor(
     public readonly status: number,
@@ -102,11 +152,37 @@ export async function apiFetch<T>(
   const baseUrl = API_BASE_URL.replace(/\/+$/, "");
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
 
-  const response = await fetch(`${baseUrl}${normalizedPath}`, {
+  let response = await fetch(`${baseUrl}${normalizedPath}`, {
     ...options,
     headers,
     cache,
   });
+
+  if (response.status === 401 && auth) {
+    const refreshed = await refreshAccessToken();
+
+    if (refreshed) {
+      const retryHeaders = new Headers(headers);
+      const refreshedAccessToken = localStorage.getItem("accessToken");
+
+      if (refreshedAccessToken) {
+        retryHeaders.set("Authorization", `Bearer ${refreshedAccessToken}`);
+      }
+
+      if (includeBranch) {
+        const refreshedBranchId = localStorage.getItem("currentBranchId");
+        if (refreshedBranchId) {
+          retryHeaders.set("X-Branch-Id", refreshedBranchId);
+        }
+      }
+
+      response = await fetch(`${baseUrl}${normalizedPath}`, {
+        ...options,
+        headers: retryHeaders,
+        cache,
+      });
+    }
+  }
 
   if (!response.ok) {
     const message = await readErrorMessage(response);
