@@ -36,6 +36,8 @@ export default function ActiveContextSwitcher() {
   const [switchingId, setSwitchingId] = useState<string | null>(null);
   const [activeRoleId, setActiveRoleId] = useState("");
   const [activeBranchId, setActiveBranchId] = useState("");
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,6 +56,7 @@ export default function ActiveContextSwitcher() {
         if (cancelled) return;
 
         const available = readCollection(response);
+        setLoadError(null);
         setContexts(available);
 
         const savedRoleId = localStorage.getItem("activeRoleId") ?? "";
@@ -94,8 +97,14 @@ export default function ActiveContextSwitcher() {
         ) {
           setOpen(true);
         }
-      } catch {
-        // Authentication and authorization remain enforced by the API.
+      } catch (error) {
+        if (!cancelled) {
+          setLoadError(
+            error instanceof Error
+              ? error.message
+              : "دریافت نقش‌ها و شعبه‌های مجاز ناموفق بود.",
+          );
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -105,7 +114,7 @@ export default function ActiveContextSwitcher() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [loadAttempt]);
 
   const activeContext = useMemo(
     () =>
@@ -167,7 +176,24 @@ export default function ActiveContextSwitcher() {
     }
   }
 
-  if (loading || contexts.length === 0) return null;
+  if (loading) return null;
+
+  if (loadError) {
+    return (
+      <div className="flex max-w-56 items-center gap-2 text-xs text-status-danger" role="alert">
+        <span className="min-w-0 flex-1 truncate">{loadError}</span>
+        <button
+          type="button"
+          onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+          className="shrink-0 rounded-lg border border-border-default px-2 py-1 font-semibold text-content-primary hover:bg-surface-subtle"
+        >
+          تلاش مجدد
+        </button>
+      </div>
+    );
+  }
+
+  if (contexts.length === 0) return null;
 
   return (
     <div className="relative">
