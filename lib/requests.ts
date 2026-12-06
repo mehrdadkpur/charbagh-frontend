@@ -1,4 +1,4 @@
-import type { IUserDetails, IContact } from "@/lib/types";
+import type { IUserDetails, IContact, IComment } from "@/lib/types";
 import type { CmsBlog } from "@/lib/contentTypes";
 import { ApiError } from "@/helper/ApiError";
 import { apiFetch } from "@/lib/apiFetch";
@@ -130,7 +130,8 @@ export async function fetchConfirmedBlogs() {
 }
 
 export async function fetchPendingBlogs(): Promise<CmsBlog[]> {
-  return apiFetch<CmsBlog[]>("/api/Blogs");
+  const result = await apiFetch<unknown>("/api/Blogs");
+  return unwrapCollection<CmsBlog>(result);
 }
 
 export async function fetchStudents() {
@@ -207,7 +208,7 @@ export async function fetchComments() {
         throw new Error('Failed to Fetch Comments');
     }
     const comments = await res.json();
-    return comments
+    return unwrapCollection<IComment>(comments)
 } 
 export async function fetchAdminCourses() {
     const res = await fetch(`${apiDomain}/api/Admin/courses`, {
@@ -550,7 +551,8 @@ export async function fetchAdminGuidances() {
 }
 
 export async function fetchGuidances(): Promise<IContact[]> {
-  return apiFetch<IContact[]>("/api/Contacts");
+  const result = await apiFetch<unknown>("/api/Contacts");
+  return unwrapCollection<IContact>(result);
 }
 
 
