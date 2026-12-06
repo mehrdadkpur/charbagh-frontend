@@ -15,7 +15,7 @@ async function refreshAccessToken(): Promise<boolean> {
     const refreshToken = localStorage.getItem("refreshToken");
     if (!refreshToken) return false;
 
-    const baseUrl = API_BASE_URL.replace(/\\/+$/, "");
+    const baseUrl = API_BASE_URL.replace(/\/+$/, "");
     const branchId = localStorage.getItem("currentBranchId");
     const userBranchRoleId = localStorage.getItem("activeRoleId");
 
