@@ -30,7 +30,7 @@ export default function VideoGallery() {
   useEffect(() => {
     let active = true;
     fetchAllVideos()
-      .then((data) => { if (active) setVideos(Array.isArray(data) ? data : data?.$values ?? []); })
+      .then((data) => { if (active) setVideos(data); })
       .catch((error) => { console.error("خطا در دریافت ویدئوها:", error); if (active) setFailed(true); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
