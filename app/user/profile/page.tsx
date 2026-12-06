@@ -79,8 +79,6 @@ export default function ProfileDashboard() {
           birthdate: data.birthDate,
           registry_date: data.createdAt,
           bio: data.bio,
-          courses: [],
-          instruments: [],
         } as ProfileUserView;
         setUser(fetchedUser);
 
