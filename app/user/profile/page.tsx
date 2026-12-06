@@ -22,17 +22,33 @@ import AuthGuard from '@/app/ui/components/AuthGurad';
 import Loading from '@/app/loading';
 import LoginHistoryPanel from '@/app/ui/components/LoginHistoryPanel';
 
-import { IUser } from '@/lib/types';
 import { API_BASE_URL } from '@/lib/config';
 import { apiFetch } from '@/lib/apiFetch';
 import { getUserGender } from '@/helper/UserGender';
-import { UserRoleDisplay } from '@/helper/UserRoleDisplay';
 import { ShamsiDate } from '@/lib/shamsiDate';
+
+type ProfileUserView = {
+  id: string;
+  firstname: string;
+  lastname: string;
+  user_img: string | null;
+  roles: string[];
+  status: number;
+  mobile: string;
+  email: string | null;
+  address: string | null;
+  nationality_number: string;
+  identity_number: string;
+  gender: number;
+  birthdate: string | null;
+  registry_date: string;
+  bio: string | null;
+};
 
 export default function ProfileDashboard() {
   const router = useRouter();
 
-  const [user, setUser] = useState<IUser | null>(null);
+  const [user, setUser] = useState<ProfileUserView | null>(null);
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const [currentImage, setCurrentImage] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -50,9 +66,9 @@ export default function ProfileDashboard() {
           firstname: data.firstName,
           lastname: data.lastName,
           user_img: data.profileImageUrl,
-          roles: (data.branches ?? []).flatMap((branch: any) =>
-            (branch.roles ?? []).map((role: any) => ({ role_name: role.displayName || role.name }))
-          ),
+          roles: Array.from(new Set<string>((data.branches ?? []).flatMap((branch: any) =>
+            (branch.roles ?? []).map((role: any) => String(role.displayName || role.name))
+          ))),
           status: data.status,
           mobile: data.mobile,
           email: data.email,
@@ -65,7 +81,7 @@ export default function ProfileDashboard() {
           bio: data.bio,
           courses: [],
           instruments: [],
-        } as IUser;
+        } as ProfileUserView;
         setUser(fetchedUser);
 
         const img = fetchedUser.user_img
@@ -161,7 +177,7 @@ export default function ProfileDashboard() {
               </h1>
 
               <div className="mt-1 text-sm text-content-muted dark:text-content-secondary">
-                <UserRoleDisplay roles={user.roles} />
+                <div className="flex flex-wrap gap-1">{user.roles.length ? user.roles.map((role) => <span key={role} className="rounded-full bg-surface-muted px-2 py-1 text-xs text-content-secondary">{role}</span>) : "بدون نقش"}</div>
               </div>
 
               <StatusBadge status={user.status} />
@@ -243,7 +259,7 @@ export default function ProfileDashboard() {
               <InfoRow icon={<IdentificationIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="شماره شناسایی" value={user.identity_number} />
               <InfoRow icon={<UserIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="جنسیت" value={getUserGender(user.gender)} />
               <InfoRow icon={<CalendarDaysIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="تاریخ ثبت نام" value={ShamsiDate(user.registry_date)} />
-              <InfoRow icon={<BanknotesIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="عضویت / نقش" value={<UserRoleDisplay roles={user.roles} />} />
+              <InfoRow icon={<BanknotesIcon className="w-5 h-5 text-content-muted dark:text-content-secondary" />} label="عضویت / نقش" value={<div className="flex flex-wrap gap-1">{user.roles.length ? user.roles.map((role) => <span key={role} className="rounded-full bg-surface-muted px-2 py-1 text-xs text-content-secondary">{role}</span>) : "بدون نقش"}</div>} />
             </div>
 
             <div className="mt-4 border-t border-border-default pt-4">
