@@ -269,7 +269,7 @@ export default function ProfileDashboard() {
           <div className="p-4 rounded-xl bg-surface-raised dark:bg-surface-page border border-border-default shadow-sm">
             <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-2">آموزش و تخصیص‌ها</div>
             <p className="text-sm leading-7 text-content-secondary">برای مشاهده تخصیص‌های آموزشی، کتاب‌های درسی و برنامه‌های آموزشی از بخش آموزش استفاده کنید.</p>
-            <Link href="/dashboard/lesson-assignments" className="mt-3 inline-flex rounded-lg bg-elf px-4 py-2 text-sm font-semibold text-white">مشاهده آموزش من</Link>
+            <Link href={`/user/profile/${user.id}/courses`} className="mt-3 inline-flex rounded-lg bg-elf px-4 py-2 text-sm font-semibold text-white">مشاهده آموزش من</Link>
           </div>
         </div>
       </div>
