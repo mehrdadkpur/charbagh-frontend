@@ -90,10 +90,10 @@ export async function fetchAdminBlogs() {
   const blogsData = await apiFetch("/api/Blogs");
   return { blogs: blogsData };
 }
-export async function fetchBlogs() {
+export async function fetchBlogs(): Promise<{ blogs: CmsBlog[] }> {
   const blogsData = await fetch(`${apiDomain}/api/Blogs/published`, { cache: "no-store" });
   if (!blogsData.ok) throw new Error("Failed to fetch published blogs");
-  return { blogs: unwrapCollection(await blogsData.json()) };
+  return { blogs: unwrapCollection<CmsBlog>(await blogsData.json()) };
 }
 
 export async function fetchCurrentUser() {
