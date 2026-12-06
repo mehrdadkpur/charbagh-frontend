@@ -1,5 +1,5 @@
 import type { IUserDetails, IContact, IComment } from "@/lib/types";
-import type { CmsBlog, CmsGalleryItem, PublicTeacher } from "@/lib/contentTypes";
+import type { CmsBlog, CmsGallery, CmsGalleryItem, PublicBook, PublicTeacher } from "@/lib/contentTypes";
 import { ApiError } from "@/helper/ApiError";
 import { apiFetch } from "@/lib/apiFetch";
 
@@ -123,10 +123,10 @@ export async function fetchCurrentUser() {
   return await res.json();
 }
 
-export async function fetchConfirmedBlogs() {
+export async function fetchConfirmedBlogs(): Promise<{ blogs: CmsBlog[] }> {
   const res = await fetch(`${apiDomain}/api/Blogs/published`, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to fetch published blogs");
-  return { blogs: unwrapCollection(await res.json()) };
+  return { blogs: unwrapCollection<CmsBlog>(await res.json()) };
 }
 
 export async function fetchPendingBlogs(): Promise<CmsBlog[]> {
@@ -246,10 +246,10 @@ export async function fetchProfileCourses() {
     
     return courses ;
 }
-export async function fetchBooks() {
+export async function fetchBooks(): Promise<PublicBook[]> {
   const res = await fetch(`${apiDomain}/api/Books`, { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to fetch books. Status: ${res.status}`);
-  return unwrapCollection(await res.json());
+  return unwrapCollection<PublicBook>(await res.json());
 }
 
 export async function fetchBook(id: string) {
@@ -257,10 +257,10 @@ export async function fetchBook(id: string) {
   if (!res.ok) throw new Error(`Failed to fetch book. Status: ${res.status}`);
   return res.json();
 }
-export async function fetchGalleries() {
+export async function fetchGalleries(): Promise<{ galleries: CmsGallery[] }> {
   const res = await fetch(`${apiDomain}/api/Galleries/published`, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to fetch published galleries");
-  return { galleries: unwrapCollection(await res.json()) };
+  return { galleries: unwrapCollection<CmsGallery>(await res.json()) };
 }
 export async function fetchAdminUser(id: string) {
     const res = await fetch(`${apiDomain}/api/Admin/user/${id}`, {
