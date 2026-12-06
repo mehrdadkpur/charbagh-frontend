@@ -1,22 +1,15 @@
-'use client'
+"use client";
 
-import { ShamsiDate } from "@/lib/shamsiDate"
-import { IComment } from "@/lib/types"
-import Image from "next/image"
+import type { IComment } from "@/lib/types";
 
-const CommentCard = ({ comment }: { comment: IComment }) => (
-  
-  <div className=" w-[400px] py-4 bg-surface-raised border border-border-default rounded-xl flex justify-center items-center flex-col gap-y-6 ">
-      <div className=" w-30 h-30 "> 
-          <Image width={120} height={120} className="rounded-full" src={comment.user.user_img} alt="img" /> 
+export default function CommentCard({ comment }: { comment: IComment }) {
+  return (
+    <article className="flex min-h-48 w-full flex-col justify-between gap-5 rounded-xl border border-border-default bg-surface-raised p-6">
+      <p className="text-center text-base leading-8 text-content-secondary">{comment.text}</p>
+      <div className="flex items-center justify-between border-t border-border-default pt-3 text-xs text-content-muted">
+        <span>دیدگاه تأییدشده</span>
+        <span>چهارباغ</span>
       </div>
-      <div className="text-elf text-sm font-DanaDemiBold">{comment.user.firstname}{" "} {comment.user.lastname}</div>
-      <div className="text-elf text-lg font-DanaMedium">{comment.user.roles.map((role)=> role.role_description)}</div>
-      <div className="text-elf text-lg font-DanaMedium">{ShamsiDate(comment.comment_date)}</div>
-      <div className="w-[85%] text-content-secondary text-base font-Dana text-center">{comment.comment_text}</div>
-      <div className="w-8 h-8">  
-          <Image width={32} height={24} src="/images/comments/quote.png" alt="quote" /> 
-      </div>
-  </div>
-)
-export default CommentCard;
+    </article>
+  );
+}
