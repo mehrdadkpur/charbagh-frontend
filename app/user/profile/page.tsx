@@ -24,6 +24,7 @@ import LoginHistoryPanel from '@/app/ui/components/LoginHistoryPanel';
 
 import { IUser } from '@/lib/types';
 import { API_BASE_URL } from '@/lib/config';
+import { apiFetch } from '@/lib/apiFetch';
 import { getUserGender } from '@/helper/UserGender';
 import { UserRoleDisplay } from '@/helper/UserRoleDisplay';
 import { ShamsiDate } from '@/lib/shamsiDate';
@@ -40,45 +41,41 @@ export default function ProfileDashboard() {
   useEffect(() => {
     const controller = new AbortController();
     const fetchUserData = async () => {
-      const token = localStorage.getItem('token');
-      if (!token) {
-        setError('کاربر وارد نشده است.');
-        setLoading(false);
-        return;
-      }
-
       try {
-        const res = await fetch(`${API_BASE_URL}/api/Profile/current`, {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
-          signal: controller.signal,
-        });
+        const data = await apiFetch<any>('/api/Profile/me');
+        if (controller.signal.aborted) return;
 
-        if (res.status === 401) {
-          setError('توکن نامعتبر است یا کاربر وارد نشده است.');
-          setLoading(false);
-          return;
-        }
-
-        if (!res.ok) {
-          throw new Error('خطا در دریافت اطلاعات کاربر');
-        }
-
-        const data = await res.json();
-        const fetchedUser: IUser = data.user;
+        const fetchedUser = {
+          id: data.id,
+          firstname: data.firstName,
+          lastname: data.lastName,
+          user_img: data.profileImageUrl,
+          roles: (data.branches ?? []).flatMap((branch: any) =>
+            (branch.roles ?? []).map((role: any) => ({ role_name: role.displayName || role.name }))
+          ),
+          status: data.status,
+          mobile: data.mobile,
+          email: data.email,
+          address: data.address,
+          nationality_number: data.nationalIdentificationNumber,
+          identity_number: data.nationalIdentificationNumber,
+          gender: data.gender,
+          birthdate: data.birthDate,
+          registry_date: data.createdAt,
+          bio: data.bio,
+          courses: [],
+          instruments: [],
+        } as IUser;
         setUser(fetchedUser);
 
-        const img = fetchedUser?.user_img
+        const img = fetchedUser.user_img
           ? `${API_BASE_URL}${fetchedUser.user_img}`
           : `${API_BASE_URL}/uploads/images/profiles/avatar.jpg`;
         setProfileImage(img);
       } catch (err) {
         if ((err as any).name === 'AbortError') return;
         console.error('Error fetching user:', err);
-        setError('خطا در دریافت اطلاعات کاربر');
+        setError(err instanceof Error ? err.message : 'خطا در دریافت اطلاعات کاربر');
       } finally {
         setLoading(false);
       }
@@ -102,7 +99,10 @@ export default function ProfileDashboard() {
   const handleLogout = async () => {
     try {
       localStorage.removeItem('token');
-      await fetch(`${API_BASE_URL}/api/logout`, { method: 'POST' });
+      localStorage.removeItem('accessToken');
+      localStorage.removeItem('refreshToken');
+      localStorage.removeItem('currentBranchId');
+      localStorage.removeItem('activeRoleId');
     } catch (err) {
       console.error('Logout error:', err);
     } finally {
@@ -194,13 +194,13 @@ export default function ProfileDashboard() {
               href={`/user/profile/${user.id}/blogs`}
               className="flex flex-col items-center justify-center text-sm text-content-muted dark:text-content-secondary gap-1 p-3 min-w-[140px] bg-surface-raised border border-border-default rounded-lg shadow-sm"
             >
-              پست های من
+              مقاله‌های من
             </Link>
             <Link
               href={`/user/profile/${user.id}/courses`}
               className="flex flex-col items-center justify-center text-sm text-content-muted dark:text-content-secondary gap-1 p-3 min-w-[140px] bg-surface-raised border border-border-default rounded-lg shadow-sm"
             >
-              دوره های من  
+              آموزش من
             </Link>
           </div>
         </div>
@@ -253,22 +253,9 @@ export default function ProfileDashboard() {
           </div>
 
           <div className="p-4 rounded-xl bg-surface-raised dark:bg-surface-page border border-border-default shadow-sm">
-            <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-3">دوره‌ها و سازها</div>
-            <div className="grid grid-cols-1 gap-3">
-              <div>
-                <div className="text-xs text-content-muted mb-2">دوره‌ها</div>
-                <div className="text-sm text-content-secondary dark:text-content-primary">
-                  {user.courses?.length ? user.courses.map((c: any) => c.course_name).join('، ') : 'دوره‌ای ثبت نام نشده'}
-                </div>
-              </div>
-
-              <div>
-                <div className="text-xs text-content-muted mb-2">سازها</div>
-                <div className="text-sm text-content-secondary dark:text-content-primary">
-                  {user.instruments?.length ? user.instruments.map((i: any) => i.instrument_name).join('، ') : 'ساز ثبت نشده'}
-                </div>
-              </div>
-            </div>
+            <div className="text-sm font-semibold text-content-secondary dark:text-content-primary mb-2">آموزش و تخصیص‌ها</div>
+            <p className="text-sm leading-7 text-content-secondary">برای مشاهده تخصیص‌های آموزشی، کتاب‌های درسی و برنامه‌های آموزشی از بخش آموزش استفاده کنید.</p>
+            <Link href="/dashboard/lesson-assignments" className="mt-3 inline-flex rounded-lg bg-elf px-4 py-2 text-sm font-semibold text-white">مشاهده آموزش من</Link>
           </div>
         </div>
       </div>
