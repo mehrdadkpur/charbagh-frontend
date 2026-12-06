@@ -20,6 +20,7 @@ type Assignment = {
   status: number;
 };
 type Row = Record<string, unknown>;
+type LearningDetails = { assignment: Assignment; plans: Row[]; sessions: Row[] };
 const record = (value: unknown): Row => value && typeof value === "object" ? value as Row : {};
 const array = (value: unknown): Row[] => {
   if (Array.isArray(value)) return value.map(record);
@@ -39,6 +40,7 @@ export default function MyLearningDetailsPage() {
   const [book, setBook] = useState<Row | null>(null);
   const [instrument, setInstrument] = useState<Row | null>(null);
   const [teacher, setTeacher] = useState<Row | null>(null);
+  const [plans, setPlans] = useState<Row[]>([]);
   const [sessions, setSessions] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -47,18 +49,19 @@ export default function MyLearningDetailsPage() {
     setLoading(true);
     setError(null);
     try {
-      const current = await apiFetch<Assignment>(`/api/LessonAssignments/${courseId}`);
+      const details = await apiFetch<LearningDetails>(`/api/Profile/learning/${courseId}`);
+      const current = details.assignment;
       setAssignment(current);
-      const [bookResult, instrumentResult, teacherResult, sessionResult] = await Promise.all([
+      const [bookResult, instrumentResult, teacherResult] = await Promise.all([
         apiFetch<unknown>(`/api/Books/${current.bookId}`).catch(() => null),
         apiFetch<unknown>(`/api/Instruments/${current.instrumentId}`).catch(() => null),
         apiFetch<unknown>(`/api/Teachers/${current.teacherId}`).catch(() => null),
-        apiFetch<unknown>(`/api/LessonSessions/assignment/${courseId}`).catch(() => []),
       ]);
       setBook(bookResult ? record(bookResult) : null);
       setInstrument(instrumentResult ? record(instrumentResult) : null);
       setTeacher(teacherResult ? record(teacherResult) : null);
-      setSessions(array(sessionResult));
+      setPlans(array(details.plans));
+      setSessions(array(details.sessions));
     } catch (e) {
       setError(e instanceof Error ? e.message : "دریافت جزئیات تخصیص آموزشی ناموفق بود.");
     } finally {
@@ -89,6 +92,10 @@ export default function MyLearningDetailsPage() {
           <Info label="روش پرداخت" value={planLabels[assignment.paymentPlan] ?? "—"} />
           <Info label="یادداشت" value={assignment.notes ?? "—"} />
         </dl>
+      </section>
+      <section className="rounded-2xl border border-border-default bg-surface-raised p-5">
+        <h2 className="font-bold">برنامه‌های آموزشی</h2>
+        {plans.length ? <div className="mt-3 space-y-3">{plans.map(plan => <article key={String(plan.id)} className="rounded-xl bg-surface-subtle p-4"><p className="font-semibold">برنامه {value(plan, "displayOrder")}</p><p className="mt-1 text-sm text-content-muted">شروع: {ShamsiDateOnly(plan.startDate == null ? null : String(plan.startDate))} · پایان: {ShamsiDateOnly(plan.endDate == null ? null : String(plan.endDate))}</p><p className="mt-2 text-sm">{value(plan, "objective")}</p></article>)}</div> : <p className="mt-3 text-sm text-content-muted">هنوز برنامه‌ای برای این تخصیص ثبت نشده است.</p>}
       </section>
       <section className="rounded-2xl border border-border-default bg-surface-raised p-5">
         <h2 className="font-bold">جلسات آموزشی</h2>
