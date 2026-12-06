@@ -38,7 +38,7 @@ export default function MyLearningDetailsPage() {
   const [assignment, setAssignment] = useState<Assignment | null>(null);
   const [book, setBook] = useState<Row | null>(null);
   const [instrument, setInstrument] = useState<Row | null>(null);
-  const [plans, setPlans] = useState<Row[]>([]);
+  const [teacher, setTeacher] = useState<Row | null>(null);
   const [sessions, setSessions] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -49,15 +49,15 @@ export default function MyLearningDetailsPage() {
     try {
       const current = await apiFetch<Assignment>(`/api/LessonAssignments/${courseId}`);
       setAssignment(current);
-      const [bookResult, instrumentResult, planResult, sessionResult] = await Promise.all([
+      const [bookResult, instrumentResult, teacherResult, sessionResult] = await Promise.all([
         apiFetch<unknown>(`/api/Books/${current.bookId}`).catch(() => null),
         apiFetch<unknown>(`/api/Instruments/${current.instrumentId}`).catch(() => null),
-        apiFetch<unknown>("/api/TeachingPlans").catch(() => []),
+        apiFetch<unknown>(`/api/Teachers/${current.teacherId}`).catch(() => null),
         apiFetch<unknown>(`/api/LessonSessions/assignment/${courseId}`).catch(() => []),
       ]);
       setBook(bookResult ? record(bookResult) : null);
       setInstrument(instrumentResult ? record(instrumentResult) : null);
-      setPlans(array(planResult).filter(plan => String(plan.lessonAssignmentId) === courseId));
+      setTeacher(teacherResult ? record(teacherResult) : null);
       setSessions(array(sessionResult));
     } catch (e) {
       setError(e instanceof Error ? e.message : "دریافت جزئیات تخصیص آموزشی ناموفق بود.");
@@ -82,17 +82,13 @@ export default function MyLearningDetailsPage() {
         <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-bold">{value(book, "title")}</h2><span className="rounded-full bg-surface-muted px-3 py-1 text-xs">{statusLabels[assignment.status] ?? "نامشخص"}</span></div>
         <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Info label="ساز" value={value(instrument, "name")} />
-          <Info label="مدرس" value={value(null, "teacher")} />
+          <Info label="مدرس" value={teacher ? [teacher.firstName, teacher.lastName].filter(Boolean).join(" ") : "—"} />
           <Info label="تاریخ شروع" value={ShamsiDateOnly(assignment.startDate)} />
           <Info label="تاریخ پایان" value={ShamsiDateOnly(assignment.endDate)} />
           <Info label="هزینه هر جلسه" value={assignment.sessionFee.toLocaleString("fa-IR")} />
           <Info label="روش پرداخت" value={planLabels[assignment.paymentPlan] ?? "—"} />
           <Info label="یادداشت" value={assignment.notes ?? "—"} />
         </dl>
-      </section>
-      <section className="rounded-2xl border border-border-default bg-surface-raised p-5">
-        <h2 className="font-bold">برنامه‌های آموزشی</h2>
-        {plans.length ? <div className="mt-3 space-y-3">{plans.map(plan => <article key={String(plan.id)} className="rounded-xl bg-surface-subtle p-4"><p className="font-semibold">برنامه {value(plan, "displayOrder")}</p><p className="mt-1 text-sm text-content-muted">شروع: {ShamsiDateOnly(plan.startDate == null ? null : String(plan.startDate))} · پایان: {ShamsiDateOnly(plan.endDate == null ? null : String(plan.endDate))}</p><p className="mt-2 text-sm">{value(plan, "objective")}</p></article>)}</div> : <p className="mt-3 text-sm text-content-muted">هنوز برنامه‌ای برای این تخصیص ثبت نشده است.</p>}
       </section>
       <section className="rounded-2xl border border-border-default bg-surface-raised p-5">
         <h2 className="font-bold">جلسات آموزشی</h2>
