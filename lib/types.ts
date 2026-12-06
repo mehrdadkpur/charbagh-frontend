@@ -74,12 +74,12 @@ export interface IPermission{
       courseUserRole:null| number;
     };
   
-  export interface IComment{
+  export interface IComment {
     id: string;
-    comment_text:string;
-    comment_date: string;
-    status:number;
-    user:IUser;
+    userId: string;
+    blogId: string;
+    text: string;
+    status: number;
   }
 
   export interface IPhoto {
