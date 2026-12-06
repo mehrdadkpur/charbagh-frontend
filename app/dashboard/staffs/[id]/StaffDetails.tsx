@@ -438,7 +438,7 @@ export default function StaffDetails({
 
               <InfoItem
                 label="نوع استخدام"
-                value={staff.employmentType}
+                value={String(staff.employmentType)}
                 icon={CalendarDays}
               />
             </div>
