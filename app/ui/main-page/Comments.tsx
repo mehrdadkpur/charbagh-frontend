@@ -1,14 +1,8 @@
 import { fetchComments } from "@/lib/requests"
 import Link from "next/link"
 import CommentCard from "../components/CommentCard"
+import type { IComment } from "@/lib/types"
 import Image from "next/image"
-
-interface Comment {
-  id: string
-  comment_author: string
-  comment_text: string
-  comment_date: Date
-}
 
 const Comments = async () => {
   const comments  = await fetchComments();  
@@ -26,7 +20,7 @@ const Comments = async () => {
 
           {/* Comments Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5">
-            {comments?.slice(0, 3).map((comment:Comment) => (
+            {comments?.filter((comment: IComment) => comment.status === 2).slice(0, 3).map((comment: IComment) => (
               <CommentCard key={comment.id} comment={comment} />
             ))}
           </div>
