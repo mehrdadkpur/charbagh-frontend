@@ -47,6 +47,22 @@ function formatDate(value?: string | null) {
   return formatted === "—" ? "ثبت نشده" : formatted;
 }
 
+function getEducationLabel(value?: number | null) {
+  const labels: Record<number, string> = {
+    0: "بی‌سواد",
+    1: "ابتدایی",
+    2: "متوسطه",
+    3: "دیپلم",
+    4: "کاردانی",
+    5: "کارشناسی",
+    6: "کارشناسی ارشد",
+    7: "دکتری",
+    8: "پسادکتری",
+    10: "سایر",
+  };
+  return value == null ? "ثبت نشده" : labels[value] ?? "نامشخص";
+}
+
 function getAvailableActions(status: number) {
   switch (status) {
     case TEACHER_STATUS.Pending:
