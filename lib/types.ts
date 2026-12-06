@@ -134,9 +134,9 @@ export interface IContact {
   id: string;
   fullName: string;
   mobile: string;
-  status: 0 | 1 | 2 | 3;
-  createdAt : Date;
-  updatedAt: Date; 
+  status: 1 | 2 | 3 | 4;
+  createdAt: string;
+  updatedAt: string | null; 
 }
 
 export interface IStats {
