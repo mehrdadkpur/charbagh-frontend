@@ -30,7 +30,7 @@ function InstrumentCard({ instrument }: { instrument: Instrument }) {
           </div>
           <div>
             <h2 className="font-DanaDemiBold dark:text-content-primary">
-              {instrument.instrument_name}
+              {instrument.name}
             </h2>
             <h5 className="text-content-secondary font-Dana text-sm">
               بی کلام
