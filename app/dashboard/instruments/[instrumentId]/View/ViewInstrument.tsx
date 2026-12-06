@@ -81,7 +81,7 @@ export default function ViewInstrument({instrument, setInstrument}: Props) {
         <ItemCard
           icon={<GraduationCap />}
           label="وضعیت"
-          value={InstrumentStatusHelper(instrument.status)}
+          value={InstrumentStatusHelper(instrument.status === 1)}
           onClick={() =>setOpenModal('status')}
         />
 
