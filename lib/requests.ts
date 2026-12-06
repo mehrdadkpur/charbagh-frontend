@@ -1,4 +1,5 @@
-import type { IUserDetails } from "@/lib/types";
+import type { IUserDetails, IContact } from "@/lib/types";
+import type { CmsBlog } from "@/lib/contentTypes";
 import { ApiError } from "@/helper/ApiError";
 import { apiFetch } from "@/lib/apiFetch";
 
@@ -128,8 +129,8 @@ export async function fetchConfirmedBlogs() {
   return { blogs: unwrapCollection(await res.json()) };
 }
 
-export async function fetchPendingBlogs() {
-  return apiFetch("/api/Blogs");
+export async function fetchPendingBlogs(): Promise<CmsBlog[]> {
+  return apiFetch<CmsBlog[]>("/api/Blogs");
 }
 
 export async function fetchStudents() {
@@ -548,8 +549,8 @@ export async function fetchAdminGuidances() {
   return apiFetch("/api/Contacts");
 }
 
-export async function fetchGuidances() {
-  return apiFetch("/api/Contacts");
+export async function fetchGuidances(): Promise<IContact[]> {
+  return apiFetch<IContact[]>("/api/Contacts");
 }
 
 
