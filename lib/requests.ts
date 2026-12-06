@@ -1,5 +1,5 @@
 import type { IUserDetails, IContact, IComment } from "@/lib/types";
-import type { CmsBlog, CmsGalleryItem } from "@/lib/contentTypes";
+import type { CmsBlog, CmsGalleryItem, PublicTeacher } from "@/lib/contentTypes";
 import { ApiError } from "@/helper/ApiError";
 import { apiFetch } from "@/lib/apiFetch";
 
@@ -380,10 +380,10 @@ export async function fetchTeacher(id: string) {
     
     return await res.json();
 }
-export async function fetchTeachers() {
+export async function fetchTeachers(): Promise<PublicTeacher[]> {
   const res = await fetch(`${apiDomain}/api/Teachers/public`, { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to fetch teachers. Status: ${res.status}`);
-  return unwrapCollection(await res.json());
+  return unwrapCollection<PublicTeacher>(await res.json());
 }
 
 export async function fetchUsers() {
