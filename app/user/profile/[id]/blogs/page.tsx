@@ -1,149 +1,59 @@
-'use client'
+"use client";
 
-import { useEffect, useState } from 'react'
-import { IBlog } from '@/lib/types'
-import toast from 'react-hot-toast'
-import Image from 'next/image'
-import Loading from '@/app/loading'
-import Link from 'next/link'
-import Swal from 'sweetalert2'
-import { fetchProfileUser} from '@/lib/requests'
-import { API_BASE_URL } from '@/lib/config'
-import { ShamsiDate  } from '@/lib/shamsiDate'
-import { useParams } from 'next/navigation'
-import { BlogStatusHelper } from '@/helper/StatusHelper'
-import AddButton from '@/app/ui/components/AddButton'
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { apiFetch } from "@/lib/apiFetch";
+import type { CmsBlog } from "@/lib/contentTypes";
+import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
-export default function UserBlogs() {
-  const {id} = useParams();
+const statusLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "منتشرشده", 3: "بایگانی‌شده" };
 
-  const [blogs, setBlogs] = useState<IBlog[]>([])
-  const [loading, setLoading] = useState(true)
-  const [expandedBlogId, setExpandedBlogId] = useState<string | null>(null)
+export default function UserBlogsPage() {
+  const [blogs, setBlogs] = useState<CmsBlog[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!id) return;
-    const fetchUserData = async () => {
-      try {
-        const data = await fetchProfileUser(id as string);
-        setBlogs(data.blogs)
-      } catch (err) {
-        toast.error('خطای سرور')
-        console.error(err)
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchUserData()
-  }, [id])
-
-  const handleDeleteConfirm = async (blogId: string) => {
-    const result = await Swal.fire({
-      title: "آیا مطمئن هستید؟",
-      text: "این عملیات قابل بازگشت نیست!",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "var(--status-danger-solid)",
-      cancelButtonColor: "var(--surface-muted)",
-      confirmButtonText: "بله، حذف کن",
-      cancelButtonText: "لغو",
-    })
-
-    if (result.isConfirmed) {
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/Blog/${blogId}`, {
-          method: "DELETE"
-        })
-
-        if (res.ok) {
-          setBlogs(blogs.filter((blog) => blog.id !== blogId))
-          toast.success('پست با موفقیت حذف شد', { duration: 5000 })
-        }
-      } catch (error) {
-        toast.error('خطا در حذف پست')
-        console.error("Error deleting Blog:", error)
-      }
-    }
-  }
+    let active = true;
+    apiFetch<CmsBlog[]>("/api/Blogs/mine")
+      .then((items) => { if (active) setBlogs(items); })
+      .catch((error) => toast.error(error instanceof Error ? error.message : "دریافت مقاله‌های شما ناموفق بود."))
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   return (
-    <div className="p-4 font-Dana max-w-7xl mx-auto">
-            <div className="flex justify-between items-center gap-x-4 mb-10">
-        <h1 className="text-2xl font-bold text-center">پست های من</h1>
-        {<AddButton name="پست" route={`/user/profile/${id}/blogs/Add`} />}
-      </div>
-      {loading && <Loading />}
-      {!loading && blogs.length === 0 && (
-        <div className="flex flex-col items-center justify-center text-center h-96 space-y-4 font-DanaDemiBold text-xl">
-          <span>تا حالا پستی ایجاد نکردی. برای شروع از دکمه افزودن استفاده کن.</span>
+    <main dir="rtl" className="mx-auto mt-6 w-full max-w-7xl space-y-5 px-4 pb-10">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">مقاله‌های من</h1>
+          <p className="mt-1 text-sm text-content-muted">مقاله‌های ثبت‌شده با حساب کاربری شما</p>
+        </div>
+        <Link href="/dashboard/blogs/create" className="inline-flex min-h-11 items-center rounded-xl bg-elf px-5 py-3 text-sm font-semibold text-white">ایجاد مقاله</Link>
+      </header>
+      {loading ? <p className="py-10 text-center">در حال دریافت مقاله‌ها...</p> : blogs.length === 0 ? (
+        <section className="rounded-2xl border border-border-default bg-surface-raised p-10 text-center text-content-muted">
+          هنوز مقاله‌ای ایجاد نکرده‌اید.
+        </section>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {blogs.map((blog) => (
+            <article key={blog.id} className="flex min-w-0 flex-col rounded-2xl border border-border-default bg-surface-raised p-4 shadow-sm">
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="break-words font-bold text-content-primary">{blog.title}</h2>
+                <span className="shrink-0 rounded-full bg-surface-muted px-2.5 py-1 text-xs text-content-secondary">{statusLabels[blog.status] ?? "نامشخص"}</span>
+              </div>
+              <p className="mt-3 line-clamp-4 whitespace-pre-wrap text-sm leading-7 text-content-secondary">{blog.text}</p>
+              <p className="mt-4 text-xs text-content-muted">ایجاد: {ShamsiDateOnly(blog.createdAt)}</p>
+              <div className="mt-auto flex flex-wrap gap-2 pt-4">
+                <Link href={`/dashboard/blogs/${blog.id}`} className="rounded-lg bg-elf px-4 py-2 text-sm font-semibold text-white">مشاهده مقاله</Link>
+                {blog.status === 1 && <Link href={`/dashboard/blogs/${blog.id}/edit`} className="rounded-lg bg-surface-muted px-4 py-2 text-sm text-content-primary">ویرایش</Link>}
+              </div>
+            </article>
+          ))}
         </div>
       )}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {blogs.map(blog => (
-          <div key={blog.id} className="border border-border-default rounded-xl shadow-sm bg-surface-raised p-4 flex flex-col justify-between">
-            {blog.blog_img && (
-              <div className="w-full h-48 overflow-hidden rounded-xl mb-4">
-                <Image
-                  priority
-                  width={600}
-                  height={300}
-                  className="w-full h-full object-cover"
-                  src={`${API_BASE_URL}${blog.blog_img}`}
-                  alt="blog"
-                />
-              </div>
-            )}
-            <h2 className="text-lg font-bold mb-2">{blog.blog_title}</h2>
-            <div className="text-sm text-justify mb-4 relative">
-              <p className={expandedBlogId === blog.id ? '' : 'line-clamp-4'}>{blog.blog_text}</p>
-              {blog.blog_text.length > 200 && (
-                <button
-                  onClick={() =>
-                    setExpandedBlogId(expandedBlogId === blog.id ? null : blog.id)
-                  }
-                  className="text-elf hover:underline mt-2 text-xs"
-                >
-                  {expandedBlogId === blog.id ? 'کمتر ←' : '← بیشتر'}
-                </button>
-              )}
-            </div>
-            <div className="flex flex-col justify-between gap-y-3 mb-4 text-xs text-content-muted dark:text-content-secondary">
-              {BlogStatusHelper(blog.status)}
-              <div className='w-full flex flex-col gap-y-3'>
-                  <span className='flex gap-x-4'>
-                    <label> زمان ساخت پست: </label>
-                    {ShamsiDate(blog.blog_date)}
-                  </span>
-                  <span className='flex gap-x-4'>
-                    <label>زمان آخرین ویرایش پست:</label>
-                    {blog?.updatedAt
-                      ? `${ShamsiDate(blog.updatedAt)}`
-                      : <span className='text-status-danger'>بدون سابقه ویرایش</span> 
-                    }
-                  </span>
-
-              </div>
-            </div>
-            <div className="flex justify-between items-center mt-auto">
-              <Link
-                href={`/user/profile/${blog.id}/blogs/Edit`}
-                className="bg-surface-muted hover:bg-surface-subtle text-content-primary px-4 py-2 rounded-lg text-sm"
-              >
-                ویرایش
-              </Link>
-              <button
-                onClick={() => handleDeleteConfirm(blog.id)}
-                className="bg-status-danger-solid hover:brightness-95 text-white px-4 py-2 rounded-lg text-sm"
-              >
-                حذف
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className='flex justify-center mt-10'>
-        <Link href={`/user/profile`} className="bg-surface-muted hover:bg-surface-subtle text-content-primary px-4 py-2 rounded-lg text-sm"> بازگشت </Link>
-      </div>
-    </div>
-  )
+      <div className="pt-3"><Link href="/user/profile" className="text-sm text-content-muted hover:text-content-primary">بازگشت به پروفایل</Link></div>
+    </main>
+  );
 }
