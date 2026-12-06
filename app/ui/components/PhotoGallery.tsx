@@ -13,7 +13,7 @@ export default function PhotoGallery() {
   useEffect(() => {
     let active = true;
     fetchPhotos()
-      .then((data) => { if (active) setPhotos(Array.isArray(data) ? data : data?.$values ?? []); })
+      .then((data) => { if (active) setPhotos(data); })
       .catch((error) => { console.error("خطا در دریافت تصاویر:", error); if (active) setFailed(true); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
