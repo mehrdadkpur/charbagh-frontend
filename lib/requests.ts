@@ -518,10 +518,10 @@ export async function fetchStats() {
     return photos;
 }
 
-export async function fetchVideos() {
+export async function fetchVideos(): Promise<CmsGalleryItem[]> {
   const res = await fetch(`${apiDomain}/api/GalleryItems/public?mediaType=2`, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to fetch public gallery videos");
-  return unwrapCollection(await res.json());
+  return unwrapCollection<CmsGalleryItem>(await res.json());
 }
 
 export async function fetchPhotos(): Promise<CmsGalleryItem[]> {
@@ -530,7 +530,7 @@ export async function fetchPhotos(): Promise<CmsGalleryItem[]> {
   return unwrapCollection<CmsGalleryItem>(await res.json());
 }
 
-export async function fetchAllVideos() {
+export async function fetchAllVideos(): Promise<CmsGalleryItem[]> {
   return fetchVideos();
 }
 
