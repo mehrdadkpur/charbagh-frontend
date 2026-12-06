@@ -21,7 +21,7 @@ function InstrumentCard({ instrument }: { instrument: Instrument }) {
         <div className="flex items-center gap-x-5 text-lg font-Dana">
           <div className="w-32 h-32 flex items-center justify-center">
             <Image
-              src={`${API_BASE_URL}${instrument.imageUrl}`}
+              src={instrument.imageUrl ? `${API_BASE_URL}${instrument.imageUrl}` : "/images/fallback.png"}
               alt={instrument.name}
               width={128}
               height={128}
