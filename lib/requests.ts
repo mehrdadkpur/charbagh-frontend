@@ -1,5 +1,5 @@
 import type { IUserDetails, IContact, IComment } from "@/lib/types";
-import type { CmsBlog } from "@/lib/contentTypes";
+import type { CmsBlog, CmsGalleryItem } from "@/lib/contentTypes";
 import { ApiError } from "@/helper/ApiError";
 import { apiFetch } from "@/lib/apiFetch";
 
@@ -524,10 +524,10 @@ export async function fetchVideos() {
   return unwrapCollection(await res.json());
 }
 
-export async function fetchPhotos() {
+export async function fetchPhotos(): Promise<CmsGalleryItem[]> {
   const res = await fetch(`${apiDomain}/api/GalleryItems/public?mediaType=1`, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to fetch public gallery photos");
-  return unwrapCollection(await res.json());
+  return unwrapCollection<CmsGalleryItem>(await res.json());
 }
 
 export async function fetchAllVideos() {
