@@ -6,17 +6,18 @@ import { Bell, MessageCircle, Newspaper } from "lucide-react";
 import toast from "react-hot-toast";
 import { fetchPendingBlogs, fetchGuidances } from "@/lib/requests";
 import { getStatusDisplayText } from "@/helper/notification-status";
-import { IBlog, IContact } from "@/lib/types";
-import { API_BASE_URL } from "@/lib/config";
+import type { IContact } from "@/lib/types";
+import type { CmsBlog } from "@/lib/contentTypes";
+import { apiFetch } from "@/lib/apiFetch";
 
 const Notifications = () => {
   const [guidances, setGuidances] = useState<IContact[]>([]);
-  const [blogs, setBlogs] = useState<IBlog[]>([]);
+  const [blogs, setBlogs] = useState<CmsBlog[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const notificationRef = useRef<HTMLDivElement>(null);
 
-  const unreadGuides = guidances.filter((guide) => Number(guide.status) === 0);
-  const unconfirmedBlogs = blogs.filter((blog) => Number(blog.status) === 0);
+  const unreadGuides = guidances.filter((guide) => Number(guide.status) === 1);
+  const unconfirmedBlogs = blogs.filter((blog) => Number(blog.status) === 1);
   const totalNotifications = unreadGuides.length + unconfirmedBlogs.length;
 
   useEffect(() => {
@@ -86,33 +87,13 @@ const Notifications = () => {
 
   const updateGuidanceStatus = async (id: string) => {
     try {
-      const token = localStorage.getItem("accessToken");
-      const branchId = localStorage.getItem("currentBranchId");
-
-      const response = await fetch(`${API_BASE_URL}/api/Guidance/update/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          ...(branchId ? { "X-Branch-Id": branchId } : {}),
-        },
-        body: JSON.stringify({ status: 1 }),
+      await apiFetch(`/api/Contacts/${id}/processing`, {
+        method: "PATCH",
       });
-
-      if (!response.ok) {
-        let message = "خطا در به‌روزرسانی وضعیت";
-        try {
-          const errorData = await response.json();
-          message = errorData.message || message;
-        } catch {
-          // پاسخ خطا ممکن است بدنه JSON نداشته باشد.
-        }
-        throw new Error(message);
-      }
 
       setGuidances((previous) =>
         previous.map((guide) =>
-          guide.id === id ? { ...guide, status: 1 } : guide,
+          guide.id === id ? { ...guide, status: 2 } : guide,
         ),
       );
       toast.success("وضعیت درخواست با موفقیت به‌روزرسانی شد");
@@ -206,7 +187,7 @@ const Notifications = () => {
                       className="block px-3 py-3 transition-colors hover:bg-sky-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-elf dark:hover:bg-sky-950/20"
                     >
                       <span className="block text-xs text-gray-500 dark:text-gray-400">
-                        {blog.author ? `${blog.author.firstName ?? ""} ${blog.author.lastName ?? ""}`.trim() : "کاربر"}
+                        `${blog.firstName} ${blog.lastName}`.trim() || "کاربر"
                       </span>
                       <span className="mt-1 block text-sm font-semibold">{blog.title}</span>
                     </Link>
