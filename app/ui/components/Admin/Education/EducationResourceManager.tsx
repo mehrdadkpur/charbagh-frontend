@@ -37,6 +37,7 @@ export type EducationResourceConfig = {
   mapFromApi?: (record: Record<string, unknown>) => Record<string, unknown>;
   actions?: { label: string; path: string; queryParam?: string; bodyPrompt?: boolean; method?: "PATCH" | "POST" }[];
   detailsPath?: string;
+  listPath?: string;
   readOnly?: boolean;
   createOnly?: boolean;
 };
