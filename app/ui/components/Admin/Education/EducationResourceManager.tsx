@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, useRef, type FormEvent } from "react";
-import { Plus, RefreshCw, Search, Pencil, Eye, Power, X, AlertCircle, ExternalLink } from "lucide-react";
+import { Plus, RefreshCw, Search, X, AlertCircle } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import Link from "next/link";
 import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 import ShamsiDateTimePicker from "@/app/ui/components/ShamsiDateTimePicker";
 import { ShamsiDateOnly, ShamsiDateTime } from "@/lib/shamsiDate";
+import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 
 export type EducationField = {
   name: string;
@@ -108,6 +109,9 @@ export default function EducationResourceManager({ config }: { config: Education
   const [creating,setCreating] = useState(false);
   const [saving,setSaving] = useState(false);
   const [detail,setDetail] = useState<Record<string,unknown>|null>(null);
+  const { can, loading: permissionsLoading } = useCurrentPermissions();
+  const resourceKey = config.endpoint.split("/").filter(Boolean).pop() ?? "";
+  const canCreate = !permissionsLoading && can(resourceKey, ["Create"]);
   const dialogRef = useRef<HTMLElement | null>(null);
   const dialogReturnFocusRef = useRef<HTMLElement | null>(null);
   const isDialogOpen = Boolean(editor || detail);
@@ -148,7 +152,6 @@ export default function EducationResourceManager({ config }: { config: Education
   },[items,search,config.columns,options]);
 
   const beginCreate=()=>{dialogReturnFocusRef.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setCreating(true);setEditor({});setDetail(null);};
-  const beginEdit=(item:Record<string,unknown>)=>{dialogReturnFocusRef.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setCreating(false);setEditor(item);setDetail(null);};
   const closeEditor=()=>{setEditor(null);setCreating(false);};
 
   useEffect(()=>{
@@ -213,28 +216,10 @@ export default function EducationResourceManager({ config }: { config: Education
     finally{setSaving(false);}
   };
 
-  const runAction=async(item:Record<string,unknown>,action:{label:string;path:string;queryParam?:string;bodyPrompt?:boolean;method?:"PATCH"|"POST"})=>{
-    if(!item.id)return;
-    let query="";let body:string|undefined;
-    if(action.queryParam){const value=window.prompt(`مقدار ${action.label} را وارد کنید (تاریخ با قالب YYYY-MM-DD):`);if(!value)return;query=`?${action.queryParam}=${encodeURIComponent(value)}`;}
-    if(action.bodyPrompt){const value=window.prompt(`توضیحات ${action.label} را وارد کنید:`);if(value===null)return;body=JSON.stringify(value);}
-    try{await apiFetch(`${config.endpoint}/${String(item.id)}/${action.path}${query}`,{method:action.method??"PATCH",...(body!==undefined?{body}:{})});await load();}
-    catch(e){setError(e instanceof Error?e.message:"اجرای عملیات ناموفق بود.");}
-  };
-
-  const toggleStatus=async(item:Record<string,unknown>)=>{
-    if(!config.statusField||!item.id)return;
-    const active=Boolean(item[config.statusField]);
-    const path=active?config.deactivatePath:config.activatePath;
-    if(!path)return;
-    try{await apiFetch(`${config.endpoint}/${String(item.id)}/${path}`,{method:"PATCH"});await load();}
-    catch(e){setError(e instanceof Error?e.message:"تغییر وضعیت ناموفق بود.");}
-  };
-
   return <main dir="rtl" className="mx-auto w-full max-w-[1600px] space-y-6 px-3 py-6 sm:px-5 lg:px-8">
     <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div><h1 className="text-2xl font-bold text-content-primary dark:text-content-primary">{config.title}</h1><p className="mt-1 text-sm text-content-muted">مدیریت اطلاعات {config.singular} بر اساس سرویس‌های سامانه</p></div>
-      {!config.readOnly&&<button onClick={beginCreate} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-50"><Plus size={17}/>افزودن {config.singular}</button>}
+      {!config.readOnly && canCreate && <button onClick={beginCreate} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 disabled:cursor-not-allowed disabled:opacity-50"><Plus size={17}/>افزودن {config.singular}</button>}
     </header>
     <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm border-border-default dark:bg-surface-page">
       <div className="flex flex-col gap-3 border-b border-border-default p-4 border-border-default sm:flex-row sm:items-center sm:justify-between">
@@ -243,7 +228,23 @@ export default function EducationResourceManager({ config }: { config: Education
       </div>
       {error&&<div role="alert" className="m-4 flex items-start gap-2 rounded-xl bg-status-danger/10 p-3 text-sm text-status-danger"><AlertCircle size={17} className="mt-0.5 shrink-0"/><span>{error}</span><button type="button" aria-label="بستن پیام خطا" onClick={()=>setError(null)} className="mr-auto flex size-11 items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger"><X size={15}/></button></div>}
       {loading?<div className="p-12 text-center text-sm text-content-muted">در حال دریافت اطلاعات...</div>:filtered.length===0?<div className="p-12 text-center text-sm text-content-muted">موردی برای نمایش وجود ندارد.</div>:
-      <div className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30" role="region" aria-label="جدول اطلاعات" tabIndex={0}><table className="w-full min-w-[720px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted dark:bg-surface-muted"><tr>{config.columns.map(col=><th key={col.key} className="px-4 py-3 font-medium">{col.label}</th>)}<th className="px-4 py-3">عملیات</th></tr></thead><tbody className="divide-y divide-border-default dark:divide-border-default">{filtered.map((item,index)=><tr key={String(item.id??index)} className="hover:bg-surface-subtle dark:hover:bg-surface-muted">{config.columns.map(col=><td key={col.key} className="max-w-xs px-4 py-3 text-content-secondary dark:text-content-primary"><span className="line-clamp-2">{displayWithLookup(item[col.key],col.lookupField,options,col.enumLabels,config.fields.find(field=>field.name.toLowerCase()===col.key.toLowerCase())?.type,col.key)}</span></td>)}<td className="px-4 py-3"><div className="flex items-center gap-2"><button onClick={()=>{dialogReturnFocusRef.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setDetail(item);}} aria-label={`مشاهده ${config.singular}`} title="مشاهده" className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border-default text-content-secondary transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/20 dark:text-content-secondary dark:hover:bg-surface-muted"><Eye size={15}/></button>{config.detailsPath&&<Link href={`${config.detailsPath}/${String(item.id)}`} title="جزئیات کامل" aria-label={`جزئیات کامل ${config.singular}`} className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border-default text-content-secondary transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/20 dark:text-content-secondary dark:hover:bg-surface-muted"><ExternalLink size={15}/></Link>}{!config.readOnly&&!config.createOnly&&<button onClick={()=>beginEdit(item)} title="ویرایش" aria-label={`ویرایش ${config.singular}`} className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border-default text-content-secondary transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/20 border-border-default dark:text-content-secondary dark:hover:bg-surface-muted"><Pencil size={15}/></button>}{config.statusField&&<button onClick={()=>void toggleStatus(item)} title="تغییر وضعیت" aria-label={`تغییر وضعیت ${config.singular}`} className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-border-default text-content-secondary transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/20 border-border-default dark:text-content-secondary dark:hover:bg-surface-muted"><Power size={15}/></button>}{config.actions?.map(action=><button key={action.path} onClick={()=>void runAction(item,action)} title={action.label} className="rounded-lg border border-border-default px-2.5 py-2 text-xs text-content-secondary transition hover:border-elf/30 hover:bg-elf/5 hover:text-elf focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/20 border-border-default dark:text-content-secondary dark:hover:bg-surface-muted">{action.label}</button>)}</div></td></tr>)}</tbody></table></div>}
+      <div className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30" role="region" aria-label="جدول اطلاعات" tabIndex={0}>
+        <table className="w-full min-w-[720px] text-right text-sm">
+          <thead className="bg-surface-subtle text-xs text-content-muted dark:bg-surface-muted">
+            <tr>{config.columns.map(col => <th key={col.key} className="px-4 py-3 font-medium">{col.label}</th>)}</tr>
+          </thead>
+          <tbody className="divide-y divide-border-default dark:divide-border-default">
+            {filtered.map((item,index) => <tr key={String(item.id ?? index)} className="hover:bg-surface-subtle dark:hover:bg-surface-muted">
+              {config.columns.map((col,colIndex) => {
+                const value = displayWithLookup(item[col.key],col.lookupField,options,col.enumLabels,config.fields.find(field=>field.name.toLowerCase()===col.key.toLowerCase())?.type,col.key);
+                return <td key={col.key} className="max-w-xs px-4 py-3 text-content-secondary dark:text-content-primary">
+                  {colIndex === 0 && item.id ? <Link href={`/dashboard/education/${resourceKey}/${String(item.id)}`} className="font-semibold text-content-primary transition hover:text-elf hover:underline dark:text-content-primary">{value}</Link> : <span className="line-clamp-2">{value}</span>}
+                </td>;
+              })}
+            </tr>)}
+          </tbody>
+        </table>
+      </div>}
     </section>
     {(editor||detail)&&<div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-gray-950/60 p-3 backdrop-blur-[2px] sm:items-center sm:p-5" onMouseDown={e=>{if(e.target===e.currentTarget){closeEditor();setDetail(null);}}}>
       <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="education-resource-dialog-title" className="relative my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border-default bg-surface-raised p-4 text-content-primary shadow-xl sm:max-h-[calc(100dvh-2.5rem)] sm:p-6 border-border-default dark:bg-surface-page dark:text-content-primary">
