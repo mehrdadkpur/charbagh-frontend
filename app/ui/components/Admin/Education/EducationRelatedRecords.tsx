@@ -177,6 +177,15 @@ async function buildGroups(resource: string, item: Row): Promise<RelatedGroup[]>
     case "Evaluations":
       await add(directGroup("جلسه آموزشی", refs(["LessonSessions", item.lessonSessionId])));
       break;
+    case "Teachers":
+      await Promise.all([
+        add(getMany("سازهای تحت تدریس", "TeacherInstruments", `/api/TeacherInstruments/teacher/${id}`, value => value.isActive !== false)),
+        add(getMany("تخصیص‌های آموزشی این مدرس", "LessonAssignments", "/api/LessonAssignments", value => same(value.teacherId, id))),
+      ]);
+      break;
+    case "Students":
+      await add(getMany("تخصیص‌های آموزشی این هنرآموز", "LessonAssignments", "/api/LessonAssignments", value => same(value.studentId, id)));
+      break;
     case "Instruments":
       await Promise.all([
         add(directGroup("دسته‌بندی ساز", refs(["InstrumentCategories", item.instrumentCategoryId]))),
