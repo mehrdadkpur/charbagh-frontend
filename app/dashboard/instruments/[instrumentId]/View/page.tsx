@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { AlertCircle, ArrowRight, BookOpen, GraduationCap, Music2, RefreshCw, Users, UserRound } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import Loading from "@/app/loading";
+import EducationRelatedRecords from "@/app/ui/components/Admin/Education/EducationRelatedRecords";
 
 type Instrument = {
   id: string; instrumentCategoryId: string; name: string; englishName: string | null;
@@ -124,7 +125,7 @@ export default function InstrumentDetailsPage() {
           {students.length === 0 ? <p className="px-4 py-10 text-center text-sm text-content-muted">هنرآموزی برای این ساز ثبت نشده است.</p> : <ul className="divide-y divide-border-default">{students.map(p => <li key={p.id}><Link href={`/dashboard/students/${p.id}`} className="flex min-h-16 items-center gap-3 px-4 py-3 transition hover:bg-surface-subtle dark:hover:bg-surface-muted"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-subtle text-content-secondary dark:bg-surface-muted"><UserRound size={18}/></span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-content-primary dark:text-content-primary">{p.name}</span><span className="mt-1 block text-xs text-content-muted">{p.code ? `کد هنرآموزی: ${p.code}` : p.subtitle}</span></span><ArrowRight size={15} className="text-content-muted"/></Link></li>)}</ul>}
         </div>
       </section>
-      <Link href="/dashboard/books" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-3 text-sm font-semibold text-white"><BookOpen size={17}/>مشاهده کتاب‌های آموزشی<ArrowRight size={16}/></Link>
+      <EducationRelatedRecords resource="Instruments" item={item as unknown as Record<string, unknown>} />
     </main>
   );
 }
