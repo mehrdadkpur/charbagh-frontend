@@ -266,32 +266,9 @@ export default function ProfileNav() {
         border-border-default dark:bg-surface-page
       "
     >
-      <ActiveContextSwitcher />
-
       {/* Profile menu */}
       <div ref={menuRef} className="relative">
         <div className="flex items-center gap-1">
-          <Link
-            href="/dashboard"
-            aria-label="ورود به داشبورد"
-            title="داشبورد"
-            className="relative flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-elf/10 text-elf ring-1 ring-elf/15 transition hover:ring-2 hover:ring-elf/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:bg-elf/15"
-          >
-            {showProfileImage ? (
-              <Image
-                width={40}
-                height={40}
-                src={profileImageUrl!}
-                alt={displayName}
-                unoptimized
-                onError={() => setImageFailed(true)}
-                className="size-full object-cover"
-              />
-            ) : (
-              <CircleUserRound size={23} strokeWidth={1.8} />
-            )}
-          </Link>
-
           <button
             ref={menuTriggerRef}
             type="button"
@@ -299,16 +276,11 @@ export default function ProfileNav() {
             aria-expanded={isOpen}
             aria-haspopup="menu"
             aria-controls="account-actions-menu"
-            aria-label="گزینه خروج از حساب"
+            aria-label="باز کردن منوی حساب کاربری"
             className="group flex min-h-11 items-center gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 dark:hover:bg-surface-muted"
           >
-            <span className="hidden min-w-0 text-right sm:block sm:max-w-32 lg:max-w-40">
-              <span className="block truncate text-sm font-bold text-content-primary dark:text-content-primary">
-                {displayName}
-              </span>
-              <span className="mt-0.5 block text-[11px] text-content-muted dark:text-content-muted">
-                حساب کاربری
-              </span>
+            <span className="min-w-0 max-w-36 truncate text-sm font-bold text-content-primary dark:text-content-primary sm:max-w-44">
+              {displayName}
             </span>
             <ChevronDown
               size={15}
@@ -323,9 +295,9 @@ export default function ProfileNav() {
             role="menu"
             aria-label="گزینه‌های حساب کاربری"
             className="
-              fixed left-3 right-3 top-[4.5rem] z-[70] w-auto
-              overflow-hidden rounded-2xl
-              sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-3 sm:w-64
+              fixed left-3 right-3 top-[4.5rem] z-[70] max-h-[calc(100dvh-5.5rem)] w-auto
+              overflow-y-auto overscroll-contain rounded-2xl
+              sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-3 sm:w-80
               border border-border-default bg-surface-raised
               shadow-xl shadow-gray-900/10
               ring-1 ring-black/2
@@ -368,8 +340,11 @@ export default function ProfileNav() {
               </div>
             </div>
 
+            {/* Active roles and branches */}
+            <ActiveContextSwitcher />
+
             {/* Account action */}
-            <div className="space-y-1 p-2">
+            <div className="p-2">
               <button
                 type="button"
                 role="menuitem"
