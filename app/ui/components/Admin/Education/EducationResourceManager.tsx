@@ -211,7 +211,7 @@ export default function EducationResourceManager({ config }: { config: Education
 
       <section aria-label={`خلاصه آماری ${config.title}`} className={`grid gap-3 ${config.statusField ? "sm:grid-cols-2 xl:grid-cols-3" : "sm:grid-cols-2"}`}>
         <AdminSummaryCard
-          title={`کل ${config.singular}${config.singular.endsWith("ها") ? "" : "ها"}`}
+          title={`کل ${config.title}`}
           value={items.length}
           icon={ListFilter}
           description={`تعداد کل ${config.title} ثبت‌شده در سامانه`}
