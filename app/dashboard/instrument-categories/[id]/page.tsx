@@ -68,13 +68,11 @@ export default function InstrumentCategoryDetailsPage() {
     setLoading(true);
     setError(null);
     try {
-      const [result, instrumentResult] = await Promise.all([
-        apiFetch<unknown>(`/api/InstrumentCategories/${id}`),
-        apiFetch<unknown>("/api/Instruments"),
-      ]);
+      const result = await apiFetch<unknown>(`/api/InstrumentCategories/${id}`);
       const parsed = unwrap(result);
       if (!parsed) throw new Error("اطلاعات دسته‌بندی در پاسخ سرور معتبر نیست.");
       setCategory(parsed);
+      const instrumentResult = await apiFetch<unknown>("/api/Instruments").catch(() => []);
       setInstruments(readArray(instrumentResult).filter(item => item.instrumentCategoryId === id));
       setName(parsed.name);
       setDescription(parsed.description ?? "");
@@ -162,34 +160,6 @@ export default function InstrumentCategoryDetailsPage() {
       {error && <div role="alert" className="flex items-center gap-2 rounded-xl bg-status-danger/10 p-3 text-sm text-status-danger"><AlertCircle size={17}/>{error}</div>}
 
       <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm dark:bg-surface-page">
-        <div className="flex flex-col gap-2 border-b border-border-default p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-bold text-content-primary dark:text-content-primary">سازهای این دسته‌بندی</h2>
-            <p className="mt-1 text-sm text-content-muted">فهرست سازهای مرتبط با این دسته‌بندی</p>
-          </div>
-          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-elf/10 px-3 py-1.5 text-sm font-bold text-elf">
-            <Music2 size={16}/>{instruments.length.toLocaleString("fa-IR")} ساز
-          </span>
-        </div>
-        {instruments.length === 0 ? (
-          <p className="px-5 py-10 text-center text-sm text-content-muted">هنوز سازی در این دسته‌بندی ثبت نشده است.</p>
-        ) : (
-          <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
-            {instruments.map(instrument => (
-              <Link key={instrument.id} href={`/dashboard/instruments/${instrument.id}/View`} className="group flex min-h-16 items-center gap-3 rounded-xl border border-border-default p-3 transition hover:border-elf/40 hover:bg-elf/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/40 dark:hover:bg-elf/10">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf"><Music2 size={19}/></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-content-primary transition group-hover:text-elf dark:text-content-primary">{instrument.name}</span>
-                  <span className="mt-1 block truncate text-xs text-content-muted">{instrument.englishName || "نام انگلیسی ثبت نشده"}</span>
-                </span>
-                <ArrowRight size={16} className="shrink-0 text-content-muted transition group-hover:-translate-x-1 group-hover:text-elf"/>
-              </Link>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm dark:bg-surface-page">
         <div className="flex flex-col gap-4 border-b border-border-default bg-surface-subtle/70 p-5 dark:bg-surface-raised sm:flex-row sm:items-center">
           <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-elf/10 text-elf"><FolderTree size={27}/></span>
           <div className="min-w-0 flex-1 text-center sm:text-right">
@@ -218,6 +188,34 @@ export default function InstrumentCategoryDetailsPage() {
           </div>
           <p className="text-xs leading-6 text-content-muted sm:mr-auto">دکمه‌های عملیات بر اساس مجوزهای نقش فعال شما کنترل می‌شوند.</p>
         </div>
+      </section>
+
+      <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm dark:bg-surface-page">
+        <div className="flex flex-col gap-2 border-b border-border-default p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-content-primary dark:text-content-primary">سازهای این دسته‌بندی</h2>
+            <p className="mt-1 text-sm text-content-muted">فهرست سازهای مرتبط با این دسته‌بندی</p>
+          </div>
+          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-elf/10 px-3 py-1.5 text-sm font-bold text-elf">
+            <Music2 size={16}/>{instruments.length.toLocaleString("fa-IR")} ساز
+          </span>
+        </div>
+        {instruments.length === 0 ? (
+          <p className="px-5 py-10 text-center text-sm text-content-muted">هنوز سازی در این دسته‌بندی ثبت نشده است.</p>
+        ) : (
+          <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
+            {instruments.map(instrument => (
+              <Link key={instrument.id} href={`/dashboard/instruments/${instrument.id}/View`} className="group flex min-h-16 items-center gap-3 rounded-xl border border-border-default p-3 transition hover:border-elf/40 hover:bg-elf/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/40 dark:hover:bg-elf/10">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf"><Music2 size={19}/></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-semibold text-content-primary transition group-hover:text-elf dark:text-content-primary">{instrument.name}</span>
+                  <span className="mt-1 block truncate text-xs text-content-muted">{instrument.englishName || "نام انگلیسی ثبت نشده"}</span>
+                </span>
+                <ArrowRight size={16} className="shrink-0 text-content-muted transition group-hover:-translate-x-1 group-hover:text-elf"/>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       {editing && <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-gray-950/60 p-3 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditing(false); }}>
