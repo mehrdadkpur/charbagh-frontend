@@ -74,8 +74,8 @@ export default function InstrumentDetailsPage() {
         const teacherIds = distinctIds(teacherRows, "teacherId");
         const studentIds = distinctIds(assignmentRows, "studentId");
         const [teacherResults, studentResults] = await Promise.all([
-          Promise.all(teacherIds.map(id => apiFetch<unknown>(`/api/Teachers/${id}`).then(value => ({ id, value })).catch(() => ({ id, value: null }))),
-          Promise.all(studentIds.map(id => apiFetch<unknown>(`/api/Students/${id}`).then(value => ({ id, value })).catch(() => ({ id, value: null }))),
+          Promise.all(teacherIds.map(id => apiFetch<unknown>(`/api/Teachers/${id}`).then(value => ({ id, value })).catch(() => ({ id, value: null })))),
+          Promise.all(studentIds.map(id => apiFetch<unknown>(`/api/Students/${id}`).then(value => ({ id, value })).catch(() => ({ id, value: null })))),
         ]);
         if (!active) return;
         setTeachers(teacherResults.map(({ id, value }) => value ? person(value, id, "teacher") : { id, name: "مدرس", subtitle: "اطلاعات در دسترس نیست" }));
