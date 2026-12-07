@@ -73,7 +73,7 @@ export default function InstrumentCategoryDetailsPage() {
       if (!parsed) throw new Error("اطلاعات دسته‌بندی در پاسخ سرور معتبر نیست.");
       setCategory(parsed);
       const instrumentResult = await apiFetch<unknown>("/api/Instruments").catch(() => []);
-      setInstruments(readArray(instrumentResult).filter(item => item.instrumentCategoryId === id));
+      setInstruments(readArray(instrumentResult).filter(item => String(item.instrumentCategoryId ?? "").toLowerCase() === id.toLowerCase()));
       setName(parsed.name);
       setDescription(parsed.description ?? "");
     } catch (err) {
