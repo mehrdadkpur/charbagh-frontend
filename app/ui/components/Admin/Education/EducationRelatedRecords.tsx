@@ -44,7 +44,8 @@ function personName(value: Row): string {
 function labelOf(type: string, value: Row): string {
   switch (type) {
     case "Teachers":
-    case "Students": return personName(value);
+    case "Students":
+    case "Users": return personName(value);
     case "Instruments": return String(value.name ?? "ساز");
     case "Books": return String(value.title ?? "کتاب");
     case "BookItems": return String(value.title ?? "سرفصل");
@@ -69,6 +70,7 @@ function hrefOf(type: string, id: string): string {
     case "Instruments": return `/dashboard/instruments/${id}/View`;
     case "Teachers": return `/dashboard/teachers/${id}`;
     case "Students": return `/dashboard/students/${id}`;
+    case "Users": return `/dashboard/users/${id}`;
     case "LessonAssignments": return `/dashboard/lesson-assignments/${id}`;
     case "LessonSessions": return `/dashboard/lesson-sessions/${id}`;
     case "Branches": return `/dashboard/branches/${id}`;
@@ -184,13 +186,13 @@ async function buildGroups(resource: string, item: Row): Promise<RelatedGroup[]>
       await add(directGroup("جلسه و سرفصل کتاب", refs(["LessonSessions", item.lessonSessionId], ["BookItems", item.bookItemId])));
       break;
     case "Attendances":
-      await add(directGroup("جلسه آموزشی", refs(["LessonSessions", item.lessonSessionId])));
+      await add(directGroup("جلسه و ثبت‌کننده", refs(["LessonSessions", item.lessonSessionId], ["Users", item.recordedByUserId])));
       break;
     case "PracticeAssignments":
       await add(directGroup("جلسه و سرفصل تمرین", refs(["LessonSessions", item.lessonSessionId], ["BookItems", item.bookItemId])));
       break;
     case "Evaluations":
-      await add(directGroup("جلسه آموزشی", refs(["LessonSessions", item.lessonSessionId])));
+      await add(directGroup("جلسه و ارزیاب", refs(["LessonSessions", item.lessonSessionId], ["Users", item.evaluatedByUserId])));
       break;
     case "Teachers": {
       const [teacherLinks, assignments] = await Promise.all([
