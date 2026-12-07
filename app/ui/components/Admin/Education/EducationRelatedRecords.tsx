@@ -106,6 +106,13 @@ async function getMany(
   };
 }
 
+
+async function getSingle(title: string, type: string, endpoint: string): Promise<RelatedGroup> {
+  const value = row(await apiFetch<unknown>(endpoint));
+  const id = idOf(value.id);
+  return { title, items: id ? [{ id, label: labelOf(type, value), href: hrefOf(type, id) }] : [] };
+}
+
 async function directGroup(title: string, refs: Array<{ type: string; id: string }>): Promise<RelatedGroup> {
   const items = (await Promise.all(refs.filter(ref => ref.id).map(ref => getOne(ref.type, ref.id).catch(() => null))))
     .filter((value): value is RelatedItem => value !== null);
@@ -160,7 +167,7 @@ async function buildGroups(resource: string, item: Row): Promise<RelatedGroup[]>
       await Promise.all([
         add(directGroup("تخصیص آموزشی", refs(["LessonAssignments", item.lessonAssignmentId]))),
         add(getMany("محتوای این جلسه", "LessonContents", `/api/LessonContents/session/${id}`, () => true)),
-        add(directGroup("حضور و غیاب", refs(["Attendances", id]))),
+        add(getSingle("حضور و غیاب", "Attendances", `/api/Attendances/session/${id}`)),
         add(getMany("تکالیف تمرینی این جلسه", "PracticeAssignments", "/api/PracticeAssignments", value => same(value.lessonSessionId, id))),
         add(getMany("ارزیابی‌های این جلسه", "Evaluations", "/api/Evaluations", value => same(value.lessonSessionId, id))),
       ]);
