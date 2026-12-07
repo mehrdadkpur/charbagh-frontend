@@ -393,7 +393,7 @@ export default function BranchDetails({ branchId }: { branchId: string }) {
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div><h3 className="font-DanaDemiBold text-sm text-content-primary dark:text-content-primary">{sectionMeta[section].label}</h3><p className="mt-1 text-xs text-content-muted">{faNumber(filtered.length)} مورد در اطلاعات دریافت‌شده</p></div>
-          {section === "users" && canCreateMembership && isActiveContextBranch && <button type="button" onClick={() => void openAddUser()} className="inline-flex items-center gap-2 rounded-xl bg-elf px-3.5 py-2.5 text-xs font-DanaDemiBold text-white transition hover:brightness-95"><UserPlus size={16}/>افزودن کاربر به شعبه</button>}
+          {section === "users" && canViewMembership && canCreateMembership && isActiveContextBranch && <button type="button" onClick={() => void openAddUser()} className="inline-flex items-center gap-2 rounded-xl bg-elf px-3.5 py-2.5 text-xs font-DanaDemiBold text-white transition hover:brightness-95"><UserPlus size={16}/>افزودن کاربر به شعبه</button>}
         </div>
         <div className="relative w-full sm:max-w-xs"><Search size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-content-muted"/><input value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} placeholder="جست‌وجو در این بخش..." className="w-full rounded-xl border border-border-default bg-surface-raised py-2.5 pr-9 pl-3 text-sm outline-none transition focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"/></div>
       </div>
