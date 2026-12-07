@@ -204,13 +204,13 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
   };
 
   if (loading) return <main dir="rtl" className="mx-auto max-w-5xl space-y-4 px-4 py-8"><div className="h-8 w-64 animate-pulse rounded-lg bg-surface-muted"/><div className="h-56 animate-pulse rounded-2xl bg-surface-muted"/></main>;
+  const listPath = config.listPath ?? `/dashboard/${config.endpoint.split("/").pop()?.replace(/[A-Z]/g, (letter, index) => index ? `-${letter.toLowerCase()}` : letter.toLowerCase())}`;
 
   if (!item) return <main dir="rtl" className="flex min-h-[55vh] items-center justify-center px-4"><div className="w-full max-w-md rounded-2xl border border-border-default bg-surface-raised p-8 text-center dark:bg-surface-page"><AlertCircle size={30} className="mx-auto text-status-danger"/><h1 className="mt-3 font-semibold text-content-primary dark:text-content-primary">دریافت جزئیات ناموفق بود</h1><p className="mt-2 text-sm text-content-muted">{error ?? "مورد موردنظر پیدا نشد."}</p><div className="mt-5 flex justify-center gap-2"><button type="button" onClick={() => setRetry(value => value + 1)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-elf px-4 text-sm text-white"><RefreshCw size={15}/>تلاش دوباره</button><Link href={listPath} className="inline-flex min-h-11 items-center rounded-xl border border-border-default px-4 text-sm">بازگشت</Link></div></div></main>;
 
   const titleField = config.columns[0]?.key;
   const title = titleField ? String(item[titleField] ?? config.singular) : config.singular;
   const statusValue = config.statusField ? Boolean(item[config.statusField]) : null;
-  const listPath = config.listPath ?? `/dashboard/${config.endpoint.split("/").pop()?.replace(/[A-Z]/g, (letter, index) => index ? `-${letter.toLowerCase()}` : letter.toLowerCase())}`;
 
   return (
     <main dir="rtl" className="mx-auto w-full max-w-5xl space-y-6 px-3 py-6 sm:px-5 lg:px-8">
