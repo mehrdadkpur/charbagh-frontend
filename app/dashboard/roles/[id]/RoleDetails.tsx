@@ -637,7 +637,7 @@ const handleAddUser = async () => {
         <div className="flex items-start gap-3">
           <Link
             href="/dashboard/roles"
-            className="mt-1 rounded-xl border border-border-default p-2 text-content-muted transition hover:bg-surface-muted border-border-default dark:hover:bg-surface-muted"
+            className="mt-1 rounded-xl border border-border-default p-2 text-content-muted transition hover:bg-surface-muted dark:hover:bg-surface-muted"
             title="بازگشت به نقش‌ها"
           >
             <ArrowRight size={19} />
@@ -684,7 +684,7 @@ const handleAddUser = async () => {
 
           <Link
             href={`/dashboard/roles/${role.id}/edit`}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm text-content-secondary transition hover:bg-surface-subtle border-border-default dark:text-content-primary dark:hover:bg-surface-muted"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm text-content-secondary transition hover:bg-surface-subtle dark:text-content-primary dark:hover:bg-surface-muted"
           >
             <Pencil size={16} />
             ویرایش نقش
@@ -721,7 +721,7 @@ const handleAddUser = async () => {
       </div>
 
       {/* Role information */}
-      <section className="rounded-2xl border border-border-default bg-surface-raised p-5 border-border-default dark:bg-surface-page">
+      <section className="rounded-2xl border border-border-default bg-surface-raised p-5 dark:bg-surface-page">
         <div className="mb-4 flex items-center gap-2">
           <Info size={19} className="text-elf" />
           <h2 className="font-DanaDemiBold text-content-primary dark:text-content-primary">
@@ -738,7 +738,7 @@ const handleAddUser = async () => {
       </section>
 
       {/* Users */}
-      <section className="rounded-2xl border border-border-default bg-surface-raised p-5 border-border-default dark:bg-surface-page">
+      <section className="rounded-2xl border border-border-default bg-surface-raised p-5 dark:bg-surface-page">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="flex items-center gap-2 font-DanaDemiBold text-content-primary dark:text-content-primary">
@@ -773,14 +773,14 @@ const handleAddUser = async () => {
               setUserPage(1);
             }}
             placeholder="جست‌وجوی نام، موبایل یا شعبه..."
-            className="w-full rounded-xl border border-border-default bg-surface-raised py-2.5 pr-10 pl-3 text-sm outline-none transition focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
+            className="w-full rounded-xl border bg-surface-raised py-2.5 pr-10 pl-3 text-sm outline-none transition focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
           />
         </div>
 
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[760px] text-right text-sm">
             <thead>
-              <tr className="border-b border-border-default text-xs text-content-muted border-border-default">
+              <tr className="border-b text-xs text-content-muted border-border-default">
                 <th className="px-3 py-3 font-medium">کاربر</th>
                 <th className="px-3 py-3 font-medium">موبایل</th>
                 <th className="px-3 py-3 font-medium">شعبه</th>
@@ -798,7 +798,7 @@ const handleAddUser = async () => {
                 return (
                   <tr
                     key={user.userBranchRoleId}
-                    className="border-b border-border-default last:border-0 border-border-default/70"
+                    className="border-b border-border-default last:border-0"
                   >
                     <td className="px-3 py-4">
                       <div className="font-DanaDemiBold text-content-primary dark:text-content-primary">
@@ -881,7 +881,7 @@ const handleAddUser = async () => {
       </section>
 
       {/* Permissions */}
-      <section className="rounded-2xl border border-border-default bg-surface-raised p-5 border-border-default dark:bg-surface-page">
+      <section className="rounded-2xl border border-border-default bg-surface-raised p-5 dark:bg-surface-page">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="flex items-center gap-2 font-DanaDemiBold text-content-primary dark:text-content-primary">
@@ -916,7 +916,7 @@ const handleAddUser = async () => {
             {permissionsByModule.map(([module, permissions]) => (
               <div
                 key={module}
-                className="overflow-hidden rounded-xl border border-border-default border-border-default"
+                className="overflow-hidden rounded-xl border border-border-default"
               >
                 <div className="flex items-center justify-between bg-surface-subtle px-4 py-3 dark:bg-surface-raised">
                   <h3 dir="ltr" className="text-sm font-DanaDemiBold text-content-primary dark:text-content-primary">
@@ -1012,7 +1012,7 @@ const handleAddUser = async () => {
                 }
               }}
               placeholder="مثلاً ۱۲۳۴۵۶۷۸۹۰"
-              className="min-w-0 flex-1 rounded-xl border border-border-default bg-surface-raised px-3 py-3 text-center tracking-widest text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
+              className="min-w-0 flex-1 rounded-xl border border-border-default bg-surface-raised px-3 py-3 text-center tracking-widest text-sm outline-none focus:border-elf dark:bg-surface-page dark:text-content-primary"
             />
             <button
               type="button"
@@ -1084,7 +1084,7 @@ const handleAddUser = async () => {
                 id="role-user-branch"
                 value={selectedUserBranchId}
                 onChange={(event) => setSelectedUserBranchId(event.target.value)}
-                className="w-full rounded-xl border border-border-default bg-surface-raised p-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
+                className="w-full rounded-xl border border-border-default bg-surface-raised p-3 text-sm outline-none focus:border-elf dark:bg-surface-page dark:text-content-primary"
               >
                 <option value="">انتخاب شعبه</option>
                 {availableUserBranches.map((item) => (
@@ -1121,14 +1121,14 @@ const handleAddUser = async () => {
               value={permissionSearch}
               onChange={(e) => setPermissionSearch(e.target.value)}
               placeholder="جست‌وجوی مجوز یا ماژول..."
-              className="w-full rounded-xl border border-border-default bg-surface-raised py-3 pr-10 pl-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
+              className="w-full rounded-xl border bg-surface-raised py-3 pr-10 pl-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
             />
           </div>
 
           <select
             value={selectedPermissionId}
             onChange={(e) => setSelectedPermissionId(e.target.value)}
-            className="w-full rounded-xl border border-border-default bg-surface-raised p-3 text-sm outline-none focus:border-elf border-border-default dark:bg-surface-page dark:text-content-primary"
+            className="w-full rounded-xl border border-border-default bg-surface-raised p-3 text-sm outline-none focus:border-elf dark:bg-surface-page dark:text-content-primary"
           >
             <option value="">انتخاب مجوز</option>
             {unassignedPermissions.map((permission) => (
@@ -1177,7 +1177,7 @@ function SummaryCard({
   };
 
   return (
-    <div className="rounded-2xl border border-border-default bg-surface-raised p-5 border-border-default dark:bg-surface-page">
+    <div className="rounded-2xl border bg-surface-raised p-5 border-border-default dark:bg-surface-page">
       <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${colors[color]}`}>
         {icon}
       </div>
@@ -1227,7 +1227,7 @@ function Modal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-raised p-5 shadow-xl border-border-default dark:bg-surface-page">
+      <div className="w-full max-w-lg rounded-2xl border border-border-default bg-surface-raised p-5 shadow-xl dark:bg-surface-page">
         <div className="mb-5 flex items-center justify-between">
           <h3 className="font-DanaDemiBold text-content-primary dark:text-content-primary">
             {title}
@@ -1264,7 +1264,7 @@ function ModalActions({
       <button
         type="button"
         onClick={onCancel}
-        className="rounded-xl border border-border-default px-4 py-2.5 text-sm text-content-secondary border-border-default dark:text-content-secondary"
+        className="rounded-xl border border-border-default px-4 py-2.5 text-sm text-content-secondary dark:text-content-secondary"
       >
         انصراف
       </button>
@@ -1294,12 +1294,12 @@ function Pagination({
   if (totalPages <= 1) return null;
 
   return (
-    <div className="mt-4 flex items-center justify-between border-t border-border-default pt-4 border-border-default">
+    <div className="mt-4 flex items-center justify-between border-t border-border-default pt-4">
       <button
         type="button"
         disabled={currentPage === 1}
         onClick={() => onChange(currentPage - 1)}
-        className="rounded-lg border border-border-default px-3 py-2 text-xs disabled:opacity-40 border-border-default"
+        className="rounded-lg border border-border-default px-3 py-2 text-xs disabled:opacity-40"
       >
         قبلی
       </button>
@@ -1312,7 +1312,7 @@ function Pagination({
         type="button"
         disabled={currentPage === totalPages}
         onClick={() => onChange(currentPage + 1)}
-        className="rounded-lg border border-border-default px-3 py-2 text-xs disabled:opacity-40 border-border-default"
+        className="rounded-lg border border-border-default px-3 py-2 text-xs disabled:opacity-40"
       >
         بعدی
       </button>
