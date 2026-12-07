@@ -210,7 +210,7 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
   const titleField = config.columns[0]?.key;
   const title = titleField ? String(item[titleField] ?? config.singular) : config.singular;
   const statusValue = config.statusField ? Boolean(item[config.statusField]) : null;
-  const listPath = config.listPath ?? listPath;
+  const listPath = config.listPath ?? `/dashboard/${config.endpoint.split("/").pop()?.replace(/[A-Z]/g, (letter, index) => index ? `-${letter.toLowerCase()}` : letter.toLowerCase())}`;
 
   return (
     <main dir="rtl" className="mx-auto w-full max-w-5xl space-y-6 px-3 py-6 sm:px-5 lg:px-8">
