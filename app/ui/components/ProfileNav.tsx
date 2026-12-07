@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   House,
-  LayoutDashboard,
+  Settings,
   LogIn,
   LogOut,
   LoaderCircle,
@@ -269,26 +269,6 @@ export default function ProfileNav() {
         border-border-default dark:bg-surface-page
       "
     >
-      <Link
-        href={isDashboard ? "/" : "/dashboard"}
-        aria-label={isDashboard ? "رفتن به صفحه اصلی سایت" : "رفتن به داشبورد"}
-        title={isDashboard ? "صفحه اصلی سایت" : "داشبورد"}
-        className="
-          inline-flex min-h-11 shrink-0 items-center justify-center gap-2
-          rounded-xl border border-elf/15 bg-elf/5 px-3
-          text-sm font-semibold text-elf transition-all
-          hover:-translate-y-0.5 hover:border-elf/30 hover:bg-elf/10
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50
-          active:translate-y-0
-          dark:border-elf/25 dark:bg-elf/10 dark:text-elf
-        "
-      >
-        {isDashboard ? <House size={17} aria-hidden="true" /> : <LayoutDashboard size={17} aria-hidden="true" />}
-        <span className="hidden sm:inline">
-          {isDashboard ? "صفحه اصلی سایت" : "داشبورد"}
-        </span>
-      </Link>
-
       {/* Profile menu */}
       <div ref={menuRef} className="relative">
         <div className="flex items-center gap-1">
@@ -347,13 +327,37 @@ export default function ProfileNav() {
                   )}
                 </span>
 
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-content-primary dark:text-content-primary">
-                    {displayName}
-                  </p>
-                  <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
-                    حساب کاربری چار باغ
-                  </p>
+                <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-content-primary dark:text-content-primary">
+                      {displayName}
+                    </p>
+                    <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
+                      حساب کاربری چار باغ
+                    </p>
+                  </div>
+
+                  <Link
+                    href={isDashboard ? "/" : "/dashboard"}
+                    role="menuitem"
+                    aria-label={isDashboard ? "رفتن به صفحه اصلی سایت" : "رفتن به داشبورد"}
+                    title={isDashboard ? "صفحه اصلی سایت" : "داشبورد"}
+                    onClick={() => setIsOpen(false)}
+                    className="
+                      inline-flex size-10 shrink-0 items-center justify-center
+                      rounded-xl border border-border-default bg-surface-raised
+                      text-content-secondary transition-colors
+                      hover:border-elf/30 hover:bg-elf/10 hover:text-elf
+                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50
+                      dark:bg-surface-page dark:hover:bg-elf/10 dark:hover:text-elf
+                    "
+                  >
+                    {isDashboard ? (
+                      <House size={18} aria-hidden="true" />
+                    ) : (
+                      <Settings size={18} aria-hidden="true" />
+                    )}
+                  </Link>
                 </div>
               </div>
 
