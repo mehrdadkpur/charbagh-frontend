@@ -6,12 +6,14 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
+  House,
+  LayoutDashboard,
   LogIn,
   LogOut,
   LoaderCircle,
   UserRound,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 import Notifications from "./Notifications";
@@ -41,6 +43,8 @@ function getDisplayName(user: IUser): string {
 
 export default function ProfileNav() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isDashboard = pathname.startsWith("/dashboard");
 
   const [user, setUser] = useState<IUser | null>(null);
   const [loading, setLoading] = useState(true);
@@ -265,6 +269,26 @@ export default function ProfileNav() {
         border-border-default dark:bg-surface-page
       "
     >
+      <Link
+        href={isDashboard ? "/" : "/dashboard"}
+        aria-label={isDashboard ? "رفتن به صفحه اصلی سایت" : "رفتن به داشبورد"}
+        title={isDashboard ? "صفحه اصلی سایت" : "داشبورد"}
+        className="
+          inline-flex min-h-11 shrink-0 items-center justify-center gap-2
+          rounded-xl border border-elf/15 bg-elf/5 px-3
+          text-sm font-semibold text-elf transition-all
+          hover:-translate-y-0.5 hover:border-elf/30 hover:bg-elf/10
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50
+          active:translate-y-0
+          dark:border-elf/25 dark:bg-elf/10 dark:text-elf
+        "
+      >
+        {isDashboard ? <House size={17} aria-hidden="true" /> : <LayoutDashboard size={17} aria-hidden="true" />}
+        <span className="hidden sm:inline">
+          {isDashboard ? "صفحه اصلی سایت" : "داشبورد"}
+        </span>
+      </Link>
+
       {/* Profile menu */}
       <div ref={menuRef} className="relative">
         <div className="flex items-center gap-1">
