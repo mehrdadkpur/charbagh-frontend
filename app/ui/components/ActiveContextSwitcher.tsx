@@ -94,7 +94,6 @@ export default function ActiveContextSwitcher() {
           (!localStorage.getItem("activeContextChosen") ||
             (hasSavedPreference && !preferenceIsAvailable))
         ) {
-          setOpen(true);
         }
       } catch (error) {
         if (!cancelled) {
