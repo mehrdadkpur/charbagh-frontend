@@ -229,6 +229,7 @@ export default function EducationResourceManager({ config }: { config: Education
       </div>
       {error&&<div role="alert" className="m-4 flex items-start gap-2 rounded-xl bg-status-danger/10 p-3 text-sm text-status-danger"><AlertCircle size={17} className="mt-0.5 shrink-0"/><span>{error}</span><button type="button" aria-label="بستن پیام خطا" onClick={()=>setError(null)} className="mr-auto flex size-11 items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger"><X size={15}/></button></div>}
       {loading?<div className="p-12 text-center text-sm text-content-muted">در حال دریافت اطلاعات...</div>:filtered.length===0?<div className="p-12 text-center text-sm text-content-muted">موردی برای نمایش وجود ندارد.</div>:
+      <>
       <div className="hidden overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30 md:block" role="region" aria-label="جدول اطلاعات" tabIndex={0}>
         <table className="w-full min-w-[720px] text-right text-sm">
           <thead className="bg-surface-subtle text-xs text-content-muted dark:bg-surface-muted">
@@ -260,7 +261,7 @@ export default function EducationResourceManager({ config }: { config: Education
             </div>
           </Link>;
         })}
-      </div>}
+      </div></>}
     </section>
     {(editor||detail)&&<div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-gray-950/60 p-3 backdrop-blur-[2px] sm:items-center sm:p-5" onMouseDown={e=>{if(e.target===e.currentTarget){closeEditor();setDetail(null);}}}>
       <section ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="education-resource-dialog-title" className="relative my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border-default bg-surface-raised p-4 text-content-primary shadow-xl sm:max-h-[calc(100dvh-2.5rem)] sm:p-6 border-border-default dark:bg-surface-page dark:text-content-primary">
