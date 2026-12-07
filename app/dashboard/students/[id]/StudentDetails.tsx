@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 
 import { apiFetch } from "@/lib/apiFetch";
+import EducationRelatedRecords from "@/app/ui/components/Admin/Education/EducationRelatedRecords";
 import { ApiError } from "@/helper/ApiError";
 import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 import type { IStudent, IStudentDetails } from "@/lib/types";
@@ -397,6 +398,8 @@ export default function StudentDetails({ studentId }: { studentId: string }) {
               </div>
             )}
           </section>
+          <EducationRelatedRecords resource="Students" item={student as unknown as Record<string, unknown>} />
+
         </>
       )}
 
