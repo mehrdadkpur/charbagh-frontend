@@ -229,7 +229,7 @@ export default function EducationResourceManager({ config }: { config: Education
       </div>
       {error&&<div role="alert" className="m-4 flex items-start gap-2 rounded-xl bg-status-danger/10 p-3 text-sm text-status-danger"><AlertCircle size={17} className="mt-0.5 shrink-0"/><span>{error}</span><button type="button" aria-label="بستن پیام خطا" onClick={()=>setError(null)} className="mr-auto flex size-11 items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-status-danger"><X size={15}/></button></div>}
       {loading?<div className="p-12 text-center text-sm text-content-muted">در حال دریافت اطلاعات...</div>:filtered.length===0?<div className="p-12 text-center text-sm text-content-muted">موردی برای نمایش وجود ندارد.</div>:
-      <div className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30" role="region" aria-label="جدول اطلاعات" tabIndex={0}>
+      <div className="hidden overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30 md:block" role="region" aria-label="جدول اطلاعات" tabIndex={0}>
         <table className="w-full min-w-[720px] text-right text-sm">
           <thead className="bg-surface-subtle text-xs text-content-muted dark:bg-surface-muted">
             <tr>{config.columns.map(col => <th key={col.key} className="px-4 py-3 font-medium">{col.label}</th>)}</tr>
@@ -245,6 +245,21 @@ export default function EducationResourceManager({ config }: { config: Education
             </tr>)}
           </tbody>
         </table>
+      </div>
+      <div className="space-y-3 p-4 md:hidden">
+        {filtered.map((item,index) => {
+          const first = config.columns[0];
+          const title = first ? displayWithLookup(item[first.key],first.lookupField,options,first.enumLabels,config.fields.find(field=>field.name.toLowerCase()===first.key.toLowerCase())?.type,first.key) : config.singular;
+          return <Link key={String(item.id ?? index)} href={`/dashboard/education/${resourceKey}/${String(item.id)}`} className="block rounded-xl border border-border-default p-4 transition hover:border-elf/40 hover:bg-elf/5 dark:hover:bg-elf/10">
+            <p className="font-semibold text-content-primary dark:text-content-primary">{title}</p>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              {config.columns.slice(1).map(col => <div key={col.key} className="min-w-0">
+                <p className="text-[11px] text-content-muted">{col.label}</p>
+                <p className="mt-1 truncate text-sm text-content-secondary dark:text-content-primary">{displayWithLookup(item[col.key],col.lookupField,options,col.enumLabels,config.fields.find(field=>field.name.toLowerCase()===col.key.toLowerCase())?.type,col.key)}</p>
+              </div>)}
+            </div>
+          </Link>;
+        })}
       </div>}
     </section>
     {(editor||detail)&&<div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-gray-950/60 p-3 backdrop-blur-[2px] sm:items-center sm:p-5" onMouseDown={e=>{if(e.target===e.currentTarget){closeEditor();setDetail(null);}}}>
