@@ -366,8 +366,8 @@ const handleSearchUser = async () => {
 
     const matchedUsers = availableUsers.filter(
       (item) =>
-        item.nationalIdentificationNumber?.trim() === nationalCode &&
-        item.status === 1
+        normalizeNationalCode(item.nationalIdentificationNumber ?? "") === nationalCode &&
+        Number(item.status) === 1
     );
 
     if (matchedUsers.length === 0) {
@@ -404,13 +404,10 @@ const handleAddUser = async () => {
   try {
     setBusy(true);
 
-    await apiFetch("/api/userBranchRoles", {
+    await apiFetch(`/api/roles/${role.id}/users`, {
       method: "POST",
       body: JSON.stringify({
         userBranchId: selectedUserBranchId,
-        roleId: role.id,
-        isDefault: false,
-        assignedBy: null,
       }),
     });
 
