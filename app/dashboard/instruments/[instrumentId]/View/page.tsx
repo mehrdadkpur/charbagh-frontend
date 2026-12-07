@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { AlertCircle, ArrowRight, BookOpen, GraduationCap, Music2, RefreshCw, Users, UserRound } from "lucide-react";
+import { AlertCircle, ArrowRight, GraduationCap, Music2, RefreshCw, Users, UserRound } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import Loading from "@/app/loading";
 import EducationRelatedRecords from "@/app/ui/components/Admin/Education/EducationRelatedRecords";
