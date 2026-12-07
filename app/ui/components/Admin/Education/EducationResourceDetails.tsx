@@ -8,6 +8,7 @@ import { apiFetch } from "@/lib/apiFetch";
 import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 import type { EducationResourceConfig, EducationField } from "./EducationResourceManager";
 import InstrumentPeople from "./InstrumentPeople";
+import EducationRelatedRecords from "./EducationRelatedRecords";
 
 type Row = Record<string, unknown>;
 type Option = { value: string | number; label: string };
@@ -248,6 +249,8 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
       </section>
 
       {config.endpoint === "/api/Instruments" && <InstrumentPeople instrumentId={id} />}
+
+      <EducationRelatedRecords resource={moduleName} item={item} />
 
       {editing && <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-gray-950/60 p-3 backdrop-blur-sm" onMouseDown={event => { if (event.target === event.currentTarget) setEditing(false); }}>
         <form onSubmit={event => void save(event)} className="w-full max-w-2xl space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5 shadow-2xl dark:bg-surface-page sm:p-6">
