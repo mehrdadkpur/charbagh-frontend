@@ -122,7 +122,7 @@ export default function ProfileNav() {
     if (!isOpen) return;
 
     const getMenuItems = () =>
-      Array.from(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"], [role="menuitemradio"]') ?? []);
+      Array.from(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled]), [role="menuitemradio"]:not([disabled])') ?? []);
     const items = getMenuItems();
     items[0]?.focus();
 
