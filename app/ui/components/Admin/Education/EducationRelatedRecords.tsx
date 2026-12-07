@@ -107,6 +107,14 @@ async function getMany(
 }
 
 
+
+async function idsGroup(title: string, type: string, ids: string[]): Promise<RelatedGroup> {
+  const unique = [...new Set(ids.filter(Boolean))];
+  const items = (await Promise.all(unique.map(id => getOne(type, id).catch(() => null))))
+    .filter((value): value is RelatedItem => value !== null);
+  return { title, items };
+}
+
 async function getSingle(title: string, type: string, endpoint: string): Promise<RelatedGroup> {
   const value = row(await apiFetch<unknown>(endpoint));
   const id = idOf(value.id);
@@ -184,15 +192,26 @@ async function buildGroups(resource: string, item: Row): Promise<RelatedGroup[]>
     case "Evaluations":
       await add(directGroup("جلسه آموزشی", refs(["LessonSessions", item.lessonSessionId])));
       break;
-    case "Teachers":
+    case "Teachers": {
+      const [teacherLinks, assignments] = await Promise.all([
+        apiFetch<unknown>(`/api/TeacherInstruments/teacher/${id}`).then(rows).catch(() => []),
+        apiFetch<unknown>("/api/LessonAssignments").then(rows).catch(() => []),
+      ]);
       await Promise.all([
-        add(getMany("سازهای تحت تدریس", "TeacherInstruments", `/api/TeacherInstruments/teacher/${id}`, value => value.isActive !== false)),
-        add(getMany("تخصیص‌های آموزشی این مدرس", "LessonAssignments", "/api/LessonAssignments", value => same(value.teacherId, id))),
+        add(idsGroup("سازهای تحت تدریس", "Instruments", teacherLinks.filter(value => value.isActive !== false).map(value => idOf(value.instrumentId)))),
+        add({ title: "تخصیص‌های آموزشی این مدرس", items: assignments.filter(value => same(value.teacherId, id)).map(value => ({ id: idOf(value.id), label: labelOf("LessonAssignments", value), href: hrefOf("LessonAssignments", idOf(value.id)) })).filter(value => Boolean(value.id)) }),
       ]);
       break;
-    case "Students":
-      await add(getMany("تخصیص‌های آموزشی این هنرآموز", "LessonAssignments", "/api/LessonAssignments", value => same(value.studentId, id)));
+    }
+    case "Students": {
+      const assignments = await apiFetch<unknown>("/api/LessonAssignments").then(rows).catch(() => []);
+      const studentAssignments = assignments.filter(value => same(value.studentId, id));
+      await Promise.all([
+        add(idsGroup("سازهای در حال آموزش", "Instruments", studentAssignments.map(value => idOf(value.instrumentId)))),
+        add({ title: "تخصیص‌های آموزشی این هنرآموز", items: studentAssignments.map(value => ({ id: idOf(value.id), label: labelOf("LessonAssignments", value), href: hrefOf("LessonAssignments", idOf(value.id)) })).filter(value => Boolean(value.id)) }),
+      ]);
       break;
+    }
     case "Instruments":
       await Promise.all([
         add(directGroup("دسته‌بندی ساز", refs(["InstrumentCategories", item.instrumentCategoryId]))),
