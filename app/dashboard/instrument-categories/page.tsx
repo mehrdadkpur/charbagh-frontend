@@ -49,8 +49,7 @@ export default function InstrumentCategoriesPage() {
   const filtered = useMemo(() => {
     const q = query.trim().toLocaleLowerCase("fa");
     return items.filter((item) => {
-      const matchesQuery = !q || [item.name, item.description]
-        .some((value) => String(value ?? "").toLocaleLowerCase("fa").includes(q));
+      const matchesQuery = !q || item.name.toLocaleLowerCase("fa").includes(q);
       const matchesStatus = status === "all" ||
         (status === "active" ? item.isActive : !item.isActive);
       return matchesQuery && matchesStatus;
@@ -97,7 +96,7 @@ export default function InstrumentCategoriesPage() {
           <label className="relative block w-full sm:max-w-md">
             <span className="sr-only">جست‌وجوی دسته‌بندی‌ها</span>
             <Search size={17} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-content-muted"/>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جست‌وجوی نام یا توضیحات..." className="h-11 w-full rounded-xl border border-border-default bg-white pr-10 pl-10 text-sm text-content-primary outline-none transition focus:border-elf focus:ring-4 focus:ring-elf/10 dark:bg-surface-page"/>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جست‌وجوی نام دسته‌بندی..." className="h-11 w-full rounded-xl border border-border-default bg-white pr-10 pl-10 text-sm text-content-primary outline-none transition focus:border-elf focus:ring-4 focus:ring-elf/10 dark:bg-surface-page"/>
             {query && <button type="button" onClick={() => setQuery("")} aria-label="پاک کردن جست‌وجو" className="absolute left-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-lg text-content-muted"><X size={15}/></button>}
           </label>
           <div className="flex items-center gap-2">
@@ -117,11 +116,10 @@ export default function InstrumentCategoriesPage() {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full min-w-[560px] text-right text-sm">
-                <thead className="bg-surface-subtle text-xs text-content-muted dark:bg-surface-raised"><tr><th className="px-5 py-4 font-semibold">نام دسته‌بندی</th><th className="px-5 py-4 font-semibold">توضیحات</th><th className="px-5 py-4 font-semibold">وضعیت</th></tr></thead>
+                <thead className="bg-surface-subtle text-xs text-content-muted dark:bg-surface-raised"><tr><th className="px-5 py-4 font-semibold">نام دسته‌بندی</th><th className="px-5 py-4 font-semibold">وضعیت</th></tr></thead>
                 <tbody className="divide-y divide-border-default">
                   {filtered.map((item) => <tr key={item.id} className="transition hover:bg-surface-subtle dark:hover:bg-surface-muted">
                     <td className="px-5 py-4"><Link href={`/dashboard/instrument-categories/${item.id}`} className="font-semibold text-content-primary transition hover:text-elf hover:underline dark:text-content-primary">{item.name}</Link></td>
-                    <td className="max-w-lg px-5 py-4 text-content-secondary dark:text-content-secondary"><span className="line-clamp-2">{item.description || "—"}</span></td>
                     <td className="px-5 py-4"><span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ${item.isActive ? "bg-status-success-bg text-status-success" : "bg-surface-muted text-content-secondary dark:bg-surface-raised"}`}><span className={`size-1.5 rounded-full ${item.isActive ? "bg-status-success" : "bg-content-muted"}`}/>{item.isActive ? "فعال" : "غیرفعال"}</span></td>
                   </tr>)}
                 </tbody>
@@ -130,7 +128,6 @@ export default function InstrumentCategoriesPage() {
             <div className="space-y-3 p-4 md:hidden">
               {filtered.map((item) => <Link key={item.id} href={`/dashboard/instrument-categories/${item.id}`} className="block rounded-xl border border-border-default p-4 transition hover:border-elf/40 hover:bg-elf/5 dark:hover:bg-elf/10">
                 <div className="flex items-start justify-between gap-3"><span className="font-semibold text-content-primary dark:text-content-primary">{item.name}</span><span className={`shrink-0 rounded-full px-2.5 py-1 text-xs ${item.isActive ? "bg-status-success-bg text-status-success" : "bg-surface-muted text-content-secondary"}`}>{item.isActive ? "فعال" : "غیرفعال"}</span></div>
-                <p className="mt-2 line-clamp-2 text-sm leading-6 text-content-muted">{item.description || "بدون توضیحات"}</p>
               </Link>)}
             </div>
           </>
