@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
-  CircleUserRound,
   LogIn,
   LogOut,
   LoaderCircle,
@@ -123,7 +122,7 @@ export default function ProfileNav() {
     if (!isOpen) return;
 
     const getMenuItems = () =>
-      Array.from(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([disabled])') ?? []);
+      Array.from(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"], [role="menuitemradio"]') ?? []);
     const items = getMenuItems();
     items[0]?.focus();
 
