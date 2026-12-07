@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { AlertCircle, Plus, RefreshCw, Search, X } from "lucide-react";
+import { AlertCircle, CircleCheck, CircleX, ListFilter, Plus, RefreshCw, Search, X } from "lucide-react";
+import { AdminSummaryCard } from "@/app/ui/components/AdminUI";
 import { apiFetch } from "@/lib/apiFetch";
 import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 
@@ -98,6 +99,8 @@ export default function EducationResourceManager({ config }: { config: Education
   const { can, loading: permissionsLoading } = useCurrentPermissions();
   const resourceKey = config.endpoint.split("/").filter(Boolean).pop() ?? "";
   const canCreate = !permissionsLoading && can(resourceKey, ["Create"]);
+  const activeCount = config.statusField ? items.filter(item => Boolean(item[config.statusField!])).length : 0;
+  const inactiveCount = config.statusField ? items.length - activeCount : 0;
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -205,6 +208,39 @@ export default function EducationResourceManager({ config }: { config: Education
         </div>
         {!config.readOnly && canCreate && <button type="button" onClick={() => { setError(null); setCreating(true); }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20"><Plus size={17}/>افزودن {config.singular}</button>}
       </header>
+
+      <section aria-label={`خلاصه آماری ${config.title}`} className={`grid gap-3 ${config.statusField ? "sm:grid-cols-2 xl:grid-cols-3" : "sm:grid-cols-2"}`}>
+        <AdminSummaryCard
+          title={`کل ${config.singular}${config.singular.endsWith("ها") ? "" : "ها"}`}
+          value={items.length}
+          icon={ListFilter}
+          description={`تعداد کل ${config.title} ثبت‌شده در سامانه`}
+          accent
+        />
+        {config.statusField ? (
+          <>
+            <AdminSummaryCard
+              title="موارد فعال"
+              value={activeCount}
+              icon={CircleCheck}
+              description={`مواردی که در حال حاضر فعال هستند`}
+            />
+            <AdminSummaryCard
+              title="موارد غیرفعال"
+              value={inactiveCount}
+              icon={CircleX}
+              description="مواردی که غیرفعال شده‌اند"
+            />
+          </>
+        ) : (
+          <AdminSummaryCard
+            title="نتایج فهرست"
+            value={filtered.length}
+            icon={ListFilter}
+            description="تعداد موارد مطابق جست‌وجوی فعلی"
+          />
+        )}
+      </section>
 
       <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-sm dark:bg-surface-page">
         <div className="flex flex-col gap-3 border-b border-border-default p-4 sm:flex-row sm:items-center sm:justify-between">
