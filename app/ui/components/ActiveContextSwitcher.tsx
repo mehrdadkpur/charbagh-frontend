@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeftRight, ChevronDown, LoaderCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeftRight, Check, LoaderCircle, ShieldCheck } from "lucide-react";
 import toast from "react-hot-toast";
 import { apiFetch } from "@/lib/apiFetch";
 
@@ -31,7 +31,6 @@ function readCollection(value: unknown): ActiveContext[] {
 
 export default function ActiveContextSwitcher() {
   const [contexts, setContexts] = useState<ActiveContext[]>([]);
-  const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [switchingId, setSwitchingId] = useState<string | null>(null);
   const [activeRoleId, setActiveRoleId] = useState("");
@@ -135,7 +134,6 @@ export default function ActiveContextSwitcher() {
       localStorage.setItem("preferredBranchId", context.branchId);
       localStorage.setItem("preferredUserBranchRoleId", context.userBranchRoleId);
       localStorage.setItem("activeContextChosen", "1");
-      setOpen(false);
       return;
     }
 
@@ -196,92 +194,56 @@ export default function ActiveContextSwitcher() {
   if (contexts.length === 0) return null;
 
   return (
-    <div className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        aria-label="تغییر نقش و شعبه فعال"
-        className="flex min-h-11 max-w-[13rem] items-center gap-2 rounded-xl border border-elf/15 bg-elf/5 px-2.5 text-elf transition hover:bg-elf/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/40 dark:border-elf/25 dark:bg-elf/10"
-      >
-        <ShieldCheck size={17} className="shrink-0" />
-        <span className="min-w-0 text-right">
-          <span className="block truncate text-xs font-bold">
-            {activeContext?.roleName ?? "انتخاب نقش"}
-          </span>
-          <span className="block truncate text-[10px] opacity-75">
-            {activeContext?.branchName ?? "شعبه"}
-          </span>
-        </span>
-        {switchingId ? (
-          <LoaderCircle size={15} className="shrink-0 animate-spin" />
-        ) : contexts.length > 1 ? (
-          <ChevronDown
-            size={14}
-            className={open ? "shrink-0 rotate-180 transition-transform" : "shrink-0 transition-transform"}
-          />
-        ) : null}
-      </button>
-
-      {open && contexts.length > 1 && (
-        <>
-          <button
-            type="button"
-            aria-label="بستن فهرست نقش‌ها"
-            className="fixed inset-0 z-[60] cursor-default"
-            onClick={() => setOpen(false)}
-          />
-          <div
-            role="listbox"
-            aria-label="نقش‌ها و شعبه‌های قابل انتخاب"
-            className="absolute left-0 top-full z-[70] mt-2 max-h-[min(70vh,24rem)] w-72 overflow-y-auto rounded-2xl border border-border-default bg-surface-raised p-2 shadow-xl dark:bg-surface-page"
-          >
-            <p className="px-3 py-2 text-xs font-semibold text-content-muted">
-              نقش و شعبه فعال
-            </p>
-            {contexts.map((context) => {
-              const selected =
-                context.userBranchRoleId === activeRoleId &&
-                context.branchId === activeBranchId;
-
-              return (
-                <button
-                  key={context.userBranchRoleId}
-                  type="button"
-                  role="option"
-                  aria-selected={selected}
-                  disabled={Boolean(switchingId)}
-                  onClick={() => void handleSelect(context)}
-                  className={
-                    selected
-                      ? "flex min-h-14 w-full items-center gap-3 rounded-xl bg-elf/10 px-3 py-2 text-right text-elf"
-                      : "flex min-h-14 w-full items-center gap-3 rounded-xl px-3 py-2 text-right text-content-primary transition hover:bg-surface-subtle dark:hover:bg-surface-muted"
-                  }
-                >
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-subtle dark:bg-surface-muted">
-                    {switchingId === context.userBranchRoleId ? (
-                      <LoaderCircle size={16} className="animate-spin" />
-                    ) : (
-                      <ArrowLeftRight size={16} />
-                    )}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold">
-                      {context.roleName}
-                    </span>
-                    <span className="mt-0.5 block truncate text-xs text-content-muted">
-                      {context.branchName}
-                      {context.isDefaultBranch ? " · شعبه پیش‌فرض" : ""}
-                    </span>
-                  </span>
-                  {selected && <ShieldCheck size={17} className="shrink-0" />}
-                </button>
-              );
-            })}
-          </div>
-        </>
-      )}
-    </div>
+    <section
+      aria-labelledby="active-context-heading"
+      className="border-b border-border-default px-3 py-3 dark:border-border-default"
+    >
+      <div className="mb-2 flex items-center justify-between gap-2 px-1">
+        <h3 id="active-context-heading" className="text-xs font-bold text-content-secondary">
+          نقش و شعبه قابل انتخاب
+        </h3>
+        {switchingId && <LoaderCircle size={15} className="animate-spin text-elf" aria-label="در حال تغییر نقش" />}
+      </div>
+      <div className="max-h-56 space-y-1 overflow-y-auto overscroll-contain sm:max-h-64">
+        {contexts.map((context) => {
+          const selected =
+            context.userBranchRoleId === activeRoleId &&
+            context.branchId === activeBranchId;
+          return (
+            <button
+              key={context.userBranchRoleId}
+              type="button"
+              role="menuitemradio"
+              aria-checked={selected}
+              disabled={Boolean(switchingId)}
+              onClick={() => void handleSelect(context)}
+              className={
+                selected
+                  ? "flex min-h-14 w-full items-center gap-3 rounded-xl bg-elf/10 px-3 py-2.5 text-right text-elf ring-1 ring-inset ring-elf/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/50 disabled:opacity-60"
+                  : "flex min-h-14 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-right text-content-primary transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/40 dark:hover:bg-surface-muted disabled:opacity-60"
+              }
+            >
+              <span className={selected
+                ? "flex size-9 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf"
+                : "flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface-subtle text-content-secondary dark:bg-surface-muted"
+              }>
+                {switchingId === context.userBranchRoleId
+                  ? <LoaderCircle size={17} className="animate-spin" />
+                  : <ArrowLeftRight size={17} />}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold">{context.roleName}</span>
+                <span className="mt-1 block truncate text-xs text-content-muted">
+                  {context.branchName}{context.isDefaultBranch ? " · شعبه پیش‌فرض" : ""}
+                </span>
+              </span>
+              {selected
+                ? <Check size={18} className="shrink-0 text-elf" />
+                : <ShieldCheck size={17} className="shrink-0 text-content-muted" />}
+            </button>
+          );
+        })}
+      </div>
+    </section>
   );
 }
