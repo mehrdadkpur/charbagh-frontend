@@ -201,6 +201,7 @@ async function buildGroups(resource: string, item: Row): Promise<RelatedGroup[]>
       ]);
       await Promise.all([
         add(idsGroup("سازهای تحت تدریس", "Instruments", teacherLinks.filter(value => value.isActive !== false).map(value => idOf(value.instrumentId)))),
+        add(getMany("رکوردهای تخصص این مدرس", "TeacherInstruments", `/api/TeacherInstruments/teacher/${id}`, () => true)),
         add({ title: "تخصیص‌های آموزشی این مدرس", items: assignments.filter(value => same(value.teacherId, id)).map(value => ({ id: idOf(value.id), label: labelOf("LessonAssignments", value), href: hrefOf("LessonAssignments", idOf(value.id)) })).filter(value => Boolean(value.id)) }),
       ]);
       break;
@@ -210,6 +211,8 @@ async function buildGroups(resource: string, item: Row): Promise<RelatedGroup[]>
       const studentAssignments = assignments.filter(value => same(value.studentId, id));
       await Promise.all([
         add(idsGroup("سازهای در حال آموزش", "Instruments", studentAssignments.map(value => idOf(value.instrumentId)))),
+        add(idsGroup("مدرسان این هنرآموز", "Teachers", studentAssignments.map(value => idOf(value.teacherId)))),
+        add(idsGroup("کتاب‌های آموزشی این هنرآموز", "Books", studentAssignments.map(value => idOf(value.bookId)))),
         add({ title: "تخصیص‌های آموزشی این هنرآموز", items: studentAssignments.map(value => ({ id: idOf(value.id), label: labelOf("LessonAssignments", value), href: hrefOf("LessonAssignments", idOf(value.id)) })).filter(value => Boolean(value.id)) }),
       ]);
       break;
@@ -218,6 +221,7 @@ async function buildGroups(resource: string, item: Row): Promise<RelatedGroup[]>
       await Promise.all([
         add(directGroup("دسته‌بندی ساز", refs(["InstrumentCategories", item.instrumentCategoryId]))),
         add(getMany("کتاب‌های آموزشی این ساز", "Books", "/api/Books", value => same(value.instrumentId, id))),
+        add(getMany("مدرسان و تخصص‌های ثبت‌شده برای این ساز", "TeacherInstruments", `/api/TeacherInstruments/instrument/${id}`, () => true)),
         add(getMany("تخصیص‌های آموزشی این ساز", "LessonAssignments", "/api/LessonAssignments", value => same(value.instrumentId, id))),
       ]);
       break;
