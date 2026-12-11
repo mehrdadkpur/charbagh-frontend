@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 type SectionWaveProps = {
   edge: "top" | "bottom";
   tone: "page" | "subtle" | "brand" | "footer";
