@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { fetchBooks } from "@/lib/requests";
 import CourseCard from "@/app/ui/components/CourseCard";
 import type { PublicBook } from "@/lib/contentTypes";
@@ -32,8 +31,7 @@ export default async function Books() {
           </Link>
         </div>
       </div>
-      <Image src="/images/shapes/courses.png" alt="" width={1920} height={169} className="block w-full dark:hidden" />
-      <Image src="/images/shapes/courses-dark-1.png" alt="" width={1920} height={169} className="hidden w-full dark:block" />
+
     </section>
   );
 }
