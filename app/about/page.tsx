@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import RoutesHeader from "@/app/ui/components/RoutesHeader";
-import SectionWave from "@/app/ui/components/SectionWave";
 
 export const metadata = { title: "درباره آموزشگاه موسیقی چهارباغ", description: "با رویکرد آموزشی، مسیر یادگیری و فضای آموزش موسیقی در چهارباغ آشنا شوید." };
 const values = [
@@ -26,7 +25,6 @@ export default function AboutPage() {
         <section className="grid gap-5 md:grid-cols-3">{values.map((item, index) => <article key={item.title} className="rounded-3xl border border-border-default bg-surface-raised p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-7"><span className="mb-5 inline-flex size-11 items-center justify-center rounded-2xl bg-mango/25 font-bold text-elf dark:text-mango">{String(index + 1).padStart(2, "0")}</span><h3 className="mb-3 text-xl font-DanaDemiBold">{item.title}</h3><p className="text-sm leading-8 text-content-secondary">{item.description}</p></article>)}</section>
         <section className="grid grid-cols-2 gap-4 md:grid-cols-3"><div className="relative col-span-2 min-h-[240px] overflow-hidden rounded-3xl md:col-span-1"><Image src="/images/about/06.jpg" alt="لحظه‌ای از فضای موسیقی" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" /></div><div className="relative min-h-[240px] overflow-hidden rounded-3xl"><Image src="/images/about/07.jpg" alt="تجربه یادگیری موسیقی" fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover" /></div><div className="relative min-h-[240px] overflow-hidden rounded-3xl"><Image src="/images/about/08.jpg" alt="آموزش و تمرین ساز" fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover" /></div></section>
       </div>
-      <SectionWave edge="top" tone="footer" />
-    </main>
+</main>
   );
 }
