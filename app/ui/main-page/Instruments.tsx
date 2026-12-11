@@ -8,25 +8,34 @@ export default async function Instruments() {
   const activeInstruments = (instruments as Instrument[]).filter((instrument) => instrument.isActive);
 
   return (
-    <section>
-      <div className="flex w-full flex-col justify-between bg-surface-page py-3">
-        <div className="container mx-auto py-16">
-          <div className="flex w-full flex-col items-center justify-between gap-y-10 lg:flex-row">
-            <div className="flex flex-col items-center gap-y-5 text-center lg:w-1/3 lg:pb-6">
-              <p className="text-xs font-DanaMedium text-elf md:text-lg">آشنایی با سازهای موسیقی</p>
-              <h2 className="w-full font-MorabbaBold text-3xl leading-relaxed text-content-primary md:text-4xl lg:text-5xl">
-                کدام <span className="rounded-2xl bg-mango px-2 text-elf">ساز</span> برای شروع من مناسب است؟
-              </h2>
-              <p className="px-2 text-sm leading-8 text-content-primary md:text-base">
-                اگر هنوز ساز مورد علاقه‌تان را انتخاب نکرده‌اید، با سازهای مختلف آشنا شوید و ویژگی‌های هرکدام را بررسی کنید.
-              </p>
-              <Link href="/instruments" className="rounded-full bg-mango px-6 py-3 text-sm font-DanaMedium text-content-primary transition hover:bg-surface-raised">مشاهده همه سازها</Link>
-            </div>
-            <div className="grid h-full w-full grid-cols-1 justify-items-center gap-5 md:grid-cols-2 xl:w-2/3 xl:grid-cols-3">
-              {activeInstruments.slice(0, 6).map((instrument) => <InstrumentCard instrument={instrument} key={instrument.id} />)}
-              {!activeInstruments.length && <p className="col-span-full py-10 text-center text-content-muted">ساز فعالی برای نمایش وجود ندارد.</p>}
-            </div>
+    <section className="w-full bg-surface-page py-14 sm:py-20">
+      <div className="container mx-auto px-4">
+        <div className="mb-9 mx-auto max-w-3xl text-center lg:mb-12">
+          <p className="text-sm font-DanaMedium text-elf sm:text-base">آشنایی با سازهای موسیقی</p>
+          <h2 className="mt-3 text-2xl font-MorabbaBold leading-relaxed text-content-primary sm:text-4xl md:text-5xl">
+            کدام <span className="rounded-xl bg-mango/30 px-2 text-elf dark:text-mango">ساز</span> برای شروع من مناسب است؟
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-content-secondary sm:text-base">
+            اگر هنوز ساز مورد علاقه‌تان را انتخاب نکرده‌اید، با سازهای مختلف آشنا شوید و ویژگی‌های هرکدام را بررسی کنید.
+          </p>
+        </div>
+
+        {activeInstruments.length > 0 ? (
+          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {activeInstruments.slice(0, 6).map((instrument) => (
+              <InstrumentCard instrument={instrument} key={instrument.id} />
+            ))}
           </div>
+        ) : (
+          <p className="rounded-2xl border border-border-default bg-surface-raised px-4 py-10 text-center text-content-muted">
+            ساز فعالی برای نمایش وجود ندارد.
+          </p>
+        )}
+
+        <div className="mt-9 flex justify-center">
+          <Link href="/instruments" className="inline-flex items-center justify-center rounded-full bg-mango px-7 py-3 text-sm font-DanaMedium text-content-primary transition hover:-translate-y-0.5 hover:bg-elf hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 dark:bg-elf dark:text-white dark:hover:bg-mango dark:hover:text-content-primary">
+            راهنمای انتخاب و مشاهده همه سازها
+          </Link>
         </div>
       </div>
     </section>
