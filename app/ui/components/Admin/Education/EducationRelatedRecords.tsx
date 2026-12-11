@@ -202,7 +202,7 @@ async function buildGroups(resource: string, item: Row): Promise<RelatedGroup[]>
       await Promise.all([
         add(idsGroup("سازهای تحت تدریس", "Instruments", teacherLinks.filter(value => value.isActive !== false).map(value => idOf(value.instrumentId)))),
         add(getMany("رکوردهای تخصص این مدرس", "TeacherInstruments", `/api/TeacherInstruments/teacher/${id}`, () => true)),
-        add({ title: "تخصیص‌های آموزشی این مدرس", items: assignments.filter(value => same(value.teacherId, id)).map(value => ({ id: idOf(value.id), label: labelOf("LessonAssignments", value), href: hrefOf("LessonAssignments", idOf(value.id)) })).filter(value => Boolean(value.id)) }),
+        add(Promise.resolve({ title: "تخصیص‌های آموزشی این مدرس", items: assignments.filter(value => same(value.teacherId, id)).map(value => ({ id: idOf(value.id), label: labelOf("LessonAssignments", value), href: hrefOf("LessonAssignments", idOf(value.id)) })).filter(value => Boolean(value.id)) })),
       ]);
       break;
     }
@@ -213,7 +213,7 @@ async function buildGroups(resource: string, item: Row): Promise<RelatedGroup[]>
         add(idsGroup("سازهای در حال آموزش", "Instruments", studentAssignments.map(value => idOf(value.instrumentId)))),
         add(idsGroup("مدرسان این هنرآموز", "Teachers", studentAssignments.map(value => idOf(value.teacherId)))),
         add(idsGroup("کتاب‌های آموزشی این هنرآموز", "Books", studentAssignments.map(value => idOf(value.bookId)))),
-        add({ title: "تخصیص‌های آموزشی این هنرآموز", items: studentAssignments.map(value => ({ id: idOf(value.id), label: labelOf("LessonAssignments", value), href: hrefOf("LessonAssignments", idOf(value.id)) })).filter(value => Boolean(value.id)) }),
+        add(Promise.resolve({ title: "تخصیص‌های آموزشی این هنرآموز", items: studentAssignments.map(value => ({ id: idOf(value.id), label: labelOf("LessonAssignments", value), href: hrefOf("LessonAssignments", idOf(value.id)) })).filter(value => Boolean(value.id)) })),
       ]);
       break;
     }
