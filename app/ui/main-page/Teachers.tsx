@@ -4,69 +4,67 @@ import TeacherGrid from "@/app/ui/components/TeacherCard";
 import { fetchTeachers } from "@/lib/requests";
 
 const Teachers = async () => {
+  const teachers = await fetchTeachers();
 
-  const teachers= await fetchTeachers();
-  
   return (
     <section>
-      <div className="relative w-full flex justify-between items-center flex-col bg-elf dark:bg-surface-page overflow-hidden group">
-        <div className="z-50">
+      <div className="relative flex w-full flex-col items-center justify-between overflow-hidden bg-elf dark:bg-surface-page">
+        <div className="z-10 w-full">
           <Image
             src="/images/shapes/sug.png"
-            alt="Decorative shape"
+            alt=""
             width={1920}
             height={169}
-            className="block dark:hidden"
+            className="block w-full dark:hidden"
             priority
           />
           <Image
             src="/images/shapes/sug-dark-1.png"
-            alt="Decorative shape"
+            alt=""
             width={1920}
             height={169}
-            className="hidden dark:block"
+            className="hidden w-full dark:block"
             priority
           />
         </div>
-        <div className="container z-10">
-          <div className="flex justify-center items-center flex-col py-3">
-            <div className="text-center">
-              <h4 className="text-xs md:text-lg font-DanaMedium text-mango">اساتید آموزشگاه چهارباغ</h4>
-              <h2 className="text-3xl md:text-5xl font-MorabbaBold text-content-primary dark:text-content-primary p-4">اسـاتیـد با سـابقــه و متــدهای بـــروز تدریــس</h2>
+        <div className="container z-10 mx-auto w-full px-4">
+          <div className="flex flex-col items-center py-8 sm:py-12">
+            <div className="mb-8 max-w-3xl text-center sm:mb-10">
+              <p className="text-sm font-DanaMedium text-mango sm:text-base">اساتید آموزشگاه چهارباغ</p>
+              <h2 className="mt-3 text-2xl font-MorabbaBold leading-relaxed text-white dark:text-content-primary sm:text-4xl md:text-5xl">
+                همراهی استادان باتجربه در مسیر یادگیری موسیقی
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-white/80 dark:text-content-secondary sm:text-base">
+                با آشنایی با سوابق و تجربه مدرسان، استاد متناسب با مسیر آموزشی خود را پیدا کنید.
+              </p>
             </div>
             <TeacherGrid teachers={teachers} />
-            <Link 
-              href='/teachers' 
-              className="font-DanaMedium bg-mango dark:bg-elf md:text-2xl text-content-primary dark:text-content-primary text-sm p-3 mb-4 rounded-full hover:bg-elf dark:hover:bg-mango hover:scale-105 ease-in-out transition-all duration-700 mt-5"
+            <Link
+              href="/teachers"
+              className="mt-8 inline-flex items-center justify-center rounded-full bg-mango px-7 py-3 text-sm font-DanaMedium text-content-primary transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mango/30 dark:bg-elf dark:text-white dark:hover:bg-mango dark:hover:text-content-primary"
             >
               مشاهده همه اساتید
             </Link>
           </div>
         </div>
-        <div className="absolute -bottom-10 lg:-bottom-48 ease-in-out right-0 z-0 scale-75 transition group-hover:translate-x-4 group-hover:-translate-y-4 duration-3000 group-hover:object-cover delay-150">
-          <Image 
-            width={1208} 
-            height={1661} 
-            className="opacity-20" 
-            src="/images/Music.png" 
-            alt="music" 
-          />
+        <div className="pointer-events-none absolute -bottom-24 right-0 z-0 hidden opacity-10 lg:block">
+          <Image width={520} height={715} src="/images/Music.png" alt="" />
         </div>
-        <div>
+        <div className="w-full">
           <Image
             src="/images/shapes/wave-3.png"
-            alt="Decorative shape"
+            alt=""
             width={1920}
             height={169}
-            className="block dark:hidden"
+            className="block w-full dark:hidden"
             priority
           />
           <Image
             src="/images/shapes/wave-3-dark-2.png"
-            alt="Decorative shape"
+            alt=""
             width={1920}
             height={169}
-            className="w-full hidden dark:block"
+            className="hidden w-full dark:block"
             priority
           />
         </div>
