@@ -67,21 +67,21 @@ export default function Contact() {
     <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-elf dark:bg-surface-page">
       <Image src="/images/shapes/wave-5.png" alt="" width={1920} height={169} className="block w-full dark:hidden" />
       <Image src="/images/shapes/wave-5-dark-2.png" alt="" width={1920} height={169} className="hidden w-full dark:block" />
-      <div className="container mx-auto px-4 py-12">
-        <div className="relative z-10 flex flex-col items-center gap-10">
+      <div className="container mx-auto px-4 py-14 sm:py-20">
+        <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-8 rounded-[2rem] border border-white/15 bg-white/10 px-5 py-9 shadow-xl backdrop-blur-sm sm:px-10 sm:py-12">
           <div className="max-w-2xl text-center">
-            <span className="font-Dana text-sm text-mango">مشاوره و راهنمایی</span>
-            <h2 className="mt-4 text-2xl font-DanaDemiBold leading-relaxed text-white md:text-3xl lg:text-4xl">
+            <span className="inline-flex rounded-full border border-mango/40 bg-mango/10 px-4 py-1.5 text-sm font-DanaMedium text-mango">مشاوره و راهنمایی</span>
+            <h2 className="mt-5 text-2xl font-DanaDemiBold leading-relaxed text-white dark:text-content-primary md:text-3xl lg:text-4xl">
               برای آشنایی بیشتر با دوره‌ها و انتخاب مسیر یادگیری موسیقی، درخواست تماس خود را ثبت کنید.
             </h2>
-            <p className="mt-3 text-sm leading-7 text-white/75">
+            <p className="mt-4 text-sm leading-8 text-white/80 dark:text-content-secondary sm:text-base">
               نام و شماره موبایل خود را وارد کنید تا کارشناسان آموزشگاه با شما تماس بگیرند.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="flex w-full max-w-4xl flex-col items-center justify-center gap-4 md:flex-row">
-            <label className="w-full md:w-[300px]">
-              <span className="sr-only">نام و نام خانوادگی</span>
+          <form onSubmit={handleSubmit} className="grid w-full max-w-3xl grid-cols-1 items-end gap-4 md:grid-cols-[1fr_1fr_auto]">
+            <label className="block w-full">
+              <span className="mb-2 block text-right text-xs font-DanaMedium text-white/85 dark:text-content-secondary">نام و نام خانوادگی</span>
               <input
                 name="fullName"
                 type="text"
@@ -90,12 +90,12 @@ export default function Contact() {
                 onChange={handleChange}
                 required
                 maxLength={120}
-                placeholder="نام و نام خانوادگی"
-                className="h-14 w-full rounded-full bg-surface-raised px-6 text-base text-content-primary outline-none transition focus:ring-2 focus:border-elf focus:ring-elf/20 dark:bg-surface-raised dark:text-content-primary"
+                placeholder="نام شما"
+                className="h-14 w-full rounded-2xl border border-white/20 bg-surface-raised px-5 text-base text-content-primary outline-none transition placeholder:text-content-muted focus:border-mango focus:ring-4 focus:ring-mango/15"
               />
             </label>
-            <label className="w-full md:w-[300px]">
-              <span className="sr-only">شماره موبایل</span>
+            <label className="block w-full">
+              <span className="mb-2 block text-right text-xs font-DanaMedium text-white/85 dark:text-content-secondary">شماره موبایل</span>
               <input
                 name="mobile"
                 type="tel"
@@ -107,19 +107,19 @@ export default function Contact() {
                 required
                 maxLength={13}
                 placeholder="09123456789"
-                className="h-14 w-full rounded-full bg-surface-raised px-6 text-left text-base text-content-primary outline-none transition focus:ring-2 focus:border-elf focus:ring-elf/20 dark:bg-surface-raised dark:text-content-primary"
+                className="h-14 w-full rounded-2xl border border-white/20 bg-surface-raised px-5 text-left text-base text-content-primary outline-none transition placeholder:text-content-muted focus:border-mango focus:ring-4 focus:ring-mango/15"
               />
             </label>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-full bg-mango px-8 py-3 font-DanaMedium text-content-primary transition hover:scale-105 hover:bg-surface-raised disabled:cursor-not-allowed disabled:opacity-60 dark:bg-elf dark:text-white dark:hover:bg-mango"
+              className="h-14 rounded-2xl bg-mango px-8 font-DanaDemiBold text-content-primary shadow-sm transition hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mango/30 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-elf dark:text-white dark:hover:bg-mango dark:hover:text-content-primary"
             >
               {submitting ? "در حال ارسال..." : "درخواست تماس"}
             </button>
           </form>
         </div>
-        <Image src="/images/Music-2.png" alt="" width={300} height={300} className="pointer-events-none absolute right-5 top-10 w-1/4 rotate-12 opacity-10" />
+        <Image src="/images/Music-2.png" alt="" width={300} height={300} className="pointer-events-none absolute right-5 top-10 hidden w-1/4 rotate-12 opacity-10 lg:block" />
       </div>
       <Image src="/images/shapes/footer-1.png" alt="" width={1920} height={134} className="w-full" />
     </section>
