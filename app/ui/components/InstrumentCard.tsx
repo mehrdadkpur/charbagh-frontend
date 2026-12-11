@@ -15,24 +15,30 @@ export default function InstrumentCard({ instrument }: { instrument: Instrument 
   return (
     <Link
       href={`/instruments/${instrument.id}`}
-      className="group flex h-[200px] w-full flex-col items-center justify-center rounded-2xl border border-border-default bg-surface-raised p-4 backdrop-blur-sm transition duration-300 hover:scale-[1.02] hover:bg-surface-subtle hover:shadow-xl dark:border-border-default dark:bg-surface-raised dark:hover:bg-surface-subtle"
+      className="group flex min-h-44 items-center gap-4 rounded-3xl border border-border-default bg-surface-raised p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-elf/40 hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 sm:min-h-48 sm:p-5"
     >
-      <div className="flex w-full items-center justify-between gap-4 p-2">
-        <h2 className="text-xl font-MorabbaBold text-content-primary sm:text-2xl">{instrument.name}</h2>
-        {imageUrl && (
-          <div className="flex size-32 shrink-0 items-center justify-center">
-            <Image
-              src={imageUrl}
-              alt={`ساز ${instrument.name}`}
-              width={128}
-              height={128}
-              unoptimized={imageUrl.startsWith("http")}
-              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
-            />
-          </div>
-        )}
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+        <h3 className="text-xl font-MorabbaBold text-content-primary sm:text-2xl">{instrument.name}</h3>
+        {instrument.englishName && <p dir="ltr" className="text-xs text-content-muted">{instrument.englishName}</p>}
+        <span className="mt-2 inline-flex items-center gap-2 text-sm font-DanaMedium text-elf dark:text-mango">
+          آشنایی با ساز
+          <span aria-hidden="true">←</span>
+        </span>
       </div>
-      {instrument.englishName && <p dir="ltr" className="text-xs text-content-muted">{instrument.englishName}</p>}
+      {imageUrl ? (
+        <div className="flex size-28 shrink-0 items-center justify-center rounded-2xl bg-surface-subtle p-2 sm:size-36">
+          <Image
+            src={imageUrl}
+            alt={`ساز ${instrument.name}`}
+            width={144}
+            height={144}
+            unoptimized={imageUrl.startsWith("http")}
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
+          />
+        </div>
+      ) : (
+        <div aria-hidden="true" className="flex size-28 shrink-0 items-center justify-center rounded-2xl bg-surface-subtle text-4xl text-elf/60 sm:size-36">♫</div>
+      )}
     </Link>
   );
 }
