@@ -1,6 +1,5 @@
 import Image from "next/image";
 import RoutesHeader from "@/app/ui/components/RoutesHeader";
-import SectionWave from "@/app/ui/components/SectionWave";
 import { fetchTeachers } from "@/lib/requests";
 import TeacherCard from "@/app/ui/components/TeacherCard";
 import type { PublicTeacher } from "@/lib/contentTypes";
@@ -20,7 +19,6 @@ export default async function TeachersPage() {
         <div className="mx-auto mb-8 max-w-3xl text-center"><span className="text-sm font-DanaMedium text-elf dark:text-mango">تیم آموزشی</span><h2 className="mt-2 text-2xl font-MorabbaBold text-content-primary sm:text-3xl">مدرسین آموزشگاه</h2><p className="mt-3 text-sm leading-8 text-content-secondary">برای آشنایی بیشتر، رزومه هر مدرس را مشاهده کنید.</p></div>
         <TeacherCard teachers={teachers} limit={null} />
       </section>
-      <SectionWave edge="top" tone="footer" />
-    </main>
+</main>
   );
 }
