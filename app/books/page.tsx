@@ -1,7 +1,6 @@
 import { fetchBooks } from "@/lib/requests";
 import CourseCard from "@/app/ui/components/CourseCard";
 import RoutesHeader from "@/app/ui/components/RoutesHeader";
-import SectionWave from "@/app/ui/components/SectionWave";
 import type { PublicBook } from "@/lib/contentTypes";
 
 export const metadata = {
@@ -23,7 +22,6 @@ export default async function BooksPage() {
         </div>
         {activeBooks.length ? <div className="grid justify-items-center gap-6 sm:grid-cols-2 xl:grid-cols-3">{activeBooks.map((book) => <CourseCard key={book.id} course={book} />)}</div> : <div className="my-12 rounded-3xl border border-border-default bg-surface-raised p-10 text-center text-content-secondary">در حال حاضر منبع آموزشی فعالی برای نمایش وجود ندارد.</div>}
       </section>
-      <SectionWave edge="top" tone="footer" />
-    </main>
+</main>
   );
 }
