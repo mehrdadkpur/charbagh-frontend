@@ -18,7 +18,7 @@ export default async function TeachersPage() {
           <div className="order-1 text-center md:order-2 md:text-right"><p className="text-sm font-DanaMedium text-elf dark:text-mango">اساتید آموزشگاه چهارباغ</p><h2 className="mt-3 text-3xl font-MorabbaBold leading-relaxed text-content-primary sm:text-4xl">استاد مناسب، همراه مسیر پیشرفت شما</h2><p className="mt-4 text-sm leading-8 text-content-secondary sm:text-base sm:leading-9">با مدرسین فعال آموزشگاه آشنا شوید، سوابق و تجربه‌های آن‌ها را بررسی کنید و برای انتخاب کلاس، علاقه و سطح فعلی خود را در نظر بگیرید.</p></div>
         </div>
         <div className="mx-auto mb-8 max-w-3xl text-center"><span className="text-sm font-DanaMedium text-elf dark:text-mango">تیم آموزشی</span><h2 className="mt-2 text-2xl font-MorabbaBold text-content-primary sm:text-3xl">مدرسین آموزشگاه</h2><p className="mt-3 text-sm leading-8 text-content-secondary">برای آشنایی بیشتر، رزومه هر مدرس را مشاهده کنید.</p></div>
-        <TeacherCard teachers={teachers} />
+        <TeacherCard teachers={teachers} limit={null} />
       </section>
       <SectionWave edge="top" tone="footer" />
     </main>
