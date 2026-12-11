@@ -52,19 +52,19 @@ const Header = () => {
               <div className="relative flex w-full max-w-[390px] items-center justify-center sm:max-w-[440px] md:max-w-[500px]">
                 <div className="absolute aspect-square w-[82%] rounded-full bg-white/5 blur-2xl" />
                 <Image
-                  src="/images/header-vector.svg"
-                  alt="تصویرسازی سازهای موسیقی و نت‌ها"
-                  width={520}
-                  height={440}
+                  src="/images/vector.svg"
+                  alt="تصویرسازی نوازنده و سازهای موسیقی"
+                  width={600}
+                  height={698}
                   priority
                   className="relative block h-auto w-full object-contain drop-shadow-2xl dark:hidden"
                 />
                 <Image
-                  src="/images/header-vector-dark.svg"
+                  src="/images/vector-dark.svg"
                   alt=""
                   aria-hidden="true"
-                  width={520}
-                  height={440}
+                  width={600}
+                  height={698}
                   priority
                   className="relative hidden h-auto w-full object-contain drop-shadow-2xl dark:block"
                 />
