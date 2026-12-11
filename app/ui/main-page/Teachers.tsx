@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import TeacherGrid from "@/app/ui/components/TeacherCard";
+import SectionWave from "@/app/ui/components/SectionWave";
 import { fetchTeachers } from "@/lib/requests";
 
 const Teachers = async () => {
@@ -10,22 +11,7 @@ const Teachers = async () => {
     <section>
       <div className="relative flex w-full flex-col items-center justify-between overflow-hidden bg-elf dark:bg-surface-page">
         <div className="z-10 w-full">
-          <Image
-            src="/images/shapes/sug.png"
-            alt=""
-            width={1920}
-            height={169}
-            className="block w-full dark:hidden"
-            priority
-          />
-          <Image
-            src="/images/shapes/sug-dark-1.png"
-            alt=""
-            width={1920}
-            height={169}
-            className="hidden w-full dark:block"
-            priority
-          />
+          <SectionWave edge="top" tone="page" />
         </div>
         <div className="container z-10 mx-auto w-full px-4">
           <div className="flex flex-col items-center py-8 sm:py-12">
@@ -51,22 +37,7 @@ const Teachers = async () => {
           <Image width={520} height={715} src="/images/Music.png" alt="" />
         </div>
         <div className="w-full">
-          <Image
-            src="/images/shapes/wave-3.png"
-            alt=""
-            width={1920}
-            height={169}
-            className="block w-full dark:hidden"
-            priority
-          />
-          <Image
-            src="/images/shapes/wave-3-dark-2.png"
-            alt=""
-            width={1920}
-            height={169}
-            className="hidden w-full dark:block"
-            priority
-          />
+          <SectionWave edge="bottom" tone="subtle" />
         </div>
       </div>
     </section>
