@@ -96,6 +96,7 @@ type SectionKey = "users" | "classrooms" | "invoices" | "payments";
 const PAGE_SIZE = 8;
 const branchApi = {
   details: (id: string) => `/api/branches/${id}`,
+  classrooms: (id: string) => `/api/Classrooms/branch/${id}`,
   activate: (id: string) => `/api/branches/${id}/activate`,
   deactivate: (id: string) => `/api/branches/${id}/deactivate`,
   memberships: (id: string) => `/api/userbranches/branch/${id}`,
@@ -190,6 +191,12 @@ export default function BranchDetails({ branchId }: { branchId: string }) {
       setLoading(true); setError(null);
       const data = await apiFetch<BranchDetailsDto>(branchApi.details(branchId));
       let memberships: BranchUser[] = [];
+      let classrooms: BranchClassroom[] = [];
+      try {
+        classrooms = await apiFetch<BranchClassroom[]>(branchApi.classrooms(branchId));
+      } catch (classroomError) {
+        console.error(classroomError);
+      }
       if (canViewMembership && isActiveContextBranch) {
         try {
           memberships = await apiFetch<BranchUser[]>(branchApi.memberships(branchId));
@@ -197,7 +204,11 @@ export default function BranchDetails({ branchId }: { branchId: string }) {
           console.error(membershipError);
         }
       }
-      setBranch({ ...data, userBranches: memberships });
+      setBranch({
+        ...data,
+        userBranches: memberships,
+        classrooms: data.classrooms ?? classrooms,
+      });
     } catch (e) {
       console.error(e); setError(getErrorMessage(e));
     } finally { setLoading(false); }
