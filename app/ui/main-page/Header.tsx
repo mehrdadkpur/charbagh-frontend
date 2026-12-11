@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Music2 } from "lucide-react";
 import Navigation from "./Navigation";
+import SectionWave from "@/app/ui/components/SectionWave";
 
 const Header = () => {
   return (
@@ -72,26 +73,7 @@ const Header = () => {
             </div>
           </div>
 
-          <div className="relative z-10 w-full">
-            <Image
-              src="/images/shapes/header.png"
-              alt=""
-              aria-hidden="true"
-              width={1920}
-              height={169}
-              className="block h-auto w-full dark:hidden"
-              priority
-            />
-            <Image
-              src="/images/shapes/header-dark.png"
-              alt=""
-              aria-hidden="true"
-              width={1920}
-              height={169}
-              className="hidden h-auto w-full dark:block"
-              priority
-            />
-          </div>
+          <div className="relative z-10 w-full"><SectionWave edge="bottom" tone="page" /></div>
         </div>
       </div>
     </section>
