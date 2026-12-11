@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import SectionWave from "@/app/ui/components/SectionWave";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import toast from "react-hot-toast";
 import { API_BASE_URL } from "@/lib/config";
@@ -65,8 +66,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-elf dark:bg-surface-page">
-      <Image src="/images/shapes/wave-5.png" alt="" width={1920} height={169} className="block w-full dark:hidden" />
-      <Image src="/images/shapes/wave-5-dark-2.png" alt="" width={1920} height={169} className="hidden w-full dark:block" />
+      <SectionWave edge="top" tone="page" />
       <div className="container mx-auto px-4 py-14 sm:py-20">
         <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-8 rounded-[2rem] border border-white/15 bg-white/10 px-5 py-9 shadow-xl backdrop-blur-sm sm:px-10 sm:py-12">
           <div className="max-w-2xl text-center">
@@ -121,7 +121,7 @@ export default function Contact() {
         </div>
         <Image src="/images/Music-2.png" alt="" width={300} height={300} className="pointer-events-none absolute right-5 top-10 hidden w-1/4 rotate-12 opacity-10 lg:block" />
       </div>
-      <Image src="/images/shapes/footer-1.png" alt="" width={1920} height={134} className="w-full" />
+      <SectionWave edge="bottom" tone="footer" />
     </section>
   );
 }
