@@ -45,8 +45,8 @@ export default function AnnouncementBannerCarousel() {
   const banner = banners[activeIndex] ?? banners[0];
 
   return (
-    <section dir="rtl" aria-label="بنرهای اطلاع‌رسانی" className="mx-auto w-full max-w-7xl px-4 pt-6 sm:pt-8">
-      <div className="relative isolate min-h-[250px] overflow-hidden rounded-3xl bg-elf shadow-lg sm:min-h-[300px] md:min-h-[370px]">
+    <section dir="rtl" aria-label="بنرهای اطلاع‌رسانی" className="w-full bg-surface-page px-4 py-6 sm:py-8">
+      <div className="relative isolate mx-auto min-h-[250px] max-w-7xl overflow-hidden rounded-3xl bg-elf shadow-lg sm:min-h-[300px] md:min-h-[370px]">
         <img src={banner.imageUrl} alt={banner.title} className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-l from-gray-950/90 via-gray-950/60 to-gray-950/15" />
         <div className="flex min-h-[250px] max-w-2xl flex-col items-start justify-center px-6 py-12 text-white sm:min-h-[300px] sm:px-10 md:min-h-[370px] md:px-14">
