@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SectionWave from "@/app/ui/components/SectionWave";
 
 const highlights = [
   {
@@ -45,8 +45,7 @@ export default function Achievements() {
           ))}
         </div>
       </div>
-      <Image src="/images/shapes/vector.png" alt="" width={1920} height={169} className="block w-full dark:hidden" />
-      <Image src="/images/shapes/vector-dark-1.png" alt="" width={1920} height={169} className="hidden w-full dark:block" />
+      <SectionWave edge="bottom" tone="page" />
     </section>
   );
 }
