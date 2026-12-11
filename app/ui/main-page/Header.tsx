@@ -51,7 +51,7 @@ const Header = () => {
 
             <div className="order-1 flex w-full items-center justify-center md:order-2 md:justify-end">
               <div className="relative flex w-full max-w-[390px] items-center justify-center sm:max-w-[440px] md:max-w-[500px]">
-                <div className="absolute aspect-square w-[82%] rounded-full bg-white/5 blur-2xl" />
+                <div className="pointer-events-none absolute inset-[4%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(249,191,88,0.12)_0%,rgba(99,181,168,0.13)_38%,transparent_72%)] blur-xl dark:bg-[radial-gradient(ellipse_at_center,rgba(249,191,88,0.19)_0%,rgba(99,181,168,0.18)_42%,transparent_72%)]" />
                 <Image
                   src="/images/vector.svg"
                   alt="تصویرسازی نوازنده و سازهای موسیقی"
@@ -67,7 +67,7 @@ const Header = () => {
                   width={600}
                   height={698}
                   priority
-                  className="relative hidden h-auto w-full object-contain drop-shadow-2xl dark:block"
+                  className="relative hidden h-auto w-full object-contain drop-shadow-[0_22px_34px_rgba(0,0,0,0.38)] dark:block dark:brightness-110 dark:contrast-105 dark:saturate-125"
                 />
               </div>
             </div>
