@@ -2,11 +2,10 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useParams, useRouter } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { ArrowRight, CheckCircle2, LoaderCircle, Music2, UserRound } from "lucide-react";
-import { API_BASE_URL } from "@/lib/config";
+import { API_BASE_URL, resolveApiAssetUrl } from "@/lib/config";
 
 type Instrument = { id: string; name: string };
 type TeacherLink = { id: string; teacherId: string; instrumentId: string; isActive: boolean; teachingLevel: number };
@@ -168,7 +167,7 @@ export default function EnrollmentStartPage() {
               {teachers.map((teacher) => (
                 <button key={teacher.id} type="button" onClick={() => setTeacherId(teacher.id)} className={`flex items-center gap-3 rounded-2xl border p-4 text-right transition ${teacherId === teacher.id ? "border-elf bg-elf/5 ring-2 ring-elf/10" : "border-border-default hover:border-elf/50"}`}>
                   <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface-subtle">
-                    {teacher.profileImageUrl ? <Image src={teacher.profileImageUrl} alt="" width={48} height={48} className="size-full object-cover" unoptimized /> : <UserRound className="text-content-muted" />}
+                    {teacher.profileImageUrl ? <img src={resolveApiAssetUrl(teacher.profileImageUrl) ?? undefined} alt="" className="size-full object-cover" /> : <UserRound className="text-content-muted" />}
                   </div>
                   <span className="min-w-0">
                     <span className="block font-bold">{teacher.firstName} {teacher.lastName}</span>
