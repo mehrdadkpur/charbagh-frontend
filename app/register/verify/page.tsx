@@ -23,6 +23,7 @@ interface NationalityOption {
   id: string;
   persianCountryName: string;
   englishCountryName: string;
+  status: number;
 }
 
 interface VerifyResponse {
@@ -76,7 +77,7 @@ export default function VerifyRegistrationPage() {
         if (!response.ok) throw new Error("دریافت فهرست ملیت‌ها ناموفق بود.");
         return (await response.json()) as NationalityOption[];
       })
-      .then(setNationalities)
+      .then((items) => setNationalities(items.filter((item) => item.status === 1)))
       .catch(() => setError("فهرست ملیت‌ها بارگذاری نشد. صفحه را دوباره بارگذاری کنید."));
   }, [router]);
 
