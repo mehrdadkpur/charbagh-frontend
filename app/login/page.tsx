@@ -401,12 +401,17 @@ export default function LoginPage() {
           <p className="text-sm text-content-secondary dark:text-content-secondary">
             حساب کاربری ندارید؟{" "}
             <Link
-              href={(() => {
+              href="/register"
+              onClick={(event) => {
                 const requestedReturnUrl = new URLSearchParams(window.location.search).get("returnUrl");
-                return requestedReturnUrl
-                  ? `/register?returnUrl=${encodeURIComponent(requestedReturnUrl)}`
-                  : "/register";
-              })()}
+                const safeReturnUrl = requestedReturnUrl && requestedReturnUrl.startsWith("/") && !requestedReturnUrl.startsWith("//")
+                  ? requestedReturnUrl
+                  : "";
+                if (safeReturnUrl) {
+                  event.preventDefault();
+                  router.push(`/register?returnUrl=${encodeURIComponent(safeReturnUrl)}`);
+                }
+              }}
               className="font-bold text-elf underline-offset-4 transition hover:underline"
             >
               ثبت نام کنید
