@@ -28,7 +28,8 @@ interface NationalityOption {
 
 interface VerifyResponse {
   userId: string;
-  branchId?: string | null;
+  branchId: string;
+  activeRoleId: string;
   firstName: string;
   lastName: string;
   mobile: string;
@@ -156,13 +157,14 @@ export default function VerifyRegistrationPage() {
 
       const data: VerifyResponse = await response.json();
 
-      if (!data.accessToken || !data.refreshToken) {
+      if (!data.accessToken || !data.refreshToken || !data.userId || !data.branchId || !data.activeRoleId) {
         throw new Error("پاسخ دریافتی از سرور معتبر نیست.");
       }
 
       localStorage.setItem("accessToken", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
       localStorage.setItem("activeContextUserId", data.userId);
+      localStorage.setItem("activeRoleId", data.activeRoleId);
 
       if (data.branchId) {
         localStorage.setItem("currentBranchId", data.branchId);
@@ -228,6 +230,13 @@ export default function VerifyRegistrationPage() {
 
       if (!response.ok) {
         const payload = await response.json().catch(() => null);
+        if (response.status === 429 && payload?.code === "OTP_COOLDOWN") {
+          setSecondsLeft(
+            Number.isFinite(payload.retryAfterSeconds)
+              ? Math.max(1, Number(payload.retryAfterSeconds))
+              : 60,
+          );
+        }
         throw new Error(
           payload?.message || "ارسال مجدد کد ناموفق بود.",
         );
