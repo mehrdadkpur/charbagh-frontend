@@ -137,6 +137,7 @@ const MENU_GROUPS: MenuGroup[] = [
       { title: "سازهای موسیقی", href: "/dashboard/instruments", icon: Music, module: "Instruments", actions: ["View", "Manage"] },
       { title: "کتاب‌های آموزشی", href: "/dashboard/books", icon: BookOpen, module: "Books", actions: ["View", "Manage"] },
       { title: "تخصص سازهای مدرسان", href: "/dashboard/teacher-instruments", icon: GraduationCap, module: "TeacherInstruments", actions: ["View", "Manage"] },
+      { title: "درخواست‌های ثبت‌نام", href: "/dashboard/enrollment-requests", icon: ClipboardCheck, module: "EnrollmentRequests", actions: ["View", "Approve"] },
       { title: "سرفصل‌های کتاب", href: "/dashboard/book-items", icon: FileText, module: "BookItems", actions: ["View", "Manage"] },
       { title: "کلاس‌های آموزشی", href: "/dashboard/classrooms", icon: Building2, module: "Classrooms", actions: ["View", "Manage"] },
       { title: "برنامه‌های آموزشی", href: "/dashboard/teaching-plans", icon: CalendarDays, module: "TeachingPlans", actions: ["View", "Manage"] },
