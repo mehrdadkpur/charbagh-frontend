@@ -63,7 +63,7 @@ export default function EnrollmentStartPage() {
 
         if (requestsResponse.ok) {
           const requests: ExistingRequest[] = await requestsResponse.json();
-          const current = requests.find((request) => request.instrumentId === instrumentId && request.status !== 4);
+          const current = requests.find((request) => request.instrumentId === instrumentId && [1, 2, 3].includes(request.status));
           if (active && current) setExisting(current);
         }
 
