@@ -17,7 +17,7 @@ function normalizeDigits(value: string): string {
     .replace(/[٠-٩]/g, (digit) =>
       String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)),
     )
-    .replace(/[\\s-]/g, "");
+    .replace(/[\s-]/g, "");
 }
 
 function isValidMobile(value: string): boolean {
