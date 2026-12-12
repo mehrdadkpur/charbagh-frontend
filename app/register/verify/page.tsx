@@ -68,7 +68,7 @@ export default function VerifyRegistrationPage() {
 
     setMobile(savedMobile);
 
-    const baseUrl = API_BASE_URL.replace(/\\/+$/, "");
+    const baseUrl = API_BASE_URL.replace(/\/+$/, "");
     fetch(`${baseUrl}/api/Nationalities`, {
       headers: { Accept: "application/json" },
     })
