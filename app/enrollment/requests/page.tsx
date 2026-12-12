@@ -17,7 +17,7 @@ export default function MyEnrollmentRequestsPage() {
       try {
         const token = localStorage.getItem("accessToken");
         if (!token) { window.location.replace("/login?returnUrl=" + encodeURIComponent("/enrollment/requests")); return; }
-        const response = await fetch(API_BASE_URL.replace(/\\/+$/,"") + "/api/EnrollmentRequests/mine", { headers:{ Authorization:"Bearer " + token, Accept:"application/json" }, cache:"no-store" });
+        const response = await fetch(API_BASE_URL.replace(/\/+$/,"") + "/api/EnrollmentRequests/mine", { headers:{ Authorization:"Bearer " + token, Accept:"application/json" }, cache:"no-store" });
         if (!response.ok) throw new Error("دریافت وضعیت درخواست‌ها ناموفق بود.");
         const data = await response.json();
         if (active) setItems(data);
