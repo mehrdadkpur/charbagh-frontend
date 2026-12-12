@@ -161,6 +161,13 @@ export default function VerifyRegistrationPage() {
         throw new Error("پاسخ دریافتی از سرور معتبر نیست.");
       }
 
+      const previousContextUserId = localStorage.getItem("activeContextUserId");
+      if (previousContextUserId !== data.userId) {
+        localStorage.removeItem("preferredBranchId");
+        localStorage.removeItem("preferredUserBranchRoleId");
+        localStorage.removeItem("activeContextChosen");
+      }
+
       localStorage.setItem("accessToken", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
       localStorage.setItem("activeContextUserId", data.userId);
