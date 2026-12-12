@@ -74,7 +74,6 @@ export default function RegisterPage() {
             ? requestedReturnUrl
             : "";
           if (safeReturnUrl) sessionStorage.setItem("registrationReturnUrl", safeReturnUrl);
-      else sessionStorage.removeItem("registrationReturnUrl");
           else sessionStorage.removeItem("registrationReturnUrl");
 
           toast.success("کد قبلی هنوز در مهلت اعتبار است؛ همان کد را وارد کنید.");
