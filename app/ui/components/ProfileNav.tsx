@@ -12,6 +12,7 @@ import {
   LogOut,
   LoaderCircle,
   UserRound,
+  ClipboardList,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
