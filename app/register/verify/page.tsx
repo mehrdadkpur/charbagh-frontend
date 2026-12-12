@@ -148,17 +148,10 @@ export default function VerifyRegistrationPage() {
       });
 
       if (!response.ok) {
-        if (response.status === 400 || response.status === 401) {
-          throw new Error("کد تأیید نادرست یا منقضی شده است.");
-        }
-
-        if (response.status === 429) {
-          throw new Error(
-            "تعداد تلاش‌ها بیش از حد مجاز است. کمی بعد دوباره تلاش کنید.",
-          );
-        }
-
-        throw new Error("تأیید شماره موبایل ناموفق بود.");
+        const payload = await response.json().catch(() => null);
+        throw new Error(
+          payload?.message || "تأیید شماره موبایل ناموفق بود. دوباره تلاش کنید.",
+        );
       }
 
       const data: VerifyResponse = await response.json();
@@ -169,6 +162,7 @@ export default function VerifyRegistrationPage() {
 
       localStorage.setItem("accessToken", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
+      localStorage.setItem("activeContextUserId", data.userId);
 
       if (data.branchId) {
         localStorage.setItem("currentBranchId", data.branchId);
