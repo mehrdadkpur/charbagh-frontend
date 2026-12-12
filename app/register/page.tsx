@@ -80,7 +80,8 @@ export default function RegisterPage() {
           );
         }
 
-        throw new Error("ارسال کد تأیید ناموفق بود.");
+        const payload = await response.json().catch(() => null);
+        throw new Error(payload?.message || "ارسال کد تأیید ناموفق بود.");
       }
 
       sessionStorage.setItem("registrationMobile", normalizedMobile);
