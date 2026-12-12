@@ -370,6 +370,20 @@ export default function ProfileNav() {
             {/* Active roles and branches */}
             <ActiveContextSwitcher />
 
+            <div className="px-2 pb-1">
+              <Link
+                href="/enrollment/requests"
+                role="menuitem"
+                onClick={() => setIsOpen(false)}
+                className="group flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-content-secondary transition-colors hover:bg-surface-subtle hover:text-content-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/40 dark:text-content-secondary dark:hover:bg-surface-muted dark:hover:text-content-primary"
+              >
+                <span className="flex size-8 items-center justify-center rounded-lg bg-elf/10 text-elf dark:bg-elf/15">
+                  <ClipboardList size={17} />
+                </span>
+                <span className="font-medium">پیگیری درخواست‌های ثبت‌نام</span>
+              </Link>
+            </div>
+
             {/* Account action */}
             <div className="p-2">
               <button
