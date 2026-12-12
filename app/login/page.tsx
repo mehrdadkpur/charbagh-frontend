@@ -152,7 +152,11 @@ export default function LoginPage() {
 
       toast.success("ورود با موفقیت انجام شد.");
 
-      router.replace("/dashboard");
+      const requestedReturnUrl = new URLSearchParams(window.location.search).get("returnUrl");
+      const safeReturnUrl = requestedReturnUrl && requestedReturnUrl.startsWith("/") && !requestedReturnUrl.startsWith("//")
+        ? requestedReturnUrl
+        : "/dashboard";
+      router.replace(safeReturnUrl);
       router.refresh();
     } catch (exception) {
       const message =
@@ -397,7 +401,7 @@ export default function LoginPage() {
           <p className="text-sm text-content-secondary dark:text-content-secondary">
             حساب کاربری ندارید؟{" "}
             <Link
-              href="/register"
+              href={`/register${typeof window !== "undefined" && window.location.search ? window.location.search : ""}`}
               className="font-bold text-elf underline-offset-4 transition hover:underline"
             >
               ثبت نام کنید
