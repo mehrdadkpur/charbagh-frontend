@@ -401,7 +401,7 @@ export default function LoginPage() {
           <p className="text-sm text-content-secondary dark:text-content-secondary">
             حساب کاربری ندارید؟{" "}
             <Link
-              href={`/register${typeof window !== "undefined" && window.location.search ? window.location.search : ""}`}
+              href="/register"
               className="font-bold text-elf underline-offset-4 transition hover:underline"
             >
               ثبت نام کنید
