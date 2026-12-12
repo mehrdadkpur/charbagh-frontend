@@ -84,6 +84,11 @@ export default function RegisterPage() {
       }
 
       sessionStorage.setItem("registrationMobile", normalizedMobile);
+      const requestedReturnUrl = new URLSearchParams(window.location.search).get("returnUrl");
+      const safeReturnUrl = requestedReturnUrl && requestedReturnUrl.startsWith("/") && !requestedReturnUrl.startsWith("//")
+        ? requestedReturnUrl
+        : "";
+      if (safeReturnUrl) sessionStorage.setItem("registrationReturnUrl", safeReturnUrl);
 
       toast.success("درخواست ارسال کد ثبت شد.");
       router.push("/register/verify");
