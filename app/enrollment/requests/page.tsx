@@ -1,0 +1,36 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Clock3, LoaderCircle, Music2 } from "lucide-react";
+import { API_BASE_URL } from "@/lib/config";
+
+type Item = { id: string; instrumentName: string; teacherName?: string | null; status: number; reviewNotes?: string | null; studentCode: string; createdAt: string };
+const labels: Record<number,string> = { 1:"در انتظار بررسی", 2:"در حال بررسی", 3:"تأیید شده", 4:"رد شده", 5:"نیازمند اصلاح اطلاعات" };
+
+export default function MyEnrollmentRequestsPage() {
+  const [items,setItems] = useState<Item[]>([]);
+  const [loading,setLoading] = useState(true);
+  const [error,setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const token = localStorage.getItem("accessToken");
+        if (!token) { window.location.replace("/login?returnUrl=" + encodeURIComponent("/enrollment/requests")); return; }
+        const response = await fetch(API_BASE_URL.replace(/\\/+$/,"") + "/api/EnrollmentRequests/mine", { headers:{ Authorization:"Bearer " + token, Accept:"application/json" }, cache:"no-store" });
+        if (!response.ok) throw new Error("دریافت وضعیت درخواست‌ها ناموفق بود.");
+        const data = await response.json();
+        if (active) setItems(data);
+      } catch(e) { if(active) setError(e instanceof Error ? e.message : "خطای غیرمنتظره."); }
+      finally { if(active) setLoading(false); }
+    }
+    void load();
+    return () => { active = false; };
+  },[]);
+  return <main dir="rtl" className="container mx-auto max-w-4xl px-4 py-10 sm:py-14">
+    <Link href="/instruments" className="mb-7 inline-flex items-center gap-2 text-sm text-content-muted hover:text-elf"><ArrowRight size={17}/> بازگشت به سازها</Link>
+    <div className="mb-8"><p className="text-sm font-semibold text-elf">حساب هنرجویی</p><h1 className="mt-2 text-3xl font-extrabold">پیگیری درخواست‌های ثبت‌نام</h1><p className="mt-3 text-sm leading-8 text-content-secondary">وضعیت درخواست‌ها و توضیحات آموزشگاه را از این قسمت دنبال کنید.</p></div>
+    {loading ? <div className="flex min-h-40 items-center justify-center"><LoaderCircle className="animate-spin text-elf" size={28}/></div> : error ? <p role="alert" className="rounded-2xl bg-status-danger-bg p-4 text-sm text-status-danger">{error}</p> : items.length === 0 ? <div className="rounded-3xl border border-dashed border-border-default p-10 text-center"><Music2 className="mx-auto text-content-muted" size={32}/><h2 className="mt-4 font-bold">هنوز درخواستی ثبت نکرده‌اید</h2><p className="mt-2 text-sm text-content-muted">برای شروع، ساز موردنظرتان را انتخاب کنید.</p><Link href="/instruments" className="mt-5 inline-flex rounded-xl bg-elf px-5 py-3 text-sm font-bold text-white">مشاهده سازها</Link></div> :
+      <div className="space-y-4">{items.map(item => <article key={item.id} className="rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-bold">{item.instrumentName}</h2><span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold">{labels[item.status] || "نامشخص"}</span></div><div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-content-secondary"><p>شماره هنرجویی: <strong>{item.studentCode}</strong></p><p>مدرس پیشنهادی: <strong>{item.teacherName || "در انتظار معرفی آموزشگاه"}</strong></p><p className="flex items-center gap-1"><Clock3 size={14}/> {new Date(item.createdAt).toLocaleDateString("fa-IR")}</p></div>{item.reviewNotes && <div className="mt-4 rounded-xl bg-surface-subtle p-4 text-sm leading-7">پیام آموزشگاه: {item.reviewNotes}</div>}{item.status === 3 && <p className="mt-4 text-sm leading-7 text-content-secondary">درخواست شما تأیید شده است. برای نهایی‌سازی تخصیص آموزشی و تعیین جزئیات کلاس، آموزشگاه با شما هماهنگ خواهد کرد.</p>}</article>)}</div>}
+  </main>;
+}
