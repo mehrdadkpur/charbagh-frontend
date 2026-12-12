@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { API_BASE_URL } from "@/lib/config";
 
 type RequestItem = {
-  id: string; studentName: string; studentCode: string; instrumentName: string;
+  id: string; studentId: string; studentName: string; studentCode: string; instrumentId: string; instrumentName: string; teacherId?: string | null;
   teacherName?: string | null; experienceLevel?: string | null; preferredSchedule?: string | null;
   notes?: string | null; status: number; reviewNotes?: string | null; createdAt: string;
 };
@@ -66,6 +66,7 @@ export default function EnrollmentRequestsPage() {
         <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold">{item.studentName}</h2><p className="mt-1 text-xs text-content-muted">شماره هنرجویی: {item.studentCode} · {new Date(item.createdAt).toLocaleDateString("fa-IR")}</p></div><span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold">{labels[item.status] || "نامشخص"}</span></div>
         <div className="mt-5 grid gap-3 rounded-xl bg-surface-subtle p-4 text-sm sm:grid-cols-2"><p>ساز: <strong>{item.instrumentName}</strong></p><p>مدرس پیشنهادی: <strong>{item.teacherName || "بدون انتخاب"}</strong></p><p>سطح تجربه: <strong>{item.experienceLevel || "ثبت نشده"}</strong></p><p>زمان ترجیحی: <strong>{item.preferredSchedule || "ثبت نشده"}</strong></p>{item.notes && <p className="sm:col-span-2">توضیحات هنرجو: {item.notes}</p>}</div>
         {item.reviewNotes && <p className="mt-3 text-sm text-content-secondary">آخرین توضیح آموزشگاه: {item.reviewNotes}</p>}
+        {item.status === 3 && <div className="mt-4 rounded-xl border border-elf/20 bg-elf/5 p-4"><p className="text-sm leading-7 text-content-secondary">درخواست تأیید شده است. برای شروع رسمی آموزش، تخصیص آموزشی را با انتخاب کتاب، هزینه و طرح پرداخت در بخش تخصیص‌های آموزشی ایجاد کنید.</p><Link href="/dashboard/lesson-assignments" className="mt-3 inline-flex rounded-xl bg-elf px-4 py-2.5 text-sm font-bold text-white">رفتن به تخصیص‌های آموزشی</Link></div>}
         {item.status !== 3 && item.status !== 4 && <div className="mt-4 space-y-3">
           <textarea rows={2} value={notes[item.id] || ""} onChange={e => setNotes(current => ({ ...current, [item.id]: e.target.value }))} maxLength={1000} placeholder="توضیح برای هنرجو (اختیاری)" className="w-full rounded-xl border border-border-default bg-surface-page px-4 py-3 text-sm outline-none focus:border-elf"/>
           <div className="flex flex-wrap gap-2">
