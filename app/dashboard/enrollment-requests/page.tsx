@@ -25,7 +25,7 @@ export default function EnrollmentRequestsPage() {
       const token = localStorage.getItem("accessToken");
       const branchId = localStorage.getItem("currentBranchId");
       if (!token) throw new Error("ابتدا وارد حساب کاربری شوید.");
-      const response = await fetch(API_BASE_URL.replace(/\\/+$/, "") + "/api/EnrollmentRequests", {
+      const response = await fetch(API_BASE_URL.replace(/\/+$/, "") + "/api/EnrollmentRequests", {
         headers: { Authorization: "Bearer " + token, Accept: "application/json", ...(branchId ? { "X-Branch-Id": branchId } : {}) },
         cache: "no-store",
       });
@@ -42,7 +42,7 @@ export default function EnrollmentRequestsPage() {
     try {
       const token = localStorage.getItem("accessToken");
       const branchId = localStorage.getItem("currentBranchId");
-      const response = await fetch(API_BASE_URL.replace(/\\/+$/, "") + "/api/EnrollmentRequests/" + item.id + "/review", {
+      const response = await fetch(API_BASE_URL.replace(/\/+$/, "") + "/api/EnrollmentRequests/" + item.id + "/review", {
         method: "PATCH",
         headers: { Authorization: "Bearer " + token, "Content-Type": "application/json", ...(branchId ? { "X-Branch-Id": branchId } : {}) },
         body: JSON.stringify({ status, reviewNotes: notes[item.id] || null }),
