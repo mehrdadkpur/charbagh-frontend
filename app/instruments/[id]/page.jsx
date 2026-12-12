@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import RoutesHeader from "@/app/ui/components/RoutesHeader";
 import { fetchInstrument } from "@/lib/requests";
 import { API_BASE_URL } from "@/lib/config";
@@ -51,6 +53,12 @@ export default function InstrumentDetailsPage() {
           {instrument.englishName && <p dir="ltr" className="mb-3 text-left text-sm text-content-muted">{instrument.englishName}</p>}
           <h1 className="mb-5 text-3xl font-MorabbaBold">{instrument.name}</h1>
           <p className="whitespace-pre-line text-base leading-9 text-content-secondary dark:text-content-secondary">{instrument.description || "توضیحات این ساز هنوز ثبت نشده است."}</p>
+          <div className="mt-8 border-t border-border-default pt-6">
+            <p className="mb-4 text-sm leading-7 text-content-muted">اگر قصد یادگیری این ساز را دارید، می‌توانید درخواست ثبت‌نام خود را برای بررسی آموزشگاه ارسال کنید.</p>
+            <Link href={`/enrollment/${instrument.id}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-elf px-6 py-3 text-sm font-bold text-white transition hover:brightness-95">
+              درخواست ثبت‌نام و انتخاب مدرس <ArrowLeft size={17} />
+            </Link>
+          </div>
         </div>
       </main>
       <Image width={1920} height={134} src="/images/shapes/footer-1.png" alt="" className="w-full" />
