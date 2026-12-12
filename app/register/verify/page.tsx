@@ -227,11 +227,10 @@ export default function VerifyRegistrationPage() {
       });
 
       if (!response.ok) {
-        if (response.status === 429) {
-          throw new Error("برای درخواست مجدد باید کمی صبر کنید.");
-        }
-
-        throw new Error("ارسال مجدد کد ناموفق بود.");
+        const payload = await response.json().catch(() => null);
+        throw new Error(
+          payload?.message || "ارسال مجدد کد ناموفق بود.",
+        );
       }
 
       setSecondsLeft(60);
