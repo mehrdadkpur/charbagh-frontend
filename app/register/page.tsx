@@ -16,7 +16,8 @@ function normalizeDigits(value: string): string {
     )
     .replace(/[٠-٩]/g, (digit) =>
       String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)),
-    );
+    )
+    .replace(/[\\s-]/g, "");
 }
 
 function isValidMobile(value: string): boolean {
@@ -64,6 +65,23 @@ export default function RegisterPage() {
       });
 
       if (!response.ok) {
+        const payload = await response.json().catch(() => null);
+
+        if (response.status === 429 && payload?.code === "OTP_COOLDOWN") {
+          sessionStorage.setItem("registrationMobile", normalizedMobile);
+          const requestedReturnUrl = new URLSearchParams(window.location.search).get("returnUrl");
+          const safeReturnUrl = requestedReturnUrl && requestedReturnUrl.startsWith("/") && !requestedReturnUrl.startsWith("//")
+            ? requestedReturnUrl
+            : "";
+          if (safeReturnUrl) sessionStorage.setItem("registrationReturnUrl", safeReturnUrl);
+      else sessionStorage.removeItem("registrationReturnUrl");
+          else sessionStorage.removeItem("registrationReturnUrl");
+
+          toast.success("کد قبلی هنوز در مهلت اعتبار است؛ همان کد را وارد کنید.");
+          router.push("/register/verify");
+          return;
+        }
+
         if (response.status === 409) {
           throw new Error(
             "این شماره موبایل قبلاً ثبت شده است. از صفحه ورود استفاده کنید.",
@@ -80,7 +98,6 @@ export default function RegisterPage() {
           );
         }
 
-        const payload = await response.json().catch(() => null);
         throw new Error(payload?.message || "ارسال کد تأیید ناموفق بود.");
       }
 
