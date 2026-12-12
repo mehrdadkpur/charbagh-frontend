@@ -120,7 +120,7 @@ export default function EnrollmentStartPage() {
       if (!response.ok) throw new Error(result.message || "ثبت درخواست انجام نشد.");
 
       toast.success("درخواست شما با موفقیت ارسال شد.");
-      router.replace("/dashboard/enrollment-requests/mine");
+      router.replace("/enrollment/requests");
     } catch (exception) {
       const message = exception instanceof Error ? exception.message : "خطای غیرمنتظره‌ای رخ داد.";
       setError(message);
