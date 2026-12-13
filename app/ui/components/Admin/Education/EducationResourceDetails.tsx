@@ -9,6 +9,7 @@ import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 import type { EducationResourceConfig, EducationField } from "./EducationResourceManager";
 import InstrumentPeople from "./InstrumentPeople";
 import EducationRelatedRecords from "./EducationRelatedRecords";
+import LessonAssignmentBilling from "./LessonAssignmentBilling";
 
 type Row = Record<string, unknown>;
 type Option = { value: string | number; label: string };
@@ -249,6 +250,15 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
       </section>
 
       {config.endpoint === "/api/Instruments" && <InstrumentPeople instrumentId={id} />}
+
+      {config.endpoint === "/api/LessonAssignments" && canManage && (
+        <LessonAssignmentBilling
+          id={id}
+          paymentPlan={Number(item.paymentPlan ?? 0)}
+          sessionFee={Number(item.sessionFee ?? 0)}
+          onCreated={() => void load()}
+        />
+      )}
 
       <EducationRelatedRecords resource={moduleName} item={item} />
 
