@@ -28,7 +28,21 @@ type TeachingPlan = {
   targetItemTitle: string | null;
 };
 
-type LearningInvoice = {\n  id: string;\n  invoiceDate: string;\n  subtotal: number;\n  discountAmount: number;\n  totalAmount: number;\n  paidAmount: number;\n  remainingAmount: number;\n  status: number;\n  description: string | null;\n  items: { id: string; description: string; unitPrice: number; quantity: number; totalAmount: number }[];\n  payments: { id: string; amount: number; paymentDate: string; paymentMethod: string; referenceNumber: string | null }[];\n};\n\ntype LearningAssignment = {
+type LearningInvoice = {
+  id: string;
+  invoiceDate: string;
+  subtotal: number;
+  discountAmount: number;
+  totalAmount: number;
+  paidAmount: number;
+  remainingAmount: number;
+  status: number;
+  description: string | null;
+  items: { id: string; description: string; unitPrice: number; quantity: number; totalAmount: number }[];
+  payments: { id: string; amount: number; paymentDate: string; paymentMethod: string; referenceNumber: string | null }[];
+};
+
+type LearningAssignment = {
   id: string;
   studentId: string;
   studentName: string;
@@ -49,7 +63,8 @@ type LearningInvoice = {\n  id: string;\n  invoiceDate: string;\n  subtotal: num
 
 const assignmentLabels: Record<number, string> = { 1: "فعال", 2: "معلق", 3: "تکمیل‌شده", 4: "لغوشده" };
 const sessionLabels: Record<number, string> = { 1: "برنامه‌ریزی‌شده", 2: "برگزارشده", 3: "لغوشده", 4: "غیبت هنرجو", 5: "غیبت مدرس" };
-const planLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "فعال", 3: "تکمیل‌شده", 4: "لغوشده" };\nconst invoiceLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "پرداخت‌نشده", 3: "پرداخت بخشی", 4: "تسویه‌شده", 5: "لغوشده" };
+const planLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "فعال", 3: "تکمیل‌شده", 4: "لغوشده" };
+const invoiceLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "پرداخت‌نشده", 3: "پرداخت بخشی", 4: "تسویه‌شده", 5: "لغوشده" };
 const paymentLabels: Record<number, string> = { 1: "پرداخت هر جلسه", 2: "پیش‌پرداخت", 3: "ماهانه", 4: "بسته‌ای" };
 
 function dateLabel(value: string | null) {
@@ -73,7 +88,8 @@ function sessionTone(status: number) {
 }
 
 export default function MyLearningPage() {
-  const [assignments, setAssignments] = useState<LearningAssignment[]>([]);\n  const [invoices, setInvoices] = useState<LearningInvoice[]>([]);
+  const [assignments, setAssignments] = useState<LearningAssignment[]>([]);
+  const [invoices, setInvoices] = useState<LearningInvoice[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refresh, setRefresh] = useState(0);
