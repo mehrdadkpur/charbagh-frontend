@@ -186,6 +186,7 @@ export default function MyProfilePage() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/enrollment/requests" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-elf/90"><ClipboardList size={17} />پیگیری درخواست‌های ثبت‌نام</Link>
+            {profile.student && <Link href="/my-learning" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-elf/30 bg-elf/5 px-4 py-2.5 text-sm font-semibold text-elf transition hover:bg-elf/10"><GraduationCap size={17} />مسیر آموزشی من</Link>}
             <Link href="/dashboard/profile/security" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-semibold text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary"><ShieldCheck size={17} />امنیت و تغییر رمز</Link>
           </div>
         </header>
