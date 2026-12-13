@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import Link from "next/link";
 import {
-  AlertCircle, BadgeCheck, Building2, CalendarDays, CheckCircle2,
+  AlertCircle, BadgeCheck, Building2, CalendarDays, CheckCircle2, ClipboardList,
   Clock3, CreditCard, Mail, Phone, RefreshCw, Save,
   ShieldCheck, UserRound, Users, BriefcaseBusiness, GraduationCap,
 } from "lucide-react";
@@ -184,7 +184,10 @@ export default function MyProfilePage() {
             <h1 className="text-2xl font-bold text-content-primary dark:text-white sm:text-3xl">پروفایل من</h1>
             <p className="mt-2 text-sm text-content-muted dark:text-content-muted">مشاهده و به‌روزرسانی اطلاعات شخصی حساب کاربری</p>
           </div>
-          <Link href="/dashboard/profile/security" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-semibold text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary"><ShieldCheck size={17} />امنیت و تغییر رمز</Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/enrollment/requests" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-elf/90"><ClipboardList size={17} />پیگیری درخواست‌های ثبت‌نام</Link>
+            <Link href="/dashboard/profile/security" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-semibold text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary"><ShieldCheck size={17} />امنیت و تغییر رمز</Link>
+          </div>
         </header>
 
         <section className="rounded-2xl border border-border-default bg-white p-5 shadow-sm border-border-default dark:bg-surface-page sm:p-6">
