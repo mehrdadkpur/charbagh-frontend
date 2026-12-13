@@ -28,7 +28,7 @@ type TeachingPlan = {
   targetItemTitle: string | null;
 };
 
-type LearningAssignment = {
+type LearningInvoice = {\n  id: string;\n  invoiceDate: string;\n  subtotal: number;\n  discountAmount: number;\n  totalAmount: number;\n  paidAmount: number;\n  remainingAmount: number;\n  status: number;\n  description: string | null;\n  items: { id: string; description: string; unitPrice: number; quantity: number; totalAmount: number }[];\n  payments: { id: string; amount: number; paymentDate: string; paymentMethod: string; referenceNumber: string | null }[];\n};\n\ntype LearningAssignment = {
   id: string;
   studentId: string;
   studentName: string;
@@ -49,7 +49,7 @@ type LearningAssignment = {
 
 const assignmentLabels: Record<number, string> = { 1: "فعال", 2: "معلق", 3: "تکمیل‌شده", 4: "لغوشده" };
 const sessionLabels: Record<number, string> = { 1: "برنامه‌ریزی‌شده", 2: "برگزارشده", 3: "لغوشده", 4: "غیبت هنرجو", 5: "غیبت مدرس" };
-const planLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "فعال", 3: "تکمیل‌شده", 4: "لغوشده" };
+const planLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "فعال", 3: "تکمیل‌شده", 4: "لغوشده" };\nconst invoiceLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "پرداخت‌نشده", 3: "پرداخت بخشی", 4: "تسویه‌شده", 5: "لغوشده" };
 const paymentLabels: Record<number, string> = { 1: "پرداخت هر جلسه", 2: "پیش‌پرداخت", 3: "ماهانه", 4: "بسته‌ای" };
 
 function dateLabel(value: string | null) {
@@ -73,7 +73,7 @@ function sessionTone(status: number) {
 }
 
 export default function MyLearningPage() {
-  const [assignments, setAssignments] = useState<LearningAssignment[]>([]);
+  const [assignments, setAssignments] = useState<LearningAssignment[]>([]);\n  const [invoices, setInvoices] = useState<LearningInvoice[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refresh, setRefresh] = useState(0);
@@ -127,6 +127,31 @@ export default function MyLearningPage() {
           <h2 className="mt-4 text-lg font-bold text-content-primary">هنوز تخصیص آموزشی برای شما ثبت نشده است</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-content-muted">پس از تأیید درخواست و تکمیل تخصیص توسط آموزشگاه، اطلاعات مدرس و کلاس در این صفحه نمایش داده می‌شود.</p>
           <Link href="/enrollment/requests" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-elf px-5 py-2.5 text-sm font-bold text-white">پیگیری درخواست‌های ثبت‌نام</Link>
+        </section>
+      )}
+
+      {invoices.length > 0 && (
+        <section className="rounded-3xl border border-border-default bg-surface-raised p-5 shadow-sm sm:p-6">
+          <div className="flex items-center justify-between gap-3">
+            <div><h2 className="text-lg font-extrabold text-content-primary">وضعیت مالی و فاکتورها</h2><p className="mt-1 text-sm text-content-muted">فاکتورها و پرداخت‌های ثبت‌شده برای حساب هنرجویی شما</p></div>
+          </div>
+          <div className="mt-4 space-y-3">
+            {invoices.map(invoice => (
+              <article key={invoice.id} className="rounded-2xl border border-border-default p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div><p className="font-bold text-content-primary">فاکتور {dateLabel(invoice.invoiceDate)}</p><p className="mt-1 text-xs text-content-muted">{invoice.description || "شهریه و خدمات آموزشی"}</p></div>
+                  <span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-content-secondary">{invoiceLabels[invoice.status] ?? "نامشخص"}</span>
+                </div>
+                {invoice.items?.length > 0 && <div className="mt-3 space-y-2 border-t border-border-default pt-3">{invoice.items.map(item => <div key={item.id} className="flex flex-wrap justify-between gap-2 text-sm"><span className="text-content-secondary">{item.description} × {item.quantity.toLocaleString("fa-IR")}</span><strong className="text-content-primary">{item.totalAmount.toLocaleString("fa-IR")}</strong></div>)}</div>}
+                <div className="mt-3 grid grid-cols-2 gap-3 rounded-xl bg-surface-subtle p-3 text-sm sm:grid-cols-3">
+                  <div><p className="text-xs text-content-muted">مبلغ کل</p><p className="mt-1 font-bold text-content-primary">{invoice.totalAmount.toLocaleString("fa-IR")}</p></div>
+                  <div><p className="text-xs text-content-muted">پرداخت‌شده</p><p className="mt-1 font-bold text-status-success">{invoice.paidAmount.toLocaleString("fa-IR")}</p></div>
+                  <div><p className="text-xs text-content-muted">مانده</p><p className="mt-1 font-bold text-content-primary">{invoice.remainingAmount.toLocaleString("fa-IR")}</p></div>
+                </div>
+                {invoice.payments?.length > 0 && <div className="mt-3 text-xs text-content-muted">پرداخت‌های ثبت‌شده: {invoice.payments.map(payment => payment.amount.toLocaleString("fa-IR") + " (" + payment.paymentMethod + ")").join(" · ")}</div>}
+              </article>
+            ))}
+          </div>
         </section>
       )}
 
