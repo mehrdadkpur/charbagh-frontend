@@ -497,6 +497,23 @@ export default function DashboardSidebar() {
     };
   }, [reloadKey]);
 
+  // با تغییر نقش یا شعبه، مجوزهای قبلی را فوراً کنار بگذار و از سرور دوباره بخوان.
+  useEffect(() => {
+    const refreshPermissions = () => {
+      setPermissionKeys(new Set());
+      setError(null);
+      setLoading(true);
+      setReloadKey((current) => current + 1);
+    };
+
+    window.addEventListener("activeRoleChanged", refreshPermissions);
+    window.addEventListener("currentBranchChanged", refreshPermissions);
+    return () => {
+      window.removeEventListener("activeRoleChanged", refreshPermissions);
+      window.removeEventListener("currentBranchChanged", refreshPermissions);
+    };
+  }, []);
+
   // با تغییر صفحه، گروه مربوط به مسیر فعال باز می‌شود.
   useEffect(() => {
     const activeGroup = MENU_GROUPS.find((group) =>
