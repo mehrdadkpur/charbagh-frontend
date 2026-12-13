@@ -47,9 +47,9 @@ const Notifications = () => {
       try {
         const permissionResponse = await apiFetch<PermissionResponse>("/api/Permissions/current");
         const permissionKeys = toPermissionKeys(extractPermissions(permissionResponse));
-        const canViewContacts = hasPermission(permissionKeys, "Contacts", ["View", "Manage"]);
+        const canViewContacts = hasPermission(permissionKeys, "Contacts", ["View"]);
         const canManageContacts = hasPermission(permissionKeys, "Contacts", ["Manage"]);
-        const canViewPendingBlogs = hasPermission(permissionKeys, "Blogs", ["View", "Manage"]);
+        const canViewPendingBlogs = hasPermission(permissionKeys, "Blogs", ["View"]);
 
         if (cancelled) return;
         setCanViewGuidances(canViewContacts);
