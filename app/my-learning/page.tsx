@@ -155,7 +155,7 @@ export default function MyLearningPage() {
             {invoices.map(invoice => (
               <article key={invoice.id} className="rounded-2xl border border-border-default p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div><p className="font-bold text-content-primary">فاکتور {dateLabel(invoice.invoiceDate)}</p><p className="mt-1 text-xs text-content-muted">{invoice.description || "شهریه و خدمات آموزشی"}</p></div>
+                  <div><p className="font-bold text-content-primary">فاکتور {dateLabel(invoice.invoiceDate)}</p><p className="mt-1 text-xs text-content-muted">{invoice.description?.split(" | CB-SESSIONS:")[0]?.split(" | CB-SESSION:")[0] || "شهریه و خدمات آموزشی"}</p></div>
                   <span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-content-secondary">{invoiceLabels[invoice.status] ?? "نامشخص"}</span>
                 </div>
                 {invoice.items?.length > 0 && <div className="mt-3 space-y-2 border-t border-border-default pt-3">{invoice.items.map(item => <div key={item.id} className="flex flex-wrap justify-between gap-2 text-sm"><span className="text-content-secondary">{item.description} × {item.quantity.toLocaleString("fa-IR")}</span><strong className="text-content-primary">{item.totalAmount.toLocaleString("fa-IR")}</strong></div>)}</div>}
