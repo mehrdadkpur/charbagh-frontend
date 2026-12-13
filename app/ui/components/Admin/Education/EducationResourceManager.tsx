@@ -180,6 +180,14 @@ export default function EducationResourceManager({ config }: { config: Education
     }));
   }, [items, search, config.columns, config.fields, options]);
 
+  const closeCreate = () => {
+    setCreating(false);
+    setCreateDefaults({});
+    if (new URLSearchParams(window.location.search).has("enrollmentRequestId")) {
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  };
+
   const submitCreate = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!canCreate || saving) return;
@@ -318,14 +326,14 @@ export default function EducationResourceManager({ config }: { config: Education
         )}
       </section>
 
-      {creating && <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-gray-950/60 p-3 backdrop-blur-sm" onMouseDown={event => { if (event.target === event.currentTarget && !saving) setCreating(false); }}>
+      {creating && <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-gray-950/60 p-3 backdrop-blur-sm" onMouseDown={event => { if (event.target === event.currentTarget && !saving) closeCreate(); }}>
         <form onSubmit={event => void submitCreate(event)} className="w-full max-w-2xl space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5 shadow-2xl dark:bg-surface-page sm:p-6">
-          <div className="mb-2 flex items-center justify-between"><div><h2 className="text-lg font-bold text-content-primary dark:text-content-primary">افزودن {config.singular}</h2><p className="mt-1 text-sm text-content-muted">اطلاعات مورد جدید را وارد کنید.</p></div><button type="button" onClick={() => setCreating(false)} aria-label="بستن" className="flex size-10 items-center justify-center rounded-xl text-content-muted hover:bg-surface-muted"><X size={18}/></button></div>
+          <div className="mb-2 flex items-center justify-between"><div><h2 className="text-lg font-bold text-content-primary dark:text-content-primary">افزودن {config.singular}</h2><p className="mt-1 text-sm text-content-muted">اطلاعات مورد جدید را وارد کنید.</p></div><button type="button" onClick={closeCreate} aria-label="بستن" className="flex size-10 items-center justify-center rounded-xl text-content-muted hover:bg-surface-muted"><X size={18}/></button></div>
           {config.fields.filter(field => field.visibleOnCreate !== false).map(field => {
             const common = { name: field.name, required: field.required ?? false, defaultValue: createDefaults[field.name] ?? "", className: "mt-2 min-h-11 w-full rounded-xl border border-border-default bg-white px-3 py-2 text-sm text-content-primary outline-none focus:border-elf focus:ring-4 focus:ring-elf/10 dark:bg-surface-page" };
             return <label key={field.name} className="block text-sm font-medium text-content-secondary dark:text-content-primary">{field.label}{field.required ? " *" : ""}{field.type === "textarea" ? <textarea {...common} rows={3}/> : field.type === "select" ? <select name={field.name} required={field.required ?? false} className={common.className} value={createDefaults[field.name] ?? ""} onChange={event => setCreateDefaults(current => ({ ...current, [field.name]: event.target.value }))}><option value="">انتخاب کنید</option>{[...(field.options ?? []), ...(options[field.name] ?? [])].map(option => <option key={String(option.value)} value={option.value}>{option.label}</option>)}</select> : <input {...common} type={field.type === "number" ? "number" : field.type === "date" ? "date" : field.type === "datetime-local" ? "datetime-local" : field.type === "time" ? "time" : "text"} min={field.min} max={field.max}/>}</label>;
           })}
-          <div className="flex flex-col-reverse gap-2 border-t border-border-default pt-4 sm:flex-row sm:justify-end"><button type="button" disabled={saving} onClick={() => setCreating(false)} className="min-h-11 rounded-xl border border-border-default px-4 text-sm text-content-secondary disabled:opacity-50 dark:text-content-primary">انصراف</button><button type="submit" disabled={saving || !canCreate} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-5 text-sm font-semibold text-white disabled:opacity-50"><Plus size={16}/>{saving ? "در حال ثبت..." : "ثبت مورد"}</button></div>
+          <div className="flex flex-col-reverse gap-2 border-t border-border-default pt-4 sm:flex-row sm:justify-end"><button type="button" disabled={saving} onClick={closeCreate} className="min-h-11 rounded-xl border border-border-default px-4 text-sm text-content-secondary disabled:opacity-50 dark:text-content-primary">انصراف</button><button type="submit" disabled={saving || !canCreate} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-5 text-sm font-semibold text-white disabled:opacity-50"><Plus size={16}/>{saving ? "در حال ثبت..." : "ثبت مورد"}</button></div>
         </form>
       </div>}
     </main>
