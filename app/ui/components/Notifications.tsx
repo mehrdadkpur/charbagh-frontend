@@ -9,11 +9,17 @@ import { getStatusDisplayText } from "@/helper/notification-status";
 import type { IContact } from "@/lib/types";
 import type { CmsBlog } from "@/lib/contentTypes";
 import { apiFetch } from "@/lib/apiFetch";
+import { extractPermissions, hasPermission, toPermissionKeys, type PermissionResponse } from "@/lib/dashboardPermissions";
 
 const Notifications = () => {
   const [guidances, setGuidances] = useState<IContact[]>([]);
   const [blogs, setBlogs] = useState<CmsBlog[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [canViewGuidances, setCanViewGuidances] = useState(false);
+  const [canManageGuidances, setCanManageGuidances] = useState(false);
+  const [canViewBlogs, setCanViewBlogs] = useState(false);
+  const [permissionsLoaded, setPermissionsLoaded] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const notificationRef = useRef<HTMLDivElement>(null);
 
   const unreadGuides = guidances.filter((guide) => Number(guide.status) === 1);
@@ -24,30 +30,58 @@ const Notifications = () => {
     let cancelled = false;
 
     const loadData = async () => {
-      // اعلان‌های مدیریتی فقط برای نشست واردشده دریافت می‌شوند.
       const token = localStorage.getItem("accessToken");
       const branchId = localStorage.getItem("currentBranchId");
 
       if (!token || !branchId) {
-        if (!cancelled) {
-          setGuidances([]);
-          setBlogs([]);
-        }
+        setGuidances([]);
+        setBlogs([]);
+        setCanViewGuidances(false);
+        setCanManageGuidances(false);
+        setCanViewBlogs(false);
+        setPermissionsLoaded(true);
         return;
       }
 
+      setPermissionsLoaded(false);
       try {
-        const [guidanceResult, blogResult] = await Promise.all([
-          fetchGuidances(),
-          fetchPendingBlogs(),
+        const permissionResponse = await apiFetch<PermissionResponse>("/api/Permissions/current");
+        const permissionKeys = toPermissionKeys(extractPermissions(permissionResponse));
+        const canViewContacts = hasPermission(permissionKeys, "Contacts", ["View", "Manage"]);
+        const canManageContacts = hasPermission(permissionKeys, "Contacts", ["Manage"]);
+        const canViewPendingBlogs = hasPermission(permissionKeys, "Blogs", ["View", "Manage"]);
+
+        if (cancelled) return;
+        setCanViewGuidances(canViewContacts);
+        setCanManageGuidances(canManageContacts);
+        setCanViewBlogs(canViewPendingBlogs);
+        setPermissionsLoaded(true);
+
+        const [guidanceResult, blogResult] = await Promise.allSettled([
+          canViewContacts ? fetchGuidances() : Promise.resolve([] as IContact[]),
+          canViewPendingBlogs ? fetchPendingBlogs() : Promise.resolve([] as CmsBlog[]),
         ]);
 
-        if (!cancelled) {
-          setGuidances(guidanceResult || []);
-          setBlogs(blogResult || []);
+        if (cancelled) return;
+        setGuidances(guidanceResult.status === "fulfilled" ? guidanceResult.value || [] : []);
+        setBlogs(blogResult.status === "fulfilled" ? blogResult.value || [] : []);
+
+        if (guidanceResult.status === "rejected" && (guidanceResult.reason as { status?: number })?.status !== 403) {
+          console.error("Error loading guidance notifications:", guidanceResult.reason);
+        }
+        if (blogResult.status === "rejected" && (blogResult.reason as { status?: number })?.status !== 403) {
+          console.error("Error loading blog notifications:", blogResult.reason);
         }
       } catch (error) {
-        console.error("Error loading notifications:", error);
+        if (!cancelled) {
+          setGuidances([]);
+          setBlogs([]);
+          setCanViewGuidances(false);
+          setCanManageGuidances(false);
+          setCanViewBlogs(false);
+          setPermissionsLoaded(true);
+        }
+        console.error("Error loading notification permissions:", error);
       }
     };
 
@@ -57,6 +91,23 @@ const Notifications = () => {
     return () => {
       cancelled = true;
       window.clearInterval(intervalId);
+    };
+  }, [reloadKey]);
+
+  useEffect(() => {
+    const refreshForActiveContext = () => {
+      setGuidances([]);
+      setBlogs([]);
+      setIsOpen(false);
+      setPermissionsLoaded(false);
+      setReloadKey((current) => current + 1);
+    };
+
+    window.addEventListener("activeRoleChanged", refreshForActiveContext);
+    window.addEventListener("currentBranchChanged", refreshForActiveContext);
+    return () => {
+      window.removeEventListener("activeRoleChanged", refreshForActiveContext);
+      window.removeEventListener("currentBranchChanged", refreshForActiveContext);
     };
   }, []);
 
@@ -86,6 +137,7 @@ const Notifications = () => {
   }, [isOpen]);
 
   const updateGuidanceStatus = async (id: string) => {
+    if (!canManageGuidances) return;
     try {
       await apiFetch(`/api/Contacts/${id}/processing`, {
         method: "PATCH",
@@ -104,6 +156,8 @@ const Notifications = () => {
       );
     }
   };
+
+  if (!permissionsLoaded || (!canViewGuidances && !canViewBlogs)) return null;
 
   return (
     <div className="relative font-Dana" ref={notificationRef}>
@@ -136,6 +190,7 @@ const Notifications = () => {
             </span>
           </div>
 
+          {canViewGuidances && (
           <div className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
             <h4 className="flex items-center gap-2 bg-status-success-bg px-3 py-2.5 text-xs font-bold text-status-success dark:bg-status-success-bg dark:text-status-success">
               <MessageCircle size={15} />
@@ -150,6 +205,7 @@ const Notifications = () => {
                   );
                   return (
                     <li key={guide.id}>
+                      {canManageGuidances ? (
                       <button
                         type="button"
                         onClick={() => void updateGuidanceStatus(guide.id)}
@@ -161,6 +217,13 @@ const Notifications = () => {
                           {getStatusDisplayText(guide.status)}
                         </span>
                       </button>
+                      ) : (
+                        <div className="px-3 py-3 text-right">
+                          <span className="block text-sm font-semibold">{guide.fullName}</span>
+                          {mobile && <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400" dir="ltr">{mobile}</span>}
+                          <span className="mt-1 block text-xs text-gray-500 dark:text-gray-400">{getStatusDisplayText(guide.status)}</span>
+                        </div>
+                      )}
                     </li>
                   );
                 })}
@@ -171,7 +234,9 @@ const Notifications = () => {
               </p>
             )}
           </div>
+          )}
 
+          {canViewBlogs && (
           <div className="mt-3 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
             <h4 className="flex items-center gap-2 bg-sky-50 px-3 py-2.5 text-xs font-bold text-sky-800 dark:bg-sky-950/50 dark:text-sky-300">
               <Newspaper size={15} />
@@ -200,6 +265,7 @@ const Notifications = () => {
               </p>
             )}
           </div>
+          )}
         </section>
       )}
     </div>
