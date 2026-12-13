@@ -142,7 +142,7 @@ export default function EnrollmentStartPage() {
           <p>مدرس انتخابی: <strong>{existing.teacherName || "انتخاب نشده"}</strong></p>
           {existing.reviewNotes && <p>توضیح آموزشگاه: {existing.reviewNotes}</p>}
         </div>
-        <Link href="/dashboard/enrollment-requests/mine" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-elf px-5 py-3 font-semibold text-white">پیگیری درخواست <ArrowRight size={17} /></Link>
+        <Link href="/enrollment/requests" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-elf px-5 py-3 font-semibold text-white">پیگیری درخواست <ArrowRight size={17} /></Link>
       </div>
     </main>
   );
