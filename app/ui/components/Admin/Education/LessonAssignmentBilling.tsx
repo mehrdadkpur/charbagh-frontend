@@ -11,6 +11,7 @@ type Session = {
   startTime?: string | null;
   endTime?: string | null;
   status: number;
+  isBilled: boolean;
   durationMinutes?: number | null;
 };
 
@@ -45,11 +46,11 @@ export default function LessonAssignmentBilling({ id, paymentPlan, sessionFee, o
     setLoading(true);
     setError("");
     try {
-      const result = await apiFetch<unknown>(`/api/LessonSessions/assignment/${id}`);
+      const result = await apiFetch<unknown>(`/api/LessonAssignments/${id}/billing-sessions`);
       const root = result as { $values?: Session[]; items?: Session[]; data?: Session[] } | Session[];
       const rows = Array.isArray(root) ? root : root?.$values ?? root?.items ?? root?.data ?? [];
       setSessions(rows);
-      setSelected(rows.filter(session => session.status === 1).map(session => session.id));
+      setSelected(rows.filter(session => session.status === 1 && !session.isBilled).map(session => session.id));
     } catch (e) {
       setError(e instanceof Error ? e.message : "دریافت جلسات ناموفق بود.");
     } finally {
@@ -66,6 +67,7 @@ export default function LessonAssignmentBilling({ id, paymentPlan, sessionFee, o
   if (paymentPlan === 1) return null;
 
   const toggle = (sessionId: string) => {
+    if (sessions.find(session => session.id === sessionId)?.isBilled) return;
     setSelected(current => current.includes(sessionId)
       ? current.filter(value => value !== sessionId)
       : [...current, sessionId]);
@@ -115,9 +117,9 @@ export default function LessonAssignmentBilling({ id, paymentPlan, sessionFee, o
           <div className="space-y-2">
             {scheduled.map(session => (
               <label key={session.id} className="flex cursor-pointer items-center gap-3 rounded-xl border border-border-default p-3 hover:bg-surface-subtle">
-                <input type="checkbox" checked={selected.includes(session.id)} onChange={() => toggle(session.id)} className="size-4 accent-elf"/>
+                <input type="checkbox" checked={selected.includes(session.id)} disabled={session.isBilled} onChange={() => toggle(session.id)} className="size-4 accent-elf disabled:opacity-40"/>
                 <CalendarClock size={17} className="shrink-0 text-elf"/>
-                <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-content-primary">{dateLabel(session.sessionDate)} {session.startTime ? "· " + session.startTime.slice(0, 5) : ""}</span><span className="mt-1 block text-xs text-content-muted">{statusLabels[session.status]}{session.durationMinutes ? " · " + session.durationMinutes + " دقیقه" : ""}</span></span>
+                <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-content-primary">{dateLabel(session.sessionDate)} {session.startTime ? "· " + session.startTime.slice(0, 5) : ""}</span><span className="mt-1 block text-xs text-content-muted">{session.isBilled ? "فاکتور صادر شده" : statusLabels[session.status]}{session.durationMinutes ? " · " + session.durationMinutes + " دقیقه" : ""}</span></span>
               </label>
             ))}
           </div>
