@@ -184,8 +184,8 @@ export default function MyLearningPage() {
                 </div>
                 {invoice.payments?.length > 0 && <div className="mt-3 space-y-2 border-t border-border-default pt-3"><p className="text-xs font-bold text-content-secondary">گردش پرداخت</p>{invoice.payments.map(payment => {
                   const latest = payment.transactions?.[0];
-                  const receiptStatus = latest ? ({ 1: "در انتظار تأیید", 2: "وصول موفق", 3: "ناموفق", 4: "لغوشده" } as Record<number, string>)[latest.status] ?? "نامشخص" : "ثبت پرداخت؛ بدون تراکنش وصول";
-                  const successful = payment.transactions?.some(transaction => transaction.type === 1 && transaction.status === 2) ?? false;
+                  const receiptStatus = latest ? `${({ 1: "دریافت وجه", 2: "بازپرداخت", 3: "اصلاح حساب" } as Record<number, string>)[latest.type] ?? "تراکنش"} · ${({ 1: "در انتظار تأیید", 2: "موفق", 3: "ناموفق", 4: "لغوشده" } as Record<number, string>)[latest.status] ?? "نامشخص"}` : "ثبت پرداخت؛ بدون تراکنش وصول";
+                  const successful = latest?.type === 1 && latest.status === 2;
                   return <div key={payment.id} className="flex flex-wrap items-center justify-between gap-2 text-xs"><span className="text-content-secondary">{dateLabel(payment.paymentDate)} · {payment.paymentMethod}{payment.referenceNumber ? ` · پیگیری ${payment.referenceNumber}` : ""}</span><span className="font-semibold text-content-primary">{payment.amount.toLocaleString("fa-IR")} · <span className={successful ? "text-status-success" : "text-content-muted"}>{receiptStatus}</span></span></div>;
                 })}</div>}
               </article>
@@ -284,7 +284,7 @@ export default function MyLearningPage() {
 
 function FinancialTotal({ label, value, tone = "default" }: { label: string; value: number; tone?: "default" | "success" | "warning" }) {
   const color = tone === "success" ? "text-status-success" : tone === "warning" ? "text-status-warning" : "text-content-primary";
-  return <div className="rounded-xl bg-surface-subtle p-4"><p className="text-xs text-content-muted">{label}</p><p className={`mt-2 text-lg font-extrabold ${color}`}>{value.toLocaleString("fa-IR")} <span className="text-xs font-medium">تومان</span></p></div>;
+  return <div className="rounded-xl bg-surface-subtle p-4"><p className="text-xs text-content-muted">{label}</p><p className={`mt-2 text-lg font-extrabold ${color}`}>{value.toLocaleString("fa-IR")}</p></div>;
 }
 
 function Info({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
