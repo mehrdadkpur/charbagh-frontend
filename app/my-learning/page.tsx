@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarDays, Clock3, GraduationCap, Music2, RefreshCw, UserRound } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import Loading from "@/app/loading";
-import { ShamsiDateOnly } from "@/lib/shamsiDate";
+import { ShamsiDateOnly, ShamsiDateTime } from "@/lib/shamsiDate";
 
 type LearningSession = {
   id: string;
