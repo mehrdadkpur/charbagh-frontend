@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { CalendarClock, FilePlus2, RefreshCw } from "lucide-react";
 import Swal from "sweetalert2";
 import { apiFetch } from "@/lib/apiFetch";
+import { ShamsiDateOnly, ShamsiMonth } from "@/lib/shamsiDate";
 
 type BillingSummary = {
   previousPaidAmount: number;
@@ -30,16 +31,12 @@ const statusLabels: Record<number, string> = {
 };
 
 function dateLabel(value: string) {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? value
-    : new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium" }).format(date);
+  const formatted = ShamsiDateOnly(value);
+  return formatted === "—" ? value : formatted;
 }
 
 function monthLabel(value: string) {
-  const [year, month] = value.split("-").map(Number);
-  const date = new Date(year, month - 1, 1);
-  return new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "long" }).format(date);
+  return ShamsiMonth(value);
 }
 
 export default function LessonAssignmentBilling({ id, paymentPlan, sessionFee, packageSessionCount, onCreated }: {
