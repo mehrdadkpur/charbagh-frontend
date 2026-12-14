@@ -5,6 +5,11 @@ import { CalendarClock, FilePlus2, RefreshCw } from "lucide-react";
 import Swal from "sweetalert2";
 import { apiFetch } from "@/lib/apiFetch";
 
+type BillingSummary = {
+  previousPaidAmount: number;
+  outstandingBalance: number;
+};
+
 type Session = {
   id: string;
   sessionDate: string;
@@ -45,6 +50,7 @@ export default function LessonAssignmentBilling({ id, paymentPlan, sessionFee, p
   onCreated: () => void;
 }) {
   const [sessions, setSessions] = useState<Session[]>([]);
+  const [billingSummary, setBillingSummary] = useState<BillingSummary>({ previousPaidAmount: 0, outstandingBalance: 0 });
   const [packageSelected, setPackageSelected] = useState<string[]>([]);
   const [selectedMonth, setSelectedMonth] = useState("");
   const [loading, setLoading] = useState(true);
@@ -56,9 +62,27 @@ export default function LessonAssignmentBilling({ id, paymentPlan, sessionFee, p
     setError("");
     try {
       const result = await apiFetch<unknown>(`/api/LessonAssignments/${id}/billing-sessions`);
-      const root = result as { $values?: Session[]; items?: Session[]; data?: Session[] } | Session[];
-      const rows = Array.isArray(root) ? root : root?.$values ?? root?.items ?? root?.data ?? [];
+      const root = result as {
+        sessions?: Session[];
+        Sessions?: Session[];
+        previousPaidAmount?: number;
+        PreviousPaidAmount?: number;
+        outstandingBalance?: number;
+        OutstandingBalance?: number;
+        $values?: Session[];
+        items?: Session[];
+        data?: Session[];
+      } | Session[];
+      const rows = Array.isArray(root)
+        ? root
+        : root?.sessions ?? root?.Sessions ?? root?.$values ?? root?.items ?? root?.data ?? [];
       setSessions(rows);
+      if (!Array.isArray(root)) {
+        setBillingSummary({
+          previousPaidAmount: Number(root.previousPaidAmount ?? root.PreviousPaidAmount ?? 0),
+          outstandingBalance: Number(root.outstandingBalance ?? root.OutstandingBalance ?? 0),
+        });
+      }
       const months = [...new Set(rows
         .filter(session => session.status === 1 && !session.isBilled)
         .map(session => session.monthKey ?? session.sessionDate.slice(0, 7)))].sort();
@@ -138,6 +162,17 @@ export default function LessonAssignmentBilling({ id, paymentPlan, sessionFee, p
         <button type="button" onClick={() => void load()} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border-default px-3 text-sm text-content-secondary"><RefreshCw size={15}/>تازه‌سازی</button>
       </div>
       <div className="p-5">
+        <div className="mb-5 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-border-default bg-surface-subtle p-3">
+            <p className="text-xs text-content-muted">مجموع پرداخت‌های ثبت‌شده هنرجو</p>
+            <p className="mt-1 text-base font-bold text-content-primary">{billingSummary.previousPaidAmount.toLocaleString("fa-IR")}</p>
+          </div>
+          <div className="rounded-xl border border-border-default bg-surface-subtle p-3">
+            <p className="text-xs text-content-muted">مانده فاکتورهای قبلی هنرجو</p>
+            <p className="mt-1 text-base font-bold text-content-primary">{billingSummary.outstandingBalance.toLocaleString("fa-IR")}</p>
+          </div>
+        </div>
+        <p className="mb-4 text-xs leading-6 text-content-muted">پرداخت‌های قبلی و مانده بدهی در سوابق مالی هنرجو جداگانه محاسبه شده‌اند؛ مبلغ فاکتور جدید فقط بر اساس جلسات انتخاب‌شده است و پرداخت‌های مربوط به فاکتورهای دیگر به‌صورت خودکار از آن کسر نمی‌شوند.</p>
         {paymentPlan === 2 && <p className="mb-4 rounded-xl bg-surface-subtle p-3 text-sm leading-7 text-content-secondary">پیش‌پرداخت شامل تمام جلسات برنامه‌ریزی‌شده و فاکتورنشده این تخصیص است. فهرست زیر برای بازبینی نمایش داده می‌شود و همه جلسات در محاسبه لحاظ می‌شوند.</p>}
         {paymentPlan === 3 && (
           <div className="mb-4 space-y-2">
