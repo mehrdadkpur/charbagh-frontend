@@ -262,7 +262,7 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
 
       {config.endpoint === "/api/Instruments" && <InstrumentPeople instrumentId={id} />}
 
-      {config.endpoint === "/api/LessonAssignments" && canManage && can("Invoices", ["View"]) && can("Invoices", ["Create"]) && (
+      {config.endpoint === "/api/LessonAssignments" && can("Invoices", ["View"]) && can("Invoices", ["Create"]) && (
         <LessonAssignmentBilling
           id={id}
           paymentPlan={Number(item.paymentPlan ?? 0)}
