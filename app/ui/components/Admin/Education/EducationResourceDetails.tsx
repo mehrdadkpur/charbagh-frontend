@@ -144,6 +144,17 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
         payload[field.name] = value === "" ? null : option?.value ?? value;
       } else payload[field.name] = String(raw).trim() || null;
     }
+    if (config.endpoint === "/api/LessonAssignments") {
+      if (Number(payload.paymentPlan) === 4) {
+        const packageCount = Number(payload.packageSessionCount);
+        if (!Number.isInteger(packageCount) || packageCount <= 0) {
+          setError("برای طرح پرداخت بسته‌ای، تعداد جلسات هر بسته باید عددی بزرگ‌تر از صفر باشد.");
+          return;
+        }
+      } else {
+        payload.packageSessionCount = null;
+      }
+    }
     setSaving(true);
     setError(null);
     try {
