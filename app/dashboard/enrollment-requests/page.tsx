@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, LoaderCircle, RefreshCw } from "lucide-react";
 import toast from "react-hot-toast";
 import { API_BASE_URL } from "@/lib/config";
+import { ShamsiDateTime } from "@/lib/shamsiDate";
 
 type RequestItem = {
   id: string; studentId: string; studentName: string; studentCode: string; instrumentId: string; instrumentName: string; teacherId?: string | null;
@@ -76,7 +77,7 @@ export default function EnrollmentRequestsPage() {
     {error && <div role="alert" className="rounded-2xl border border-status-danger/30 bg-status-danger-bg p-4 text-sm text-status-danger">{error}</div>}
     {loading ? <div className="flex min-h-48 items-center justify-center"><LoaderCircle className="animate-spin text-elf" size={28}/></div> : items.length === 0 ? <div className="rounded-3xl border border-dashed border-border-default bg-surface-raised p-12 text-center"><p className="font-bold">درخواستی ثبت نشده است</p><p className="mt-2 text-sm text-content-muted">درخواست‌های جدید در این بخش نمایش داده می‌شوند.</p></div> :
       <div className="space-y-4">{items.map(item => <article key={item.id} className="rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold">{item.studentName}</h2><p className="mt-1 text-xs text-content-muted">شماره هنرجویی: {item.studentCode} · {new Date(item.createdAt).toLocaleDateString("fa-IR")}</p></div><span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold">{labels[item.status] || "نامشخص"}</span></div>
+        <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold">{item.studentName}</h2><p className="mt-1 text-xs text-content-muted">شماره هنرجویی: {item.studentCode} · {ShamsiDateTime(item.createdAt)}</p></div><span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold">{labels[item.status] || "نامشخص"}</span></div>
         <div className="mt-5 grid gap-3 rounded-xl bg-surface-subtle p-4 text-sm sm:grid-cols-2"><p>ساز: <strong>{item.instrumentName}</strong></p><p>مدرس پیشنهادی: <strong>{item.teacherName || "بدون انتخاب"}</strong></p><p>سطح تجربه: <strong>{item.experienceLevel || "ثبت نشده"}</strong></p><p>زمان ترجیحی: <strong>{item.preferredSchedule || "ثبت نشده"}</strong></p>{item.notes && <p className="sm:col-span-2">توضیحات هنرجو: {item.notes}</p>}</div>
         {item.reviewNotes && <p className="mt-3 text-sm text-content-secondary">آخرین توضیح آموزشگاه: {item.reviewNotes}</p>}
         {item.status === 3 && <div className="mt-4 rounded-xl border border-elf/20 bg-elf/5 p-4">
