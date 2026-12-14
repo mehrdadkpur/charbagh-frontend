@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { API_BASE_URL } from "@/lib/config";
+import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 
 interface NationalityOption {
   id: string;
@@ -352,7 +353,7 @@ export default function VerifyRegistrationPage() {
             </div>
             <div>
               <label htmlFor="birthDate" className="mb-2 block text-sm font-semibold">تاریخ تولد (اختیاری)</label>
-              <input id="birthDate" type="date" value={birthDate} onChange={(event) => setBirthDate(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm outline-none focus:border-elf dark:bg-surface-raised" />
+              <ShamsiDatePicker initialDate={birthDate || null} onChange={setBirthDate} />
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="address" className="mb-2 block text-sm font-semibold">نشانی (اختیاری)</label>
