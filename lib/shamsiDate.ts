@@ -27,7 +27,22 @@ function formatPersianDate(date: Date, timeZone: string, includeTime: boolean): 
 /** Formats a date-only API value without timezone day shifts. */
 export function ShamsiDateOnly(value?: string | null): string {
   if (!value) return "—";
-  const date = parseDateOnly(value.slice(0, 10));
+
+  const normalized = value.trim();
+  if (normalized.length > 10) {
+    const instant = new Date(normalized);
+    if (Number.isNaN(instant.getTime())) return "—";
+    return new Intl.DateTimeFormat("fa-IR", {
+      calendar: "persian",
+      numberingSystem: "arabext",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      timeZone: DEFAULT_TIME_ZONE,
+    }).format(instant);
+  }
+
+  const date = parseDateOnly(normalized);
   return date ? formatPersianDate(date, "UTC", false) : "—";
 }
 
