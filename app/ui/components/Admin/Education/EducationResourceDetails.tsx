@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AlertCircle, ArrowRight, Edit3, Power, RefreshCw, Save, X } from "lucide-react";
 import Swal from "sweetalert2";
 import { apiFetch } from "@/lib/apiFetch";
+import { ShamsiDateOnly } from "@/lib/shamsiDate";
 import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 import type { EducationResourceConfig, EducationField } from "./EducationResourceManager";
 import InstrumentPeople from "./InstrumentPeople";
@@ -48,8 +49,8 @@ function displayValue(value: unknown, field: EducationField | undefined, options
     if (found) return found.label;
   }
   if (field?.type === "date" && typeof value === "string") {
-    const date = new Date(value);
-    if (!Number.isNaN(date.getTime())) return new Intl.DateTimeFormat("fa-IR").format(date);
+    const formatted = ShamsiDateOnly(value);
+    if (formatted !== "—") return formatted;
   }
   if (typeof value === "object") return "—";
   return String(value);
