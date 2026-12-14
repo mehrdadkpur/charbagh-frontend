@@ -68,7 +68,7 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
   const moduleName = config.endpoint.split("/").filter(Boolean).pop() ?? "";
   const { can, loading: permissionsLoading } = useCurrentPermissions();
   const canEdit = !permissionsLoading && can(moduleName, ["Update"]) && !config.readOnly && !config.createOnly;
-  const canManage = !permissionsLoading && can(moduleName, ["Manage"]);
+  const canManage = !permissionsLoading && (can(moduleName, ["Manage"]) || (moduleName === "Transactions" && can(moduleName, ["Update"])));
   const [item, setItem] = useState<Row | null>(null);
   const [options, setOptions] = useState<Record<string, Option[]>>({});
   const [loading, setLoading] = useState(true);
