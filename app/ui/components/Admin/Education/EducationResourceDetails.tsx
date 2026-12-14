@@ -256,6 +256,7 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
           id={id}
           paymentPlan={Number(item.paymentPlan ?? 0)}
           sessionFee={Number(item.sessionFee ?? 0)}
+          packageSessionCount={item.packageSessionCount == null ? null : Number(item.packageSessionCount)}
           onCreated={() => void load()}
         />
       )}
