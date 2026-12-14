@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AlertCircle, CircleCheck, CircleX, ListFilter, Plus, RefreshCw, Search, X } from "lucide-react";
 import { AdminSummaryCard } from "@/app/ui/components/AdminUI";
 import { apiFetch } from "@/lib/apiFetch";
+import { ShamsiDateOnly, ShamsiDateTime } from "@/lib/shamsiDate";
 import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 
 export type EducationField = {
@@ -62,12 +63,12 @@ const display = (value: unknown) => {
 const dateDisplay = (value: unknown, type?: EducationField["type"]) => {
   if (value === null || value === undefined || value === "") return "—";
   if (type === "date") {
-    const date = new Date(String(value));
-    return Number.isNaN(date.getTime()) ? display(value) : new Intl.DateTimeFormat("fa-IR").format(date);
+    const formatted = ShamsiDateOnly(String(value));
+    return formatted === "—" ? display(value) : formatted;
   }
   if (type === "datetime-local") {
-    const date = new Date(String(value));
-    return Number.isNaN(date.getTime()) ? display(value) : new Intl.DateTimeFormat("fa-IR", { dateStyle: "short", timeStyle: "short" }).format(date);
+    const formatted = ShamsiDateTime(String(value));
+    return formatted === "—" ? display(value) : formatted;
   }
   return display(value);
 };
