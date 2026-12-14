@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import Loading from "@/app/loading";
 import { apiFetch } from "@/lib/apiFetch";
 import { API_BASE_URL } from "@/lib/config";
+import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 
 type MyProfile = {
   firstName: string;
@@ -156,7 +157,7 @@ export default function EditProfileForm() {
           <ReadOnlyField label="موبایل" value={profile.mobile} />
           <ReadOnlyField label="ایمیل" value={profile.email ?? "ثبت نشده"} />
           <ReadOnlyField label="شماره ملی" value={profile.nationalIdentificationNumber} />
-          <label className="space-y-2 text-sm"><span className="font-semibold">تاریخ تولد</span><input type="date" value={birthDate} onChange={(event) => setBirthDate(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary" /></label>
+          <label className="space-y-2 text-sm"><span className="font-semibold">تاریخ تولد</span><ShamsiDatePicker initialDate={birthDate || null} onChange={setBirthDate} /></label>
           <label className="space-y-2 text-sm"><span className="font-semibold">جنسیت</span><select value={gender} onChange={(event) => setGender(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary"><option value="0">خانم</option><option value="1">آقا</option><option value="2">سایر</option><option value="3">نامشخص</option></select></label>
           <label className="space-y-2 text-sm sm:col-span-2"><span className="font-semibold">آدرس</span><input value={address} onChange={(event) => setAddress(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary" /></label>
           <label className="space-y-2 text-sm sm:col-span-2"><span className="font-semibold">بیوگرافی</span><textarea rows={5} value={bio} onChange={(event) => setBio(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary" /></label>
