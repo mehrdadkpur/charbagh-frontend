@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarDays, Clock3, GraduationCap, Music2, RefreshCw, UserRound } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import Loading from "@/app/loading";
+import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 type LearningSession = {
   id: string;
@@ -69,8 +70,8 @@ const paymentLabels: Record<number, string> = { 1: "پرداخت هر جلسه",
 
 function dateLabel(value: string | null) {
   if (!value) return "تعیین نشده";
-  const date = new Date(value.length === 10 ? value + "T12:00:00" : value);
-  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat("fa-IR", { dateStyle: "long" }).format(date);
+  const formatted = ShamsiDateOnly(value);
+  return formatted === "—" ? value : formatted;
 }
 
 function timeLabel(value: string | null) {
