@@ -6,7 +6,9 @@ import Link from "next/link";
 import { AlertCircle, ArrowRight, Edit3, Power, RefreshCw, Save, X } from "lucide-react";
 import Swal from "sweetalert2";
 import { apiFetch } from "@/lib/apiFetch";
-import { ShamsiDateOnly } from "@/lib/shamsiDate";
+import { ShamsiDateOnly, ShamsiDateTime } from "@/lib/shamsiDate";
+import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
+import ShamsiDateTimePicker from "@/app/ui/components/ShamsiDateTimePicker";
 import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 import type { EducationResourceConfig, EducationField } from "./EducationResourceManager";
 import InstrumentPeople from "./InstrumentPeople";
@@ -53,6 +55,10 @@ function displayValue(value: unknown, field: EducationField | undefined, options
     const formatted = ShamsiDateOnly(value);
     if (formatted !== "—") return formatted;
   }
+  if (field?.type === "datetime-local" && typeof value === "string") {
+    const formatted = ShamsiDateTime(value);
+    if (formatted !== "—") return formatted;
+  }
   if (typeof value === "object") return "—";
   return String(value);
 }
@@ -73,6 +79,7 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
   const canManage = !permissionsLoading && (can(moduleName, ["Manage"]) || (moduleName === "Transactions" && can(moduleName, ["Update"])));
   const [item, setItem] = useState<Row | null>(null);
   const [options, setOptions] = useState<Record<string, Option[]>>({});
+  const [dateValues, setDateValues] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [retry, setRetry] = useState(0);
@@ -133,7 +140,9 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
     const payload: Row = {};
     for (const field of config.fields) {
       if (field.visibleOnUpdate === false || field.editableOnUpdate === false) continue;
-      const raw = form.get(field.name);
+      const raw = field.type === "date" || field.type === "datetime-local"
+        ? (Object.prototype.hasOwnProperty.call(dateValues, field.name) ? dateValues[field.name] : item[field.name] ?? null)
+        : form.get(field.name);
       if (field.required && (raw === null || String(raw).trim() === "")) {
         setError(`تکمیل فیلد «${field.label}» الزامی است.`);
         return;
@@ -283,7 +292,7 @@ export default function EducationResourceDetails({ config, id }: { config: Educa
             if (field.editableOnUpdate === false) return null;
             const value = formValues[field.name];
             const common = { name: field.name, required: field.required ?? false, defaultValue: inputValue(field, value), className: "mt-2 min-h-11 w-full rounded-xl border border-border-default bg-white px-3 py-2 text-sm text-content-primary outline-none focus:border-elf focus:ring-4 focus:ring-elf/10 dark:bg-surface-page" };
-            return <label key={field.name} className="block text-sm font-medium text-content-secondary dark:text-content-primary">{field.label}{field.required ? " *" : ""}{field.type === "textarea" ? <textarea {...common} rows={3}/> : field.type === "select" ? <select {...common}><option value="">انتخاب کنید</option>{[...(field.options ?? []), ...(options[field.name] ?? [])].map(option => <option key={String(option.value)} value={option.value}>{option.label}</option>)}</select> : <input {...common} type={field.type === "number" ? "number" : field.type === "date" ? "date" : field.type === "datetime-local" ? "datetime-local" : field.type === "time" ? "time" : "text"} min={field.min} max={field.max}/>}</label>;
+            return <label key={field.name} className="block text-sm font-medium text-content-secondary dark:text-content-primary">{field.label}{field.required ? " *" : ""}{field.type === "textarea" ? <textarea {...common} rows={3}/> : field.type === "select" ? <select {...common}><option value="">انتخاب کنید</option>{[...(field.options ?? []), ...(options[field.name] ?? [])].map(option => <option key={String(option.value)} value={option.value}>{option.label}</option>)}</select> : field.type === "date" ? <ShamsiDatePicker initialDate={Object.prototype.hasOwnProperty.call(dateValues, field.name) ? dateValues[field.name] || null : inputValue(field, item[field.name]) || null} onChange={value => setDateValues(current => ({ ...current, [field.name]: value }))} /> : field.type === "datetime-local" ? <ShamsiDateTimePicker value={Object.prototype.hasOwnProperty.call(dateValues, field.name) ? dateValues[field.name] || null : String(item[field.name] ?? "") || null} onChange={value => setDateValues(current => ({ ...current, [field.name]: value ?? "" }))} /> : <input {...common} type={field.type === "number" ? "number" : field.type === "time" ? "time" : "text"} min={field.min} max={field.max}/>}</label>;
           })}
           <div className="flex flex-col-reverse gap-2 border-t border-border-default pt-4 sm:flex-row sm:justify-end"><button type="button" onClick={() => setEditing(false)} className="min-h-11 rounded-xl border border-border-default px-4 text-sm text-content-secondary dark:text-content-primary">انصراف</button><button type="submit" disabled={saving || !canEdit} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-5 text-sm font-semibold text-white disabled:opacity-50"><Save size={16}/>{saving ? "در حال ذخیره..." : "ذخیره تغییرات"}</button></div>
         </form>
