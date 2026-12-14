@@ -7,6 +7,7 @@ import { ArrowRight, BookOpen, CalendarDays, GraduationCap, RefreshCw, AlertCirc
 import { apiFetch } from "@/lib/apiFetch";
 import Loading from "@/app/loading";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
+import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 
 type Row = Record<string, unknown>;
 type Assignment = {
@@ -54,6 +55,8 @@ export default function LessonAssignmentDetailsPage() {
   const [error, setError] = useState<string | null>(null);
   const [refresh, setRefresh] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [showCompletionDatePicker, setShowCompletionDatePicker] = useState(false);
+  const [completionEndDate, setCompletionEndDate] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true); setError(null);
@@ -85,13 +88,17 @@ export default function LessonAssignmentDetailsPage() {
     if (!assignment) return;
     let query = "";
     if (action === "complete") {
-      const endDate = window.prompt("تاریخ پایان را با قالب YYYY-MM-DD وارد کنید:");
-      if (!endDate) return;
-      query = `?EndDate=${encodeURIComponent(endDate)}`;
+      if (!completionEndDate) {
+        setCompletionEndDate(assignment.endDate ?? "");
+        setShowCompletionDatePicker(true);
+        return;
+      }
+      query = `?EndDate=${encodeURIComponent(completionEndDate)}`;
     }
     setBusy(true); setError(null);
     try {
       await apiFetch(`/api/LessonAssignments/${assignment.id}/${action}${query}`, { method: "PATCH" });
+      if (action === "complete") setShowCompletionDatePicker(false);
       setRefresh(x => x + 1);
     } catch (e) {
       setError(e instanceof Error ? e.message : "اجرای عملیات ناموفق بود.");
@@ -104,6 +111,21 @@ export default function LessonAssignmentDetailsPage() {
   return <main dir="rtl" className="mx-auto w-full max-w-[1400px] space-y-6 px-3 py-6 sm:px-5 lg:px-8">
     <header className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm text-content-muted">مدیریت آموزش / تخصیص‌های آموزشی</p><h1 className="mt-1 text-2xl font-bold text-content-primary">جزئیات تخصیص آموزشی</h1><p className="mt-1 text-xs text-content-muted">شناسه: {assignment.id}</p></div><Link href="/dashboard/lesson-assignments" className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm border-border-default"><ArrowRight size={16}/>بازگشت به تخصیص‌ها</Link></header>
     {error && <div role="alert" className="flex items-center gap-2 rounded-xl bg-status-danger-bg p-3 text-sm text-status-danger dark:bg-status-danger-bg dark:text-status-danger"><AlertCircle size={17}/>{error}</div>}
+    {showCompletionDatePicker && (
+      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4">
+        <section role="dialog" aria-modal="true" aria-labelledby="completion-date-title" className="w-full max-w-md space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5 shadow-2xl">
+          <div>
+            <h2 id="completion-date-title" className="text-lg font-bold text-content-primary">تعیین تاریخ پایان تخصیص</h2>
+            <p className="mt-1 text-sm leading-6 text-content-muted">تاریخ پایان را به شمسی انتخاب کنید. این تاریخ در سیستم با قالب استاندارد میلادی ذخیره می‌شود.</p>
+          </div>
+          <ShamsiDatePicker initialDate={completionEndDate || null} minDate={assignment.startDate} onChange={setCompletionEndDate} />
+          <div className="flex justify-end gap-2">
+            <button type="button" disabled={busy} onClick={() => setShowCompletionDatePicker(false)} className="rounded-xl border border-border-default px-4 py-2 text-sm font-semibold text-content-secondary">انصراف</button>
+            <button type="button" disabled={busy || !completionEndDate} onClick={() => void runAction("complete")} className="rounded-xl bg-status-success px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{busy ? "در حال ثبت..." : "تأیید و اتمام تخصیص"}</button>
+          </div>
+        </section>
+      </div>
+    )}
     <section className="rounded-2xl border bg-surface-raised p-5 shadow-sm border-border-default "><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-bold">وضعیت تخصیص و عملیات</h2><div className="flex flex-wrap gap-2"><button disabled={busy} onClick={() => void runAction("suspend")} className="rounded-lg border px-3 py-2 text-xs disabled:opacity-50 border-border-default">تعلیق</button><button disabled={busy} onClick={() => void runAction("resume")} className="rounded-lg border px-3 py-2 text-xs disabled:opacity-50 border-border-default">ازسرگیری</button><button disabled={busy} onClick={() => void runAction("complete")} className="rounded-lg bg-status-success px-3 py-2 text-xs font-semibold text-white disabled:opacity-50">اتمام تخصیص</button><button onClick={() => setRefresh(x => x + 1)} className="rounded-lg border p-2 border-border-default" title="بروزرسانی"><RefreshCw size={15}/></button></div></div><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"><Info label="وضعیت" value={assignmentStatus(assignment.status)}/><Info label="تاریخ شروع" value={dateOf(assignment.startDate)}/><Info label="تاریخ پایان" value={dateOf(assignment.endDate)}/><Info label="هزینه هر جلسه" value={assignment.sessionFee.toLocaleString("fa-IR")}/><Info label="روش پرداخت" value={paymentPlan(assignment.paymentPlan)}/><Info label="یادداشت" value={assignment.notes ?? "—"}/></div></section>
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"><Card icon={<UserRound size={19}/>} title="هنرجو" primary={nameOf(student)} secondary={textValue(student,"studentCode")}/><Card icon={<GraduationCap size={19}/>} title="مدرس" primary={nameOf(teacher)} secondary={textValue(teacher,"teacherCode")}/><Card icon={<BookOpen size={19}/>} title="کتاب" primary={textValue(book,"title")} secondary={textValue(book,"author")}/><Card icon={<Music2 size={19}/>} title="ساز" primary={textValue(instrument,"name")} secondary={textValue(instrument,"englishName")}/></div>
     <section className="rounded-2xl border bg-surface-raised p-5 border-border-default "><div className="mb-4 flex items-center justify-between"><h2 className="flex items-center gap-2 font-bold"><CalendarDays size={18}/>جلسات این تخصیص</h2><Link href="/dashboard/lesson-sessions" className="text-sm font-semibold text-elf">مدیریت جلسات</Link></div>{sessions.length?<div className="overflow-x-auto"><table className="w-full min-w-[600px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="p-3">تاریخ</th><th className="p-3">مدت</th><th className="p-3">وضعیت</th><th className="p-3">جزئیات</th></tr></thead><tbody className="divide-y divide-border-default">{sessions.map(session=><tr key={String(session.id)}><td className="p-3">{dateOf(session.sessionDate)}</td><td className="p-3">{textValue(session,"durationMinutes")}</td><td className="p-3">{lessonSessionStatusLabels[Number(session.status)]??textValue(session,"status")}</td><td className="p-3"><Link className="font-semibold text-elf" href={`/dashboard/lesson-sessions/${String(session.id)}`}>مشاهده جلسه</Link></td></tr>)}</tbody></table></div>:<p className="text-sm text-content-muted">هنوز جلسه‌ای برای این تخصیص ثبت نشده است.</p>}</section>
