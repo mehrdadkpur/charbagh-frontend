@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { ShamsiDateOnly, ShamsiDateTime } from "@/lib/shamsiDate";
+import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
+import ShamsiDateTimePicker from "@/app/ui/components/ShamsiDateTimePicker";
 import Link from "next/link";
 import { AlertCircle, CircleCheck, CircleX, ListFilter, Plus, RefreshCw, Search, X } from "lucide-react";
 import { AdminSummaryCard } from "@/app/ui/components/AdminUI";
@@ -197,7 +199,7 @@ export default function EducationResourceManager({ config }: { config: Education
     const payload: Record<string, unknown> = {};
     for (const field of config.fields) {
       if (field.visibleOnCreate === false) continue;
-      const raw = form.get(field.name);
+      const raw = field.type === "date" || field.type === "datetime-local" ? createDefaults[field.name] ?? null : form.get(field.name);
       if (field.required && (raw === null || String(raw).trim() === "")) {
         setError(`تکمیل فیلد «${field.label}» الزامی است.`);
         return;
@@ -345,7 +347,7 @@ export default function EducationResourceManager({ config }: { config: Education
           <div className="mb-2 flex items-center justify-between"><div><h2 className="text-lg font-bold text-content-primary dark:text-content-primary">افزودن {config.singular}</h2><p className="mt-1 text-sm text-content-muted">اطلاعات مورد جدید را وارد کنید.</p></div><button type="button" onClick={closeCreate} aria-label="بستن" className="flex size-10 items-center justify-center rounded-xl text-content-muted hover:bg-surface-muted"><X size={18}/></button></div>
           {config.fields.filter(field => field.visibleOnCreate !== false).map(field => {
             const common = { name: field.name, required: field.required ?? false, defaultValue: createDefaults[field.name] ?? "", className: "mt-2 min-h-11 w-full rounded-xl border border-border-default bg-white px-3 py-2 text-sm text-content-primary outline-none focus:border-elf focus:ring-4 focus:ring-elf/10 dark:bg-surface-page" };
-            return <label key={field.name} className="block text-sm font-medium text-content-secondary dark:text-content-primary">{field.label}{field.required ? " *" : ""}{field.type === "textarea" ? <textarea {...common} rows={3}/> : field.type === "select" ? <select name={field.name} required={field.required ?? false} className={common.className} value={createDefaults[field.name] ?? ""} onChange={event => setCreateDefaults(current => ({ ...current, [field.name]: event.target.value }))}><option value="">انتخاب کنید</option>{[...(field.options ?? []), ...(options[field.name] ?? [])].map(option => <option key={String(option.value)} value={option.value}>{option.label}</option>)}</select> : <input {...common} type={field.type === "number" ? "number" : field.type === "date" ? "date" : field.type === "datetime-local" ? "datetime-local" : field.type === "time" ? "time" : "text"} min={field.min} max={field.max}/>}</label>;
+            return <label key={field.name} className="block text-sm font-medium text-content-secondary dark:text-content-primary">{field.label}{field.required ? " *" : ""}{field.type === "textarea" ? <textarea {...common} rows={3}/> : field.type === "select" ? <select name={field.name} required={field.required ?? false} className={common.className} value={createDefaults[field.name] ?? ""} onChange={event => setCreateDefaults(current => ({ ...current, [field.name]: event.target.value }))}><option value="">انتخاب کنید</option>{[...(field.options ?? []), ...(options[field.name] ?? [])].map(option => <option key={String(option.value)} value={option.value}>{option.label}</option>)}</select> : field.type === "date" ? <ShamsiDatePicker initialDate={createDefaults[field.name] || null} onChange={value => setCreateDefaults(current => ({ ...current, [field.name]: value }))} /> : field.type === "datetime-local" ? <ShamsiDateTimePicker value={createDefaults[field.name] || null} onChange={value => setCreateDefaults(current => ({ ...current, [field.name]: value ?? "" }))} /> : <input {...common} type={field.type === "number" ? "number" : field.type === "time" ? "time" : "text"} min={field.min} max={field.max}/>}</label>;
           })}
           <div className="flex flex-col-reverse gap-2 border-t border-border-default pt-4 sm:flex-row sm:justify-end"><button type="button" disabled={saving} onClick={closeCreate} className="min-h-11 rounded-xl border border-border-default px-4 text-sm text-content-secondary disabled:opacity-50 dark:text-content-primary">انصراف</button><button type="submit" disabled={saving || !canCreate} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-5 text-sm font-semibold text-white disabled:opacity-50"><Plus size={16}/>{saving ? "در حال ثبت..." : "ثبت مورد"}</button></div>
         </form>
