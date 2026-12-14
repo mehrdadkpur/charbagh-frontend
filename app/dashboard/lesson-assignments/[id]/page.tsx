@@ -88,11 +88,12 @@ export default function LessonAssignmentDetailsPage() {
     if (!assignment) return;
     let query = "";
     if (action === "complete") {
-      if (!completionEndDate) {
+      if (!showCompletionDatePicker) {
         setCompletionEndDate(assignment.endDate ?? "");
         setShowCompletionDatePicker(true);
         return;
       }
+      if (!completionEndDate) return;
       query = `?EndDate=${encodeURIComponent(completionEndDate)}`;
     }
     setBusy(true); setError(null);
