@@ -7,6 +7,7 @@ import { ArrowRight, ClipboardCheck, BookOpen, GraduationCap, RefreshCw, AlertCi
 import { apiFetch } from "@/lib/apiFetch";
 import Loading from "@/app/loading";
 import { ShamsiDateOnly, ShamsiDateTime } from "@/lib/shamsiDate";
+import ShamsiDateTimePicker from "@/app/ui/components/ShamsiDateTimePicker";
 
 type Row = Record<string, unknown>;
 type Session = {
@@ -55,6 +56,12 @@ export default function LessonSessionDetailsPage() {
   const [error, setError] = useState<string | null>(null);
   const [refresh, setRefresh] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [attendanceSaving, setAttendanceSaving] = useState(false);
+  const [attendanceStatusInput, setAttendanceStatusInput] = useState("1");
+  const [checkInAtInput, setCheckInAtInput] = useState<string | null>(null);
+  const [checkOutAtInput, setCheckOutAtInput] = useState<string | null>(null);
+  const [attendanceReasonInput, setAttendanceReasonInput] = useState("");
+  const [attendanceNoteInput, setAttendanceNoteInput] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true); setError(null);
@@ -71,7 +78,13 @@ export default function LessonSessionDetailsPage() {
       const assignmentRow = assignmentResult ? record(assignmentResult) : null;
       setAssignment(assignmentRow);
       setContents(array(contentResult));
-      setAttendance(attendanceResult ? record(attendanceResult) : null);
+      const attendanceRow = attendanceResult ? record(attendanceResult) : null;
+      setAttendance(attendanceRow);
+      setAttendanceStatusInput(String(attendanceRow?.status ?? 1));
+      setCheckInAtInput(attendanceRow?.checkInAt ? String(attendanceRow.checkInAt) : null);
+      setCheckOutAtInput(attendanceRow?.checkOutAt ? String(attendanceRow.checkOutAt) : null);
+      setAttendanceReasonInput(String(attendanceRow?.reason ?? ""));
+      setAttendanceNoteInput(String(attendanceRow?.note ?? ""));
       setPractices(array(practiceResult).filter(item => String(item.lessonSessionId) === id));
       setEvaluation(array(evaluationResult).find(item => String(item.lessonSessionId) === id) ?? null);
       if (assignmentRow) {
@@ -88,6 +101,29 @@ export default function LessonSessionDetailsPage() {
   }, [id]);
 
   useEffect(() => { void load(); }, [load, refresh]);
+
+  const saveAttendance = async () => {
+    if (!session || attendanceSaving) return;
+    setAttendanceSaving(true);
+    setError(null);
+    try {
+      await apiFetch(`/api/Attendances/session/${session.id}/record`, {
+        method: "PUT",
+        body: JSON.stringify({
+          status: Number(attendanceStatusInput),
+          checkInAt: checkInAtInput,
+          checkOutAt: checkOutAtInput,
+          reason: attendanceReasonInput.trim() || null,
+          note: attendanceNoteInput.trim() || null,
+        }),
+      });
+      setRefresh(current => current + 1);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "ثبت حضور و غیاب ناموفق بود.");
+    } finally {
+      setAttendanceSaving(false);
+    }
+  };
 
   const runAction = async (action: string) => {
     if (!session) return;
@@ -117,7 +153,34 @@ export default function LessonSessionDetailsPage() {
     </section>
     <div className="grid gap-5 lg:grid-cols-2">
       <section className="rounded-2xl border bg-surface-raised p-5 border-border-default "><h2 className="mb-4 flex items-center gap-2 font-bold"><UserRound size={18}/>افراد و تخصیص آموزشی</h2><div className="grid gap-3 sm:grid-cols-2"><Info label="هنرجو" value={personName(student)}/><Info label="مدرس" value={personName(teacher)}/><Info label="شناسه تخصیص" value={session.lessonAssignmentId}/><Info label="هزینه جلسه" value={value(assignment,"sessionFee")}/></div><Link href={`/dashboard/lesson-assignments/${session.lessonAssignmentId}`} className="mt-4 inline-flex text-sm font-semibold text-elf">مشاهده جزئیات تخصیص آموزشی</Link></section>
-      <section className="rounded-2xl border bg-surface-raised p-5 border-border-default "><h2 className="mb-4 flex items-center gap-2 font-bold"><ClipboardCheck size={18}/>حضور و غیاب</h2>{attendance?<div className="grid gap-3 sm:grid-cols-2"><Info label="وضعیت حضور" value={attendanceStatus(attendance.status)}/><Info label="ورود" value={dateTime(attendance.checkInAt)}/><Info label="خروج" value={dateTime(attendance.checkOutAt)}/><Info label="دلیل" value={value(attendance,"reason")}/><Info label="یادداشت" value={value(attendance,"note")}/></div>:<p className="text-sm text-content-muted">برای این جلسه هنوز رکورد حضور و غیاب ثبت نشده است.</p>}<Link href="/dashboard/attendance" className="mt-4 inline-flex text-sm font-semibold text-elf">مدیریت حضور و غیاب</Link></section>
+      <section className="rounded-2xl border bg-surface-raised p-5 border-border-default">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 font-bold"><ClipboardCheck size={18}/>ثبت و مدیریت حضور و غیاب</h2>
+          {attendance && <span className="rounded-full bg-status-success-bg px-3 py-1 text-xs font-semibold text-status-success">ثبت‌شده · {attendanceStatus(attendance.status)}</span>}
+        </div>
+        <div className="grid gap-4">
+          <label className="block text-sm font-medium text-content-secondary">وضعیت حضور
+            <select value={attendanceStatusInput} onChange={event => setAttendanceStatusInput(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-border-default bg-surface-muted px-3 text-sm text-content-primary">
+              <option value="1">حاضر</option><option value="2">غایب</option><option value="3">با تأخیر</option><option value="4">غیبت موجه</option>
+            </select>
+          </label>
+          {Number(attendanceStatusInput) !== 2 && Number(attendanceStatusInput) !== 4 && <div className="grid gap-4 sm:grid-cols-2">
+            <ShamsiDateTimePicker value={checkInAtInput} onChange={setCheckInAtInput} label="زمان ورود"/>
+            <ShamsiDateTimePicker value={checkOutAtInput} onChange={setCheckOutAtInput} label="زمان خروج"/>
+          </div>}
+          <label className="block text-sm font-medium text-content-secondary">دلیل غیبت / تأخیر
+            <input value={attendanceReasonInput} onChange={event => setAttendanceReasonInput(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-border-default bg-surface-muted px-3 text-sm text-content-primary" placeholder="در صورت نیاز توضیح دهید"/>
+          </label>
+          <label className="block text-sm font-medium text-content-secondary">یادداشت
+            <textarea value={attendanceNoteInput} onChange={event => setAttendanceNoteInput(event.target.value)} rows={3} className="mt-2 w-full rounded-xl border border-border-default bg-surface-muted px-3 py-2 text-sm text-content-primary" placeholder="توضیحات تکمیلی..."/>
+          </label>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs leading-6 text-content-muted">ثبت‌کننده به‌صورت خودکار از کاربر واردشده ثبت می‌شود. در صورت وجود رکورد، اطلاعات قبلی به‌روزرسانی خواهد شد.</p>
+            <button type="button" disabled={attendanceSaving} onClick={() => void saveAttendance()} className="rounded-xl bg-elf px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{attendanceSaving ? "در حال ذخیره..." : attendance ? "به‌روزرسانی حضور و غیاب" : "ثبت حضور و غیاب"}</button>
+          </div>
+          <Link href="/dashboard/attendance" className="text-sm font-semibold text-elf">مشاهده فهرست کامل حضور و غیاب</Link>
+        </div>
+      </section>
       <section className="rounded-2xl border bg-surface-raised p-5 border-border-default "><h2 className="mb-4 flex items-center gap-2 font-bold"><BookOpen size={18}/>محتوای تدریس‌شده</h2>{contents.length?<div className="space-y-3">{contents.map(item=><div key={String(item.id)} className="rounded-xl bg-surface-subtle p-3 "><p className="font-medium">سرفصل: {value(item,"bookItemId")} · نوع: {(lessonContentTypeLabels[Number(item.type)]??value(item,"type"))}</p><p className="mt-1 text-xs text-content-muted">{value(item,"fromReference")} تا {value(item,"toReference")}</p><p className="mt-1 text-sm">{value(item,"teacherNote")}</p></div>)}</div>:<p className="text-sm text-content-muted">محتوایی برای این جلسه ثبت نشده است.</p>}<Link href="/dashboard/lesson-contents" className="mt-4 inline-flex text-sm font-semibold text-elf">مدیریت محتوای جلسات</Link></section>
       <section className="rounded-2xl border bg-surface-raised p-5 border-border-default "><h2 className="mb-4 flex items-center gap-2 font-bold"><GraduationCap size={18}/>تکالیف تمرینی</h2>{practices.length?<div className="space-y-3">{practices.map(item=><div key={String(item.id)} className="rounded-xl bg-surface-subtle p-3 "><p className="font-medium">{value(item,"instruction")}</p><p className="mt-1 text-xs text-content-muted">سرفصل: {value(item,"bookItemId")} · مهلت: {item.dueDate ? ShamsiDateOnly(String(item.dueDate)) : "—"} · اولویت: {practicePriority(item.priority)}</p></div>)}</div>:<p className="text-sm text-content-muted">تکلیفی برای این جلسه ثبت نشده است.</p>}<Link href="/dashboard/practice-assignments" className="mt-4 inline-flex text-sm font-semibold text-elf">مدیریت تکالیف تمرینی</Link></section>
       <section className="rounded-2xl border bg-surface-raised p-5 border-border-default  lg:col-span-2"><h2 className="mb-4 flex items-center gap-2 font-bold"><CheckCircle2 size={18}/>ارزیابی جلسه</h2>{evaluation?<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"><Info label="وضعیت تمرین" value={practiceStatus(evaluation.practiceStatus)}/><Info label="امتیاز" value={value(evaluation,"score")}/><Info label="نقاط قوت" value={value(evaluation,"strengths")}/><Info label="موارد قابل بهبود" value={value(evaluation,"weaknesses")}/><div className="sm:col-span-2 lg:col-span-4"><Info label="نظر مدرس" value={value(evaluation,"teacherComment")}/></div></div>:<p className="text-sm text-content-muted">هنوز ارزیابی‌ای برای این جلسه ثبت نشده است.</p>}<Link href="/dashboard/evaluations" className="mt-4 inline-flex text-sm font-semibold text-elf">مدیریت ارزیابی‌ها</Link></section>
