@@ -31,6 +31,7 @@ import {
 
 import { apiFetch } from "@/lib/apiFetch";
 import EducationRelatedRecords from "@/app/ui/components/Admin/Education/EducationRelatedRecords";
+import StudentLearningHistory from "@/app/ui/components/Admin/Education/StudentLearningHistory";
 import { ApiError } from "@/helper/ApiError";
 import { useCurrentPermissions } from "@/lib/useCurrentPermissions";
 import type { IStudent, IStudentDetails } from "@/lib/types";
@@ -398,6 +399,7 @@ export default function StudentDetails({ studentId }: { studentId: string }) {
               </div>
             )}
           </section>
+          <StudentLearningHistory studentId={student.id} />
           <EducationRelatedRecords resource="Students" item={student as unknown as Record<string, unknown>} />
 
         </>
