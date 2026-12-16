@@ -73,7 +73,7 @@ export default function LessonSessionDetailsPage() {
         apiFetch<unknown>(`/api/LessonAssignments/${current.lessonAssignmentId}`).catch(() => null),
         apiFetch<unknown>(`/api/LessonContents/session/${id}`).catch(() => []),
         apiFetch<unknown>(`/api/Attendances/session/${id}`).catch(() => null),
-        apiFetch<unknown>("/api/PracticeAssignments").catch(() => []),
+        apiFetch<unknown>(`/api/PracticeAssignments/session/${id}`).catch(() => []),
         apiFetch<unknown>("/api/Evaluations").catch(() => [])
       ]);
       const assignmentRow = assignmentResult ? record(assignmentResult) : null;
