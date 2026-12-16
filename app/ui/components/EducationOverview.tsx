@@ -28,7 +28,15 @@ type EducationOverviewData = {
   upcomingSessions: UpcomingSession[];
 };
 
-function getTehranDateKey() {\n  const parts = new Intl.DateTimeFormat("en-US", {\n    timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit",\n  }).formatToParts(new Date());\n  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));\n  return `${values.year}-${values.month}-${values.day}`;\n}\n\nfunction formatTime(value?: string | null) {
+function getTehranDateKey() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
+function formatTime(value?: string | null) {
   if (!value) return "ساعت نامشخص";
   return value.slice(0, 5).replace(/\d/g, digit => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
 }
