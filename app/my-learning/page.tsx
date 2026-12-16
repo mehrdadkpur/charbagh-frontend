@@ -15,7 +15,7 @@ type LearningSession = {
   durationMinutes: number | null;
   status: number;
   attendanceStatus: number | null;
-  practiceAssignments?: { id: string; title: string; instruction: string | null; dueDate: string | null; priority: number; fromReference: string | null; toReference: string | null }[];
+  practiceAssignments?: { id: string; title: string; instruction: string | null; dueDate: string | null; priority: number; fromReference: string | null; toReference: string | null; submissionStatus?: number; submittedAt?: string | null; teacherFeedback?: string | null; reviewedAt?: string | null }[];
   lessonContents?: { id: string; title: string; type: number; fromReference: string | null; toReference: string | null; teacherNote: string | null }[];
   evaluation?: { practiceStatus: number; score: number | null; strengths: string | null; weaknesses: string | null; teacherComment: string | null; evaluatedAt: string } | null;
 };
@@ -203,9 +203,9 @@ export default function MyLearningPage() {
               return <article key={practice.id} className="rounded-xl border border-border-default p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div><p className="font-bold text-content-primary">{practice.title}</p><p className="mt-1 text-xs text-content-muted">{practice.assignmentTitle}</p></div>
-                  <span className={"rounded-full px-3 py-1 text-xs font-semibold " + (overdue ? "bg-status-danger-bg text-status-danger" : "bg-elf/10 text-elf")}>{overdue ? "مهلت گذشته" : practice.priority === 3 ? "اولویت زیاد" : practice.priority === 1 ? "اولویت کم" : "اولویت عادی"}</span>
+                  <div className="flex flex-wrap gap-2"><span className={"rounded-full px-3 py-1 text-xs font-semibold " + (overdue ? "bg-status-danger-bg text-status-danger" : "bg-elf/10 text-elf")}>{overdue ? "مهلت گذشته" : practice.priority === 3 ? "اولویت زیاد" : practice.priority === 1 ? "اولویت کم" : "اولویت عادی"}</span><span className="rounded-full bg-surface-subtle px-3 py-1 text-xs text-content-secondary">{({1:"ارسال نشده",2:"در انتظار بررسی",3:"نیازمند اصلاح",4:"تأیید شده"} as Record<number,string>)[practice.submissionStatus ?? 1]}</span></div>
                 </div>
-                {practice.instruction && <p className="mt-3 text-sm leading-6 text-content-secondary">{practice.instruction}</p>}
+                {practice.instruction && <p className="mt-3 text-sm leading-6 text-content-secondary">{practice.instruction}</p>}{practice.teacherFeedback && <p className="mt-2 rounded-lg bg-surface-subtle p-3 text-sm leading-6 text-content-secondary">بازخورد مدرس: {practice.teacherFeedback}</p>}
                 <div className="mt-3 flex flex-wrap gap-3 text-xs text-content-muted">
                   {practice.dueDate && <span>مهلت انجام: {dateLabel(practice.dueDate)}</span>}
                   {(practice.fromReference || practice.toReference) && <span>بخش تمرین: {practice.fromReference ?? "—"} تا {practice.toReference ?? "—"}</span>}
