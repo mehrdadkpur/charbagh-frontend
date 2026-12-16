@@ -92,7 +92,7 @@ export default function PracticeSubmissionPanel({ practiceId }: { practiceId: st
     try {
       const token = localStorage.getItem("accessToken");
       const branchId = localStorage.getItem("currentBranchId");
-      const response = await fetch(`${API_BASE_URL.replace(/\\/+$/,"")}/api/PracticeAssignments/${practiceId}/submission-file`,{
+      const response = await fetch(`${API_BASE_URL}/api/PracticeAssignments/${practiceId}/submission-file`,{
         headers:{...(token?{Authorization:`Bearer ${token}`}:{}),...(branchId?{"X-Branch-Id":branchId}:{})},
       });
       if(!response.ok) throw new Error("دریافت فایل پیوست ناموفق بود.");
