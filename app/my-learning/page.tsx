@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, CalendarDays, Clock3, GraduationCap, Music2, RefreshCw, UserRound } from "lucide-react";
+import { ArrowRight, Award, BookOpen, CalendarDays, Clock3, GraduationCap, ListChecks, Music2, RefreshCw, UserRound } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import Loading from "@/app/loading";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
@@ -15,6 +15,9 @@ type LearningSession = {
   durationMinutes: number | null;
   status: number;
   attendanceStatus: number | null;
+  practiceAssignments?: { id: string; title: string; instruction: string | null; dueDate: string | null; priority: number; fromReference: string | null; toReference: string | null }[];
+  lessonContents?: { id: string; title: string; type: number; fromReference: string | null; toReference: string | null; teacherNote: string | null }[];
+  evaluation?: { practiceStatus: number; score: number | null; strengths: string | null; weaknesses: string | null; teacherComment: string | null; evaluatedAt: string } | null;
 };
 
 type TeachingPlan = {
@@ -123,6 +126,28 @@ export default function MyLearningPage() {
     };
   }, [invoices]);
 
+  const learningInsights = useMemo(() => {
+    const sessions = assignments.flatMap(assignment => (assignment.sessions ?? []).map(session => ({
+      ...session,
+      assignmentTitle: assignment.instrumentName + " · " + assignment.bookTitle,
+    })));
+    const practices = sessions.flatMap(session => (session.practiceAssignments ?? []).map(practice => ({
+      ...practice,
+      sessionDate: session.sessionDate,
+      assignmentTitle: session.assignmentTitle,
+      sessionId: session.id,
+    }))).sort((a, b) => (a.dueDate ?? "9999-12-31").localeCompare(b.dueDate ?? "9999-12-31"));
+    const evaluations = sessions.filter(session => session.evaluation).map(session => ({
+      id: session.id,
+      sessionDate: session.sessionDate,
+      assignmentTitle: session.assignmentTitle,
+      ...session.evaluation!,
+    })).sort((a, b) => new Date(b.evaluatedAt).getTime() - new Date(a.evaluatedAt).getTime());
+    const nextSessions = sessions.filter(session => session.status === 1).sort((a, b) =>
+      new Date(a.sessionDate).getTime() - new Date(b.sessionDate).getTime());
+    return { sessions, practices, evaluations, nextSessions };
+  }, [assignments]);
+
   const nextSessionByAssignment = useMemo(() => {
     const now = Date.now();
     const result = new Map<string, LearningSession | null>();
@@ -157,6 +182,53 @@ export default function MyLearningPage() {
           <h2 className="mt-4 text-lg font-bold text-content-primary">هنوز تخصیص آموزشی برای شما ثبت نشده است</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-content-muted">پس از تأیید درخواست و تکمیل تخصیص توسط آموزشگاه، اطلاعات مدرس و کلاس در این صفحه نمایش داده می‌شود.</p>
           <Link href="/enrollment/requests" className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-elf px-5 py-2.5 text-sm font-bold text-white">پیگیری درخواست‌های ثبت‌نام</Link>
+        </section>
+      )}
+
+      {assignments.length > 0 && (
+        <section className="grid gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><div className="flex items-center gap-2 text-xs text-content-muted"><CalendarDays size={16}/>جلسات برنامه‌ریزی‌شده</div><p className="mt-2 text-2xl font-extrabold text-content-primary">{learningInsights.nextSessions.length.toLocaleString("fa-IR")}</p></div>
+          <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><div className="flex items-center gap-2 text-xs text-content-muted"><ListChecks size={16}/>تمرین‌های تعیین‌شده</div><p className="mt-2 text-2xl font-extrabold text-content-primary">{learningInsights.practices.length.toLocaleString("fa-IR")}</p></div>
+          <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><div className="flex items-center gap-2 text-xs text-content-muted"><Award size={16}/>ارزیابی‌های ثبت‌شده</div><p className="mt-2 text-2xl font-extrabold text-content-primary">{learningInsights.evaluations.length.toLocaleString("fa-IR")}</p></div>
+        </section>
+      )}
+
+      {learningInsights.practices.length > 0 && (
+        <section className="rounded-3xl border border-border-default bg-surface-raised p-5 shadow-sm sm:p-6">
+          <div className="flex items-center gap-2"><ListChecks size={19} className="text-elf"/><h2 className="text-lg font-extrabold text-content-primary">تمرین‌های من</h2></div>
+          <p className="mt-1 text-sm text-content-muted">تمرین‌های ثبت‌شده توسط مدرس و مهلت انجام آن‌ها</p>
+          <div className="mt-4 space-y-3">
+            {learningInsights.practices.map(practice => {
+              const overdue = practice.dueDate && practice.dueDate < new Date().toISOString().slice(0, 10);
+              return <article key={practice.id} className="rounded-xl border border-border-default p-4">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div><p className="font-bold text-content-primary">{practice.title}</p><p className="mt-1 text-xs text-content-muted">{practice.assignmentTitle}</p></div>
+                  <span className={"rounded-full px-3 py-1 text-xs font-semibold " + (overdue ? "bg-status-danger-bg text-status-danger" : "bg-elf/10 text-elf")}>{overdue ? "مهلت گذشته" : practice.priority === 3 ? "اولویت زیاد" : practice.priority === 1 ? "اولویت کم" : "اولویت عادی"}</span>
+                </div>
+                {practice.instruction && <p className="mt-3 text-sm leading-6 text-content-secondary">{practice.instruction}</p>}
+                <div className="mt-3 flex flex-wrap gap-3 text-xs text-content-muted">
+                  {practice.dueDate && <span>مهلت انجام: {dateLabel(practice.dueDate)}</span>}
+                  {(practice.fromReference || practice.toReference) && <span>بخش تمرین: {practice.fromReference ?? "—"} تا {practice.toReference ?? "—"}</span>}
+                  <Link href={"/dashboard/lesson-sessions/" + practice.sessionId} className="font-semibold text-elf hover:underline">مشاهده جلسه مرتبط</Link>
+                </div>
+              </article>;
+            })}
+          </div>
+        </section>
+      )}
+
+      {learningInsights.evaluations.length > 0 && (
+        <section className="rounded-3xl border border-border-default bg-surface-raised p-5 shadow-sm sm:p-6">
+          <div className="flex items-center gap-2"><Award size={19} className="text-elf"/><h2 className="text-lg font-extrabold text-content-primary">آخرین بازخوردهای مدرس</h2></div>
+          <div className="mt-4 space-y-3">
+            {learningInsights.evaluations.slice(0, 5).map(evaluation => <article key={evaluation.id} className="rounded-xl bg-surface-subtle p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-semibold text-content-primary">{evaluation.assignmentTitle}</p>{evaluation.score !== null && <span className="rounded-lg bg-status-success-bg px-2.5 py-1 text-xs font-bold text-status-success">امتیاز {evaluation.score.toLocaleString("fa-IR")} از ۱۰۰</span>}</div>
+              <p className="mt-1 text-xs text-content-muted">{dateLabel(evaluation.sessionDate)} · وضعیت تمرین: {({1:"تعیین نشده",2:"انجام نشده",3:"نسبی",4:"کامل"} as Record<number,string>)[evaluation.practiceStatus] ?? "نامشخص"}</p>
+              {evaluation.strengths && <p className="mt-3 text-sm text-status-success">نقاط قوت: {evaluation.strengths}</p>}
+              {evaluation.weaknesses && <p className="mt-1 text-sm text-status-warning">نیازمند تمرین بیشتر: {evaluation.weaknesses}</p>}
+              {evaluation.teacherComment && <p className="mt-2 text-sm leading-6 text-content-secondary">{evaluation.teacherComment}</p>}
+            </article>)}
+          </div>
         </section>
       )}
 
