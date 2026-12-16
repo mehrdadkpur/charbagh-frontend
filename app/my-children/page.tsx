@@ -38,7 +38,7 @@ type Child = {
 type ParentOverview = { parent: { id: string; firstName: string; lastName: string }; children: Child[] };
 
 function relationshipLabel(value: number) {
-  return ({1:"پدر",2:"مادر",3:"قیم",4:"سایر"} as Record<number,string>)[value] ?? "والد";
+  return ({1:"پدر",2:"مادر",3:"قیم",4:"پدربزرگ",5:"مادربزرگ",6:"برادر",7:"خواهر",99:"سایر"} as Record<number,string>)[value] ?? "والد";
 }
 function sessionLabel(value: number) {
   return ({1:"برنامه‌ریزی‌شده",2:"برگزارشده",3:"لغوشده",4:"غیبت هنرجو",5:"غیبت مدرس"} as Record<number,string>)[value] ?? "نامشخص";
