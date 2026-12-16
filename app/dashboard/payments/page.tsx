@@ -25,7 +25,7 @@ export default function Page() {
   return (
     <div className="space-y-3">
       <p className="rounded-xl border border-status-warning/30 bg-status-warning-bg p-3 text-sm leading-6 text-status-warning  dark:bg-status-warning-bg dark:text-status-warning">
-        ثبت پرداخت به‌تنهایی به معنی وصول قطعی نیست. پس از ثبت، در بخش تراکنش‌ها یک تراکنش «دریافت وجه» برای آن ایجاد کنید و پس از اطمینان از دریافت وجه، وضعیت آن را «موفق» کنید تا مبلغ به فاکتور اضافه شود.
+        برای ثبت استاندارد دریافت وجه، از صفحه جزئیات فاکتور و گزینه «ثبت دریافت وجه» استفاده کنید؛ پرداخت و تراکنش دریافت به‌صورت یکپارچه و در وضعیت انتظار ساخته می‌شوند. این صفحه برای مشاهده و مدیریت رکوردهای پرداخت موجود است. وصول فقط پس از موفق‌کردن تراکنش در بخش تراکنش‌ها به مانده فاکتور اعمال می‌شود.
       </p>
       <EducationResourceManager config={config} />
     </div>
