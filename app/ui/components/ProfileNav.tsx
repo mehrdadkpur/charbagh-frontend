@@ -370,6 +370,15 @@ export default function ProfileNav() {
             {/* Active roles and branches */}
             <ActiveContextSwitcher />
 
+            <div className="space-y-1 border-b border-border-default p-2">
+              <Link href="/my-learning" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf">
+                <GraduationCap size={17} /> مسیر آموزشی من
+              </Link>
+              <Link href="/my-children" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf">
+                <Users size={17} /> گزارش آموزشی فرزندان
+              </Link>
+            </div>
+
             {/* Account action */}
             <div className="p-2">
               <button
