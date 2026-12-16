@@ -17,6 +17,7 @@ import {
   Wallet,
 } from "lucide-react";
 import StatCard from "@/app/ui/components/DashboardStats";
+import EducationOverview from "@/app/ui/components/EducationOverview";
 import { fetchStats } from "@/lib/requests";
 import toast from "react-hot-toast";
 import type { IStats } from "@/lib/types";
@@ -307,6 +308,8 @@ export default function DashboardContent() {
           ))}
         </div>
       </section>
+
+      <EducationOverview />
 
       <section aria-labelledby="dashboard-shortcuts-title">
         <div className="mb-4">
