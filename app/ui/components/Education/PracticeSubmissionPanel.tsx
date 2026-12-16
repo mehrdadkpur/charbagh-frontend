@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/apiFetch";
 import { API_BASE_URL } from "@/lib/config";
 import { ShamsiDateTime } from "@/lib/shamsiDate";
-import { Download, FileAudio, FileText, LoaderCircle, RefreshCw, Send, ShieldCheck, Upload } from "lucide-react";
+import { Download, LoaderCircle, RefreshCw, Send, ShieldCheck, Upload } from "lucide-react";
 
 type Submission = {
   id: string;
@@ -46,7 +46,7 @@ export default function PracticeSubmissionPanel({ practiceId }: { practiceId: st
       setData(result);
       setText(result.submissionText ?? "");
       setFeedback(result.teacherFeedback ?? "");
-      setReviewStatus(result.submissionStatus === 3 ? "4" : "4");
+      setReviewStatus("4");
     } catch (e) {
       setError(e instanceof Error ? e.message : "دریافت وضعیت ارسال تمرین ناموفق بود.");
     } finally { setLoading(false); }
@@ -102,7 +102,7 @@ export default function PracticeSubmissionPanel({ practiceId }: { practiceId: st
       anchor.href=url;
       anchor.download=data?.attachmentOriginalName || "practice-submission";
       document.body.appendChild(anchor); anchor.click(); anchor.remove();
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch(e) { setError(e instanceof Error ? e.message : "دریافت فایل ناموفق بود."); }
     finally { setBusy(false); }
   };
