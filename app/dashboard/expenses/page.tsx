@@ -56,7 +56,7 @@ const persianPeriod = () => {
   const parts = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric", month: "numeric" }).formatToParts(new Date());
   return { year: Number(parts.find(x => x.type === "year")?.value), month: Number(parts.find(x => x.type === "month")?.value) };
 };
-const periodLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric", month: "long" }).format(new Date());
+const persianMonths = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 
 export default function ExpensesPage() {
   const [rows, setRows] = useState<Expense[]>([]);
@@ -84,7 +84,7 @@ export default function ExpensesPage() {
   const [recurrenceDate, setRecurrenceDate] = useState(today);
   const [recurrenceEndDate, setRecurrenceEndDate] = useState("");
   const [planningBusy, setPlanningBusy] = useState(false);
-  const period = useMemo(() => persianPeriod(), []);
+  const [period, setPeriod] = useState(persianPeriod);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -287,7 +287,8 @@ export default function ExpensesPage() {
       <section className="grid gap-5 xl:grid-cols-2">
         <div className="space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 className="font-bold text-content-primary">بودجه‌بندی ماهانه</h2><p className="mt-1 text-xs text-content-muted">دوره جاری: {periodLabel}</p></div>
+            <div><h2 className="font-bold text-content-primary">بودجه‌بندی ماهانه</h2><p className="mt-1 text-xs text-content-muted">دوره انتخابی: {persianMonths[period.month - 1]} {new Intl.NumberFormat("fa-IR").format(period.year)}</p></div>
+            <div className="flex items-center gap-2"><input aria-label="سال شمسی" type="number" min="1400" max="1600" value={period.year} onChange={e => setPeriod(p => ({ ...p, year: Number(e.target.value) }))} className="min-h-9 w-20 rounded-lg border border-border-default bg-surface-muted px-2 text-sm"/><select aria-label="ماه شمسی" value={period.month} onChange={e => setPeriod(p => ({ ...p, month: Number(e.target.value) }))} className="min-h-9 rounded-lg border border-border-default bg-surface-muted px-2 text-sm">{persianMonths.map((m,i)=><option key={m} value={i+1}>{m}</option>)}</select></div>
           </div>
           <form onSubmit={saveBudget} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
             <select value={budgetCategory} onChange={e => setBudgetCategory(e.target.value)} className="min-h-11 rounded-xl border border-border-default bg-surface-muted px-3 text-sm">{categories.map(x => <option key={x.value} value={x.value}>{x.label}</option>)}</select>
