@@ -11,6 +11,8 @@ type MonthlyPayment = { month: string; amount: number; count: number };
 type ServiceRevenue = { serviceName: string; amount: number; quantity: number };
 type PaymentMethodSummary = { paymentMethodName: string; amount: number; count: number };
 type PendingReceipt = { id: string; paymentId: string; transactionDate: string; amount: number; paymentMethodName: string; referenceNumber?: string | null };
+type ExpenseCategorySummary = { category: number; categoryName: string; amount: number; count: number };
+type ExpenseRow = { id: string; title: string; category: number; categoryName: string; amount: number; expenseDate: string; status: number; statusName: string; paidAt?: string | null; receiptOriginalName?: string | null };
 type StudentBalance = { studentId: string; studentName: string; invoiceCount: number; remainingAmount: number };
 type OutstandingInvoice = {
   invoiceId: string;
@@ -53,6 +55,14 @@ type ReportData = {
   outstandingInvoiceCount: number;
   pendingReceiptAmount: number;
   pendingReceiptCount: number;
+  approvedExpenseAmount: number;
+  approvedExpenseCount: number;
+  paidExpenseAmount: number;
+  paidExpenseCount: number;
+  pendingApprovalExpenseAmount: number;
+  pendingApprovalExpenseCount: number;
+  expenseCategorySummary: ExpenseCategorySummary[];
+  expenses: ExpenseRow[];
   pendingReceipts: PendingReceipt[];
   paymentMethodSummary: PaymentMethodSummary[];
   dailyPayments: DailyPayment[];
@@ -68,6 +78,9 @@ const money = (value: number) =>
   new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }).format(value);
 
 const dateText = (value: string) => ShamsiDateOnly(value);
+const expenseCategoryLabel = (category: number) => ({1:"اجاره",2:"آب، برق، گاز و اینترنت",3:"حقوق و دستمزد",4:"تجهیزات و لوازم",5:"تعمیر و نگهداری",6:"تبلیغات و بازاریابی",7:"ملزومات مصرفی",8:"حمل‌ونقل",9:"مالیات و عوارض",10:"سایر"} as Record<number,string>)[category] ?? "سایر";
+const expenseStatusLabel = (status: number) => ({1:"پیش‌نویس",2:"در انتظار تأیید",3:"تأییدشده",4:"نیازمند اصلاح",5:"پرداخت‌شده",6:"لغوشده"} as Record<number,string>)[status] ?? "نامشخص";
+
 
 const today = () => {
   const date = new Date();
@@ -164,6 +177,32 @@ export default function FinancialReportsPage() {
           <SummaryCard title="مانده مطالبات" value={report.outstandingAmount} icon={Wallet} hint={`${money(report.outstandingInvoiceCount)} فاکتور باز`} />
           <SummaryCard title="مجموع تخفیف‌ها" value={report.discountAmount} icon={ReceiptText} hint="روی فاکتورهای قطعی بازه" />
           <SummaryCard title="دریافت در انتظار تأیید" value={report.pendingReceiptAmount} icon={CircleDollarSign} hint={`${money(report.pendingReceiptCount)} تراکنش در انتظار`} />
+        </section>
+
+        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <SummaryCard title="هزینه‌های تأییدشده" value={report.approvedExpenseAmount} icon={Wallet} hint={`${money(report.approvedExpenseCount)} هزینه در تاریخ وقوع`} />
+          <SummaryCard title="پرداخت واقعی هزینه‌ها" value={report.paidExpenseAmount} icon={CircleDollarSign} hint={`${money(report.paidExpenseCount)} هزینه پرداخت‌شده در بازه`} />
+          <SummaryCard title="هزینه‌های در انتظار تأیید" value={report.pendingApprovalExpenseAmount} icon={AlertCircle} hint={`${money(report.pendingApprovalExpenseCount)} مورد؛ خارج از هزینه قطعی`} />
+        </section>
+
+        <section className="grid gap-5 xl:grid-cols-2">
+          <div className="rounded-2xl border border-border-default bg-surface-raised p-5">
+            <h2 className="font-bold text-content-primary">هزینه‌های تأییدشده به تفکیک دسته‌بندی</h2>
+            <p className="mt-1 text-xs text-content-muted">هزینه‌های تأییدشده و پرداخت‌شده بر اساس تاریخ وقوع</p>
+            {report.expenseCategorySummary.length === 0 ? <p className="py-8 text-center text-sm text-content-muted">هزینه تأییدشده‌ای در این بازه ثبت نشده است.</p> :
+              <div className="mt-4 space-y-3">{report.expenseCategorySummary.map(item => <div key={item.category} className="flex items-center justify-between gap-3 rounded-xl bg-surface-subtle p-3">
+                <div><p className="text-sm font-medium text-content-primary">{expenseCategoryLabel(item.category)}</p><p className="mt-1 text-xs text-content-muted">{money(item.count)} مورد</p></div>
+                <p className="font-semibold text-content-primary">{money(item.amount)}</p>
+              </div>)}</div>}
+          </div>
+          <div className="rounded-2xl border border-border-default bg-surface-raised p-5">
+            <h2 className="font-bold text-content-primary">آخرین هزینه‌های بازه</h2>
+            {report.expenses.length === 0 ? <p className="py-8 text-center text-sm text-content-muted">هزینه‌ای در این بازه وجود ندارد.</p> :
+              <div className="mt-4 max-h-[360px] space-y-2 overflow-auto">{report.expenses.map(item => <div key={item.id} className="flex items-center justify-between gap-3 rounded-xl bg-surface-subtle p-3">
+                <div className="min-w-0"><p className="truncate text-sm font-medium text-content-primary">{item.title}</p><p className="mt-1 text-xs text-content-muted">{dateText(item.expenseDate)} · {expenseCategoryLabel(item.category)} · {expenseStatusLabel(item.status)}</p></div>
+                <p className="shrink-0 font-semibold text-content-primary">{money(item.amount)}</p>
+              </div>)}</div>}
+          </div>
         </section>
 
         <section className="rounded-2xl border border-border-default bg-surface-raised p-5  ">
