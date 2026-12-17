@@ -251,6 +251,26 @@ export default function ExpensesPage() {
     }
   };
 
+  const exportCsv = () => {
+    const headers = ["عنوان", "دسته‌بندی", "مبلغ", "تاریخ", "وضعیت", "توضیحات", "دلیل اصلاح"];
+    const lines = rows.map(item => [
+      item.title,
+      categories.find(x => x.value === item.category)?.label ?? "سایر",
+      item.amount,
+      dateText(item.expenseDate),
+      statusLabels[item.status] ?? "نامشخص",
+      item.description ?? "",
+      item.rejectionReason ?? "",
+    ].map(value => `"${String(value).replaceAll('"', '""')}"`).join(","));
+    const csv = "\\uFEFF" + [headers.map(x => `"${x}"`).join(","), ...lines].join("\\r\\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "charbagh-expenses.csv";
+    document.body.appendChild(anchor); anchor.click(); anchor.remove();
+    URL.revokeObjectURL(url);
+  };
+
   const downloadReceipt = async (id: string, filename: string | null) => {
     try {
       const token = localStorage.getItem("accessToken");
@@ -279,6 +299,7 @@ export default function ExpensesPage() {
         </div>
         <div className="flex gap-2">
           <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-default px-4 text-sm hover:bg-surface-muted disabled:opacity-50"><RefreshCw size={16} className={loading ? "animate-spin" : ""}/>بروزرسانی</button>
+          <button type="button" onClick={exportCsv} disabled={rows.length === 0} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-default px-4 text-sm disabled:opacity-40">خروجی CSV</button>
           <button type="button" onClick={() => setShowForm(x => !x)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-elf px-4 text-sm font-semibold text-white"><Plus size={16}/>ثبت هزینه</button>
         </div>
       </header>
@@ -341,7 +362,7 @@ export default function ExpensesPage() {
           <label className="space-y-1 text-sm"><span className="text-content-secondary">تاریخ هزینه (شمسی)</span><ShamsiDatePicker initialDate={expenseDate} onChange={setExpenseDate}/></label>
         </div>
         <label className="block space-y-1 text-sm"><span className="text-content-secondary">توضیحات</span><textarea rows={3} maxLength={1000} value={description} onChange={e => setDescription(e.target.value)} className="w-full rounded-xl border border-border-default bg-surface-muted p-3 outline-none focus:border-elf" placeholder="توضیحات تکمیلی یا شماره فاکتور خرید"/></label>
-        <label className="block space-y-1 text-sm"><span className="text-content-secondary">رسید یا فاکتور (PDF، JPG، PNG؛ حداکثر ۱۰ مگابایت)</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={e => setReceipt(e.target.files?.[0] ?? null)} className="block min-h-11 w-full rounded-xl border border-border-default bg-surface-muted p-2 text-sm file:ml-3 file:rounded-lg file:border-0 file:bg-elf/10 file:px-3 file:py-2 file:text-content-primary"/></label>
+        <label className="block space-y-1 text-sm"><span className="text-content-secondary">رسید یا فاکتور (PDF، JPG، PNG؛ حداکثر ۱۰ مگابایت)</span><input type="file" disabled={Boolean(editingId)} accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={e => setReceipt(e.target.files?.[0] ?? null)} className="block min-h-11 w-full rounded-xl border border-border-default bg-surface-muted p-2 text-sm file:ml-3 file:rounded-lg file:border-0 file:bg-elf/10 file:px-3 file:py-2 file:text-content-primary disabled:opacity-50"/></label>
         <div className="flex flex-wrap justify-end gap-2"><button type="button" onClick={() => { setShowForm(false); setEditingId(null); }} className="min-h-11 rounded-xl border border-border-default px-5 text-sm">انصراف</button><button disabled={busy} className="min-h-11 rounded-xl bg-elf px-6 text-sm font-semibold text-white disabled:opacity-500">{busy ? "در حال ثبت..." : "ثبت پیش‌نویس هزینه"}</button></div>
       </form>}
 
