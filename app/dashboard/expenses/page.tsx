@@ -65,6 +65,9 @@ export default function ExpensesPage() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [fromDateFilter, setFromDateFilter] = useState("");
+  const [toDateFilter, setToDateFilter] = useState("");
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("10");
   const [amount, setAmount] = useState("");
@@ -90,7 +93,12 @@ export default function ExpensesPage() {
     setLoading(true);
     setError(null);
     try {
-      const query = statusFilter ? `?status=${encodeURIComponent(statusFilter)}` : "";
+      const params = new URLSearchParams();
+      if (statusFilter) params.set("status", statusFilter);
+      if (categoryFilter) params.set("category", categoryFilter);
+      if (fromDateFilter) params.set("fromDate", fromDateFilter);
+      if (toDateFilter) params.set("toDate", toDateFilter);
+      const query = params.toString() ? `?${params.toString()}` : "";
       const result = await apiFetch<Expense[]>(`/api/Expenses${query}`);
       setRows(Array.isArray(result) ? result : []);
     } catch (e) {
@@ -98,7 +106,7 @@ export default function ExpensesPage() {
     } finally {
       setLoading(false);
     }
-  }, [statusFilter]);
+  }, [statusFilter, categoryFilter, fromDateFilter, toDateFilter]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -278,6 +286,8 @@ export default function ExpensesPage() {
       {error && <div role="alert" className="flex items-start gap-2 rounded-xl bg-status-danger-bg p-3 text-sm text-status-danger"><AlertCircle size={17} className="mt-0.5 shrink-0"/>{error}</div>}
       {success && <div role="status" className="flex items-start gap-2 rounded-xl bg-status-success-bg p-3 text-sm text-status-success"><Check size={17} className="mt-0.5 shrink-0"/>{success}</div>}
 
+      <p className="rounded-xl border border-border-default bg-surface-subtle p-3 text-xs leading-6 text-content-muted">برای کنترل داخلی، ثبت‌کننده یک هزینه نمی‌تواند همان هزینه را تأیید کند. هزینه‌های تکرارشونده نیز پس از ایجاد، ابتدا در انتظار تأیید قرار می‌گیرند.</p>
+
       <section className="grid gap-3 sm:grid-cols-3">
         <Metric title="هزینه‌های تأییدشده" value={approvedTotal} hint="شامل پرداخت‌شده و پرداخت‌نشده"/>
         <Metric title="پرداخت واقعی" value={paidTotal} hint="هزینه‌هایی که پرداخت آن‌ها ثبت شده"/>
@@ -337,7 +347,13 @@ export default function ExpensesPage() {
 
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-default bg-surface-raised p-4">
         <div><h2 className="font-bold text-content-primary">فهرست هزینه‌ها</h2><p className="mt-1 text-xs text-content-muted">نمایش اطلاعات محدود به شعبه انتخاب‌شده</p></div>
-        <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="min-h-10 rounded-xl border border-border-default bg-surface-muted px-3 text-sm"><option value="">همه وضعیت‌ها</option>{Object.entries(statusLabels).map(([v,l]) => <option key={v} value={v}>{l}</option>)}</select>
+        <div className="flex flex-wrap items-center gap-2">
+          <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="min-h-10 rounded-xl border border-border-default bg-surface-muted px-3 text-sm"><option value="">همه وضعیت‌ها</option>{Object.entries(statusLabels).map(([v,l]) => <option key={v} value={v}>{l}</option>)}</select>
+          <select value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)} className="min-h-10 rounded-xl border border-border-default bg-surface-muted px-3 text-sm"><option value="">همه دسته‌بندی‌ها</option>{categories.map(x => <option key={x.value} value={x.value}>{x.label}</option>)}</select>
+          <label className="w-40 text-xs text-content-muted">از تاریخ<ShamsiDatePicker initialDate={fromDateFilter || today()} onChange={setFromDateFilter}/></label>
+          <label className="w-40 text-xs text-content-muted">تا تاریخ<ShamsiDatePicker initialDate={toDateFilter || today()} onChange={setToDateFilter}/></label>
+          <button type="button" onClick={() => { setFromDateFilter(""); setToDateFilter(""); setCategoryFilter(""); setStatusFilter(""); }} className="min-h-10 rounded-xl border border-border-default px-3 text-xs">پاک‌کردن فیلترها</button>
+        </div>
       </section>
 
       {loading ? <div className="rounded-2xl border border-border-default bg-surface-raised p-12 text-center text-sm text-content-muted">در حال بارگذاری هزینه‌ها...</div> : rows.length === 0 ? <div className="rounded-2xl border border-dashed border-border-default p-12 text-center text-sm text-content-muted">هزینه‌ای برای نمایش وجود ندارد.</div> :
