@@ -157,6 +157,13 @@ const MENU_GROUPS: MenuGroup[] = [
     icon: Wallet,
     items: [
       {
+        title: "هزینه‌های آموزشگاه",
+        href: "/dashboard/expenses",
+        icon: Wallet,
+        module: "Expenses",
+        actions: ["View"],
+      },
+      {
         title: "فاکتورها",
         href: "/dashboard/invoices",
         icon: FileText,
