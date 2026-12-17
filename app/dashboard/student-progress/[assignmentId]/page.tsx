@@ -7,6 +7,7 @@ import { ArrowRight, Award, BookOpen, CalendarCheck, ClipboardCheck, FileText, M
 import { apiFetch } from "@/lib/apiFetch";
 import { ShamsiDateOnly, ShamsiDateTime } from "@/lib/shamsiDate";
 import Loading from "@/app/loading";
+import StudentProgressCharts from "@/app/ui/components/Education/StudentProgressCharts";
 
 type ContentItem = {
   id: string;
@@ -162,6 +163,8 @@ export default function StudentProgressDetailPage() {
         <Metric label="میانگین نمره" value={assignment.averageScore === null ? "—" : assignment.averageScore.toLocaleString("fa-IR")} />
         <Metric label="تمرین‌های تأییدشده" value={`${acceptedPractices.toLocaleString("fa-IR")} از ${practices.toLocaleString("fa-IR")}`} />
       </section>
+
+      <StudentProgressCharts sessions={data.sessions} />
 
       <section className="space-y-4">
         <div>
