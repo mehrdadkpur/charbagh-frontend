@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Activity, Award, BookOpen, CalendarCheck, Search, Users } from "lucide-react";
+import { Activity, AlertTriangle, Award, BookOpen, CalendarCheck, Search, Users } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
 import Loading from "@/app/loading";
@@ -90,6 +90,33 @@ export default function StudentProgressPage() {
   const totalPractices = items.reduce((sum, x) => sum + x.practiceCount, 0);
   const totalAccepted = items.reduce((sum, x) => sum + x.acceptedPractices, 0);
 
+  const attentionItems = items.map(item => {
+    const flags: string[] = [];
+    const attendanceRate = percent(item.presentSessions + item.lateSessions, item.attendanceRecorded);
+    const practiceRate = percent(item.acceptedPractices, item.practiceCount);
+
+    if (item.evaluatedSessions >= 3 && item.averageScore !== null && item.averageScore < 60)
+      flags.push("میانگین نمره کمتر از ۶۰ در حداقل سه ارزیابی");
+    if (item.attendanceRecorded >= 4 && attendanceRate < 75)
+      flags.push("نرخ حضور کمتر از ۷۵٪ در حداقل چهار رکورد");
+    if (item.studentAbsentSessions >= 2)
+      flags.push("حداقل دو غیبت هنرجو");
+    if (item.practiceCount >= 4 && practiceRate < 50)
+      flags.push("کمتر از نیمی از تمرین‌ها تأیید شده‌اند");
+
+    return { ...item, flags, attentionLevel: flags.length };
+  }).filter(item => item.attentionLevel > 0)
+    .sort((a, b) => b.attentionLevel - a.attentionLevel ||
+      (a.averageScore ?? 101) - (b.averageScore ?? 101));
+
+  const attendanceRecordsTotal = items.reduce((sum, x) => sum + x.attendanceRecorded, 0);
+  const attendanceSuccessTotal = items.reduce((sum, x) => sum + x.presentSessions + x.lateSessions, 0);
+  const practiceAcceptanceRate = percent(totalAccepted, totalPractices);
+  const scoredAssignments = items.filter(x => x.averageScore !== null);
+  const meanAssignmentScore = scoredAssignments.length
+    ? scoredAssignments.reduce((sum, x) => sum + (x.averageScore ?? 0), 0) / scoredAssignments.length
+    : null;
+
   if (loading) return <Loading />;
 
   return (
@@ -121,6 +148,52 @@ export default function StudentProgressPage() {
           <Metric label="تخصیص‌های آموزشی" value={items.length.toLocaleString("fa-IR")} />
           <Metric label="جلسات برگزارشده" value={totalCompleted.toLocaleString("fa-IR")} />
           <Metric label="تمرین‌های تأییدشده" value={`${totalAccepted.toLocaleString("fa-IR")} / ${totalPractices.toLocaleString("fa-IR")}`} />
+        </section>
+      )}
+
+      {items.length > 0 && (
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-xl font-extrabold text-content-primary">مقایسه شاخص‌های آموزشی شعبه</h2>
+            <p className="mt-1 text-sm text-content-muted">خلاصه شاخص‌ها بر اساس تخصیص‌های قابل‌مشاهده در این گزارش است؛ تخصیص‌های یک هنرجو ممکن است در چند ساز جداگانه باشند.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Metric label="میانگین میانگین نمره تخصیص‌ها" value={meanAssignmentScore === null ? "—" : meanAssignmentScore.toLocaleString("fa-IR", { maximumFractionDigits: 1 })} suffix={meanAssignmentScore === null ? "" : " از ۱۰۰"} />
+            <Metric label="نرخ حضور و تأخیر ثبت‌شده" value={attendanceRecordsTotal ? percent(attendanceSuccessTotal, attendanceRecordsTotal).toLocaleString("fa-IR") : "—"} suffix={attendanceRecordsTotal ? "٪" : ""} />
+            <Metric label="نرخ تأیید تمرین‌ها" value={totalPractices ? practiceAcceptanceRate.toLocaleString("fa-IR") : "—"} suffix={totalPractices ? "٪" : ""} />
+          </div>
+
+          <div className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-default p-4">
+              <div className="flex items-center gap-2">
+                <AlertTriangle size={18} className="text-status-warning" />
+                <h3 className="font-bold text-content-primary">موارد نیازمند پیگیری</h3>
+              </div>
+              <span className="rounded-full bg-status-warning-bg px-3 py-1 text-xs font-bold text-status-warning">{attentionItems.length.toLocaleString("fa-IR")} تخصیص</span>
+            </div>
+            {attentionItems.length === 0 ? (
+              <p className="p-5 text-sm text-content-secondary">با داده‌های فعلی، هیچ‌یک از آستانه‌های هشدار تعریف‌شده فعال نشده است. نبود هشدار به‌معنای ارزیابی قطعی وضعیت هنرجو نیست.</p>
+            ) : (
+              <div className="divide-y divide-border-default">
+                {attentionItems.map(item => (
+                  <div key={item.assignmentId} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0">
+                      <Link href={`/dashboard/student-progress/${item.assignmentId}`} className="font-bold text-elf hover:underline">{item.studentName}</Link>
+                      <p className="mt-1 text-xs text-content-muted">{item.instrumentName} · مدرس: {item.teacherName}</p>
+                      <ul className="mt-2 space-y-1">
+                        {item.flags.map(flag => <li key={flag} className="text-xs leading-5 text-status-warning">• {flag}</li>)}
+                      </ul>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-3">
+                      <span className="text-xs text-content-muted">{item.averageScore === null ? "بدون نمره" : `میانگین ${item.averageScore.toLocaleString("fa-IR")}`}</span>
+                      <Link href={`/dashboard/student-progress/${item.assignmentId}`} className="rounded-lg border border-border-default px-3 py-2 text-xs font-semibold text-content-secondary hover:bg-surface-subtle">پرونده آموزشی</Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <p className="text-xs leading-6 text-content-muted">آستانه‌های هشدار: میانگین کمتر از ۶۰ با حداقل ۳ ارزیابی؛ حضور کمتر از ۷۵٪ با حداقل ۴ رکورد؛ حداقل ۲ غیبت هنرجو؛ یا تأیید کمتر از ۵۰٪ تمرین‌ها با حداقل ۴ تمرین. این موارد ابزار غربالگری اولیه‌اند و تصمیم آموزشی باید با بررسی مدرس یا مسئول آموزش انجام شود.</p>
         </section>
       )}
 
