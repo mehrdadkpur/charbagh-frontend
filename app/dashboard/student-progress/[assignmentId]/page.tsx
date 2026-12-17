@@ -8,6 +8,7 @@ import { apiFetch } from "@/lib/apiFetch";
 import { ShamsiDateOnly, ShamsiDateTime } from "@/lib/shamsiDate";
 import Loading from "@/app/loading";
 import StudentProgressCharts from "@/app/ui/components/Education/StudentProgressCharts";
+import StudentProgressInsights from "@/app/ui/components/Education/StudentProgressInsights";
 
 type ContentItem = {
   id: string;
@@ -165,6 +166,7 @@ export default function StudentProgressDetailPage() {
       </section>
 
       <StudentProgressCharts sessions={data.sessions} />
+      <StudentProgressInsights sessions={data.sessions} />
 
       <section className="space-y-4">
         <div>
