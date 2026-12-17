@@ -40,7 +40,7 @@ type StudentRow = {
   completedSessions: number;
   attendanceRecorded: number;
   presentOrLate: number;
-  averageScore: number;
+  averageScore: number | null;
   evaluationCount: number;
   practiceCount: number;
   acceptedPractices: number;
@@ -59,7 +59,7 @@ type TeacherRow = {
   assignmentCount: number;
   totalSessions: number;
   completedSessions: number;
-  averageScore: number;
+  averageScore: number | null;
   evaluationCount: number;
   invoicedAmount: number | null;
   paidAmount: number | null;
@@ -257,7 +257,7 @@ export default function EducationFinanceReportPage() {
                 {report?.canViewFinance && <div className="p-4"><FinanceMetrics invoiced={teacher.invoicedAmount} paid={teacher.paidAmount} outstanding={teacher.outstandingAmount} /></div>}
                 <div className="grid gap-2 px-4 pb-4 sm:grid-cols-3">
                   <Metric label="جلسات برگزارشده" value={`${teacher.completedSessions.toLocaleString("fa-IR")} از ${teacher.totalSessions.toLocaleString("fa-IR")}`} />
-                  <Metric label="میانگین نمره ارزیابی" value={teacher.averageScore ? teacher.averageScore.toLocaleString("fa-IR") : "—"} />
+                  <Metric label="میانگین نمره ارزیابی" value={teacher.averageScore == null ? "—" : teacher.averageScore.toLocaleString("fa-IR")} />
                   <Metric label="تعداد ارزیابی‌ها" value={teacher.evaluationCount.toLocaleString("fa-IR")} />
                 </div>
                 <div className="border-t border-border-default">
