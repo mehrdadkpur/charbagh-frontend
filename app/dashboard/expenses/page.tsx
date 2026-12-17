@@ -72,6 +72,7 @@ export default function ExpensesPage() {
   const [description, setDescription] = useState("");
   const [receipt, setReceipt] = useState<File | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [recurrences, setRecurrences] = useState<Recurrence[]>([]);
   const [budgetCategory, setBudgetCategory] = useState("1");
@@ -194,15 +195,33 @@ export default function ExpensesPage() {
     setError(null);
     setSuccess(null);
     try {
-      await apiFetch("/api/Expenses", { method: "POST", body: form });
-      setTitle(""); setAmount(""); setDescription(""); setReceipt(null); setCategory("10"); setExpenseDate(today()); setShowForm(false);
-      setSuccess("هزینه به‌صورت پیش‌نویس ثبت شد. برای ارسال به مدیر، گزینه «ارسال برای تأیید» را بزنید.");
+      if (editingId) {
+        await apiFetch(`/api/Expenses/${editingId}`, { method: "PUT", body: JSON.stringify({
+          title: title.trim(), category: Number(category), amount: Number(amount), expenseDate, description: description.trim(),
+        }) });
+      } else {
+        await apiFetch("/api/Expenses", { method: "POST", body: form });
+      }
+      setTitle(""); setAmount(""); setDescription(""); setReceipt(null); setCategory("10"); setExpenseDate(today()); setShowForm(false); setEditingId(null);
+      setSuccess(editingId ? "تغییرات هزینه ذخیره شد." : "هزینه به‌صورت پیش‌نویس ثبت شد. برای ارسال به مدیر، گزینه «ارسال برای تأیید» را بزنید.");
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : "ثبت هزینه ناموفق بود.");
     } finally {
       setBusy(false);
     }
+  };
+
+  const editExpense = (item: Expense) => {
+    setEditingId(item.id);
+    setTitle(item.title);
+    setCategory(String(item.category));
+    setAmount(String(item.amount));
+    setExpenseDate(item.expenseDate.slice(0, 10));
+    setDescription(item.description ?? "");
+    setReceipt(null);
+    setShowForm(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const action = async (id: string, operation: "submit" | "approve" | "reject" | "mark-paid" | "cancel") => {
@@ -303,7 +322,7 @@ export default function ExpensesPage() {
       </section>
 
       {showForm && <form onSubmit={createExpense} className="space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5">
-        <div className="flex items-center justify-between"><h2 className="font-bold text-content-primary">ثبت هزینه جدید</h2><button type="button" onClick={() => setShowForm(false)} aria-label="بستن فرم" className="rounded-lg p-2 hover:bg-surface-muted"><X size={18}/></button></div>
+        <div className="flex items-center justify-between"><h2 className="font-bold text-content-primary">{editingId ? "ویرایش هزینه" : "ثبت هزینه جدید"}</h2><button type="button" onClick={() => { setShowForm(false); setEditingId(null); }} aria-label="بستن فرم" className="rounded-lg p-2 hover:bg-surface-muted"><X size={18}/></button></div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="space-y-1 text-sm"><span className="text-content-secondary">عنوان هزینه</span><input required maxLength={200} value={title} onChange={e => setTitle(e.target.value)} className="min-h-11 w-full rounded-xl border border-border-default bg-surface-muted px-3 outline-none focus:border-elf" placeholder="مثلاً اجاره ماهانه"/></label>
           <label className="space-y-1 text-sm"><span className="text-content-secondary">دسته‌بندی</span><select value={category} onChange={e => setCategory(e.target.value)} className="min-h-11 w-full rounded-xl border border-border-default bg-surface-muted px-3">{categories.map(x => <option key={x.value} value={x.value}>{x.label}</option>)}</select></label>
@@ -312,7 +331,7 @@ export default function ExpensesPage() {
         </div>
         <label className="block space-y-1 text-sm"><span className="text-content-secondary">توضیحات</span><textarea rows={3} maxLength={1000} value={description} onChange={e => setDescription(e.target.value)} className="w-full rounded-xl border border-border-default bg-surface-muted p-3 outline-none focus:border-elf" placeholder="توضیحات تکمیلی یا شماره فاکتور خرید"/></label>
         <label className="block space-y-1 text-sm"><span className="text-content-secondary">رسید یا فاکتور (PDF، JPG، PNG؛ حداکثر ۱۰ مگابایت)</span><input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={e => setReceipt(e.target.files?.[0] ?? null)} className="block min-h-11 w-full rounded-xl border border-border-default bg-surface-muted p-2 text-sm file:ml-3 file:rounded-lg file:border-0 file:bg-elf/10 file:px-3 file:py-2 file:text-content-primary"/></label>
-        <div className="flex flex-wrap justify-end gap-2"><button type="button" onClick={() => setShowForm(false)} className="min-h-11 rounded-xl border border-border-default px-5 text-sm">انصراف</button><button disabled={busy} className="min-h-11 rounded-xl bg-elf px-6 text-sm font-semibold text-white disabled:opacity-50">{busy ? "در حال ثبت..." : "ثبت پیش‌نویس هزینه"}</button></div>
+        <div className="flex flex-wrap justify-end gap-2"><button type="button" onClick={() => { setShowForm(false); setEditingId(null); }} className="min-h-11 rounded-xl border border-border-default px-5 text-sm">انصراف</button><button disabled={busy} className="min-h-11 rounded-xl bg-elf px-6 text-sm font-semibold text-white disabled:opacity-500">{busy ? "در حال ثبت..." : "ثبت پیش‌نویس هزینه"}</button></div>
       </form>}
 
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-default bg-surface-raised p-4">
@@ -332,6 +351,7 @@ export default function ExpensesPage() {
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border-default pt-3">
               {item.receiptOriginalName ? <button type="button" onClick={() => void downloadReceipt(item.id, item.receiptOriginalName)} className="inline-flex min-h-9 items-center gap-2 text-xs text-content-secondary hover:text-content-primary"><Download size={15}/>{item.receiptOriginalName}</button> : <span className="text-xs text-content-muted">بدون پیوست رسید</span>}
               <div className="flex flex-wrap gap-2">
+                {(item.status === 1 || item.status === 4) && <button disabled={busy} onClick={() => editExpense(item)} className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-border-default px-3 text-xs text-content-secondary">ویرایش</button>}
                 {(item.status === 1 || item.status === 4) && <button disabled={busy} onClick={() => void action(item.id, "submit")} className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-elf px-3 text-xs font-semibold text-white"><Send size={14}/>ارسال برای تأیید</button>}
                 {item.status === 2 && <><button disabled={busy} onClick={() => void action(item.id, "approve")} className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-status-success-solid px-3 text-xs font-semibold text-white"><Check size={14}/>تأیید</button><button disabled={busy} onClick={() => void action(item.id, "reject")} className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-status-danger/40 px-3 text-xs text-status-danger"><X size={14}/>رد / اصلاح</button></>}
                 {item.status === 3 && <button disabled={busy} onClick={() => void action(item.id, "mark-paid")} className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-status-success-solid px-3 text-xs font-semibold text-white"><CircleDollarSign size={14}/>ثبت پرداخت</button>}
