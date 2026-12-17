@@ -7,6 +7,8 @@ import { API_BASE_URL } from "@/lib/config";
 import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
+type Budget = { id: string; category: number; year: number; month: number; limitAmount: number; spentAmount: number; remainingAmount: number; usagePercent: number; isExceeded: boolean };
+type Recurrence = { id: string; title: string; category: number; amount: number; frequency: number; nextDueDate: string; endDate: string | null; description: string | null; isActive: boolean; lastGeneratedAt: string | null };
 type Expense = {
   id: string;
   title: string;
@@ -50,6 +52,11 @@ const today = () => {
   return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
 };
 const dateText = (value: string) => ShamsiDateOnly(value);
+const persianPeriod = () => {
+  const parts = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric", month: "numeric" }).formatToParts(new Date());
+  return { year: Number(parts.find(x => x.type === "year")?.value), month: Number(parts.find(x => x.type === "month")?.value) };
+};
+const periodLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric", month: "long" }).format(new Date());
 
 export default function ExpensesPage() {
   const [rows, setRows] = useState<Expense[]>([]);
@@ -65,6 +72,18 @@ export default function ExpensesPage() {
   const [description, setDescription] = useState("");
   const [receipt, setReceipt] = useState<File | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [budgets, setBudgets] = useState<Budget[]>([]);
+  const [recurrences, setRecurrences] = useState<Recurrence[]>([]);
+  const [budgetCategory, setBudgetCategory] = useState("1");
+  const [budgetLimit, setBudgetLimit] = useState("");
+  const [recurrenceTitle, setRecurrenceTitle] = useState("");
+  const [recurrenceCategory, setRecurrenceCategory] = useState("1");
+  const [recurrenceAmount, setRecurrenceAmount] = useState("");
+  const [recurrenceFrequency, setRecurrenceFrequency] = useState("1");
+  const [recurrenceDate, setRecurrenceDate] = useState(today);
+  const [recurrenceEndDate, setRecurrenceEndDate] = useState("");
+  const [planningBusy, setPlanningBusy] = useState(false);
+  const period = useMemo(() => persianPeriod(), []);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -81,6 +100,74 @@ export default function ExpensesPage() {
   }, [statusFilter]);
 
   useEffect(() => { void load(); }, [load]);
+
+  const loadPlanning = useCallback(async () => {
+    try {
+      const [budgetRows, recurrenceRows] = await Promise.all([
+        apiFetch<Budget[]>(`/api/Expenses/budgets?year=${period.year}&month=${period.month}`),
+        apiFetch<Recurrence[]>("/api/Expenses/recurrences"),
+      ]);
+      setBudgets(Array.isArray(budgetRows) ? budgetRows : []);
+      setRecurrences(Array.isArray(recurrenceRows) ? recurrenceRows : []);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "دریافت بودجه‌ها و هزینه‌های تکرارشونده ناموفق بود.");
+    }
+  }, [period.year, period.month]);
+
+  useEffect(() => { void loadPlanning(); }, [loadPlanning]);
+
+  const saveBudget = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (Number(budgetLimit) <= 0) return setError("سقف بودجه باید بیشتر از صفر باشد.");
+    setPlanningBusy(true); setError(null); setSuccess(null);
+    try {
+      await apiFetch("/api/Expenses/budgets", { method: "PUT", body: JSON.stringify({
+        category: Number(budgetCategory), year: period.year, month: period.month, limitAmount: Number(budgetLimit),
+      }) });
+      setBudgetLimit("");
+      setSuccess("سقف بودجه دسته‌بندی ذخیره شد.");
+      await loadPlanning();
+    } catch (e) { setError(e instanceof Error ? e.message : "ذخیره بودجه ناموفق بود."); }
+    finally { setPlanningBusy(false); }
+  };
+
+  const createRecurrence = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!recurrenceDate || Number(recurrenceAmount) <= 0) return setError("تاریخ شروع و مبلغ هزینه تکرارشونده را بررسی کنید.");
+    setPlanningBusy(true); setError(null); setSuccess(null);
+    try {
+      await apiFetch("/api/Expenses/recurrences", { method: "POST", body: JSON.stringify({
+        title: recurrenceTitle.trim(), category: Number(recurrenceCategory), amount: Number(recurrenceAmount),
+        frequency: Number(recurrenceFrequency), firstDueDate: recurrenceDate,
+        endDate: recurrenceEndDate || null, description: null,
+      }) });
+      setRecurrenceTitle(""); setRecurrenceAmount(""); setRecurrenceEndDate("");
+      setSuccess("الگوی هزینه تکرارشونده ثبت شد.");
+      await loadPlanning();
+    } catch (e) { setError(e instanceof Error ? e.message : "ثبت الگوی تکرار ناموفق بود."); }
+    finally { setPlanningBusy(false); }
+  };
+
+  const generateDue = async () => {
+    setPlanningBusy(true); setError(null); setSuccess(null);
+    try {
+      const result = await apiFetch<{ generatedCount: number; message: string }>("/api/Expenses/recurrences/generate-due", { method: "POST" });
+      setSuccess(result.message);
+      await Promise.all([load(), loadPlanning()]);
+    } catch (e) { setError(e instanceof Error ? e.message : "ایجاد هزینه‌های سررسیدشده ناموفق بود."); }
+    finally { setPlanningBusy(false); }
+  };
+
+  const deactivateRecurrence = async (id: string) => {
+    if (!window.confirm("این الگوی هزینه غیرفعال شود؟")) return;
+    setPlanningBusy(true);
+    try {
+      await apiFetch(`/api/Expenses/recurrences/${id}/deactivate`, { method: "POST" });
+      setSuccess("الگوی تکرار غیرفعال شد.");
+      await loadPlanning();
+    } catch (e) { setError(e instanceof Error ? e.message : "غیرفعال‌سازی ناموفق بود."); }
+    finally { setPlanningBusy(false); }
+  };
 
   const approvedTotal = useMemo(() => rows.filter(x => x.status === 3 || x.status === 5).reduce((sum, x) => sum + x.amount, 0), [rows]);
   const paidTotal = useMemo(() => rows.filter(x => x.status === 5).reduce((sum, x) => sum + x.amount, 0), [rows]);
@@ -176,6 +263,43 @@ export default function ExpensesPage() {
         <Metric title="هزینه‌های تأییدشده" value={approvedTotal} hint="شامل پرداخت‌شده و پرداخت‌نشده"/>
         <Metric title="پرداخت واقعی" value={paidTotal} hint="هزینه‌هایی که پرداخت آن‌ها ثبت شده"/>
         <Metric title="در انتظار تأیید" value={pendingTotal} hint="در محاسبه هزینه قطعی لحاظ نمی‌شود"/>
+      </section>
+
+      <section className="grid gap-5 xl:grid-cols-2">
+        <div className="space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div><h2 className="font-bold text-content-primary">بودجه‌بندی ماهانه</h2><p className="mt-1 text-xs text-content-muted">دوره جاری: {periodLabel}</p></div>
+          </div>
+          <form onSubmit={saveBudget} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
+            <select value={budgetCategory} onChange={e => setBudgetCategory(e.target.value)} className="min-h-11 rounded-xl border border-border-default bg-surface-muted px-3 text-sm">{categories.map(x => <option key={x.value} value={x.value}>{x.label}</option>)}</select>
+            <input required type="number" min="1" step="1" value={budgetLimit} onChange={e => setBudgetLimit(e.target.value)} placeholder="سقف بودجه" className="min-h-11 rounded-xl border border-border-default bg-surface-muted px-3 text-sm"/>
+            <button disabled={planningBusy} className="min-h-11 rounded-xl bg-elf px-4 text-sm font-semibold text-white disabled:opacity-50">ذخیره بودجه</button>
+          </form>
+          {budgets.length === 0 ? <p className="rounded-xl border border-dashed border-border-default p-5 text-center text-sm text-content-muted">برای این ماه هنوز بودجه‌ای تعریف نشده است.</p> :
+            <div className="space-y-3">{budgets.map(b => <div key={b.id} className="rounded-xl bg-surface-subtle p-3">
+              <div className="flex flex-wrap justify-between gap-2 text-sm"><strong className="text-content-primary">{categories.find(x => x.value === b.category)?.label ?? "سایر"}</strong><span className={b.isExceeded ? "font-semibold text-status-danger" : "text-content-secondary"}>{money(b.spentAmount)} / {money(b.limitAmount)}</span></div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-muted"><div className={b.isExceeded ? "h-full rounded-full bg-status-danger-solid" : "h-full rounded-full bg-elf"} style={{ width: `${Math.min(100, Math.max(0, b.usagePercent))}%` }}/></div>
+              <p className={b.isExceeded ? "mt-2 text-xs text-status-danger" : "mt-2 text-xs text-content-muted"}>{b.isExceeded ? `عبور از بودجه به میزان ${money(Math.abs(b.remainingAmount))}` : `مانده بودجه: ${money(b.remainingAmount)} · ${money(b.usagePercent)}٪ مصرف‌شده`}</p>
+            </div>)}</div>}
+        </div>
+
+        <div className="space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="font-bold text-content-primary">هزینه‌های تکرارشونده</h2><p className="mt-1 text-xs text-content-muted">برای اجاره، حقوق، اینترنت و سایر هزینه‌های دوره‌ای</p></div><button type="button" disabled={planningBusy} onClick={() => void generateDue()} className="min-h-10 rounded-xl bg-elf px-3 text-xs font-semibold text-white disabled:opacity-50">ایجاد هزینه‌های سررسیدشده</button></div>
+          <form onSubmit={createRecurrence} className="grid gap-3 sm:grid-cols-2">
+            <input required maxLength={200} value={recurrenceTitle} onChange={e => setRecurrenceTitle(e.target.value)} placeholder="عنوان هزینه تکرارشونده" className="min-h-11 rounded-xl border border-border-default bg-surface-muted px-3 text-sm sm:col-span-2"/>
+            <select value={recurrenceCategory} onChange={e => setRecurrenceCategory(e.target.value)} className="min-h-11 rounded-xl border border-border-default bg-surface-muted px-3 text-sm">{categories.map(x => <option key={x.value} value={x.value}>{x.label}</option>)}</select>
+            <input required type="number" min="1" step="1" value={recurrenceAmount} onChange={e => setRecurrenceAmount(e.target.value)} placeholder="مبلغ هر دوره" className="min-h-11 rounded-xl border border-border-default bg-surface-muted px-3 text-sm"/>
+            <select value={recurrenceFrequency} onChange={e => setRecurrenceFrequency(e.target.value)} className="min-h-11 rounded-xl border border-border-default bg-surface-muted px-3 text-sm"><option value="1">ماهانه</option><option value="2">سه‌ماهه</option><option value="3">سالانه</option></select>
+            <label className="space-y-1 text-xs text-content-secondary"><span>اولین سررسید</span><ShamsiDatePicker initialDate={recurrenceDate} onChange={setRecurrenceDate}/></label>
+            <label className="space-y-1 text-xs text-content-secondary"><span>پایان (اختیاری)</span><ShamsiDatePicker initialDate={recurrenceEndDate || recurrenceDate} onChange={setRecurrenceEndDate}/></label>
+            <button disabled={planningBusy} className="min-h-11 rounded-xl bg-elf px-4 text-sm font-semibold text-white disabled:opacity-50 sm:col-span-2">ثبت الگوی تکرار</button>
+          </form>
+          <div className="space-y-2">{recurrences.length === 0 ? <p className="text-sm text-content-muted">الگوی تکرارشونده‌ای ثبت نشده است.</p> : recurrences.map(r => <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-default p-3">
+            <div className="min-w-0"><p className="font-semibold text-content-primary">{r.title}</p><p className="mt-1 text-xs text-content-muted">{categories.find(x => x.value === r.category)?.label} · {r.frequency === 1 ? "ماهانه" : r.frequency === 2 ? "سه‌ماهه" : "سالانه"} · {money(r.amount)} · سررسید {dateText(r.nextDueDate)}</p></div>
+            {r.isActive ? <button type="button" disabled={planningBusy} onClick={() => void deactivateRecurrence(r.id)} className="min-h-9 rounded-lg border border-border-default px-3 text-xs text-content-secondary">غیرفعال‌سازی</button> : <span className="rounded-full bg-surface-subtle px-3 py-1 text-xs text-content-muted">غیرفعال</span>}
+          </div>)}</div>
+          <p className="text-xs leading-6 text-content-muted">ایجاد هزینه‌های سررسیدشده دستی انجام می‌شود و هر هزینه جدید به‌صورت «در انتظار تأیید» ثبت می‌شود؛ فراخوانی دوباره، هزینه تکراری برای همان سررسید ایجاد نمی‌کند.</p>
+        </div>
       </section>
 
       {showForm && <form onSubmit={createExpense} className="space-y-4 rounded-2xl border border-border-default bg-surface-raised p-5">
