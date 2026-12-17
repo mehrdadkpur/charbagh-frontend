@@ -262,7 +262,7 @@ export default function ExpensesPage() {
       item.description ?? "",
       item.rejectionReason ?? "",
     ].map(value => `"${String(value).replaceAll('"', '""')}"`).join(","));
-    const csv = "\\uFEFF" + [headers.map(x => `"${x}"`).join(","), ...lines].join("\\r\\n");
+    const csv = "\uFEFF" + [headers.map(x => `"${x}"`).join(","), ...lines].join("\r\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
     const anchor = document.createElement("a");
     anchor.href = url;
