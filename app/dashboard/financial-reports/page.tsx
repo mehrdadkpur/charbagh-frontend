@@ -224,7 +224,7 @@ export default function FinancialReportsPage() {
                 </div>
                 <div>
                   <div className="mb-1 flex justify-between gap-2 text-xs"><span className="text-content-muted">هزینه‌های تأییدشده</span><strong>{money(item.approvedExpenseAmount)}</strong></div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-surface-muted"><div className="h-full rounded-full bg-status-warning" style={{ width: `${Math.max(0, item.approvedExpenseAmount) / maxMonthlyFinancial * 100}%` }} /></div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-surface-muted"><div className="h-full rounded-full bg-status-warning-bg" style={{ width: `${Math.max(0, item.approvedExpenseAmount) / maxMonthlyFinancial * 100}%` }} /></div>
                 </div>
                 <div>
                   <div className="mb-1 flex justify-between gap-2 text-xs"><span className="text-content-muted">وصول خالص</span><strong>{money(item.collectedAmount)}</strong></div>
@@ -232,7 +232,7 @@ export default function FinancialReportsPage() {
                 </div>
                 <div>
                   <div className="mb-1 flex justify-between gap-2 text-xs"><span className="text-content-muted">پرداخت هزینه‌ها</span><strong>{money(item.paidExpenseAmount)}</strong></div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-surface-muted"><div className="h-full rounded-full bg-status-warning" style={{ width: `${Math.max(0, item.paidExpenseAmount) / maxMonthlyFinancial * 100}%` }} /></div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-surface-muted"><div className="h-full rounded-full bg-status-warning-bg" style={{ width: `${Math.max(0, item.paidExpenseAmount) / maxMonthlyFinancial * 100}%` }} /></div>
                 </div>
               </div>
               <p className="mt-3 text-xs text-content-secondary">مازاد فاکتورهای قطعی پس از هزینه‌های تأییدشده: {money(item.operatingBalance)}</p>
