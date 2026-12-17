@@ -70,7 +70,7 @@ export default function StudentProgressCharts({ sessions }: { sessions: ChartSes
     chart: { type: "donut", fontFamily: "inherit" },
     labels,
     legend: { position: "bottom", fontFamily: "inherit" },
-    dataLabels: { enabled: true, formatter: value => `${Math.round(value)}٪` },
+    dataLabels: { enabled: true, formatter: value => `${Math.round(Number(value))}٪` },
     plotOptions: { pie: { donut: { size: "62%" } } },
     stroke: { width: 2 },
     noData: { text: "داده‌ای برای نمایش وجود ندارد." },
