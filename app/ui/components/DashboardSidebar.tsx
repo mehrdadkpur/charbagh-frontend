@@ -171,6 +171,13 @@ const MENU_GROUPS: MenuGroup[] = [
         actions: ["View"],
       },
       {
+        title: "گزارش یکپارچه مالی و آموزشی",
+        href: "/dashboard/education-finance-report",
+        icon: BookOpen,
+        module: "Invoices",
+        actions: ["View"],
+      },
+      {
         title: "پرداخت‌ها",
         href: "/dashboard/payments",
         icon: CreditCard,
