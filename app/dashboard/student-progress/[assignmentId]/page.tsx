@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { ArrowRight, Award, BookOpen, CalendarCheck, ClipboardCheck, FileText, Music2 } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import { ShamsiDateOnly, ShamsiDateTime } from "@/lib/shamsiDate";
@@ -103,7 +104,8 @@ function Reference({ from, to }: { from: string | null; to: string | null }) {
   return <span className="text-xs text-content-muted">محدوده: {from || "—"} تا {to || "—"}</span>;
 }
 
-export default function StudentProgressDetailPage({ params }: { params: { assignmentId: string } }) {
+export default function StudentProgressDetailPage() {
+  const params = useParams<{ assignmentId: string }>();
   const [data, setData] = useState<ProgressDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
