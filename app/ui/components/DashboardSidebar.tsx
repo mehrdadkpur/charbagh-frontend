@@ -143,6 +143,7 @@ const MENU_GROUPS: MenuGroup[] = [
       { title: "برنامه‌های آموزشی", href: "/dashboard/teaching-plans", icon: CalendarDays, module: "TeachingPlans", actions: ["View", "Manage"] },
       { title: "تخصیص‌های آموزشی", href: "/dashboard/lesson-assignments", icon: GraduationCap, module: "LessonAssignments", actions: ["View", "Manage"] },
       { title: "گزارش پیشرفت هنرجویان", href: "/dashboard/student-progress", icon: Activity, module: "LessonAssignments", actions: ["View"] },
+      { title: "گزارش عملکرد مدرسان", href: "/dashboard/teacher-performance", icon: GraduationCap, module: "LessonAssignments", actions: ["View"] },
       { title: "جلسات آموزشی", href: "/dashboard/lesson-sessions", icon: CalendarDays, module: "LessonSessions", actions: ["View", "Manage"] },
       { title: "محتوای جلسات", href: "/dashboard/lesson-contents", icon: FileText, module: "LessonContents", actions: ["View", "Manage"] },
       { title: "حضور و غیاب", href: "/dashboard/attendance", icon: ClipboardCheck, module: "Attendances", actions: ["View", "Manage"] },
