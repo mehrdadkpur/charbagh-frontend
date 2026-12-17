@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Activity, Award, BookOpen, CalendarCheck, GraduationCap, Search, Users } from "lucide-react";
+import { Activity, Award, BookOpen, CalendarCheck, Search, Users } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
 import Loading from "@/app/loading";
@@ -141,7 +141,7 @@ export default function StudentProgressPage() {
                 <div className="flex flex-col gap-3 border-b border-border-default p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-lg font-extrabold text-content-primary">{item.studentName}</h2>
+                      <Link href={`/dashboard/student-progress/${item.assignmentId}`} className="text-lg font-extrabold text-elf hover:underline">{item.studentName}</Link>
                       <span className="rounded-full bg-elf/10 px-3 py-1 text-xs font-semibold text-elf">{assignmentStatus[item.assignmentStatus] ?? "نامشخص"}</span>
                     </div>
                     <p className="mt-1 text-sm text-content-secondary">{item.instrumentName} · {item.bookTitle}</p>
