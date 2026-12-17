@@ -4,10 +4,19 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiFetch } from "@/lib/apiFetch";
 import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 import { ShamsiDateOnly, ShamsiMonth } from "@/lib/shamsiDate";
-import { RefreshCw, Wallet, ReceiptText, CircleDollarSign, AlertCircle } from "lucide-react";
+import { RefreshCw, Wallet, ReceiptText, CircleDollarSign, AlertCircle, TrendingUp, Activity } from "lucide-react";
 
 type DailyPayment = { date: string; amount: number; count: number };
 type MonthlyPayment = { month: string; amount: number; count: number };
+type MonthlyFinancial = {
+  month: string;
+  invoicedAmount: number;
+  approvedExpenseAmount: number;
+  operatingBalance: number;
+  collectedAmount: number;
+  paidExpenseAmount: number;
+  netCashFlow: number;
+};
 type ServiceRevenue = { serviceName: string; amount: number; quantity: number };
 type PaymentMethodSummary = { paymentMethodName: string; amount: number; count: number };
 type PendingReceipt = { id: string; paymentId: string; transactionDate: string; amount: number; paymentMethodName: string; referenceNumber?: string | null };
@@ -47,7 +56,9 @@ type ReportData = {
   invoiceCount: number;
   invoicedAmount: number;
   discountAmount: number;
+  operatingBalance: number;
   collectedAmount: number;
+  netCashFlow: number;
   paymentCount: number;
   refundAmount: number;
   refundCount: number;
@@ -67,6 +78,7 @@ type ReportData = {
   paymentMethodSummary: PaymentMethodSummary[];
   dailyPayments: DailyPayment[];
   monthlyPayments: MonthlyPayment[];
+  monthlyFinancials: MonthlyFinancial[];
   serviceRevenue: ServiceRevenue[];
   studentBalances: StudentBalance[];
   outstandingInvoices: OutstandingInvoice[];
@@ -142,6 +154,12 @@ export default function FinancialReportsPage() {
     () => Math.max(1, ...(report?.serviceRevenue.map(item => item.amount) ?? [])),
     [report],
   );
+  const maxMonthlyFinancial = useMemo(
+    () => Math.max(1, ...(report?.monthlyFinancials.flatMap(item => [
+      item.invoicedAmount, item.approvedExpenseAmount, item.collectedAmount, item.paidExpenseAmount,
+    ]) ?? [])),
+    [report],
+  );
 
   return (
     <main dir="rtl" className="mx-auto w-full max-w-[1600px] space-y-6 px-3 py-6 sm:px-5 lg:px-8">
@@ -183,6 +201,42 @@ export default function FinancialReportsPage() {
           <SummaryCard title="هزینه‌های تأییدشده" value={report.approvedExpenseAmount} icon={Wallet} hint={`${money(report.approvedExpenseCount)} هزینه در تاریخ وقوع`} />
           <SummaryCard title="پرداخت واقعی هزینه‌ها" value={report.paidExpenseAmount} icon={CircleDollarSign} hint={`${money(report.paidExpenseCount)} هزینه پرداخت‌شده در بازه`} />
           <SummaryCard title="هزینه‌های در انتظار تأیید" value={report.pendingApprovalExpenseAmount} icon={AlertCircle} hint={`${money(report.pendingApprovalExpenseCount)} مورد؛ خارج از هزینه قطعی`} />
+        </section>
+
+        <section className="grid gap-4 sm:grid-cols-2">
+          <SummaryCard title="مازاد فاکتورهای قطعی پس از هزینه‌ها" value={report.operatingBalance} icon={TrendingUp} hint="فاکتورهای قطعی منهای هزینه‌های تأییدشده؛ نه سود حسابداری" />
+          <SummaryCard title="جریان نقدی خالص" value={report.netCashFlow} icon={Activity} hint="وصول موفق منهای بازپرداخت و هزینه‌های پرداخت‌شده" />
+        </section>
+
+        <section className="rounded-2xl border border-border-default bg-surface-raised p-5">
+          <h2 className="font-bold text-content-primary">مقایسه ماهانه عملکرد مالی و جریان نقدی</h2>
+          <p className="mt-1 text-xs text-content-muted">مبالغ فاکتور و هزینه بر اساس تاریخ وقوع؛ جریان نقدی بر اساس تاریخ دریافت و پرداخت واقعی</p>
+          {report.monthlyFinancials.length === 0 ? <p className="py-8 text-center text-sm text-content-muted">داده مالی برای این بازه وجود ندارد.</p> :
+            <div className="mt-5 space-y-5">{report.monthlyFinancials.map(item => <div key={item.month} className="rounded-xl bg-surface-subtle p-4">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-semibold text-content-primary">{ShamsiMonth(item.month)}</h3>
+                <span className={item.netCashFlow >= 0 ? "text-sm font-semibold text-status-success" : "text-sm font-semibold text-status-danger"}>جریان نقدی: {money(item.netCashFlow)}</span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <div className="mb-1 flex justify-between gap-2 text-xs"><span className="text-content-muted">فاکتورهای قطعی</span><strong>{money(item.invoicedAmount)}</strong></div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-surface-muted"><div className="h-full rounded-full bg-elf" style={{ width: `${Math.max(0, item.invoicedAmount) / maxMonthlyFinancial * 100}%` }} /></div>
+                </div>
+                <div>
+                  <div className="mb-1 flex justify-between gap-2 text-xs"><span className="text-content-muted">هزینه‌های تأییدشده</span><strong>{money(item.approvedExpenseAmount)}</strong></div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-surface-muted"><div className="h-full rounded-full bg-status-warning" style={{ width: `${Math.max(0, item.approvedExpenseAmount) / maxMonthlyFinancial * 100}%` }} /></div>
+                </div>
+                <div>
+                  <div className="mb-1 flex justify-between gap-2 text-xs"><span className="text-content-muted">وصول خالص</span><strong>{money(item.collectedAmount)}</strong></div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-surface-muted"><div className="h-full rounded-full bg-elf" style={{ width: `${Math.max(0, item.collectedAmount) / maxMonthlyFinancial * 100}%` }} /></div>
+                </div>
+                <div>
+                  <div className="mb-1 flex justify-between gap-2 text-xs"><span className="text-content-muted">پرداخت هزینه‌ها</span><strong>{money(item.paidExpenseAmount)}</strong></div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-surface-muted"><div className="h-full rounded-full bg-status-warning" style={{ width: `${Math.max(0, item.paidExpenseAmount) / maxMonthlyFinancial * 100}%` }} /></div>
+                </div>
+              </div>
+              <p className="mt-3 text-xs text-content-secondary">مازاد فاکتورهای قطعی پس از هزینه‌های تأییدشده: {money(item.operatingBalance)}</p>
+            </div>)}</div>}
         </section>
 
         <section className="grid gap-5 xl:grid-cols-2">
@@ -279,7 +333,7 @@ export default function FinancialReportsPage() {
           <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">بازپرداخت‌های موفق</h2><p className="mt-1 text-xs text-content-muted">این مبالغ از وصول خالص و روند جریان نقدی کسر شده‌اند</p></div>
           {report.refunds.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">بازپرداخت موفقی در این بازه ثبت نشده است.</p> : <div role="region" aria-label="جدول بازپرداخت‌های موفق" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[560px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">تاریخ بازپرداخت</th><th className="px-4 py-3">شناسه پرداخت</th><th className="px-4 py-3">مبلغ</th><th className="px-4 py-3">شماره پیگیری</th><th className="px-4 py-3">شرح</th></tr></thead><tbody className="divide-y divide-border-default">{report.refunds.map(row => <tr key={row.id}><td className="px-4 py-3">{dateText(row.transactionDate)}</td><td className="px-4 py-3 font-mono text-xs">{row.paymentId}</td><td className="px-4 py-3 font-semibold text-status-danger">{money(row.amount)}</td><td className="px-4 py-3">{row.referenceNumber || "—"}</td><td className="px-4 py-3">{row.description || "—"}</td></tr>)}</tbody></table></div>}
         </section>
-        <p className="text-xs leading-6 text-content-muted">مبالغ بر اساس واحد پولی ذخیره‌شده در سامانه نمایش داده می‌شوند. فاکتورهای پیش‌نویس و لغوشده از مبلغ فاکتورهای قطعی و خدمات حذف شده‌اند. بازپرداخت‌های موفق از وصول خالص کسر می‌شوند. دریافت‌های در انتظار تأیید در وصول خالص محاسبه نمی‌شوند. گزارش به شعبه فعال محدود است. در نسخه فعلی سامانه موجودیت مستقلی برای ثبت هزینه‌های عملیاتی وجود ندارد؛ بنابراین این صفحه گزارش درآمد و وصول است و هزینه یا سود خالص را ادعا نمی‌کند. مانده مطالبات و بدهی هنرجویان، وضعیت فعلی تمام فاکتورهای باز را نشان می‌دهد و به بازه تاریخ محدود نیست.</p>
+        <p className="text-xs leading-6 text-content-muted">مبالغ بر اساس واحد پولی ذخیره‌شده در سامانه نمایش داده می‌شوند. فاکتورهای پیش‌نویس و لغوشده از مبلغ فاکتورهای قطعی و خدمات حذف شده‌اند. بازپرداخت‌های موفق از وصول خالص کسر می‌شوند. دریافت‌های در انتظار تأیید در وصول خالص محاسبه نمی‌شوند. گزارش به شعبه فعال محدود است. مازاد فاکتورهای قطعی پس از هزینه‌های تأییدشده یک شاخص عملیاتی است و سود حسابداری محسوب نمی‌شود؛ جریان نقدی خالص نیز فقط دریافت‌های موفق پس از کسر بازپرداخت‌ها و هزینه‌های واقعاً پرداخت‌شده را نشان می‌دهد. مانده مطالبات و بدهی هنرجویان، وضعیت فعلی تمام فاکتورهای باز را نشان می‌دهد و به بازه تاریخ محدود نیست.</p>
       </>}
     </main>
   );
