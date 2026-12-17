@@ -9,6 +9,8 @@ import { RefreshCw, Wallet, ReceiptText, CircleDollarSign, AlertCircle } from "l
 type DailyPayment = { date: string; amount: number; count: number };
 type MonthlyPayment = { month: string; amount: number; count: number };
 type ServiceRevenue = { serviceName: string; amount: number; quantity: number };
+type PaymentMethodSummary = { paymentMethodName: string; amount: number; count: number };
+type PendingReceipt = { id: string; paymentId: string; transactionDate: string; amount: number; paymentMethodName: string; referenceNumber?: string | null };
 type StudentBalance = { studentId: string; studentName: string; invoiceCount: number; remainingAmount: number };
 type OutstandingInvoice = {
   invoiceId: string;
@@ -25,6 +27,7 @@ type PaymentRow = {
   paymentDate: string;
   amount: number;
   paymentMethodId: string;
+  paymentMethodName: string;
   referenceNumber?: string | null;
   note?: string | null;
 };
@@ -48,6 +51,10 @@ type ReportData = {
   refundCount: number;
   outstandingAmount: number;
   outstandingInvoiceCount: number;
+  pendingReceiptAmount: number;
+  pendingReceiptCount: number;
+  pendingReceipts: PendingReceipt[];
+  paymentMethodSummary: PaymentMethodSummary[];
   dailyPayments: DailyPayment[];
   monthlyPayments: MonthlyPayment[];
   serviceRevenue: ServiceRevenue[];
@@ -150,12 +157,13 @@ export default function FinancialReportsPage() {
       {error && <div role="alert" className="flex items-start gap-2 rounded-xl bg-status-danger-bg p-4 text-sm text-status-danger dark:bg-status-danger-bg dark:text-status-danger"><AlertCircle size={18} className="mt-0.5 shrink-0" />{error}</div>}
 
       {loading && !report ? <div className="rounded-2xl border border-border-default bg-surface-raised p-12 text-center text-sm text-content-muted  ">در حال دریافت گزارش...</div> : report && <>
-        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
           <SummaryCard title="مبلغ فاکتورهای قطعی" value={report.invoicedAmount} icon={ReceiptText} hint={`${money(report.invoiceCount)} فاکتور`} />
           <SummaryCard title="وصول خالص" value={report.collectedAmount} icon={CircleDollarSign} hint="پس از کسر بازپرداخت‌ها" />
           <SummaryCard title="بازپرداخت‌ها" value={report.refundAmount} icon={RefreshCw} hint={`${money(report.refundCount)} بازپرداخت موفق`} />
           <SummaryCard title="مانده مطالبات" value={report.outstandingAmount} icon={Wallet} hint={`${money(report.outstandingInvoiceCount)} فاکتور باز`} />
           <SummaryCard title="مجموع تخفیف‌ها" value={report.discountAmount} icon={ReceiptText} hint="روی فاکتورهای قطعی بازه" />
+          <SummaryCard title="دریافت در انتظار تأیید" value={report.pendingReceiptAmount} icon={CircleDollarSign} hint={`${money(report.pendingReceiptCount)} تراکنش در انتظار`} />
         </section>
 
         <section className="rounded-2xl border border-border-default bg-surface-raised p-5  ">
@@ -167,6 +175,27 @@ export default function FinancialReportsPage() {
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-muted "><div className="h-full rounded-full bg-elf" style={{ width: `${item.amount / maxMonthly * 100}%` }} /></div>
               <p className="mt-1 text-[11px] text-content-muted">{money(item.count)} رویداد مالی</p>
             </div>)}</div>}
+        </section>
+
+        <section className="grid gap-5 xl:grid-cols-2">
+          <div className="rounded-2xl border border-border-default bg-surface-raised p-5">
+            <h2 className="font-bold text-content-primary">وصول به تفکیک روش پرداخت</h2>
+            <p className="mt-1 text-xs text-content-muted">فقط دریافت‌های موفق و قطعی در بازه انتخابی</p>
+            {report.paymentMethodSummary.length === 0 ? <p className="py-8 text-center text-sm text-content-muted">دریافت قطعی در این بازه ثبت نشده است.</p> :
+              <div className="mt-4 space-y-3">{report.paymentMethodSummary.map(item => <div key={item.paymentMethodName} className="flex items-center justify-between gap-3 rounded-xl bg-surface-subtle p-3">
+                <div><p className="text-sm font-medium text-content-primary">{item.paymentMethodName}</p><p className="mt-1 text-xs text-content-muted">{money(item.count)} پرداخت موفق</p></div>
+                <p className="font-semibold text-content-primary">{money(item.amount)}</p>
+              </div>)}</div>}
+          </div>
+          <div className="rounded-2xl border border-border-default bg-surface-raised p-5">
+            <h2 className="font-bold text-content-primary">دریافت‌های در انتظار تأیید</h2>
+            <p className="mt-1 text-xs text-content-muted">این مبالغ در وصول خالص محاسبه نشده‌اند.</p>
+            {report.pendingReceipts.length === 0 ? <p className="py-8 text-center text-sm text-content-muted">تراکنش در انتظاری وجود ندارد.</p> :
+              <div className="mt-4 max-h-[360px] space-y-2 overflow-auto">{report.pendingReceipts.map(item => <div key={item.id} className="flex items-center justify-between gap-3 rounded-xl bg-surface-subtle p-3">
+                <div><p className="text-sm font-medium text-content-primary">{item.paymentMethodName}</p><p className="mt-1 text-xs text-content-muted">{dateText(item.transactionDate)} · {item.referenceNumber || "بدون شماره پیگیری"}</p></div>
+                <p className="font-semibold text-content-secondary">{money(item.amount)}</p>
+              </div>)}</div>}
+          </div>
         </section>
 
         <section className="grid gap-5 xl:grid-cols-2">
@@ -205,13 +234,13 @@ export default function FinancialReportsPage() {
 
         <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised  ">
           <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">پرداخت‌های بازه انتخابی</h2><p className="mt-1 text-xs text-content-muted">مبنای محاسبه مبلغ وصول‌شده در این گزارش</p></div>
-          {report.payments.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">پرداختی در این بازه ثبت نشده است.</p> : <div role="region" aria-label="جدول پرداخت‌های بازه انتخابی" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[620px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">تاریخ پرداخت</th><th className="px-4 py-3">شناسه فاکتور</th><th className="px-4 py-3">مبلغ</th><th className="px-4 py-3">شماره پیگیری</th><th className="px-4 py-3">توضیحات</th></tr></thead><tbody className="divide-y divide-border-default">{report.payments.map(row => <tr key={row.id}><td className="px-4 py-3">{dateText(row.paymentDate)}</td><td className="px-4 py-3 font-mono text-xs">{row.invoiceId}</td><td className="px-4 py-3 font-semibold">{money(row.amount)}</td><td className="px-4 py-3">{row.referenceNumber || "—"}</td><td className="px-4 py-3">{row.note || "—"}</td></tr>)}</tbody></table></div>}
+          {report.payments.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">پرداختی در این بازه ثبت نشده است.</p> : <div role="region" aria-label="جدول پرداخت‌های بازه انتخابی" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[620px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">تاریخ پرداخت</th><th className="px-4 py-3">شناسه فاکتور</th><th className="px-4 py-3">مبلغ</th><th className="px-4 py-3">روش پرداخت</th><th className="px-4 py-3">شماره پیگیری</th><th className="px-4 py-3">توضیحات</th></tr></thead><tbody className="divide-y divide-border-default">{report.payments.map(row => <tr key={row.id}><td className="px-4 py-3">{dateText(row.paymentDate)}</td><td className="px-4 py-3 font-mono text-xs">{row.invoiceId}</td><td className="px-4 py-3 font-semibold">{money(row.amount)}</td><td className="px-4 py-3">{row.paymentMethodName}</td><td className="px-4 py-3">{row.referenceNumber || "—"}</td><td className="px-4 py-3">{row.note || "—"}</td></tr>)}</tbody></table></div>}
         </section>
         <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised  ">
           <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">بازپرداخت‌های موفق</h2><p className="mt-1 text-xs text-content-muted">این مبالغ از وصول خالص و روند جریان نقدی کسر شده‌اند</p></div>
           {report.refunds.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">بازپرداخت موفقی در این بازه ثبت نشده است.</p> : <div role="region" aria-label="جدول بازپرداخت‌های موفق" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[560px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">تاریخ بازپرداخت</th><th className="px-4 py-3">شناسه پرداخت</th><th className="px-4 py-3">مبلغ</th><th className="px-4 py-3">شماره پیگیری</th><th className="px-4 py-3">شرح</th></tr></thead><tbody className="divide-y divide-border-default">{report.refunds.map(row => <tr key={row.id}><td className="px-4 py-3">{dateText(row.transactionDate)}</td><td className="px-4 py-3 font-mono text-xs">{row.paymentId}</td><td className="px-4 py-3 font-semibold text-status-danger">{money(row.amount)}</td><td className="px-4 py-3">{row.referenceNumber || "—"}</td><td className="px-4 py-3">{row.description || "—"}</td></tr>)}</tbody></table></div>}
         </section>
-        <p className="text-xs leading-6 text-content-muted">مبالغ بر اساس واحد پولی ذخیره‌شده در سامانه نمایش داده می‌شوند. فاکتورهای پیش‌نویس و لغوشده از مبلغ فاکتورهای قطعی و خدمات حذف شده‌اند. بازپرداخت‌های موفق از وصول خالص کسر می‌شوند. مانده مطالبات و بدهی هنرجویان، وضعیت فعلی تمام فاکتورهای باز را نشان می‌دهد و به بازه تاریخ محدود نیست.</p>
+        <p className="text-xs leading-6 text-content-muted">مبالغ بر اساس واحد پولی ذخیره‌شده در سامانه نمایش داده می‌شوند. فاکتورهای پیش‌نویس و لغوشده از مبلغ فاکتورهای قطعی و خدمات حذف شده‌اند. بازپرداخت‌های موفق از وصول خالص کسر می‌شوند. دریافت‌های در انتظار تأیید در وصول خالص محاسبه نمی‌شوند. گزارش به شعبه فعال محدود است. در نسخه فعلی سامانه موجودیت مستقلی برای ثبت هزینه‌های عملیاتی وجود ندارد؛ بنابراین این صفحه گزارش درآمد و وصول است و هزینه یا سود خالص را ادعا نمی‌کند. مانده مطالبات و بدهی هنرجویان، وضعیت فعلی تمام فاکتورهای باز را نشان می‌دهد و به بازه تاریخ محدود نیست.</p>
       </>}
     </main>
   );
