@@ -154,8 +154,8 @@ export default function StudentProgressPage() {
       {items.length > 0 && (
         <section className="space-y-4">
           <div>
-            <h2 className="text-xl font-extrabold text-content-primary">مقایسه شاخص‌های آموزشی شعبه</h2>
-            <p className="mt-1 text-sm text-content-muted">خلاصه شاخص‌ها بر اساس تخصیص‌های قابل‌مشاهده در این گزارش است؛ تخصیص‌های یک هنرجو ممکن است در چند ساز جداگانه باشند.</p>
+            <h2 className="text-xl font-extrabold text-content-primary">مقایسه شاخص‌های آموزشی</h2>
+            <p className="mt-1 text-sm text-content-muted">خلاصه شاخص‌ها بر اساس تخصیص‌های قابل‌مشاهده با توجه به نقش و شعبه فعال است؛ تخصیص‌های یک هنرجو ممکن است در چند ساز جداگانه باشند.</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             <Metric label="میانگین میانگین نمره تخصیص‌ها" value={meanAssignmentScore === null ? "—" : meanAssignmentScore.toLocaleString("fa-IR", { maximumFractionDigits: 1 })} suffix={meanAssignmentScore === null ? "" : " از ۱۰۰"} />
