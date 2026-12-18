@@ -223,8 +223,9 @@ export default function LoginPage() {
           </h1>
 
           <p className="mt-3 text-sm leading-7 text-content-muted dark:text-content-muted">
-            برای ادامه، شماره موبایل و رمز عبور خود را وارد کنید.
+            برای حساب‌های فعلی می‌توانید با رمز عبور وارد شوید.
           </p>
+          <Link href="/login/otp" className="mt-3 inline-flex text-sm font-semibold text-elf hover:underline">ورود با کد یک‌بارمصرف پیامکی</Link>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
