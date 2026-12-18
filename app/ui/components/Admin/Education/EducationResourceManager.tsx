@@ -16,6 +16,7 @@ export type EducationField = {
   type?: "text" | "number" | "date" | "datetime-local" | "textarea" | "select" | "time";
   required?: boolean;
   editableOnUpdate?: boolean;
+  readOnlyOnCreate?: boolean;
   visibleOnCreate?: boolean;
   visibleOnUpdate?: boolean;
   min?: number;
@@ -41,6 +42,7 @@ export type EducationResourceConfig = {
   listPath?: string;
   readOnly?: boolean;
   createOnly?: boolean;
+  createFromQueryOnly?: boolean;
 };
 
 const asRecord = (value: unknown): Record<string, unknown> =>
@@ -123,7 +125,7 @@ export default function EducationResourceManager({ config }: { config: Education
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const enrollmentRequestId = params.get("enrollmentRequestId");
-    if (!enrollmentRequestId) return;
+    if (!enrollmentRequestId || !config.createFromQueryOnly) return;
 
     const preferredSchedule = params.get("preferredSchedule");
     const experienceLevel = params.get("experienceLevel");
@@ -141,7 +143,7 @@ export default function EducationResourceManager({ config }: { config: Education
       notes,
     });
     setCreating(true);
-  }, []);
+  }, [config.createFromQueryOnly]);
 
   useEffect(() => {
     let cancelled = false;
@@ -224,6 +226,10 @@ export default function EducationResourceManager({ config }: { config: Education
     }
 
     const enrollmentRequestId = new URLSearchParams(window.location.search).get("enrollmentRequestId");
+    if (config.createFromQueryOnly && !enrollmentRequestId) {
+      setError("برای ایجاد تخصیص باید از یک درخواست ثبت‌نام تأییدشده وارد شوید.");
+      return;
+    }
     if (enrollmentRequestId) payload.enrollmentRequestId = enrollmentRequestId;
 
     setSaving(true);
@@ -258,7 +264,7 @@ export default function EducationResourceManager({ config }: { config: Education
           <h1 className="text-2xl font-bold text-content-primary dark:text-content-primary">{config.title}</h1>
           <p className="mt-1 text-sm text-content-muted">برای مشاهده جزئیات و عملیات مجاز، نام هر مورد را انتخاب کنید.</p>
         </div>
-        {!config.readOnly && canCreate && <button type="button" onClick={() => { setError(null); setCreating(true); }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20"><Plus size={17}/>افزودن {config.singular}</button>}
+        {!config.readOnly && !config.createFromQueryOnly && canCreate && <button type="button" onClick={() => { setError(null); setCreating(true); }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-elf/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20"><Plus size={17}/>افزودن {config.singular}</button>}
       </header>
 
       <section aria-label={`خلاصه آماری ${config.title}`} className={`grid gap-3 ${config.statusField ? "sm:grid-cols-2 xl:grid-cols-3" : "sm:grid-cols-2"}`}>
@@ -346,6 +352,7 @@ export default function EducationResourceManager({ config }: { config: Education
           <div className="mb-2 flex items-center justify-between"><div><h2 className="text-lg font-bold text-content-primary dark:text-content-primary">افزودن {config.singular}</h2><p className="mt-1 text-sm text-content-muted">اطلاعات مورد جدید را وارد کنید.</p></div><button type="button" onClick={closeCreate} aria-label="بستن" className="flex size-10 items-center justify-center rounded-xl text-content-muted hover:bg-surface-muted"><X size={18}/></button></div>
           {config.fields.filter(field => field.visibleOnCreate !== false).map(field => {
             const common = { name: field.name, required: field.required ?? false, defaultValue: createDefaults[field.name] ?? "", className: "mt-2 min-h-11 w-full rounded-xl border border-border-default bg-white px-3 py-2 text-sm text-content-primary outline-none focus:border-elf focus:ring-4 focus:ring-elf/10 dark:bg-surface-page" };
+            if (field.readOnlyOnCreate) return <label key={field.name} className="block text-sm font-medium text-content-secondary dark:text-content-primary">{field.label}<input type="hidden" name={field.name} value={createDefaults[field.name] ?? ""}/><div className="mt-2 min-h-11 rounded-xl border border-border-default bg-surface-subtle px-3 py-2 text-sm text-content-muted dark:bg-surface-page">{options[field.name]?.find(option => String(option.value) === String(createDefaults[field.name] ?? ""))?.label ?? "از درخواست ثبت‌نام دریافت می‌شود"}</div></label>;
             return <label key={field.name} className="block text-sm font-medium text-content-secondary dark:text-content-primary">{field.label}{field.required ? " *" : ""}{field.type === "textarea" ? <textarea {...common} rows={3}/> : field.type === "select" ? <select name={field.name} required={field.required ?? false} className={common.className} value={createDefaults[field.name] ?? ""} onChange={event => setCreateDefaults(current => ({ ...current, [field.name]: event.target.value }))}><option value="">انتخاب کنید</option>{[...(field.options ?? []), ...(options[field.name] ?? [])].map(option => <option key={String(option.value)} value={option.value}>{option.label}</option>)}</select> : field.type === "date" ? <ShamsiDatePicker initialDate={createDefaults[field.name] || null} onChange={value => setCreateDefaults(current => ({ ...current, [field.name]: value }))} /> : field.type === "datetime-local" ? <ShamsiDateTimePicker value={createDefaults[field.name] || null} onChange={value => setCreateDefaults(current => ({ ...current, [field.name]: value ?? "" }))} /> : <input {...common} type={field.type === "number" ? "number" : field.type === "time" ? "time" : "text"} min={field.min} max={field.max}/>}</label>;
           })}
           <div className="flex flex-col-reverse gap-2 border-t border-border-default pt-4 sm:flex-row sm:justify-end"><button type="button" disabled={saving} onClick={closeCreate} className="min-h-11 rounded-xl border border-border-default px-4 text-sm text-content-secondary disabled:opacity-50 dark:text-content-primary">انصراف</button><button type="submit" disabled={saving || !canCreate} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-5 text-sm font-semibold text-white disabled:opacity-50"><Plus size={16}/>{saving ? "در حال ثبت..." : "ثبت مورد"}</button></div>
