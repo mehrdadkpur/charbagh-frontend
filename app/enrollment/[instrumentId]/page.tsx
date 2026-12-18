@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import { ArrowRight, CheckCircle2, LoaderCircle, Music2, UserRound } from "lucide-react";
-import { API_BASE_URL, resolveApiAssetUrl } from "@/lib/config";
+import { ArrowRight, CheckCircle2, LoaderCircle, Music2 } from "lucide-react";
+import { API_BASE_URL } from "@/lib/config";
 
 type Instrument = { id: string; name: string };
-type TeacherLink = { id: string; teacherId: string; instrumentId: string; isActive: boolean; teachingLevel: number };
-type Teacher = { id: string; firstName: string; lastName: string; profileImageUrl?: string | null; education?: string | null; experienceYears?: number | null; biography?: string | null };
 type ExistingRequest = { id: string; instrumentId: string; instrumentName: string; teacherName?: string | null; status: number; reviewNotes?: string | null; studentCode: string; createdAt: string };
 
 const api = API_BASE_URL.replace(/\/+$/, "");
@@ -25,9 +23,7 @@ export default function EnrollmentStartPage() {
   const { instrumentId } = useParams<{ instrumentId: string }>();
   const router = useRouter();
   const [instrument, setInstrument] = useState<Instrument | null>(null);
-  const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [existing, setExisting] = useState<ExistingRequest | null>(null);
-  const [teacherId, setTeacherId] = useState("");
   const [experienceLevel, setExperienceLevel] = useState("بدون تجربه");
   const [preferredSchedule, setPreferredSchedule] = useState("");
   const [notes, setNotes] = useState("");
@@ -36,7 +32,6 @@ export default function EnrollmentStartPage() {
   const [error, setError] = useState("");
 
   const token = typeof window !== "undefined" ? localStorage.getItem("accessToken") : null;
-  const selectedTeacher = useMemo(() => teachers.find((teacher) => teacher.id === teacherId), [teachers, teacherId]);
 
   useEffect(() => {
     if (!token) {
@@ -50,9 +45,8 @@ export default function EnrollmentStartPage() {
 
     async function load() {
       try {
-        const [instrumentResponse, teacherLinksResponse, requestsResponse] = await Promise.all([
+        const [instrumentResponse, requestsResponse] = await Promise.all([
           fetch(`${api}/api/Instruments/${instrumentId}`, { headers }),
-          fetch(`${api}/api/TeacherInstruments/instrument/${instrumentId}`, { headers }),
           fetch(`${api}/api/EnrollmentRequests/mine`, { headers }),
         ]);
 
@@ -66,21 +60,7 @@ export default function EnrollmentStartPage() {
           if (active && current) setExisting(current);
         }
 
-        if (teacherLinksResponse.ok) {
-          const links: TeacherLink[] = await teacherLinksResponse.json();
-          const activeLinks = links.filter((link) => link.isActive);
-          const teacherResults = await Promise.all(activeLinks.map(async (link) => {
-            const response = await fetch(`${api}/api/Teachers/public/${link.teacherId}`);
-            if (!response.ok) return null;
-            return await response.json() as Teacher;
-          }));
-          if (active) {
-            const unique = new Map<string, Teacher>();
-            teacherResults.filter((teacher): teacher is Teacher => Boolean(teacher))
-              .forEach((teacher) => unique.set(teacher.id, teacher));
-            setTeachers(Array.from(unique.values()));
-          }
-        }
+
       } catch (exception) {
         if (active) setError(exception instanceof Error ? exception.message : "خطا در دریافت اطلاعات.");
       } finally {
@@ -108,7 +88,6 @@ export default function EnrollmentStartPage() {
         },
         body: JSON.stringify({
           instrumentId,
-          teacherId: teacherId || null,
           experienceLevel,
           preferredSchedule: preferredSchedule.trim() || null,
           notes: notes.trim() || null,
@@ -139,7 +118,7 @@ export default function EnrollmentStartPage() {
         <p className="mt-3 leading-8 text-content-secondary">برای ساز {existing.instrumentName} یک درخواست با وضعیت «{statusLabels[existing.status] || "در حال بررسی"}» دارید. پس از بررسی آموزشگاه، نتیجه از همین بخش قابل پیگیری است.</p>
         <div className="mt-6 rounded-2xl bg-surface-subtle p-5 text-sm leading-8">
           <p>شماره هنرجویی: <strong>{existing.studentCode}</strong></p>
-          <p>مدرس انتخابی: <strong>{existing.teacherName || "انتخاب نشده"}</strong></p>
+          
           {existing.reviewNotes && <p>توضیح آموزشگاه: {existing.reviewNotes}</p>}
         </div>
         <Link href="/enrollment/requests" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-elf px-5 py-3 font-semibold text-white">پیگیری درخواست <ArrowRight size={17} /></Link>
@@ -155,30 +134,13 @@ export default function EnrollmentStartPage() {
       <div className="mb-8">
         <p className="mb-2 text-sm font-semibold text-elf">شروع مسیر آموزشی</p>
         <h1 className="text-3xl font-extrabold">درخواست ثبت‌نام {instrument?.name}</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-8 text-content-secondary">مدرس و شرایط اولیه موردنظرتان را مشخص کنید. درخواست شما برای بررسی به آموزشگاه ارسال می‌شود و ثبت‌نام نهایی پس از تأیید آموزشگاه انجام خواهد شد.</p>
+        <p className="mt-3 max-w-2xl text-sm leading-8 text-content-secondary">شرایط اولیه و زمان‌های مناسب خود را ثبت کنید. مسئول آموزش پس از بررسی ظرفیت ساز، مدرس و شعبه مناسب را تعیین می‌کند.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-7 rounded-3xl border border-border-default bg-surface-raised p-5 shadow-sm sm:p-8">
-        <section>
-          <div className="mb-4 flex items-center gap-2"><UserRound className="text-elf" size={20} /><h2 className="font-bold">انتخاب مدرس</h2></div>
-          <p className="mb-4 text-sm leading-7 text-content-muted">فقط مدرسینی نمایش داده می‌شوند که در حال حاضر برای این ساز فعال هستند. انتخاب مدرس در این مرحله قطعی نیست.</p>
-          {teachers.length ? (
-            <div className="grid gap-3 sm:grid-cols-2">
-              {teachers.map((teacher) => (
-                <button key={teacher.id} type="button" onClick={() => setTeacherId(teacher.id)} className={`flex items-center gap-3 rounded-2xl border p-4 text-right transition ${teacherId === teacher.id ? "border-elf bg-elf/5 ring-2 ring-elf/10" : "border-border-default hover:border-elf/50"}`}>
-                  <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface-subtle">
-                    {teacher.profileImageUrl ? <img src={resolveApiAssetUrl(teacher.profileImageUrl) ?? undefined} alt="" className="size-full object-cover" /> : <UserRound className="text-content-muted" />}
-                  </div>
-                  <span className="min-w-0">
-                    <span className="block font-bold">{teacher.firstName} {teacher.lastName}</span>
-                    <span className="mt-1 block truncate text-xs text-content-muted">{teacher.education || "مدرس ساز"}</span>
-                  </span>
-                  <span className={`mr-auto size-4 rounded-full border ${teacherId === teacher.id ? "border-4 border-elf" : "border-border-strong"}`} />
-                </button>
-              ))}
-            </div>
-          ) : <div className="rounded-2xl bg-surface-subtle p-4 text-sm leading-7 text-content-muted">در حال حاضر مدرس فعالی برای انتخاب این ساز ثبت نشده است. می‌توانید درخواست خود را بدون انتخاب مدرس ارسال کنید تا آموزشگاه راهنمایی‌تان کند.</div>}
-          {teacherId && selectedTeacher && <p className="mt-3 text-xs text-elf">مدرس انتخاب‌شده: {selectedTeacher.firstName} {selectedTeacher.lastName}</p>}
+        <section className="rounded-2xl border border-elf/15 bg-elf/5 p-4 text-sm leading-7 text-content-secondary">
+          <div className="mb-1 font-bold text-content-primary">تعیین مدرس توسط مسئول آموزش</div>
+          انتخاب مدرس در اختیار آموزشگاه است تا سازگاری تخصص مدرس، ظرفیت واقعی و برنامه شعبه بررسی شود. پس از بررسی درخواست، نتیجه و اطلاعات مرحله بعد در همین بخش نمایش داده می‌شود.
         </section>
 
         <div className="h-px bg-border-default" />
