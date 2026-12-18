@@ -156,7 +156,7 @@ export default function EditProfileForm() {
           <label className="space-y-2 text-sm"><span className="font-semibold">نام خانوادگی</span><input value={profile.lastName} onChange={event=>setProfile(current=>current?{...current,lastName:event.target.value}:current)} required maxLength={100} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary"/></label>
           <ReadOnlyField label="موبایل" value={profile.mobile} />
           <ReadOnlyField label="ایمیل" value={profile.email ?? "ثبت نشده"} />
-          <ReadOnlyField label="شماره ملی" value={profile.nationalIdentificationNumber} />
+          <ReadOnlyField label="شماره ملی" value={profile.nationalIdentificationNumber?.startsWith("PENDING-") ? "در مراجعه حضوری تکمیل می‌شود" : profile.nationalIdentificationNumber} />
           <label className="space-y-2 text-sm"><span className="font-semibold">تاریخ تولد</span><ShamsiDatePicker initialDate={birthDate || null} onChange={setBirthDate} /></label>
           <label className="space-y-2 text-sm"><span className="font-semibold">جنسیت</span><select value={gender} onChange={(event) => setGender(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary"><option value="0">خانم</option><option value="1">آقا</option><option value="2">سایر</option><option value="3">نامشخص</option></select></label>
           <label className="space-y-2 text-sm sm:col-span-2"><span className="font-semibold">آدرس</span><input value={address} onChange={(event) => setAddress(event.target.value)} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary" /></label>
