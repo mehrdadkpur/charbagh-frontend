@@ -102,9 +102,10 @@ export default function VerifyRegistrationPage() {
     if (!birthDate) return false;
     const parsed = new Date(birthDate + "T00:00:00Z");
     if (Number.isNaN(parsed.getTime())) return false;
-    const now = new Date();
-    let age = now.getUTCFullYear() - parsed.getUTCFullYear();
-    if (now.getUTCMonth() < parsed.getUTCMonth() || (now.getUTCMonth() === parsed.getUTCMonth() && now.getUTCDate() < parsed.getUTCDate())) age--;
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    const today = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    let age = Number(today.year) - parsed.getUTCFullYear();
+    if (Number(today.month) - 1 < parsed.getUTCMonth() || (Number(today.month) - 1 === parsed.getUTCMonth() && Number(today.day) < parsed.getUTCDate())) age--;
     return age < 18;
   })();
 
