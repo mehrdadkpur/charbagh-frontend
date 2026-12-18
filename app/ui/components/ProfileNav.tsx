@@ -371,6 +371,7 @@ export default function ProfileNav() {
               <Link href="/user/profile" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf">
                 <UserRound size={17} /> پروفایل من
               </Link>
+              <Link href="/my-invoices" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf"><span>فاکتورها و پرداخت‌های من</span></Link>
               <Link href="/enrollment/requests" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf">
                 <GraduationCap size={17} /> پیگیری درخواست‌های ثبت‌نام
               </Link>
