@@ -14,18 +14,6 @@ type RequestItem = {
 };
 const labels: Record<number, string> = { 1: "در انتظار بررسی", 2: "در حال بررسی", 3: "تأیید شده", 4: "رد شده", 5: "نیازمند اصلاح", 6: "تبدیل‌شده به تخصیص" };
 
-function assignmentHref(item: RequestItem) {
-  const params = new URLSearchParams({
-    enrollmentRequestId: item.id,
-    studentId: item.studentId,
-    instrumentId: item.instrumentId,
-  });
-  if (item.preferredSchedule) params.set("preferredSchedule", item.preferredSchedule);
-  if (item.experienceLevel) params.set("experienceLevel", item.experienceLevel);
-  if (item.notes) params.set("requestNotes", item.notes);
-  return `/dashboard/lesson-assignments?${params.toString()}`;
-}
-
 export default function EnrollmentRequestsPage() {
   const [items, setItems] = useState<RequestItem[]>([]);
   const [loading, setLoading] = useState(true);
