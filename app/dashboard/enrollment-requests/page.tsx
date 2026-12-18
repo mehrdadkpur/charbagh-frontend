@@ -1,15 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, LoaderCircle, RefreshCw } from "lucide-react";
+import { ArrowRight, LoaderCircle, RefreshCw } from "lucide-react";
 import toast from "react-hot-toast";
 import { API_BASE_URL } from "@/lib/config";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
+import EnrollmentIntakeActions from "@/app/ui/components/Education/EnrollmentIntakeActions";
 
 type RequestItem = {
   id: string; studentId: string; studentName: string; studentCode: string; instrumentId: string; instrumentName: string; teacherId?: string | null;
   teacherName?: string | null; experienceLevel?: string | null; preferredSchedule?: string | null;
-  notes?: string | null; status: number; lessonAssignmentId?: string | null; reviewNotes?: string | null; createdAt: string;
+  notes?: string | null; status: number; lessonAssignmentId?: string | null; reviewNotes?: string | null; createdAt: string; visitStartAtUtc?: string | null; visitEndAtUtc?: string | null; visitClassroomName?: string | null; intakeCompletedAt?: string | null; guardianFirstName?: string | null; guardianLastName?: string | null; guardianMobile?: string | null; studentBirthDate?: string | null; studentNationalIdentificationNumber?: string | null;
 };
 const labels: Record<number, string> = { 1: "در انتظار بررسی", 2: "در حال بررسی", 3: "تأیید شده", 4: "رد شده", 5: "نیازمند اصلاح", 6: "تبدیل‌شده به تخصیص" };
 
@@ -79,22 +80,14 @@ export default function EnrollmentRequestsPage() {
         <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold">{item.studentName}</h2><p className="mt-1 text-xs text-content-muted">شماره هنرجویی: {item.studentCode} · {ShamsiDateOnly(item.createdAt)}</p></div><span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold">{labels[item.status] || "نامشخص"}</span></div>
         <div className="mt-5 grid gap-3 rounded-xl bg-surface-subtle p-4 text-sm sm:grid-cols-2"><p>ساز: <strong>{item.instrumentName}</strong></p><p>مدرس: <strong>توسط مسئول آموزش تعیین می‌شود</strong></p><p>سطح تجربه: <strong>{item.experienceLevel || "ثبت نشده"}</strong></p><p>زمان ترجیحی: <strong>{item.preferredSchedule || "ثبت نشده"}</strong></p>{item.notes && <p className="sm:col-span-2">توضیحات هنرجو: {item.notes}</p>}</div>
         {item.reviewNotes && <p className="mt-3 text-sm text-content-secondary">آخرین توضیح آموزشگاه: {item.reviewNotes}</p>}
-        {(item.status === 3 || item.status === 6) && <div className="mt-4 rounded-xl border border-elf/20 bg-elf/5 p-4">
-          {item.lessonAssignmentId ? <>
-            <p className="text-sm leading-7 text-content-secondary">برای این درخواست تخصیص آموزشی ایجاد شده است.</p>
-            <Link href={`/dashboard/lesson-assignments/${item.lessonAssignmentId}`} className="mt-3 inline-flex rounded-xl border border-elf/30 px-4 py-2.5 text-sm font-bold text-elf">مشاهده تخصیص آموزشی</Link>
-          </> : <>
-            <p className="text-sm leading-7 text-content-secondary">درخواست تأیید شده است. مسئول آموزش باید مدرس واجد شرایط همان ساز و کتاب آموزشی را تعیین کند و سپس شرایط مالی را در مرحله مستقل ثبت کند.</p>
-            <Link href={assignmentHref(item)} className="mt-3 inline-flex rounded-xl bg-elf px-4 py-2.5 text-sm font-bold text-white">تکمیل تخصیص از این درخواست</Link>
-          </>}
-        </div>}
+        <EnrollmentIntakeActions item={item} onChanged={() => void load()} />
         {item.status !== 3 && item.status !== 4 && item.status !== 6 && <div className="mt-4 space-y-3">
           <textarea rows={2} value={notes[item.id] || ""} onChange={e => setNotes(current => ({ ...current, [item.id]: e.target.value }))} maxLength={1000} placeholder="توضیح برای هنرجو (اختیاری)" className="w-full rounded-xl border border-border-default bg-surface-page px-4 py-3 text-sm outline-none focus:border-elf"/>
           <div className="flex flex-wrap gap-2">
             <button disabled={busy === item.id} onClick={() => void review(item, 2)} className="rounded-xl border border-border-default px-4 py-2.5 text-sm font-semibold disabled:opacity-50">شروع بررسی</button>
             <button disabled={busy === item.id} onClick={() => void review(item, 5)} className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-sm font-semibold text-amber-700 disabled:opacity-50 dark:text-amber-300">نیازمند اصلاح</button>
             <button disabled={busy === item.id} onClick={() => void review(item, 4)} className="rounded-xl border border-status-danger/30 bg-status-danger-bg px-4 py-2.5 text-sm font-semibold text-status-danger disabled:opacity-50">رد درخواست</button>
-            <button disabled={busy === item.id} onClick={() => void review(item, 3)} className="inline-flex items-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"><CheckCircle2 size={16}/> تأیید درخواست</button>
+
           </div>{busy === item.id && <p className="text-xs text-content-muted">در حال ثبت نتیجه...</p>}
         </div>}
       </article>)}</div>}
