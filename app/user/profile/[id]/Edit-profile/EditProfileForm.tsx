@@ -39,7 +39,7 @@ export default function EditProfileForm() {
 
   useEffect(() => {
     let active = true;
-    apiFetch<MyProfile>("/api/Profile/me")
+    apiFetch<MyProfile>("/api/auth/profile", { includeBranch: false })
       .then((data) => {
         if (!active) return;
         setProfile(data);
@@ -84,7 +84,7 @@ export default function EditProfileForm() {
 
     setSaving(true);
     try {
-      await apiFetch("/api/Profile/me", {
+      await apiFetch("/api/auth/profile", {
         method: "PUT",
         body: JSON.stringify({
           firstName: profile.firstName,
@@ -92,7 +92,6 @@ export default function EditProfileForm() {
           birthDate: birthDate || null,
           gender: Number(gender),
           address: address.trim() || null,
-          bio: bio.trim() || null,
         }),
       });
 
@@ -152,8 +151,8 @@ export default function EditProfileForm() {
         </section>
 
         <section className="grid gap-4 sm:grid-cols-2">
-          <ReadOnlyField label="نام" value={profile.firstName} />
-          <ReadOnlyField label="نام خانوادگی" value={profile.lastName} />
+          <label className="space-y-2 text-sm"><span className="font-semibold">نام</span><input value={profile.firstName} onChange={event=>setProfile(current=>current?{...current,firstName:event.target.value}:current)} required maxLength={100} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary"/></label>
+          <label className="space-y-2 text-sm"><span className="font-semibold">نام خانوادگی</span><input value={profile.lastName} onChange={event=>setProfile(current=>current?{...current,lastName:event.target.value}:current)} required maxLength={100} className="w-full rounded-xl border border-border-default bg-surface-subtle p-3 text-content-primary"/></label>
           <ReadOnlyField label="موبایل" value={profile.mobile} />
           <ReadOnlyField label="ایمیل" value={profile.email ?? "ثبت نشده"} />
           <ReadOnlyField label="شماره ملی" value={profile.nationalIdentificationNumber} />
