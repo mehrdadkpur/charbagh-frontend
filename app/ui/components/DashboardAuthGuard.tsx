@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { fetchCurrentUser } from "@/lib/requests";
 import { ApiError } from "@/helper/ApiError";
+import { API_BASE_URL } from "@/lib/config";
 
 interface Props {
   children: React.ReactNode;
@@ -31,7 +32,7 @@ export default function DashboardAuthGuard({ children }: Props) {
         const token = localStorage.getItem("accessToken") ?? localStorage.getItem("token");
         if (token) {
           const contextsResponse = await fetch(
-            `${process.env.NEXT_PUBLIC_API_URL || "https://localhost:7003"}/api/auth/contexts`,
+            `${API_BASE_URL}/api/auth/contexts`,
             { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, cache: "no-store" },
           );
           if (contextsResponse.ok) {
