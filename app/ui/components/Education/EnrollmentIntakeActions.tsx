@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import {apiFetch} from "@/lib/apiFetch";
 import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 
+function asUtc(value:string){return new Date(/(Z|[+-]\d{2}:\d{2})$/.test(value)?value:value+"Z");}
 type Classroom={id:string;name:string;capacity:number};type Nationality={id:string;code:string;persianCountryName:string;status:number};
 type Item={id:string;studentId:string;instrumentId:string;status:number;lessonAssignmentId?:string|null;visitStartAtUtc?:string|null;visitEndAtUtc?:string|null;visitClassroomName?:string|null;intakeCompletedAt?:string|null;studentBirthDate?:string|null;studentNationalIdentificationNumber?:string|null};
 type Props={item:Item;onChanged:()=>void};
