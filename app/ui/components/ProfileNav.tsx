@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
-  House,
   Settings,
   LogIn,
   LogOut,
