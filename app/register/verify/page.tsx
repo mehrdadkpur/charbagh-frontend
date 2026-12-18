@@ -110,10 +110,10 @@ export default function VerifyRegistrationPage() {
 
   async function sendGuardianOtp() {
     const normalized = normalizeDigits(guardianMobile).trim();
-    if (sendingGuardianOtp || !/^09\\d{9}$/.test(normalized) || normalized === mobile) return;
+    if (sendingGuardianOtp || !/^09\d{9}$/.test(normalized) || normalized === mobile) return;
     setSendingGuardianOtp(true); setError("");
     try {
-      const response = await fetch(API_BASE_URL.replace(/\\/+$/, "") + "/api/auth/register-guardian-otp", {
+      const response = await fetch(API_BASE_URL.replace(/\/+$/, "") + "/api/auth/register-guardian-otp", {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ mobile: normalized }),
       });
@@ -130,7 +130,7 @@ export default function VerifyRegistrationPage() {
 
     const minor = isMinor;
     if (loading || code.length !== 6 || !mobile || !firstName.trim() || !lastName.trim() || !birthDate || gender === "" ||
-      (minor && (!guardianFirstName.trim() || !guardianLastName.trim() || !/^09\\d{9}$/.test(normalizeDigits(guardianMobile)) ||
+      (minor && (!guardianFirstName.trim() || !guardianLastName.trim() || !/^09\d{9}$/.test(normalizeDigits(guardianMobile)) ||
         normalizeDigits(guardianMobile) === mobile || guardianGender === "" || guardianRelationship === "" || guardianCode.length !== 6 || !guardianOtpSent))) return;
 
     setLoading(true);
@@ -341,8 +341,8 @@ export default function VerifyRegistrationPage() {
               <div><label className="mb-2 block text-sm font-semibold">جنسیت والد</label><select value={guardianGender} onChange={e=>setGuardianGender(e.target.value)} required className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"><option value="">انتخاب کنید</option><option value="0">زن</option><option value="1">مرد</option><option value="2">سایر</option><option value="3">نامشخص</option></select></div>
               <div><label className="mb-2 block text-sm font-semibold">نسبت با هنرجو</label><select value={guardianRelationship} onChange={e=>setGuardianRelationship(e.target.value)} required className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"><option value="">انتخاب نسبت</option><option value="1">پدر</option><option value="2">مادر</option><option value="3">قیم</option><option value="4">پدربزرگ</option><option value="5">مادربزرگ</option><option value="99">سایر</option></select></div>
             </div>
-            <button type="button" disabled={sendingGuardianOtp || !/^09\\d{9}$/.test(normalizeDigits(guardianMobile)) || normalizeDigits(guardianMobile)===mobile} onClick={sendGuardianOtp} className="rounded-xl border border-elf/30 px-4 py-2.5 text-sm font-semibold text-elf disabled:opacity-50">{sendingGuardianOtp ? "در حال ارسال..." : guardianOtpSent ? "ارسال مجدد کد والد" : "ارسال کد تأیید به موبایل والد"}</button>
-            {guardianOtpSent && <div><label className="mb-2 block text-sm font-semibold">کد پیامکی والد</label><input value={guardianCode} onChange={e=>setGuardianCode(normalizeDigits(e.target.value).replace(/\\D/g,"").slice(0,6))} inputMode="numeric" dir="ltr" maxLength={6} required placeholder="------" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-center text-lg tracking-[0.5em] dark:bg-surface-raised"/></div>}
+            <button type="button" disabled={sendingGuardianOtp || !/^09\d{9}$/.test(normalizeDigits(guardianMobile)) || normalizeDigits(guardianMobile)===mobile} onClick={sendGuardianOtp} className="rounded-xl border border-elf/30 px-4 py-2.5 text-sm font-semibold text-elf disabled:opacity-50">{sendingGuardianOtp ? "در حال ارسال..." : guardianOtpSent ? "ارسال مجدد کد والد" : "ارسال کد تأیید به موبایل والد"}</button>
+            {guardianOtpSent && <div><label className="mb-2 block text-sm font-semibold">کد پیامکی والد</label><input value={guardianCode} onChange={e=>setGuardianCode(normalizeDigits(e.target.value).replace(/\D/g,"").slice(0,6))} inputMode="numeric" dir="ltr" maxLength={6} required placeholder="------" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-center text-lg tracking-[0.5em] dark:bg-surface-raised"/></div>}
           </section>}
           <div className="sm:col-span-2"><label htmlFor="address" className="mb-2 block text-sm font-semibold">نشانی (اختیاری)</label><input id="address" value={address} onChange={e=>setAddress(e.target.value)} maxLength={500} autoComplete="street-address" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"/></div>
 
