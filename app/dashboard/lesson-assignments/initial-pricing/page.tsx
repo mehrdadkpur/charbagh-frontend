@@ -9,6 +9,7 @@ import { apiFetch } from "@/lib/apiFetch";
 type Item={id:string;studentName:string;teacherName:string;instrumentName:string;bookTitle:string;createdAt:string};
 type FormState={fee:string;plan:string;packageCount:string};
 export default function InitialPricingPage(){
+ const router=useRouter();
  const [items,setItems]=useState<Item[]>([]);const [forms,setForms]=useState<Record<string,FormState>>({});const [loading,setLoading]=useState(true);const [busy,setBusy]=useState("");const [error,setError]=useState("");const [invoices,setInvoices]=useState<Record<string,string>>({});
  const load=useCallback(async()=>{setLoading(true);setError("");try{const data=await apiFetch<Item[]>("/api/LessonAssignments/awaiting-pricing");setItems(data);setForms(current=>{const next={...current};for(const item of data)next[item.id]??={fee:"",plan:"1",packageCount:""};return next;});}catch(e){setError(e instanceof Error?e.message:"دریافت تخصیص‌ها ناموفق بود.");}finally{setLoading(false);}},[]);
  useEffect(()=>{void load();},[load]);
