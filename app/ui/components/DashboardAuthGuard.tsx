@@ -28,6 +28,24 @@ export default function DashboardAuthGuard({ children }: Props) {
 
         if (cancelled) return;
 
+        const token = localStorage.getItem("accessToken") ?? localStorage.getItem("token");
+        if (token) {
+          const contextsResponse = await fetch(
+            `${process.env.NEXT_PUBLIC_API_URL || "https://localhost:7003"}/api/auth/contexts`,
+            { headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }, cache: "no-store" },
+          );
+          if (contextsResponse.ok) {
+            const contexts = await contextsResponse.json() as { userBranchRoleId: string; roleName: string }[];
+            const activeRoleId = localStorage.getItem("activeRoleId");
+            const activeContext = contexts.find(context => context.userBranchRoleId === activeRoleId) ?? contexts[0];
+            if (activeContext && ["Student", "Parent"].includes(activeContext.roleName)) {
+              localStorage.setItem("user", JSON.stringify(user));
+              router.replace("/user/profile");
+              return;
+            }
+          }
+        }
+
         localStorage.setItem("user", JSON.stringify(user));
         setLoading(false);
       } catch (err) {
