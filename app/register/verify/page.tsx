@@ -20,13 +20,6 @@ import toast from "react-hot-toast";
 import { API_BASE_URL } from "@/lib/config";
 import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 
-interface NationalityOption {
-  id: string;
-  persianCountryName: string;
-  englishCountryName: string;
-  status: number;
-}
-
 interface VerifyResponse {
   userId: string;
   branchId: string;
@@ -43,16 +36,20 @@ export default function VerifyRegistrationPage() {
   const router = useRouter();
 
   const [mobile, setMobile] = useState("");
-  const [nationalities, setNationalities] = useState<NationalityOption[]>([]);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [password, setPassword] = useState("");
-  const [nationalityId, setNationalityId] = useState("");
-  const [nationalId, setNationalId] = useState("");
   const [gender, setGender] = useState("");
   const [email, setEmail] = useState("");
   const [birthDate, setBirthDate] = useState("");
   const [address, setAddress] = useState("");
+  const [guardianFirstName, setGuardianFirstName] = useState("");
+  const [guardianLastName, setGuardianLastName] = useState("");
+  const [guardianMobile, setGuardianMobile] = useState("");
+  const [guardianGender, setGuardianGender] = useState("");
+  const [guardianRelationship, setGuardianRelationship] = useState("");
+  const [guardianCode, setGuardianCode] = useState("");
+  const [guardianOtpSent, setGuardianOtpSent] = useState(false);
+  const [sendingGuardianOtp, setSendingGuardianOtp] = useState(false);
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
@@ -70,17 +67,6 @@ export default function VerifyRegistrationPage() {
     }
 
     setMobile(savedMobile);
-
-    const baseUrl = API_BASE_URL.replace(/\/+$/, "");
-    fetch(`${baseUrl}/api/Nationalities`, {
-      headers: { Accept: "application/json" },
-    })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("دریافت فهرست ملیت‌ها ناموفق بود.");
-        return (await response.json()) as NationalityOption[];
-      })
-      .then((items) => setNationalities(items.filter((item) => item.status === 1)))
-      .catch(() => setError("فهرست ملیت‌ها بارگذاری نشد. صفحه را دوباره بارگذاری کنید."));
   }, [router]);
 
   useEffect(() => {
@@ -112,14 +98,40 @@ export default function VerifyRegistrationPage() {
     setError("");
   }
 
+  const isMinor = (() => {
+    if (!birthDate) return false;
+    const parsed = new Date(birthDate + "T00:00:00Z");
+    if (Number.isNaN(parsed.getTime())) return false;
+    const now = new Date();
+    let age = now.getUTCFullYear() - parsed.getUTCFullYear();
+    if (now.getUTCMonth() < parsed.getUTCMonth() || (now.getUTCMonth() === parsed.getUTCMonth() && now.getUTCDate() < parsed.getUTCDate())) age--;
+    return age < 18;
+  })();
+
+  async function sendGuardianOtp() {
+    const normalized = normalizeDigits(guardianMobile).trim();
+    if (sendingGuardianOtp || !/^09\\d{9}$/.test(normalized) || normalized === mobile) return;
+    setSendingGuardianOtp(true); setError("");
+    try {
+      const response = await fetch(API_BASE_URL.replace(/\\/+$/, "") + "/api/auth/register-guardian-otp", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ mobile: normalized }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok && !(response.status === 429 && result.code === "OTP_COOLDOWN")) throw new Error(result.message || "ارسال کد والد ناموفق بود.");
+      setGuardianOtpSent(true);
+      toast.success(response.status === 429 ? "کد قبلی والد هنوز معتبر است؛ همان کد را وارد کنید." : "کد تأیید به موبایل والد ارسال شد.");
+    } catch (e) { const message = e instanceof Error ? e.message : "ارسال کد والد ناموفق بود."; setError(message); toast.error(message); }
+    finally { setSendingGuardianOtp(false); }
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (
-      loading || code.length !== 6 || !mobile ||
-      !firstName.trim() || !lastName.trim() || password.length < 10 ||
-      !nationalityId || !nationalId.trim() || gender === ""
-    ) return;
+    const minor = isMinor;
+    if (loading || code.length !== 6 || !mobile || !firstName.trim() || !lastName.trim() || !birthDate || gender === "" ||
+      (minor && (!guardianFirstName.trim() || !guardianLastName.trim() || !/^09\\d{9}$/.test(normalizeDigits(guardianMobile)) ||
+        normalizeDigits(guardianMobile) === mobile || guardianGender === "" || guardianRelationship === "" || guardianCode.length !== 6 || !guardianOtpSent))) return;
 
     setLoading(true);
     setError("");
@@ -139,13 +151,14 @@ export default function VerifyRegistrationPage() {
           code,
           firstName: firstName.trim(),
           lastName: lastName.trim(),
-          password,
-          nationalityId,
-          nationalIdentificationNumber: nationalId.trim(),
-          gender: Number(gender),
-          email: email.trim() || null,
-          birthDate: birthDate || null,
-          address: address.trim() || null,
+          password: null, nationalityId: null, nationalIdentificationNumber: null,
+          gender: Number(gender), email: email.trim() || null, birthDate, address: address.trim() || null,
+          guardianFirstName: minor ? guardianFirstName.trim() : null,
+          guardianLastName: minor ? guardianLastName.trim() : null,
+          guardianMobile: minor ? normalizeDigits(guardianMobile).trim() : null,
+          guardianGender: minor ? Number(guardianGender) : null,
+          guardianRelationship: minor ? Number(guardianRelationship) : null,
+          guardianCode: minor ? guardianCode : null,
         }),
       });
 
@@ -196,7 +209,7 @@ export default function VerifyRegistrationPage() {
       const requestedReturnUrl = sessionStorage.getItem("registrationReturnUrl");
       const safeReturnUrl = requestedReturnUrl && requestedReturnUrl.startsWith("/") && !requestedReturnUrl.startsWith("//")
         ? requestedReturnUrl
-        : "/dashboard";
+        : "/profile";
       sessionStorage.removeItem("registrationReturnUrl");
 
       toast.success("حساب شما با موفقیت ساخته شد. خوش آمدید!");
@@ -313,53 +326,25 @@ export default function VerifyRegistrationPage() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="firstName" className="mb-2 block text-sm font-semibold">نام</label>
-              <input id="firstName" value={firstName} onChange={(event) => setFirstName(event.target.value)} required maxLength={100} autoComplete="given-name" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm outline-none focus:border-elf focus:ring-4 focus:ring-elf/10 dark:bg-surface-raised" />
-            </div>
-            <div>
-              <label htmlFor="lastName" className="mb-2 block text-sm font-semibold">نام خانوادگی</label>
-              <input id="lastName" value={lastName} onChange={(event) => setLastName(event.target.value)} required maxLength={100} autoComplete="family-name" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm outline-none focus:border-elf focus:ring-4 focus:ring-elf/10 dark:bg-surface-raised" />
-            </div>
-            <div>
-              <label htmlFor="nationalityId" className="mb-2 block text-sm font-semibold">ملیت</label>
-              <select id="nationalityId" value={nationalityId} onChange={(event) => setNationalityId(event.target.value)} required className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm outline-none focus:border-elf dark:bg-surface-raised">
-                <option value="">انتخاب ملیت</option>
-                {nationalities.map((item) => <option key={item.id} value={item.id}>{item.persianCountryName || item.englishCountryName}</option>)}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="nationalId" className="mb-2 block text-sm font-semibold">کد ملی / شماره شناسایی</label>
-              <input id="nationalId" value={nationalId} onChange={(event) => setNationalId(event.target.value)} required maxLength={30} autoComplete="off" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm outline-none focus:border-elf dark:bg-surface-raised" />
-            </div>
-            <div>
-              <label htmlFor="gender" className="mb-2 block text-sm font-semibold">جنسیت</label>
-              <select id="gender" value={gender} onChange={(event) => setGender(event.target.value)} required className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm outline-none focus:border-elf dark:bg-surface-raised">
-                <option value="">انتخاب جنسیت</option>
-                <option value="0">زن</option>
-                <option value="1">مرد</option>
-                <option value="2">سایر</option>
-                <option value="3">تمایل ندارم اعلام کنم</option>
-              </select>
-            </div>
-            <div>
-              <label htmlFor="password" className="mb-2 block text-sm font-semibold">رمز عبور</label>
-              <input id="password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={10} maxLength={128} autoComplete="new-password" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm outline-none focus:border-elf dark:bg-surface-raised" />
-              <p className="mt-1 text-xs text-content-muted">حداقل ۱۰ نویسه</p>
-            </div>
-            <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-semibold">ایمیل (اختیاری)</label>
-              <input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm outline-none focus:border-elf dark:bg-surface-raised" />
-            </div>
-            <div>
-              <label htmlFor="birthDate" className="mb-2 block text-sm font-semibold">تاریخ تولد (اختیاری)</label>
-              <ShamsiDatePicker initialDate={birthDate || null} onChange={setBirthDate} />
-            </div>
-            <div className="sm:col-span-2">
-              <label htmlFor="address" className="mb-2 block text-sm font-semibold">نشانی (اختیاری)</label>
-              <input id="address" value={address} onChange={(event) => setAddress(event.target.value)} maxLength={500} autoComplete="street-address" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm outline-none focus:border-elf dark:bg-surface-raised" />
-            </div>
+            <div><label htmlFor="firstName" className="mb-2 block text-sm font-semibold">نام</label><input id="firstName" value={firstName} onChange={e=>setFirstName(e.target.value)} required maxLength={100} autoComplete="given-name" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"/></div>
+            <div><label htmlFor="lastName" className="mb-2 block text-sm font-semibold">نام خانوادگی</label><input id="lastName" value={lastName} onChange={e=>setLastName(e.target.value)} required maxLength={100} autoComplete="family-name" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"/></div>
+            <div><label htmlFor="gender" className="mb-2 block text-sm font-semibold">جنسیت</label><select id="gender" value={gender} onChange={e=>setGender(e.target.value)} required className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"><option value="">انتخاب جنسیت</option><option value="0">زن</option><option value="1">مرد</option><option value="2">سایر</option><option value="3">تمایل ندارم اعلام کنم</option></select></div>
+            <div><label htmlFor="birthDate" className="mb-2 block text-sm font-semibold">تاریخ تولد</label><ShamsiDatePicker initialDate={birthDate || null} onChange={setBirthDate}/></div>
+            <div className="sm:col-span-2"><label htmlFor="email" className="mb-2 block text-sm font-semibold">ایمیل (اختیاری)</label><input id="email" type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"/></div>
           </div>
+          {isMinor && <section className="space-y-4 rounded-2xl border border-elf/20 bg-elf/5 p-4">
+            <div><h2 className="font-bold">تأیید والد یا سرپرست قانونی</h2><p className="mt-1 text-xs leading-6 text-content-secondary">برای افراد زیر ۱۸ سال، تأیید پیامکی شماره والد الزامی است.</p></div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div><label className="mb-2 block text-sm font-semibold">نام والد</label><input value={guardianFirstName} onChange={e=>setGuardianFirstName(e.target.value)} required maxLength={100} className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"/></div>
+              <div><label className="mb-2 block text-sm font-semibold">نام خانوادگی والد</label><input value={guardianLastName} onChange={e=>setGuardianLastName(e.target.value)} required maxLength={100} className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"/></div>
+              <div><label className="mb-2 block text-sm font-semibold">موبایل والد</label><input type="tel" inputMode="numeric" dir="ltr" value={guardianMobile} onChange={e=>{setGuardianMobile(normalizeDigits(e.target.value));setGuardianOtpSent(false);setGuardianCode("");}} required placeholder="09123456789" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-left text-sm dark:bg-surface-raised"/></div>
+              <div><label className="mb-2 block text-sm font-semibold">جنسیت والد</label><select value={guardianGender} onChange={e=>setGuardianGender(e.target.value)} required className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"><option value="">انتخاب کنید</option><option value="0">زن</option><option value="1">مرد</option><option value="2">سایر</option><option value="3">نامشخص</option></select></div>
+              <div><label className="mb-2 block text-sm font-semibold">نسبت با هنرجو</label><select value={guardianRelationship} onChange={e=>setGuardianRelationship(e.target.value)} required className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"><option value="">انتخاب نسبت</option><option value="1">پدر</option><option value="2">مادر</option><option value="3">قیم</option><option value="4">پدربزرگ</option><option value="5">مادربزرگ</option><option value="99">سایر</option></select></div>
+            </div>
+            <button type="button" disabled={sendingGuardianOtp || !/^09\\d{9}$/.test(normalizeDigits(guardianMobile)) || normalizeDigits(guardianMobile)===mobile} onClick={sendGuardianOtp} className="rounded-xl border border-elf/30 px-4 py-2.5 text-sm font-semibold text-elf disabled:opacity-50">{sendingGuardianOtp ? "در حال ارسال..." : guardianOtpSent ? "ارسال مجدد کد والد" : "ارسال کد تأیید به موبایل والد"}</button>
+            {guardianOtpSent && <div><label className="mb-2 block text-sm font-semibold">کد پیامکی والد</label><input value={guardianCode} onChange={e=>setGuardianCode(normalizeDigits(e.target.value).replace(/\\D/g,"").slice(0,6))} inputMode="numeric" dir="ltr" maxLength={6} required placeholder="------" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-center text-lg tracking-[0.5em] dark:bg-surface-raised"/></div>}
+          </section>}
+          <div className="sm:col-span-2"><label htmlFor="address" className="mb-2 block text-sm font-semibold">نشانی (اختیاری)</label><input id="address" value={address} onChange={e=>setAddress(e.target.value)} maxLength={500} autoComplete="street-address" className="w-full rounded-xl border border-border-default bg-surface-subtle px-4 py-3 text-sm dark:bg-surface-raised"/></div>
 
           <div>
             <label
@@ -401,7 +386,7 @@ export default function VerifyRegistrationPage() {
 
           <button
             type="submit"
-            disabled={loading || code.length !== 6 || !mobile || !firstName.trim() || !lastName.trim() || password.length < 10 || !nationalityId || !nationalId.trim() || gender === ""}
+            disabled={loading || code.length !== 6 || !mobile || !firstName.trim() || !lastName.trim() || !birthDate || gender === "" || (isMinor && (!guardianOtpSent || guardianCode.length !== 6))}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-elf px-5 py-3.5 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/25 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-content-muted dark:disabled:bg-surface-muted dark:disabled:text-content-muted"
           >
             {loading ? (
