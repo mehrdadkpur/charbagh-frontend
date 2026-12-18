@@ -152,7 +152,12 @@ export default function EducationResourceManager({ config }: { config: Education
       await Promise.all(config.fields.map(async field => {
         if (!field.optionsEndpoint) return;
         try {
-          const values = asArray(await apiFetch<unknown>(field.optionsEndpoint));
+          let values = asArray(await apiFetch<unknown>(field.optionsEndpoint));
+          if (field.name === "teacherId" && createDefaults.instrumentId) {
+            const mappings = asArray(await apiFetch<unknown>(`/api/TeacherInstruments/instrument/${createDefaults.instrumentId}`));
+            const eligibleTeacherIds = new Set(mappings.filter(item => item.isActive === true).map(item => String(item.teacherId)));
+            values = values.filter(row => eligibleTeacherIds.has(String(row.id)));
+          }
           next[field.name] = values.map(row => ({
             value: (row[field.optionValue ?? "id"] ?? "") as string | number,
             label: Array.isArray(field.optionLabel)
@@ -167,7 +172,7 @@ export default function EducationResourceManager({ config }: { config: Education
     }
     void loadOptions();
     return () => { cancelled = true; };
-  }, [config.fields]);
+  }, [config.fields, createDefaults.instrumentId]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLocaleLowerCase("fa");
