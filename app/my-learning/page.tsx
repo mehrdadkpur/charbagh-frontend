@@ -65,7 +65,7 @@ type LearningAssignment = {
   teachingPlans: TeachingPlan[];
 };
 
-const assignmentLabels: Record<number, string> = { 1: "فعال", 2: "معلق", 3: "تکمیل‌شده", 4: "لغوشده" };
+const assignmentLabels: Record<number, string> = { 1: "فعال", 2: "معلق", 3: "تکمیل‌شده", 4: "لغوشده", 5: "در انتظار تأیید مدرس", 6: "در انتظار تعیین شهریه", 7: "در انتظار پرداخت جلسه اول", 8: "آماده رزرو جلسه اول", 9: "منقضی‌شده" };
 const sessionLabels: Record<number, string> = { 1: "برنامه‌ریزی‌شده", 2: "برگزارشده", 3: "لغوشده", 4: "غیبت هنرجو", 5: "غیبت مدرس" };
 const planLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "فعال", 3: "تکمیل‌شده", 4: "لغوشده" };
 const invoiceLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "پرداخت‌نشده", 3: "پرداخت بخشی", 4: "تسویه‌شده", 5: "لغوشده" };
@@ -280,7 +280,7 @@ export default function MyLearningPage() {
                   <h2 className="mt-2 text-xl font-extrabold text-content-primary">{assignment.bookTitle}</h2>
                   <p className="mt-1 text-sm text-content-muted">مدرس: {assignment.teacherName || "در انتظار تعیین مدرس"}</p>
                 </div>
-                <span className="rounded-full bg-elf/10 px-3 py-1.5 text-xs font-bold text-elf">{assignmentLabels[assignment.status] ?? "وضعیت نامشخص"}</span>
+                <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-elf/10 px-3 py-1.5 text-xs font-bold text-elf">{assignmentLabels[assignment.status] ?? "وضعیت نامشخص"}</span>{assignment.status === 8 && <Link href={"/enrollment/first-session/"+assignment.id} className="rounded-xl bg-elf px-4 py-2 text-xs font-bold text-white">انتخاب زمان جلسه اول</Link>}{assignment.status === 7 && <Link href="/my-invoices" className="rounded-xl border border-elf/30 px-4 py-2 text-xs font-bold text-elf">پرداخت شهریه جلسه اول</Link>}</div>
               </div>
             </div>
 
@@ -288,7 +288,7 @@ export default function MyLearningPage() {
               <Info icon={<CalendarDays size={16}/>} label="تاریخ شروع" value={dateLabel(assignment.startDate)}/>
               <Info icon={<BookOpen size={16}/>} label="کتاب آموزشی" value={assignment.bookTitle}/>
               <Info icon={<UserRound size={16}/>} label="مدرس" value={assignment.teacherName || "تعیین نشده"}/>
-              <Info icon={<Clock3 size={16}/>} label="روش پرداخت" value={paymentLabels[assignment.paymentPlan] ?? "ثبت نشده"}/>
+              <Info icon={<Clock3 size={16}/>} label="روش پرداخت" value={assignment.status >= 5 && assignment.status <= 8 ? "در حال تکمیل مراحل پذیرش" : paymentLabels[assignment.paymentPlan] ?? "ثبت نشده"}/>
             </div>
 
             <div className="mx-5 mb-5 rounded-2xl border border-elf/20 bg-elf/5 p-4 sm:mx-6 sm:mb-6 sm:p-5">
