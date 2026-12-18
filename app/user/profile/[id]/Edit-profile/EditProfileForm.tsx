@@ -92,6 +92,7 @@ export default function EditProfileForm() {
           birthDate: birthDate || null,
           gender: Number(gender),
           address: address.trim() || null,
+          bio: bio.trim() || null,
         }),
       });
 
