@@ -19,7 +19,6 @@ function assignmentHref(item: RequestItem) {
     studentId: item.studentId,
     instrumentId: item.instrumentId,
   });
-  if (item.teacherId) params.set("teacherId", item.teacherId);
   if (item.preferredSchedule) params.set("preferredSchedule", item.preferredSchedule);
   if (item.experienceLevel) params.set("experienceLevel", item.experienceLevel);
   if (item.notes) params.set("requestNotes", item.notes);
@@ -78,15 +77,15 @@ export default function EnrollmentRequestsPage() {
     {loading ? <div className="flex min-h-48 items-center justify-center"><LoaderCircle className="animate-spin text-elf" size={28}/></div> : items.length === 0 ? <div className="rounded-3xl border border-dashed border-border-default bg-surface-raised p-12 text-center"><p className="font-bold">درخواستی ثبت نشده است</p><p className="mt-2 text-sm text-content-muted">درخواست‌های جدید در این بخش نمایش داده می‌شوند.</p></div> :
       <div className="space-y-4">{items.map(item => <article key={item.id} className="rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold">{item.studentName}</h2><p className="mt-1 text-xs text-content-muted">شماره هنرجویی: {item.studentCode} · {ShamsiDateOnly(item.createdAt)}</p></div><span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold">{labels[item.status] || "نامشخص"}</span></div>
-        <div className="mt-5 grid gap-3 rounded-xl bg-surface-subtle p-4 text-sm sm:grid-cols-2"><p>ساز: <strong>{item.instrumentName}</strong></p><p>مدرس پیشنهادی: <strong>{item.teacherName || "بدون انتخاب"}</strong></p><p>سطح تجربه: <strong>{item.experienceLevel || "ثبت نشده"}</strong></p><p>زمان ترجیحی: <strong>{item.preferredSchedule || "ثبت نشده"}</strong></p>{item.notes && <p className="sm:col-span-2">توضیحات هنرجو: {item.notes}</p>}</div>
+        <div className="mt-5 grid gap-3 rounded-xl bg-surface-subtle p-4 text-sm sm:grid-cols-2"><p>ساز: <strong>{item.instrumentName}</strong></p><p>مدرس: <strong>توسط مسئول آموزش تعیین می‌شود</strong></p><p>سطح تجربه: <strong>{item.experienceLevel || "ثبت نشده"}</strong></p><p>زمان ترجیحی: <strong>{item.preferredSchedule || "ثبت نشده"}</strong></p>{item.notes && <p className="sm:col-span-2">توضیحات هنرجو: {item.notes}</p>}</div>
         {item.reviewNotes && <p className="mt-3 text-sm text-content-secondary">آخرین توضیح آموزشگاه: {item.reviewNotes}</p>}
         {item.status === 3 && <div className="mt-4 rounded-xl border border-elf/20 bg-elf/5 p-4">
           {item.lessonAssignmentId ? <>
             <p className="text-sm leading-7 text-content-secondary">برای این درخواست تخصیص آموزشی ایجاد شده است.</p>
             <Link href={`/dashboard/lesson-assignments/${item.lessonAssignmentId}`} className="mt-3 inline-flex rounded-xl border border-elf/30 px-4 py-2.5 text-sm font-bold text-elf">مشاهده تخصیص آموزشی</Link>
           </> : <>
-            <p className="text-sm leading-7 text-content-secondary">درخواست تأیید شده است. اطلاعات هنرجو، ساز و مدرس پیشنهادی به فرم تخصیص منتقل می‌شود؛ کتاب، تاریخ شروع، هزینه و روش پرداخت را تکمیل کنید.</p>
-            <Link href={assignmentHref(item)} className="mt-3 inline-flex rounded-xl bg-elf px-4 py-2.5 text-sm font-bold text-white">ایجاد تخصیص از این درخواست</Link>
+            <p className="text-sm leading-7 text-content-secondary">درخواست تأیید شده است. مسئول آموزش باید مدرس واجد شرایط همان ساز و کتاب آموزشی را تعیین کند و سپس شرایط مالی را در مرحله مستقل ثبت کند.</p>
+            <Link href={assignmentHref(item)} className="mt-3 inline-flex rounded-xl bg-elf px-4 py-2.5 text-sm font-bold text-white">تکمیل تخصیص از این درخواست</Link>
           </>}
         </div>}
         {item.status !== 3 && item.status !== 4 && <div className="mt-4 space-y-3">
