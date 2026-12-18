@@ -147,6 +147,7 @@ export default function ActiveContextSwitcher() {
           body: JSON.stringify({
             branchId: context.branchId,
             userBranchRoleId: context.userBranchRoleId,
+            refreshToken: localStorage.getItem("refreshToken"),
           }),
         },
       );
