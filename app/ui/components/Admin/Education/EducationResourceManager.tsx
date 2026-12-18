@@ -158,6 +158,9 @@ export default function EducationResourceManager({ config }: { config: Education
             const eligibleTeacherIds = new Set(mappings.filter(item => item.isActive === true).map(item => String(item.teacherId)));
             values = values.filter(row => eligibleTeacherIds.has(String(row.id)));
           }
+          if (field.name === "bookId" && createDefaults.instrumentId) {
+            values = values.filter(row => String(row.instrumentId) === String(createDefaults.instrumentId) && row.isActive !== false);
+          }
           next[field.name] = values.map(row => ({
             value: (row[field.optionValue ?? "id"] ?? "") as string | number,
             label: Array.isArray(field.optionLabel)
