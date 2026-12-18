@@ -5,6 +5,7 @@ import { ArrowRight, Clock3, LoaderCircle, Music2 } from "lucide-react";
 import { API_BASE_URL } from "@/lib/config";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
+function asUtc(value:string){return new Date(/(Z|[+-]\d{2}:\d{2})$/.test(value)?value:value+"Z");}
 type Item = { id: string; instrumentId: string; instrumentName: string; teacherName?: string | null; status: number; lessonAssignmentId?: string | null; reviewNotes?: string | null; studentCode: string; createdAt: string; visitStartAtUtc?: string | null; visitClassroomName?: string | null; intakeCompletedAt?: string | null };
 const labels: Record<number,string> = { 1:"در انتظار بررسی", 2:"در حال بررسی", 3:"تأیید شده", 4:"رد شده", 5:"نیازمند اصلاح اطلاعات", 6:"تبدیل‌شده به تخصیص" };
 
