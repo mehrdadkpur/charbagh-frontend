@@ -176,12 +176,12 @@ export default function PersonalPortalPage() {
       <section>
         <div className="mb-3 flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold text-content-primary">دسترسی‌های من</h2><span className="text-xs text-content-muted">مدیریت بخش‌های شخصی</span></div>
         <div className="grid gap-3 md:grid-cols-2">
-          <PortalLink href="/dashboard/profile" icon={<UserRound size={22}/>} title="پروفایل و اطلاعات حساب" description="مشاهده و ویرایش مشخصات، اطلاعات تماس و نقش‌های کاربری"/>
-          <PortalLink href="/my-invoices" icon={<CreditCard size={22}/>} title="فاکتورها و پرداخت‌ها" description="مشاهده فاکتورها، مانده حساب و ثبت رسید پرداخت"/>
-          {profile.student && <PortalLink href="/my-learning" icon={<BookOpen size={22}/>} title="مسیر آموزشی من" description="مدرس، ساز، جلسات، تمرین‌ها، ارزیابی‌ها و برنامه آموزشی"/>}
-          {profile.student && <PortalLink href="/enrollment/requests" icon={<ClipboardList size={22}/>} title="درخواست‌های ثبت‌نام" description="پیگیری وضعیت درخواست سازها و مراحل پذیرش"/>}
-          {profile.parent && <PortalLink href="/my-children" icon={<Users size={22}/>} title="گزارش آموزشی فرزندان" description="مشاهده جلسات، تمرین‌ها و بازخوردهای فرزندان متصل به حساب والد"/>}
-          <PortalLink href="/dashboard/profile/security" icon={<LockKeyhole size={22}/>} title="امنیت حساب" description="تغییر رمز عبور و مدیریت امنیت ورود"/>
+          <PortalLink href="/profile/details" icon={<UserRound size={22}/>} title="پروفایل و اطلاعات حساب" description="مشاهده و ویرایش مشخصات، اطلاعات تماس و نقش‌های کاربری"/>
+          <PortalLink href="/profile/invoices" icon={<CreditCard size={22}/>} title="فاکتورها و پرداخت‌ها" description="مشاهده فاکتورها، مانده حساب و ثبت رسید پرداخت"/>
+          {profile.student && <PortalLink href="/profile/learning" icon={<BookOpen size={22}/>} title="مسیر آموزشی من" description="مدرس، ساز، جلسات، تمرین‌ها، ارزیابی‌ها و برنامه آموزشی"/>}
+          {profile.student && <PortalLink href="/profile/requests" icon={<ClipboardList size={22}/>} title="درخواست‌های ثبت‌نام" description="پیگیری وضعیت درخواست سازها و مراحل پذیرش"/>}
+          {profile.parent && <PortalLink href="/profile/children" icon={<Users size={22}/>} title="گزارش آموزشی فرزندان" description="مشاهده جلسات، تمرین‌ها و بازخوردهای فرزندان متصل به حساب والد"/>}
+          <PortalLink href="/profile/security" icon={<LockKeyhole size={22}/>} title="امنیت حساب" description="تغییر رمز عبور و مدیریت امنیت ورود"/>
         </div>
       </section>
 
@@ -204,7 +204,7 @@ export default function PersonalPortalPage() {
           {children.length === 0
             ? <p className="mt-4 rounded-xl bg-surface-subtle p-4 text-sm text-content-muted">هنرجویی به پرونده والد متصل نیست یا اطلاعات آن در دسترس نیست.</p>
             : <div className="mt-4 grid gap-3 sm:grid-cols-2">{children.map(child=><div key={child.studentId} className="rounded-xl border border-border-default p-4"><p className="font-bold text-content-primary">{child.firstName} {child.lastName}</p><p className="mt-1 text-xs text-content-muted">{(child.assignments ?? []).length.toLocaleString("fa-IR")} تخصیص آموزشی</p></div>)}</div>}
-          <Link href="/my-children" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-elf">مشاهده گزارش کامل فرزندان <ArrowLeft size={16}/></Link>
+          <Link href="/profile/children" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-elf">مشاهده گزارش کامل فرزندان <ArrowLeft size={16}/></Link>
         </section>
       )}
 
@@ -216,7 +216,7 @@ export default function PersonalPortalPage() {
           <div className="rounded-xl bg-surface-subtle p-3"><p className="text-xs text-content-muted">مانده</p><p className="mt-1 font-bold text-content-primary">{money(totalRemaining)}</p></div>
         </div>
         {invoices.length > 0 && <div className="mt-4 space-y-2">{invoices.slice(0,3).map(invoice=><div key={invoice.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-default p-3"><div><p className="text-sm font-semibold text-content-primary">{invoice.description?.replace(/\s*\|\s*CB-INITIAL-ASSIGNMENT:.*/, "") || "فاکتور آموزشی"}</p><p className="mt-1 text-xs text-content-muted">{ShamsiDateOnly(invoice.invoiceDate)}</p></div><div className="text-left"><p className="text-sm font-bold text-content-primary">{money(invoice.totalAmount)}</p><p className="mt-1 text-xs text-content-muted">{invoiceStatus[invoice.status] ?? "نامشخص"}</p></div></div>)}</div>}
-        <Link href="/my-invoices" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-elf">رفتن به فاکتورها و پرداخت‌ها <ArrowLeft size={16}/></Link>
+        <Link href="/profile/invoices" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-elf">رفتن به فاکتورها و پرداخت‌ها <ArrowLeft size={16}/></Link>
       </section>
 
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border-default pt-5 text-xs text-content-muted">
