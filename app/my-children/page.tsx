@@ -60,7 +60,7 @@ export default function MyChildrenPage() {
 
   return <main dir="rtl" className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6">
     <header className="flex flex-wrap items-center justify-between gap-3">
-      <div><Link href="/dashboard/profile" className="inline-flex items-center gap-2 text-sm text-content-muted hover:text-elf"><ArrowRight size={16}/>بازگشت به پروفایل</Link><p className="mt-5 text-sm font-semibold text-elf">حساب والدین</p><h1 className="mt-2 text-3xl font-extrabold text-content-primary">گزارش آموزشی فرزندان</h1><p className="mt-2 text-sm leading-7 text-content-secondary">جلسات، تمرین‌ها و بازخوردهای آموزشی فرزندانی که به پرونده والد شما متصل هستند.</p></div>
+      <div><Link href="/profile" className="inline-flex items-center gap-2 text-sm text-content-muted hover:text-elf"><ArrowRight size={16}/>بازگشت به پروفایل</Link><p className="mt-5 text-sm font-semibold text-elf">حساب والدین</p><h1 className="mt-2 text-3xl font-extrabold text-content-primary">گزارش آموزشی فرزندان</h1><p className="mt-2 text-sm leading-7 text-content-secondary">جلسات، تمرین‌ها و بازخوردهای آموزشی فرزندانی که به پرونده والد شما متصل هستند.</p></div>
       <button type="button" onClick={()=>void load()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm font-semibold text-content-secondary"><RefreshCw size={16}/>تازه‌سازی</button>
     </header>
     {loading && <div className="flex items-center justify-center gap-2 rounded-2xl border border-border-default bg-surface-raised py-14 text-sm text-content-muted"><LoaderCircle size={18} className="animate-spin"/>در حال دریافت گزارش...</div>}
