@@ -54,7 +54,7 @@ export default function OtpLoginPage() {
       localStorage.setItem("activeRoleId", data.activeRoleId);
       localStorage.setItem("user", JSON.stringify({ userId: data.userId, firstName: data.firstName, lastName: data.lastName, mobile: data.mobile, fullName: data.fullName }));
       const requested = new URLSearchParams(window.location.search).get("returnUrl");
-      const target = requested && requested.startsWith("/") && !requested.startsWith("//") ? requested : "/user/profile";
+      const target = requested && requested.startsWith("/") && !requested.startsWith("//") ? requested : "/profile";
       toast.success("ورود با کد پیامکی انجام شد."); router.replace(target); router.refresh();
     } catch (e) { const message = e instanceof Error ? e.message : "ورود ناموفق بود."; setError(message); toast.error(message); }
     finally { setBusy(false); }
