@@ -54,6 +54,7 @@ type LearningAssignment = {
 const assignmentLabels: Record<number, string> = { 1: "فعال", 2: "معلق", 3: "تکمیل‌شده", 4: "لغوشده", 5: "در انتظار تأیید مدرس", 6: "در انتظار تعیین شهریه", 7: "در انتظار پرداخت جلسه اول", 8: "آماده رزرو جلسه اول", 9: "منقضی‌شده" };
 const sessionLabels: Record<number, string> = { 1: "برنامه‌ریزی‌شده", 2: "برگزارشده", 3: "لغوشده", 4: "غیبت هنرجو", 5: "غیبت مدرس" };
 const planLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "فعال", 3: "تکمیل‌شده", 4: "لغوشده" };
+const paymentLabels: Record<number, string> = { 1: "پرداخت هر جلسه", 2: "پیش‌پرداخت", 3: "ماهانه", 4: "بسته‌ای" };
 
 function dateLabel(value: string | null) {
   if (!value) return "تعیین نشده";
