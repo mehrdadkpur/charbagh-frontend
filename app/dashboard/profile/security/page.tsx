@@ -68,7 +68,7 @@ export default function ProfileSecurityPage() {
       <div className="mx-auto max-w-3xl space-y-6">
         <header>
           <div className="mb-2 flex items-center gap-2 text-sm text-content-muted">
-            <Link href="/dashboard/profile" className="hover:text-elf">پروفایل من</Link>
+            <Link href="/profile" className="hover:text-elf">پروفایل من</Link>
             <span>/</span><span>امنیت حساب</span>
           </div>
           <h1 className="text-2xl font-bold text-content-primary dark:text-white sm:text-3xl">امنیت حساب</h1>
@@ -113,7 +113,7 @@ export default function ProfileSecurityPage() {
             </div>
 
             <div className="flex flex-col-reverse justify-between gap-3 border-t border-border-default pt-5 border-border-default sm:flex-row">
-              <Link href="/dashboard/profile" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm font-medium text-content-secondary hover:bg-surface-subtle border-border-default dark:text-content-primary dark:hover:bg-surface-muted"><ArrowRight size={16} />بازگشت به پروفایل</Link>
+              <Link href="/profile" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm font-medium text-content-secondary hover:bg-surface-subtle border-border-default dark:text-content-primary dark:hover:bg-surface-muted"><ArrowRight size={16} />بازگشت به پروفایل</Link>
               <button type="submit" disabled={saving} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-60"><KeyRound size={17} />{saving ? "در حال تغییر رمز..." : "تغییر رمز عبور"}</button>
             </div>
           </form>
