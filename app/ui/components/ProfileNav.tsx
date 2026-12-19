@@ -7,12 +7,13 @@ import { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   Settings,
+  Home,
   LogIn,
   LogOut,
   LoaderCircle,
   UserRound,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 import Notifications from "./Notifications";
@@ -42,6 +43,9 @@ function getDisplayName(user: IUser): string {
 
 export default function ProfileNav() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isInDashboard = pathname.startsWith("/dashboard");
+  const dashboardActionHref = isInDashboard ? "/" : "/dashboard";
 
   const [user, setUser] = useState<IUser | null>(null);
   const [loading, setLoading] = useState(true);
@@ -335,10 +339,10 @@ export default function ProfileNav() {
                   </div>
 
                   <Link
-                    href="/profile"
+                    href={dashboardActionHref}
                     role="menuitem"
-                    aria-label="رفتن به پروفایل کاربری"
-                    title="پروفایل کاربری"
+                    aria-label={isInDashboard ? "رفتن به صفحه اصلی سایت" : "رفتن به داشبورد مدیریت"}
+                    title={isInDashboard ? "صفحه اصلی سایت" : "داشبورد مدیریت"}
                     onClick={() => setIsOpen(false)}
                     className="
                       inline-flex size-10 shrink-0 items-center justify-center
@@ -349,7 +353,7 @@ export default function ProfileNav() {
                       dark:bg-surface-page dark:hover:bg-elf/10 dark:hover:text-elf
                     "
                   >
-                    <Settings size={18} aria-hidden="true" />
+                    {isInDashboard ? <Home size={18} aria-hidden="true" /> : <Settings size={18} aria-hidden="true" />}
                   </Link>
                 </div>
               </div>
