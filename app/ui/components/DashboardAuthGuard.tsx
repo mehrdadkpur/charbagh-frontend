@@ -41,7 +41,7 @@ export default function DashboardAuthGuard({ children }: Props) {
             const activeContext = contexts.find(context => context.userBranchRoleId === activeRoleId) ?? contexts[0];
             if (activeContext && ["Student", "Parent"].includes(activeContext.roleName)) {
               localStorage.setItem("user", JSON.stringify(user));
-              router.replace("/user/profile");
+              router.replace("/profile");
               return;
             }
           }
