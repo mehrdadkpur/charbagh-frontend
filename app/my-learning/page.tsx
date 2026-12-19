@@ -32,20 +32,6 @@ type TeachingPlan = {
   targetItemTitle: string | null;
 };
 
-type LearningInvoice = {
-  id: string;
-  invoiceDate: string;
-  subtotal: number;
-  discountAmount: number;
-  totalAmount: number;
-  paidAmount: number;
-  remainingAmount: number;
-  status: number;
-  description: string | null;
-  items: { id: string; description: string; unitPrice: number; quantity: number; totalAmount: number }[];
-  payments: { id: string; amount: number; paymentDate: string; paymentMethod: string; referenceNumber: string | null; transactions?: { id: string; type: number; status: number; amount: number; transactionDate: string; referenceNumber: string | null }[] }[];
-};
-
 type LearningAssignment = {
   id: string;
   studentId: string;
@@ -68,8 +54,6 @@ type LearningAssignment = {
 const assignmentLabels: Record<number, string> = { 1: "فعال", 2: "معلق", 3: "تکمیل‌شده", 4: "لغوشده", 5: "در انتظار تأیید مدرس", 6: "در انتظار تعیین شهریه", 7: "در انتظار پرداخت جلسه اول", 8: "آماده رزرو جلسه اول", 9: "منقضی‌شده" };
 const sessionLabels: Record<number, string> = { 1: "برنامه‌ریزی‌شده", 2: "برگزارشده", 3: "لغوشده", 4: "غیبت هنرجو", 5: "غیبت مدرس" };
 const planLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "فعال", 3: "تکمیل‌شده", 4: "لغوشده" };
-const invoiceLabels: Record<number, string> = { 1: "پیش‌نویس", 2: "پرداخت‌نشده", 3: "پرداخت بخشی", 4: "تسویه‌شده", 5: "لغوشده" };
-const paymentLabels: Record<number, string> = { 1: "پرداخت هر جلسه", 2: "پیش‌پرداخت", 3: "ماهانه", 4: "بسته‌ای" };
 
 function dateLabel(value: string | null) {
   if (!value) return "تعیین نشده";
@@ -93,7 +77,6 @@ function sessionTone(status: number) {
 
 export default function MyLearningPage() {
   const [assignments, setAssignments] = useState<LearningAssignment[]>([]);
-  const [invoices, setInvoices] = useState<LearningInvoice[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refresh, setRefresh] = useState(0);
@@ -102,12 +85,8 @@ export default function MyLearningPage() {
     setLoading(true);
     setError("");
     try {
-      const [assignmentResult, invoiceResult] = await Promise.all([
-        apiFetch<LearningAssignment[]>("/api/LessonAssignments/mine", { includeBranch: false }),
-        apiFetch<LearningInvoice[]>("/api/Invoices/mine", { includeBranch: false }).catch(() => [] as LearningInvoice[]),
-      ]);
+      const assignmentResult = await apiFetch<LearningAssignment[]>("/api/LessonAssignments/mine", { includeBranch: false });
       setAssignments(Array.isArray(assignmentResult) ? assignmentResult : []);
-      setInvoices(Array.isArray(invoiceResult) ? invoiceResult : []);
     } catch (e) {
       setError(e instanceof Error ? e.message : "دریافت مسیر آموزشی ناموفق بود.");
     } finally {
@@ -116,15 +95,6 @@ export default function MyLearningPage() {
   }, []);
 
   useEffect(() => { void load(); }, [load, refresh]);
-
-  const financialSummary = useMemo(() => {
-    const active = invoices.filter(invoice => invoice.status !== 1 && invoice.status !== 5);
-    return {
-      total: active.reduce((sum, invoice) => sum + invoice.totalAmount, 0),
-      paid: active.reduce((sum, invoice) => sum + invoice.paidAmount, 0),
-      remaining: active.reduce((sum, invoice) => sum + invoice.remainingAmount, 0),
-    };
-  }, [invoices]);
 
   const learningInsights = useMemo(() => {
     const sessions = assignments.flatMap(assignment => (assignment.sessions ?? []).map(session => ({
@@ -166,7 +136,7 @@ export default function MyLearningPage() {
     <main dir="rtl" className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link href="/dashboard/profile" className="inline-flex items-center gap-2 text-sm text-content-muted hover:text-elf"><ArrowRight size={16}/> بازگشت به پروفایل</Link>
+          <Link href="/profile" className="inline-flex items-center gap-2 text-sm text-content-muted hover:text-elf"><ArrowRight size={16}/> بازگشت به پروفایل</Link>
           <p className="mt-5 text-sm font-semibold text-elf">حساب هنرجویی</p>
           <h1 className="mt-2 text-3xl font-extrabold text-content-primary">مسیر آموزشی من</h1>
           <p className="mt-2 text-sm leading-7 text-content-secondary">اطلاعات تخصیص، مدرس، برنامه آموزشی و جلسات کلاس خود را از این قسمت دنبال کنید.</p>
@@ -228,41 +198,6 @@ export default function MyLearningPage() {
               {evaluation.weaknesses && <p className="mt-1 text-sm text-status-warning">نیازمند تمرین بیشتر: {evaluation.weaknesses}</p>}
               {evaluation.teacherComment && <p className="mt-2 text-sm leading-6 text-content-secondary">{evaluation.teacherComment}</p>}
             </article>)}
-          </div>
-        </section>
-      )}
-
-      {invoices.length > 0 && (
-        <section className="rounded-3xl border border-border-default bg-surface-raised p-5 shadow-sm sm:p-6">
-          <div className="flex items-center justify-between gap-3">
-            <div><h2 className="text-lg font-extrabold text-content-primary">وضعیت مالی و فاکتورها</h2><p className="mt-1 text-sm text-content-muted">فاکتورها و پرداخت‌های ثبت‌شده برای حساب هنرجویی شما</p></div>
-          </div>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <FinancialTotal label="مجموع فاکتورهای قطعی" value={financialSummary.total} />
-            <FinancialTotal label="مجموع پرداخت موفق" value={financialSummary.paid} tone="success" />
-            <FinancialTotal label="مانده قابل پرداخت" value={financialSummary.remaining} tone={financialSummary.remaining > 0 ? "warning" : "success"} />
-          </div>
-          <div className="mt-4 space-y-3">
-            {invoices.map(invoice => (
-              <article key={invoice.id} className="rounded-2xl border border-border-default p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div><p className="font-bold text-content-primary">فاکتور {dateLabel(invoice.invoiceDate)}</p><p className="mt-1 text-xs text-content-muted">{invoice.description?.split(" | CB-SESSIONS:")[0]?.split(" | CB-SESSION:")[0] || "شهریه و خدمات آموزشی"}</p></div>
-                  <span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold text-content-secondary">{invoiceLabels[invoice.status] ?? "نامشخص"}</span>
-                </div>
-                {invoice.items?.length > 0 && <div className="mt-3 space-y-2 border-t border-border-default pt-3">{invoice.items.map(item => <div key={item.id} className="flex flex-wrap justify-between gap-2 text-sm"><span className="text-content-secondary">{item.description} × {item.quantity.toLocaleString("fa-IR")}</span><strong className="text-content-primary">{item.totalAmount.toLocaleString("fa-IR")}</strong></div>)}</div>}
-                <div className="mt-3 grid grid-cols-2 gap-3 rounded-xl bg-surface-subtle p-3 text-sm sm:grid-cols-3">
-                  <div><p className="text-xs text-content-muted">مبلغ کل</p><p className="mt-1 font-bold text-content-primary">{invoice.totalAmount.toLocaleString("fa-IR")}</p></div>
-                  <div><p className="text-xs text-content-muted">پرداخت‌شده</p><p className="mt-1 font-bold text-status-success">{invoice.paidAmount.toLocaleString("fa-IR")}</p></div>
-                  <div><p className="text-xs text-content-muted">مانده</p><p className="mt-1 font-bold text-content-primary">{invoice.remainingAmount.toLocaleString("fa-IR")}</p></div>
-                </div>
-                {invoice.payments?.length > 0 && <div className="mt-3 space-y-2 border-t border-border-default pt-3"><p className="text-xs font-bold text-content-secondary">گردش پرداخت</p>{invoice.payments.map(payment => {
-                  const latest = payment.transactions?.[0];
-                  const receiptStatus = latest ? `${({ 1: "دریافت وجه", 2: "بازپرداخت", 3: "اصلاح حساب" } as Record<number, string>)[latest.type] ?? "تراکنش"} · ${({ 1: "در انتظار تأیید", 2: "موفق", 3: "ناموفق", 4: "لغوشده" } as Record<number, string>)[latest.status] ?? "نامشخص"}` : "ثبت پرداخت؛ بدون تراکنش وصول";
-                  const successful = latest?.type === 1 && latest.status === 2;
-                  return <div key={payment.id} className="flex flex-wrap items-center justify-between gap-2 text-xs"><span className="text-content-secondary">{dateLabel(payment.paymentDate)} · {payment.paymentMethod}{payment.referenceNumber ? ` · پیگیری ${payment.referenceNumber}` : ""}</span><span className="font-semibold text-content-primary">{payment.amount.toLocaleString("fa-IR")} · <span className={successful ? "text-status-success" : "text-content-muted"}>{receiptStatus}</span></span></div>;
-                })}</div>}
-              </article>
-            ))}
           </div>
         </section>
       )}
@@ -353,11 +288,6 @@ export default function MyLearningPage() {
       })}
     </main>
   );
-}
-
-function FinancialTotal({ label, value, tone = "default" }: { label: string; value: number; tone?: "default" | "success" | "warning" }) {
-  const color = tone === "success" ? "text-status-success" : tone === "warning" ? "text-status-warning" : "text-content-primary";
-  return <div className="rounded-xl bg-surface-subtle p-4"><p className="text-xs text-content-muted">{label}</p><p className={`mt-2 text-lg font-extrabold ${color}`}>{value.toLocaleString("fa-IR")}</p></div>;
 }
 
 function Info({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
