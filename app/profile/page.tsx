@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft, Award, BookOpen, CalendarDays, CheckCircle2, ClipboardList,
+  ArrowLeft, BookOpen, CheckCircle2, ClipboardList,
   CreditCard, GraduationCap, LoaderCircle, LockKeyhole, RefreshCw, ShieldCheck,
   UserRound, Users,
 } from "lucide-react";
@@ -66,7 +66,7 @@ const requestStatus: Record<number, string> = {
 };
 
 function money(value: number) {
-  return Math.max(0, value || 0).toLocaleString("fa-IR") + " تومان";
+  return Math.max(0, value || 0).toLocaleString("fa-IR");
 }
 
 function PortalLink({ href, icon, title, description }: {
