@@ -11,8 +11,6 @@ import {
   LogOut,
   LoaderCircle,
   UserRound,
-  GraduationCap,
-  Users,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -45,7 +43,6 @@ function getDisplayName(user: IUser): string {
 export default function ProfileNav() {
   const router = useRouter();
   const pathname = usePathname();
-  const isDashboard = pathname.startsWith("/dashboard");
 
   const [user, setUser] = useState<IUser | null>(null);
   const [loading, setLoading] = useState(true);
@@ -339,7 +336,7 @@ export default function ProfileNav() {
                   </div>
 
                   <Link
-                    href={isDashboard ? "/dashboard/profile" : "/user/profile"}
+                    href="/profile"
                     role="menuitem"
                     aria-label="رفتن به پروفایل کاربری"
                     title="پروفایل کاربری"
@@ -367,19 +364,9 @@ export default function ProfileNav() {
             {/* Active roles and branches */}
             <ActiveContextSwitcher />
 
-            <div className="space-y-1 border-b border-border-default p-2">
-              <Link href="/user/profile" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf">
-                <UserRound size={17} /> پروفایل من
-              </Link>
-              <Link href="/my-invoices" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf"><span>فاکتورها و پرداخت‌های من</span></Link>
-              <Link href="/enrollment/requests" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf">
-                <GraduationCap size={17} /> پیگیری درخواست‌های ثبت‌نام
-              </Link>
-              <Link href="/my-learning" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf">
-                <GraduationCap size={17} /> مسیر آموزشی من
-              </Link>
-              <Link href="/my-children" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf">
-                <Users size={17} /> گزارش آموزشی فرزندان
+            <div className="border-b border-border-default p-2">
+              <Link href="/profile" role="menuitem" onClick={() => setIsOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-content-secondary transition-colors hover:bg-surface-subtle hover:text-elf">
+                <UserRound size={17} /> پنل شخصی من
               </Link>
             </div>
 
