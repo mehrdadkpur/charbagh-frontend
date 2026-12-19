@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft, BookOpen, CheckCircle2, ClipboardList,
   CreditCard, GraduationCap, LoaderCircle, LockKeyhole, RefreshCw, ShieldCheck,
   UserRound, Users,
 } from "lucide-react";
-import { apiFetch } from "@/lib/apiFetch";
+import { apiFetch, ApiError } from "@/lib/apiFetch";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 type Profile = {
@@ -85,6 +86,7 @@ function PortalLink({ href, icon, title, description }: {
 }
 
 export default function PersonalPortalPage() {
+  const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
@@ -119,6 +121,10 @@ export default function PersonalPortalPage() {
       setRequests(Array.isArray(myRequests) ? myRequests : []);
       setParentOverview(children);
     } catch (e) {
+      if (e instanceof ApiError && e.status === 401) {
+        router.replace("/login?returnUrl=%2Fprofile");
+        return;
+      }
       setError(e instanceof Error ? e.message : "دریافت اطلاعات پنل شخصی ناموفق بود.");
     } finally {
       setLoading(false);
