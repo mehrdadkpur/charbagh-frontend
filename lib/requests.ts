@@ -1,4 +1,4 @@
-import type { IUserDetails, IContact, IComment } from "@/lib/types";
+import type { IUserDetails, IContact, IComment, IStats } from "@/lib/types";
 import type { CmsBlog, CmsGallery, CmsGalleryItem, PublicBook, PublicTeacher } from "@/lib/contentTypes";
 import { ApiError } from "@/helper/ApiError";
 import { apiFetch } from "@/lib/apiFetch";
