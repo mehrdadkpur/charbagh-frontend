@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import Link from "next/link";
 import {
-  AlertCircle, BadgeCheck, Building2, CalendarDays, CheckCircle2, ClipboardList,
+  AlertCircle, BadgeCheck, Building2, CalendarDays, CheckCircle2,
   Clock3, CreditCard, Mail, Phone, RefreshCw, Save,
   ShieldCheck, UserRound, Users, BriefcaseBusiness, GraduationCap,
 } from "lucide-react";
@@ -180,13 +180,11 @@ export default function MyProfilePage() {
       <div className="mx-auto max-w-5xl space-y-6">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-content-muted"><Link href="/dashboard" className="hover:text-elf">داشبورد</Link><span>/</span><span>پروفایل من</span></div>
+            <div className="mb-2 flex items-center gap-2 text-sm text-content-muted"><Link href="/profile" className="hover:text-elf">پنل شخصی</Link><span>/</span><span>اطلاعات حساب</span></div>
             <h1 className="text-2xl font-bold text-content-primary dark:text-white sm:text-3xl">پروفایل من</h1>
             <p className="mt-2 text-sm text-content-muted dark:text-content-muted">مشاهده و به‌روزرسانی اطلاعات شخصی حساب کاربری</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Link href="/enrollment/requests" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-elf/90"><ClipboardList size={17} />پیگیری درخواست‌های ثبت‌نام</Link>
-            {profile.student && <Link href="/my-learning" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-elf/30 bg-elf/5 px-4 py-2.5 text-sm font-semibold text-elf transition hover:bg-elf/10"><GraduationCap size={17} />مسیر آموزشی من</Link>}
             <Link href="/dashboard/profile/security" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default bg-white px-4 py-2.5 text-sm font-semibold text-content-secondary transition hover:bg-surface-subtle border-border-default dark:bg-surface-page dark:text-content-primary"><ShieldCheck size={17} />امنیت و تغییر رمز</Link>
           </div>
         </header>
