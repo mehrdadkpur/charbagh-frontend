@@ -4,9 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ArrowLeft, BookOpen, CheckCircle2, ClipboardList,
-  CreditCard, GraduationCap, LoaderCircle, LockKeyhole, RefreshCw, ShieldCheck,
-  UserRound, Users,
+  ArrowLeft, BookOpen, CheckCircle2, CreditCard, GraduationCap,
+  LoaderCircle, RefreshCw, ShieldCheck, Users,
 } from "lucide-react";
 import { apiFetch, ApiError } from "@/lib/apiFetch";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
@@ -68,21 +67,6 @@ const requestStatus: Record<number, string> = {
 
 function money(value: number) {
   return Math.max(0, value || 0).toLocaleString("fa-IR");
-}
-
-function PortalLink({ href, icon, title, description }: {
-  href: string; icon: React.ReactNode; title: string; description: string;
-}) {
-  return (
-    <Link href={href} className="group flex min-h-28 items-center gap-4 rounded-2xl border border-border-default bg-surface-raised p-4 transition hover:border-elf/40 hover:bg-elf/5">
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-elf/10 text-elf">{icon}</span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-bold text-content-primary">{title}</span>
-        <span className="mt-1 block text-sm leading-6 text-content-muted">{description}</span>
-      </span>
-      <ArrowLeft size={17} className="shrink-0 text-content-muted transition group-hover:-translate-x-1 group-hover:text-elf"/>
-    </Link>
-  );
 }
 
 export default function PersonalPortalPage() {
@@ -171,18 +155,6 @@ export default function PersonalPortalPage() {
         {profile.student && <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">درخواست‌های ثبت‌نام</p><p className="mt-2 text-2xl font-extrabold text-content-primary">{requests.length.toLocaleString("fa-IR")}</p><p className="mt-1 text-xs text-content-muted">{requests.filter(x => [1,2,5].includes(x.status)).length.toLocaleString("fa-IR")} مورد نیازمند پیگیری</p></div>}
         {profile.parent && <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">فرزندان متصل</p><p className="mt-2 text-2xl font-extrabold text-content-primary">{children.length.toLocaleString("fa-IR")}</p><p className="mt-1 text-xs text-content-muted">{childAssignmentCount.toLocaleString("fa-IR")} تخصیص آموزشی</p></div>}
         <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">شماره همراه</p><p dir="ltr" className="mt-2 text-lg font-bold text-content-primary text-right">{profile.mobile}</p><p className="mt-1 text-xs text-content-muted">حساب کاربری چهارباغ</p></div>
-      </section>
-
-      <section>
-        <div className="mb-3 flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold text-content-primary">دسترسی‌های من</h2><span className="text-xs text-content-muted">مدیریت بخش‌های شخصی</span></div>
-        <div className="grid gap-3 md:grid-cols-2">
-          <PortalLink href="/profile/details" icon={<UserRound size={22}/>} title="پروفایل و اطلاعات حساب" description="مشاهده و ویرایش مشخصات، اطلاعات تماس و نقش‌های کاربری"/>
-          <PortalLink href="/profile/invoices" icon={<CreditCard size={22}/>} title="فاکتورها و پرداخت‌ها" description="مشاهده فاکتورها، مانده حساب و ثبت رسید پرداخت"/>
-          {profile.student && <PortalLink href="/profile/learning" icon={<BookOpen size={22}/>} title="مسیر آموزشی من" description="مدرس، ساز، جلسات، تمرین‌ها، ارزیابی‌ها و برنامه آموزشی"/>}
-          {profile.student && <PortalLink href="/profile/requests" icon={<ClipboardList size={22}/>} title="درخواست‌های ثبت‌نام" description="پیگیری وضعیت درخواست سازها و مراحل پذیرش"/>}
-          {profile.parent && <PortalLink href="/profile/children" icon={<Users size={22}/>} title="گزارش آموزشی فرزندان" description="مشاهده جلسات، تمرین‌ها و بازخوردهای فرزندان متصل به حساب والد"/>}
-          <PortalLink href="/profile/security" icon={<LockKeyhole size={22}/>} title="امنیت حساب" description="تغییر رمز عبور و مدیریت امنیت ورود"/>
-        </div>
       </section>
 
       {profile.student && (
