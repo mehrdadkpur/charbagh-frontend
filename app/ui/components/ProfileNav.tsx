@@ -12,7 +12,7 @@ import {
   LoaderCircle,
   UserRound,
 } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 
 import Notifications from "./Notifications";
@@ -42,7 +42,6 @@ function getDisplayName(user: IUser): string {
 
 export default function ProfileNav() {
   const router = useRouter();
-  const pathname = usePathname();
 
   const [user, setUser] = useState<IUser | null>(null);
   const [loading, setLoading] = useState(true);
