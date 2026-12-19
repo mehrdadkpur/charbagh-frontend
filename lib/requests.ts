@@ -502,20 +502,11 @@ export async function fetchVideo(id: string) {
 }
 
 
-export async function fetchStats() {
-    
-    const res = await fetch(`${apiDomain}/api/Dashboard/stats`, {
-        method: 'GET',
-        cache: 'no-store',
-        headers: {
-            'Content-Type': 'application/json'
-        }});
-    if (!res.ok) {
-        throw new Error('Failed to Fetch Stats');
-    }
-    const photos = await res.json();
-    
-    return photos;
+export async function fetchStats(): Promise<IStats> {
+  // Dashboard statistics are protected by [Authorize]. Use the shared API
+  // client so the current access token, branch context, and refresh flow
+  // are applied consistently with the rest of the dashboard.
+  return apiFetch<IStats>("/api/Dashboard/stats");
 }
 
 export async function fetchVideos(): Promise<CmsGalleryItem[]> {
