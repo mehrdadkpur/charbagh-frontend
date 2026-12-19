@@ -129,7 +129,7 @@ export default function PersonalPortalPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => { void load(); }, [load, refresh]);
 
