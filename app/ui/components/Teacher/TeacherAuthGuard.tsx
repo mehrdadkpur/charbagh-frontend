@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { fetchCurrentUser } from "@/lib/requests";
+import { ApiError as RequestApiError } from "@/helper/ApiError";
 import { ApiError, apiFetch } from "@/lib/apiFetch";
 
 type ActiveContext = {
@@ -128,7 +129,7 @@ export default function TeacherAuthGuard({ children }: { children: ReactNode }) 
         window.location.replace("/teacher");
       } catch (cause) {
         if (cancelled) return;
-        if (cause instanceof ApiError && cause.status === 401) {
+        if ((cause instanceof ApiError || cause instanceof RequestApiError) && cause.status === 401) {
           clearAuthentication();
           router.replace("/login");
           return;
