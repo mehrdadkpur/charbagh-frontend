@@ -2,12 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, ChevronLeft, ClipboardCheck, GraduationCap, LayoutDashboard } from "lucide-react";
+import { BookOpen, CalendarDays, ChevronLeft, ClipboardCheck, GraduationCap, LayoutDashboard, UserRound, Users, Activity } from "lucide-react";
 
 const items = [
   { href: "/teacher", title: "نمای کلی", description: "خلاصه فعالیت‌های آموزشی", icon: LayoutDashboard, exact: true },
   { href: "/teacher/assignments", title: "تخصیص‌های من", description: "پذیرش تخصیص‌های جدید", icon: ClipboardCheck },
+  { href: "/teacher/students", title: "هنرجویان من", description: "فهرست هنرجویان تخصیص‌یافته", icon: Users },
+  { href: "/teacher/schedule", title: "تقویم جلسات", description: "برنامه پیش‌رو", icon: CalendarDays },
+  { href: "/teacher/sessions", title: "جلسات آموزشی", description: "حضور و غیاب و تکمیل جلسه", icon: ClipboardCheck },
+  { href: "/teacher/practices", title: "تمرین‌ها", description: "بررسی تمرین‌های ارسالی", icon: BookOpen },
+  { href: "/teacher/evaluations", title: "ارزیابی‌ها", description: "ثبت بازخورد آموزشی", icon: Activity },
   { href: "/teacher/availability", title: "زمان‌های آزاد", description: "مدیریت زمان‌های قابل رزرو", icon: CalendarDays },
+  { href: "/teacher/profile", title: "پروفایل حرفه‌ای", description: "مشخصات و سازهای تدریس", icon: UserRound },
 ];
 
 function active(pathname: string, href: string, exact?: boolean) {
