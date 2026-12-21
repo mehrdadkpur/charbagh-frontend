@@ -123,6 +123,56 @@ export default function DashboardAuthGuard({ children }: Props) {
               return;
             }
 
+            if (activeContext && activeContext.roleName === TEACHER_ROLE) {
+              if (!staffContext) {
+                localStorage.setItem("user", JSON.stringify(user));
+                router.replace("/teacher");
+                return;
+              }
+
+              const switchResponse = await fetch(
+                `${API_BASE_URL}/api/auth/active-context`,
+                {
+                  method: "POST",
+                  headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                  },
+                  body: JSON.stringify({
+                    branchId: staffContext.branchId,
+                    userBranchRoleId: staffContext.userBranchRoleId,
+                    refreshToken: localStorage.getItem("refreshToken"),
+                  }),
+                  cache: "no-store",
+                },
+              );
+
+              if (!switchResponse.ok) {
+                throw new Error("تغییر نقش حساب برای ورود به داشبورد مدیریت انجام نشد.");
+              }
+
+              const switched = await switchResponse.json() as {
+                accessToken?: string;
+                branchId?: string;
+                activeRoleId?: string;
+              };
+
+              if (!switched.accessToken || !switched.branchId || !switched.activeRoleId) {
+                throw new Error("پاسخ تغییر نقش از سرور معتبر نیست.");
+              }
+
+              localStorage.setItem("accessToken", switched.accessToken);
+              localStorage.setItem("currentBranchId", switched.branchId);
+              localStorage.setItem("activeRoleId", switched.activeRoleId);
+              localStorage.setItem("preferredBranchId", switched.branchId);
+              localStorage.setItem("preferredUserBranchRoleId", switched.activeRoleId);
+              localStorage.setItem("activeContextChosen", "1");
+              localStorage.setItem("user", JSON.stringify(user));
+              window.location.reload();
+              return;
+            }
+
             // A missing/stale activeRoleId must not cause us to assume contexts[0]
             // is the active role. If a staff context exists, activate it explicitly.
             if (!activeContext && staffContext) {
