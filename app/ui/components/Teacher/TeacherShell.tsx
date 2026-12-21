@@ -10,7 +10,13 @@ import TeacherSidebar from "./TeacherSidebar";
 
 const TITLES: Array<[string, string]> = [
   ["/teacher/assignments", "تخصیص‌های من"],
+  ["/teacher/students", "هنرجویان من"],
+  ["/teacher/schedule", "تقویم جلسات"],
+  ["/teacher/sessions", "جلسات آموزشی"],
+  ["/teacher/practices", "تمرین‌های هنرجویان"],
+  ["/teacher/evaluations", "ارزیابی‌ها"],
   ["/teacher/availability", "زمان‌های آزاد من"],
+  ["/teacher/profile", "پروفایل حرفه‌ای"],
   ["/teacher", "نمای کلی مدرس"],
 ];
 
