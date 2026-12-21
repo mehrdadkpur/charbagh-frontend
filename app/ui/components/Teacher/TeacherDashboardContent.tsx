@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch } from "@/lib/apiFetch";
 import { CalendarDays, ClipboardCheck, GraduationCap } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 type PendingAssignment = { id: string; studentName: string; instrumentName: string; createdAt: string };
 type Slot = { id: string; startAtUtc: string; endAtUtc: string; isBooked: boolean; name: string };
@@ -12,7 +13,7 @@ function formatDate(value: string) {
   return new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
 }
 
-function SummaryCard({ title, value, detail, href, icon: Icon }: { title: string; value: number; detail: string; href: string; icon: typeof GraduationCap }) {
+function SummaryCard({ title, value, detail, href, icon: Icon }: { title: string; value: number; detail: string; href: string; icon: LucideIcon }) {
   return <Link href={href} className="rounded-2xl border border-border-default bg-surface-raised p-5 transition hover:-translate-y-0.5 hover:border-elf/30 hover:shadow-md">
     <div className="flex items-center justify-between gap-3"><span className="text-sm font-semibold text-content-secondary">{title}</span><span className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf"><Icon size={20}/></span></div>
     <p className="mt-4 text-3xl font-extrabold tabular-nums text-content-primary">{value.toLocaleString("fa-IR")}</p>
