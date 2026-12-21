@@ -237,7 +237,7 @@ export async function apiFetchBlob(
     headers.set("X-Branch-Id", branchId);
   }
 
-  const baseUrl = API_BASE_URL.replace(/\\/+$/, "");
+    const baseUrl = API_BASE_URL.replace(/\/+$/, "");
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const requestUrl = `${baseUrl}${normalizedPath}`;
   let response = await fetch(requestUrl, { ...options, headers, cache });
