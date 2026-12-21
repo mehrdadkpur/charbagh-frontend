@@ -8,6 +8,9 @@ import type { LucideIcon } from "lucide-react";
 
 type PendingAssignment = { id: string; studentName: string; instrumentName: string; createdAt: string };
 type Slot = { id: string; startAtUtc: string; endAtUtc: string; isBooked: boolean; name: string };
+type Assignment = { id: string; studentId: string };
+type Session = { id: string; status: number };
+type Practice = { id: string; submissionStatus: number };
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
@@ -24,6 +27,9 @@ function SummaryCard({ title, value, detail, href, icon: Icon }: { title: string
 export default function TeacherDashboardContent() {
   const [pending, setPending] = useState<PendingAssignment[]>([]);
   const [slots, setSlots] = useState<Slot[]>([]);
+  const [assignments, setAssignments] = useState<Assignment[]>([]);
+  const [sessions, setSessions] = useState<Session[]>([]);
+  const [practices, setPractices] = useState<Practice[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -31,12 +37,18 @@ export default function TeacherDashboardContent() {
     setLoading(true);
     setError("");
     try {
-      const [assignments, availability] = await Promise.all([
+      const [pendingAssignments, availability, mine, teacherSessions, teacherPractices] = await Promise.all([
         apiFetch<PendingAssignment[]>("/api/LessonAssignments/teacher-pending"),
         apiFetch<Slot[]>("/api/TeacherAvailability/mine"),
+        apiFetch<Assignment[]>("/api/LessonAssignments/teacher-mine"),
+        apiFetch<Session[]>("/api/LessonSessions/teacher-mine"),
+        apiFetch<Practice[]>("/api/PracticeAssignments/teacher-mine"),
       ]);
-      setPending(assignments);
+      setPending(pendingAssignments);
       setSlots(availability);
+      setAssignments(mine);
+      setSessions(teacherSessions);
+      setPractices(teacherPractices);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "دریافت اطلاعات پنل مدرس ناموفق بود.");
     } finally {
@@ -49,9 +61,13 @@ export default function TeacherDashboardContent() {
   return <main dir="rtl" className="mx-auto w-full max-w-7xl space-y-6 px-4 py-7 sm:px-6">
     <header><p className="text-sm font-semibold text-elf">فضای اختصاصی تدریس</p><h2 className="mt-2 text-2xl font-extrabold text-content-primary sm:text-3xl">سلام، به پنل مدرس خوش آمدید</h2><p className="mt-2 max-w-3xl text-sm leading-7 text-content-muted">تخصیص‌های جدید و زمان‌های آزاد خود را از اینجا مدیریت کنید. اطلاعات این فضا بر اساس نقش مدرس و شعبه فعال نمایش داده می‌شود.</p></header>
     {error && <div role="alert" className="rounded-xl border border-status-danger/30 bg-status-danger-bg p-4 text-sm text-status-danger">{error}</div>}
-    <section className="grid gap-4 sm:grid-cols-2">
+    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       <SummaryCard title="تخصیص‌های در انتظار تأیید" value={loading ? 0 : pending.length} detail="برای بررسی و پذیرش تخصیص‌های جدید" href="/teacher/assignments" icon={ClipboardCheck}/>
+      <SummaryCard title="هنرجویان من" value={loading ? 0 : new Set(assignments.map(x => x.studentId)).size} detail="هنرجویان دارای تخصیص به شما" href="/teacher/students" icon={GraduationCap}/>
+      <SummaryCard title="جلسات آموزشی" value={loading ? 0 : sessions.length} detail="جلسات تخصیص‌های شما" href="/teacher/sessions" icon={CalendarDays}/>
+      <SummaryCard title="تمرین‌های هنرجویان" value={loading ? 0 : practices.filter(x => x.submissionStatus === 2).length} detail="تمرین‌های ارسال‌شده در انتظار بررسی" href="/teacher/practices" icon={ClipboardCheck}/>
       <SummaryCard title="بازه‌های زمانی ثبت‌شده" value={loading ? 0 : slots.length} detail="زمان‌های آزاد و رزروشده شما" href="/teacher/availability" icon={CalendarDays}/>
+      <SummaryCard title="ارزیابی‌ها" value={loading ? 0 : sessions.filter(x => x.status === 2).length} detail="جلسات تکمیل‌شده قابل ارزیابی" href="/teacher/evaluations" icon={GraduationCap}/>
     </section>
     <section className="rounded-2xl border border-border-default bg-surface-raised p-5">
       <div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf"><GraduationCap size={20}/></span><div><h3 className="font-bold text-content-primary">شروع کار با پنل مدرس</h3><p className="mt-1 text-xs text-content-muted">برای ادامه کار، یکی از بخش‌های زیر را باز کنید.</p></div></div>
