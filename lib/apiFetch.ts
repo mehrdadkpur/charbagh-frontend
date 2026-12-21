@@ -205,3 +205,60 @@ export async function apiFetch<T>(
 
   return (await response.json()) as T;
 }
+
+export async function apiFetchBlob(
+  path: string,
+  {
+    headers: initialHeaders,
+    auth = true,
+    includeBranch = true,
+    cache = "no-store",
+    ...options
+  }: ApiFetchOptions = {}
+): Promise<Blob> {
+  if (typeof window === "undefined") {
+    throw new Error("apiFetchBlob فقط در محیط مرورگر قابل استفاده است.");
+  }
+
+  const headers = new Headers(initialHeaders);
+  headers.delete("Accept");
+
+  if (auth) {
+    const token = localStorage.getItem("accessToken");
+    if (!token) {
+      throw new ApiError(401, "توکن احراز هویت پیدا نشد. لطفاً دوباره وارد شوید.");
+    }
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+
+  if (includeBranch) {
+    const branchId = localStorage.getItem("currentBranchId");
+    if (!branchId) throw new ApiError(400, "شناسه شعبه فعال پیدا نشد.");
+    headers.set("X-Branch-Id", branchId);
+  }
+
+  const baseUrl = API_BASE_URL.replace(/\\/+$/, "");
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const requestUrl = `${baseUrl}${normalizedPath}`;
+  let response = await fetch(requestUrl, { ...options, headers, cache });
+
+  if (response.status === 401 && auth) {
+    const refreshed = await refreshAccessToken();
+    if (refreshed) {
+      const retryHeaders = new Headers(headers);
+      const token = localStorage.getItem("accessToken");
+      if (token) retryHeaders.set("Authorization", `Bearer ${token}`);
+      if (includeBranch) {
+        const branchId = localStorage.getItem("currentBranchId");
+        if (branchId) retryHeaders.set("X-Branch-Id", branchId);
+      }
+      response = await fetch(requestUrl, { ...options, headers: retryHeaders, cache });
+    }
+  }
+
+  if (!response.ok) {
+    throw new ApiError(response.status, await readErrorMessage(response));
+  }
+
+  return response.blob();
+}
