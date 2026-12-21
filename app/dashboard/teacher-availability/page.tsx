@@ -1,5 +1,5 @@
-import TeacherAvailabilityManager from "@/app/ui/components/Teacher/TeacherAvailabilityManager";
+import { redirect } from "next/navigation";
 
-export default function TeacherAvailabilityRoute() {
-  return <TeacherAvailabilityManager />;
+export default function LegacyTeacherRoute() {
+  redirect("/teacher/availability");
 }
