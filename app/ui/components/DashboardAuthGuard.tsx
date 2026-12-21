@@ -26,6 +26,7 @@ function readContexts(value: unknown): ActiveContext[] {
 }
 
 const PERSONAL_ROLES = new Set(["Student", "Parent"]);
+const TEACHER_ROLE = "Teacher";
 
 export default function DashboardAuthGuard({ children }: Props) {
   const router = useRouter();
@@ -66,13 +67,14 @@ export default function DashboardAuthGuard({ children }: Props) {
             // If the current context is personal but this account also has a staff role,
             // switch the server-issued token context instead of redirecting to /profile.
             const staffContext = contexts.find(
-              context => !PERSONAL_ROLES.has(context.roleName),
+              context => !PERSONAL_ROLES.has(context.roleName) && context.roleName !== TEACHER_ROLE,
             );
+            const teacherContext = contexts.find(context => context.roleName === TEACHER_ROLE);
 
             if (activeContext && PERSONAL_ROLES.has(activeContext.roleName)) {
               if (!staffContext) {
                 localStorage.setItem("user", JSON.stringify(user));
-                router.replace("/profile");
+                router.replace(teacherContext ? "/teacher" : "/profile");
                 return;
               }
 
@@ -169,7 +171,7 @@ export default function DashboardAuthGuard({ children }: Props) {
 
             if (!activeContext && contexts.length > 0 && !staffContext) {
               localStorage.setItem("user", JSON.stringify(user));
-              router.replace("/profile");
+              router.replace(teacherContext ? "/teacher" : "/profile");
               return;
             }
           }
