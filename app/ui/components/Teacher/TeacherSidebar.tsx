@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, CalendarDays, ChevronLeft, ClipboardCheck, GraduationCap, LayoutDashboard, UserRound } from "lucide-react";
+import { CalendarDays, ChevronLeft, ClipboardCheck, GraduationCap, LayoutDashboard } from "lucide-react";
 
 const items = [
   { href: "/teacher", title: "نمای کلی", description: "خلاصه فعالیت‌های آموزشی", icon: LayoutDashboard, exact: true },
