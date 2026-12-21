@@ -1,5 +1,5 @@
-import TeacherAssignmentInbox from "@/app/ui/components/Teacher/TeacherAssignmentInbox";
+import { redirect } from "next/navigation";
 
-export default function TeacherAssignmentInboxRoute() {
-  return <TeacherAssignmentInbox />;
+export default function LegacyTeacherRoute() {
+  redirect("/teacher/assignments");
 }
