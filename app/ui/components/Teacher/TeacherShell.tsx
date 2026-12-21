@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { GraduationCap, Menu, X } from "lucide-react";
 import ProfileNav from "@/app/ui/components/ProfileNav";
@@ -17,7 +18,7 @@ function titleFor(pathname: string) {
   return TITLES.find(([path]) => pathname === path || (path !== "/teacher" && pathname.startsWith(path + "/")))?.[1] ?? "پنل مدرس";
 }
 
-export default function TeacherShell({ children }: { children: React.ReactNode }) {
+export default function TeacherShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
