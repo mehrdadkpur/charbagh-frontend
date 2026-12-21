@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import type { ReactNode } from "react";
 import { fetchCurrentUser } from "@/lib/requests";
 import { ApiError } from "@/helper/ApiError";
 import { apiFetch } from "@/lib/apiFetch";
@@ -38,7 +39,7 @@ function clearAuthentication() {
   localStorage.removeItem("activeRoleId");
 }
 
-export default function TeacherAuthGuard({ children }: { children: React.ReactNode }) {
+export default function TeacherAuthGuard({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -66,8 +67,8 @@ export default function TeacherAuthGuard({ children }: { children: React.ReactNo
         const teacherContexts = contexts.filter(context => context.roleName === "Teacher");
         if (teacherContexts.length === 0) {
           localStorage.setItem("user", JSON.stringify(user));
-          if (contexts.some(context => PERSONAL_ROLES.has(context.roleName))) router.replace("/profile");
-          else if (contexts.length > 0) router.replace("/dashboard");
+          if (contexts.some(context => !PERSONAL_ROLES.has(context.roleName) && context.roleName !== "Teacher")) router.replace("/dashboard");
+          else if (contexts.some(context => PERSONAL_ROLES.has(context.roleName))) router.replace("/profile");
           else router.replace("/login");
           return;
         }
