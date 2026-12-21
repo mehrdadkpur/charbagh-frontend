@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { fetchCurrentUser } from "@/lib/requests";
-import { ApiError } from "@/helper/ApiError";
-import { apiFetch } from "@/lib/apiFetch";
+import { ApiError, apiFetch } from "@/lib/apiFetch";
 
 type ActiveContext = {
   userBranchRoleId: string;
@@ -80,6 +79,19 @@ export default function TeacherAuthGuard({ children }: { children: ReactNode }) 
         );
 
         if (activeTeacherContext) {
+          try {
+            await apiFetch("/api/Teachers/mine");
+          } catch (cause) {
+            if (cause instanceof ApiError && (cause.status === 403 || cause.status === 404)) {
+              localStorage.setItem("user", JSON.stringify(user));
+              const hasStaffContext = contexts.some(context =>
+                !PERSONAL_ROLES.has(context.roleName) && context.roleName !== "Teacher",
+              );
+              router.replace(hasStaffContext ? "/dashboard" : "/profile");
+              return;
+            }
+            throw cause;
+          }
           localStorage.setItem("user", JSON.stringify(user));
           setLoading(false);
           return;
