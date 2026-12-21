@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { apiFetch } from "@/lib/apiFetch";
-import { CalendarDays, ClipboardCheck, GraduationCap, Music2, Users } from "lucide-react";
+import { CalendarDays, GraduationCap, Music2, Users } from "lucide-react";
 
 type Assignment = { id:string; studentId:string; studentName:string; studentCode:string; instrumentName:string; bookTitle:string; status:number; startDate:string; endDate:string|null; sessionCount:number; scheduledSessionCount:number };
 type Session = { id:string; lessonAssignmentId:string; sessionDate:string; startTime:string; endTime:string; durationMinutes:number; studentId:string; studentName:string; studentCode:string; instrumentName:string; bookTitle:string; status:number; attendanceStatus:number|null; checkInAt:string|null; checkOutAt:string|null; practiceCount:number; lessonContentCount:number; evaluationId:string|null; evaluationScore:number|null };
