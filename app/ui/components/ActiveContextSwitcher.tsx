@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { ArrowLeftRight, Check, LoaderCircle, ShieldCheck } from "lucide-react";
 import toast from "react-hot-toast";
 import { apiFetch } from "@/lib/apiFetch";
@@ -159,10 +160,13 @@ export default function ActiveContextSwitcher() {
       localStorage.setItem("preferredUserBranchRoleId", result.activeRoleId);
       localStorage.setItem("activeContextChosen", "1");
 
-      window.dispatchEvent(new Event("currentBranchChanged"));
-      window.dispatchEvent(new Event("activeRoleChanged"));
       toast.success("نقش و شعبه فعال با موفقیت تغییر کرد.");
-      window.location.reload();
+      const destination = context.roleName === "Teacher"
+        ? "/teacher"
+        : context.roleName === "Student" || context.roleName === "Parent"
+          ? "/profile"
+          : "/dashboard";
+      window.location.assign(destination);
     } catch (error) {
       toast.error(
         error instanceof Error
@@ -243,6 +247,16 @@ export default function ActiveContextSwitcher() {
             </button>
           );
         })}
+        {contexts.some(context => context.roleName === "Teacher") && (
+          <Link href="/teacher" role="menuitem" className="mt-2 flex min-h-10 items-center justify-center rounded-xl border border-elf/20 bg-elf/5 px-3 text-xs font-bold text-elf hover:bg-elf/10">
+            ورود به پنل مدرس
+          </Link>
+        )}
+        {contexts.some(context => !["Teacher", "Student", "Parent"].includes(context.roleName)) && (
+          <Link href="/dashboard" role="menuitem" className="mt-2 flex min-h-10 items-center justify-center rounded-xl border border-border-default px-3 text-xs font-semibold text-content-secondary hover:bg-surface-subtle">
+            ورود به پنل مدیریت
+          </Link>
+        )}
       </div>
     </section>
   );
