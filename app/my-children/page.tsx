@@ -28,7 +28,7 @@ type ChildAssignment = {
 };
 type Child = {
   studentId: string;
-  studentCode: string;
+  studentCode: string | null;
   status: number;
   firstName: string;
   lastName: string;
@@ -73,7 +73,7 @@ export default function MyChildrenPage() {
       const practices=sessions.flatMap(s=>s.practiceAssignments.map(p=>({...p,sessionId:s.id}))).sort((a,b)=>(a.dueDate??"9999-12-31").localeCompare(b.dueDate??"9999-12-31"));
       const evaluations=sessions.filter(s=>s.evaluation).sort((a,b)=>new Date(b.evaluation!.evaluatedAt).getTime()-new Date(a.evaluation!.evaluatedAt).getTime()).slice(0,3);
       return <article key={child.studentId} className="overflow-hidden rounded-3xl border border-border-default bg-surface-raised shadow-sm">
-        <header className="border-b border-border-default bg-surface-subtle/70 p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-xl bg-elf/10 text-elf"><GraduationCap size={22}/></span><div><h2 className="text-lg font-extrabold text-content-primary">{child.firstName} {child.lastName}</h2><p className="mt-1 text-xs text-content-muted">کد هنرجویی: {child.studentCode} · {relationshipLabel(child.relationship)}</p></div></div><span className="rounded-full bg-elf/10 px-3 py-1.5 text-xs font-semibold text-elf">{assignments.length.toLocaleString("fa-IR")} تخصیص آموزشی</span></div></header>
+        <header className="border-b border-border-default bg-surface-subtle/70 p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-xl bg-elf/10 text-elf"><GraduationCap size={22}/></span><div><h2 className="text-lg font-extrabold text-content-primary">{child.firstName} {child.lastName}</h2><p className="mt-1 text-xs text-content-muted">کد هنرجویی: {child.studentCode || "پس از تکمیل پذیرش صادر می‌شود"} · {relationshipLabel(child.relationship)}</p></div></div><span className="rounded-full bg-elf/10 px-3 py-1.5 text-xs font-semibold text-elf">{assignments.length.toLocaleString("fa-IR")} تخصیص آموزشی</span></div></header>
         {assignments.some(a=>a.status===7||a.status===8)&&<div className="flex flex-wrap gap-2 px-5 pt-5">{assignments.filter(a=>a.status===7).map(a=><Link key={a.id} href="/profile/invoices" className="rounded-xl border border-elf/30 px-4 py-2.5 text-sm font-bold text-elf">پرداخت جلسه اول {a.instrumentName}</Link>)}{assignments.filter(a=>a.status===8).map(a=><Link key={a.id} href={"/enrollment/first-session/"+a.id} className="rounded-xl bg-elf px-4 py-2.5 text-sm font-bold text-white">رزرو جلسه اول {a.instrumentName}</Link>)}</div>}
         <div className="grid gap-3 p-5 sm:grid-cols-3"><div className="rounded-xl bg-surface-subtle p-3"><p className="text-xs text-content-muted">جلسات ثبت‌شده</p><p className="mt-1 text-xl font-bold text-content-primary">{sessions.length.toLocaleString("fa-IR")}</p></div><div className="rounded-xl bg-surface-subtle p-3"><p className="text-xs text-content-muted">تمرین‌های تعیین‌شده</p><p className="mt-1 text-xl font-bold text-content-primary">{practices.length.toLocaleString("fa-IR")}</p></div><div className="rounded-xl bg-surface-subtle p-3"><p className="text-xs text-content-muted">جلسات برگزارشده</p><p className="mt-1 text-xl font-bold text-content-primary">{sessions.filter(s=>s.status===2).length.toLocaleString("fa-IR")}</p></div></div>
         <div className="grid gap-5 p-5 pt-0 lg:grid-cols-2">
