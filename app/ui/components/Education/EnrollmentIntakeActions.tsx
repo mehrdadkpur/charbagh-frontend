@@ -59,7 +59,7 @@ export default function EnrollmentIntakeActions({ item, onChanged }: Props) {
 
   useEffect(() => {
     const tasks: Promise<unknown>[] = [];
-    if (!placement && item.status !== 4 && item.status !== 6) {
+    if ((!placement || placement.status === 5 || placement.status === 6) && item.status !== 4 && item.status !== 6) {
       tasks.push(apiFetch<Classroom[]>("/api/TeacherAvailability/classrooms").then(data => { setRooms(data); setRoom(data[0]?.id ?? ""); }));
       tasks.push(apiFetch<Teacher[]>(`/api/Teachers/public/instrument/${item.instrumentId}`, { includeBranch: false }).then(data => {
         setTeachers(data);
