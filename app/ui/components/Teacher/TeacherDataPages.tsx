@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { apiFetch, apiFetchBlob } from "@/lib/apiFetch";
 import { CalendarDays, Download, GraduationCap, Music2, Users } from "lucide-react";
-import { jalaaliMonthLength, toGregorian } from "jalaali-js";
 import { JalaliCalendar, type JalaliCalendarEvent } from "@/app/ui/components/Calendar/JalaliCalendar";
 
 type Assignment = { id:string; studentId:string; studentName:string; studentCode:string; instrumentName:string; bookTitle:string; status:number; startDate:string; endDate:string|null; sessionCount:number; scheduledSessionCount:number };
@@ -54,15 +53,6 @@ function tehranDateKey(value:string) {
 }
 function tehranTime(value:string) {
   return new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit"}).format(new Date(value));
-}
-function currentJalaliParts() {
-  const parts=new Intl.DateTimeFormat("en-US-u-ca-persian",{timeZone:"Asia/Tehran",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date());
-  const get=(type:string)=>Number(parts.find(x=>x.type===type)?.value);
-  return {year:get("year"),month:get("month"),day:get("day")};
-}
-function jalaliIsoDay(year:number,month:number,day:number) {
-  const g=toGregorian(year,month,day);
-  return g.gy+"-"+String(g.gm).padStart(2,"0")+"-"+String(g.gd).padStart(2,"0");
 }
 export function TeacherSchedulePage() {
   const [sessions,setSessions]=useState<Session[]>([]);
