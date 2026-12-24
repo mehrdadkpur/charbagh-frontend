@@ -99,6 +99,7 @@ export default function EnrollmentStartPage() {
         },
         body: JSON.stringify({
           instrumentId,
+          teacherId: isRevision ? null : (preferredTeacherId || null),
           experienceLevel,
           preferredSchedule: preferredSchedule.trim() || null,
           notes: notes.trim() || null,
