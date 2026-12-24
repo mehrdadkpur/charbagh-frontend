@@ -11,7 +11,11 @@ import type { CmsBlog } from "@/lib/contentTypes";
 import { apiFetch } from "@/lib/apiFetch";
 import { extractPermissions, hasPermission, toPermissionKeys, type PermissionResponse } from "@/lib/dashboardPermissions";
 
+type SystemNotification = { id: string; type: string; title: string; message: string; targetUrl: string | null; isRead: boolean; createdAt: string };
+
 const Notifications = () => {
+  const [systemNotifications, setSystemNotifications] = useState<SystemNotification[]>([]);
+  const [systemNotificationsLoaded, setSystemNotificationsLoaded] = useState(false);
   const [guidances, setGuidances] = useState<IContact[]>([]);
   const [blogs, setBlogs] = useState<CmsBlog[]>([]);
   const [isOpen, setIsOpen] = useState(false);
@@ -24,7 +28,7 @@ const Notifications = () => {
 
   const unreadGuides = guidances.filter((guide) => Number(guide.status) === 1);
   const unconfirmedBlogs = blogs.filter((blog) => Number(blog.status) === 1);
-  const totalNotifications = unreadGuides.length + unconfirmedBlogs.length;
+  const totalNotifications = unreadGuides.length + unconfirmedBlogs.length + systemNotifications.filter(x => !x.isRead).length;
 
   useEffect(() => {
     let cancelled = false;
@@ -95,6 +99,37 @@ const Notifications = () => {
   }, [reloadKey]);
 
   useEffect(() => {
+    let cancelled = false;
+    const loadSystemNotifications = async () => {
+      if (!localStorage.getItem("accessToken")) {
+        if (!cancelled) { setSystemNotifications([]); setSystemNotificationsLoaded(true); }
+        return;
+      }
+      try {
+        const items = await apiFetch<SystemNotification[]>("/api/Notifications/mine?limit=50", { includeBranch: false });
+        if (!cancelled) setSystemNotifications(items);
+      } catch (error) {
+        if (!cancelled) setSystemNotifications([]);
+        console.error("Error loading personal notifications:", error);
+      } finally {
+        if (!cancelled) setSystemNotificationsLoaded(true);
+      }
+    };
+    void loadSystemNotifications();
+    const intervalId = window.setInterval(() => void loadSystemNotifications(), 60000);
+    return () => { cancelled = true; window.clearInterval(intervalId); };
+  }, [reloadKey]);
+
+  const markSystemNotificationRead = async (id: string) => {
+    try {
+      await apiFetch("/api/Notifications/" + id + "/read", { method: "POST", includeBranch: false });
+      setSystemNotifications(items => items.map(item => item.id === id ? { ...item, isRead: true } : item));
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "به‌روزرسانی اعلان ناموفق بود.");
+    }
+  };
+
+  useEffect(() => {
     const refreshForActiveContext = () => {
       setGuidances([]);
       setBlogs([]);
@@ -157,7 +192,7 @@ const Notifications = () => {
     }
   };
 
-  if (!permissionsLoaded || (!canViewGuidances && !canViewBlogs)) return null;
+  if (!permissionsLoaded || (!canViewGuidances && !canViewBlogs && systemNotifications.length === 0)) return null;
 
   return (
     <div className="relative font-Dana" ref={notificationRef}>
@@ -189,6 +224,35 @@ const Notifications = () => {
               {totalNotifications.toLocaleString("fa-IR")} مورد جدید
             </span>
           </div>
+
+          {systemNotifications.length > 0 && (
+            <div className="mb-3 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
+              <h4 className="flex items-center justify-between gap-2 bg-elf/10 px-3 py-2.5 text-xs font-bold text-elf">
+                <span className="flex items-center gap-2"><Bell size={15} />اعلان‌های شخصی و آموزشی</span>
+                <span>{systemNotifications.filter(x => !x.isRead).length.toLocaleString("fa-IR")} خوانده‌نشده</span>
+              </h4>
+              <ul className="divide-y divide-gray-100 dark:divide-gray-800">
+                {systemNotifications.map(item => (
+                  <li key={item.id}>
+                    {item.targetUrl?.startsWith("/") ? (
+                      <Link href={item.targetUrl} onClick={() => { if (!item.isRead) void markSystemNotificationRead(item.id); setIsOpen(false); }}
+                        className={"block px-3 py-3 text-right transition-colors hover:bg-elf/5 " + (item.isRead ? "opacity-70" : "bg-elf/[0.03]")}>
+                        <span className="flex items-center justify-between gap-2"><strong className="text-sm">{item.title}</strong>{!item.isRead && <i className="size-2 shrink-0 rounded-full bg-elf" />}</span>
+                        <span className="mt-1 block text-xs leading-6 text-gray-600 dark:text-gray-300">{item.message}</span>
+                        <time className="mt-1 block text-[10px] text-gray-400">{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",dateStyle:"short",timeStyle:"short"}).format(new Date(item.createdAt))}</time>
+                      </Link>
+                    ) : (
+                      <button type="button" onClick={() => { if (!item.isRead) void markSystemNotificationRead(item.id); }}
+                        className={"block w-full px-3 py-3 text-right transition-colors hover:bg-elf/5 " + (item.isRead ? "opacity-70" : "bg-elf/[0.03]")}>
+                        <span className="flex items-center justify-between gap-2"><strong className="text-sm">{item.title}</strong>{!item.isRead && <i className="size-2 shrink-0 rounded-full bg-elf" />}</span>
+                        <span className="mt-1 block text-xs leading-6 text-gray-600 dark:text-gray-300">{item.message}</span>
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {canViewGuidances && (
           <div className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
