@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { apiFetch, ApiError } from "@/lib/apiFetch";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
+import EnrollmentJourney from "./EnrollmentJourney";
 
 type Profile = {
   id: string;
@@ -41,6 +42,13 @@ type EnrollmentRequest = {
   instrumentName: string;
   status: number;
   createdAt: string;
+  teacherName?: string | null;
+  visitStartAtUtc?: string | null;
+  visitEndAtUtc?: string | null;
+  visitClassroomName?: string | null;
+  intakeCompletedAt?: string | null;
+  studentCode?: string | null;
+  lessonAssignmentId?: string | null;
 };
 type ParentOverview = {
   children: {
@@ -158,16 +166,7 @@ export default function PersonalPortalPage() {
       </section>
 
       {profile.student && (
-        <section className="rounded-2xl border border-border-default bg-surface-raised p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-3"><div><h2 className="font-extrabold text-content-primary">آخرین وضعیت آموزشی</h2><p className="mt-1 text-sm text-content-muted">خلاصه‌ای از تخصیص‌ها و درخواست‌های شما</p></div><GraduationCap className="text-elf" size={22}/></div>
-          {assignments.length === 0 && requests.length === 0
-            ? <p className="mt-4 rounded-xl bg-surface-subtle p-4 text-sm text-content-muted">هنوز درخواست یا تخصیص آموزشی برای این حساب ثبت نشده است.</p>
-            : <div className="mt-4 space-y-2">
-              {assignments.slice(0,3).map(item=><div key={item.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-default p-3"><div><p className="font-semibold text-content-primary">{item.instrumentName} · {item.bookTitle}</p><p className="mt-1 text-xs text-content-muted">مدرس: {item.teacherName}</p></div><span className="rounded-full bg-elf/10 px-3 py-1 text-xs font-semibold text-elf">{assignmentStatus[item.status] ?? "نامشخص"}</span></div>)}
-              {requests.slice(0,3).map(item=><div key={item.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-default p-3"><div><p className="font-semibold text-content-primary">درخواست {item.instrumentName}</p><p className="mt-1 text-xs text-content-muted">{ShamsiDateOnly(item.createdAt)}</p></div><span className="rounded-full bg-surface-subtle px-3 py-1 text-xs text-content-secondary">{requestStatus[item.status] ?? "نامشخص"}</span></div>)}
-            </div>}
-          <Link href={profile.student ? "/my-learning" : "/enrollment/requests"} className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-elf">مشاهده جزئیات آموزشی <ArrowLeft size={16}/></Link>
-        </section>
+        <EnrollmentJourney requests={requests} hasAssignment={assignments.length > 0} />
       )}
 
       {profile.parent && (
