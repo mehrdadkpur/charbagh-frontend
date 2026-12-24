@@ -103,6 +103,10 @@ export default function InvoiceDetailsPage() {
 
   const registerPayment = async(event:FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if(hasPendingReceipt) {
+      setError("برای این فاکتور رسیدی در انتظار بررسی است؛ تا تعیین نتیجه، پرداخت جدید ثبت نمی‌شود.");
+      return;
+    }
     if(!invoice || !paymentDate || !paymentTime) {
       setError("تاریخ و ساعت پرداخت را کامل انتخاب کنید.");
       return;
