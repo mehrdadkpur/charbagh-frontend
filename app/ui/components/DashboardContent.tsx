@@ -10,6 +10,7 @@ import {
   CalendarDays,
   CreditCard,
   FileText,
+  FileSearch,
   GraduationCap,
   Music2,
   UserRound,
@@ -91,6 +92,14 @@ const shortcuts = [
     icon: CalendarDays,
     module: "LessonSessions",
     actions: ["View", "Create", "Update"],
+  },
+  {
+    title: "کارتکس‌های آموزشی",
+    description: "مشاهده کارتکس جلسات و تاریخچه اصلاحات",
+    href: "/dashboard/lesson-cardexes",
+    icon: FileSearch,
+    module: "LessonCardexes",
+    actions: ["View"],
   },
   {
     title: "دریافت‌های مالی",
