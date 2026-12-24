@@ -8,7 +8,7 @@ import { ShamsiDateOnly } from "@/lib/shamsiDate";
 import EnrollmentIntakeActions from "@/app/ui/components/Education/EnrollmentIntakeActions";
 
 type RequestItem = {
-  id: string; studentId: string; studentName: string; studentCode: string; instrumentId: string; instrumentName: string; teacherId?: string | null;
+  id: string; studentId: string; studentName: string; studentCode: string | null; instrumentId: string; instrumentName: string; teacherId?: string | null;
   teacherName?: string | null; experienceLevel?: string | null; preferredSchedule?: string | null;
   notes?: string | null; status: number; lessonAssignmentId?: string | null; reviewNotes?: string | null; createdAt: string; visitStartAtUtc?: string | null; visitEndAtUtc?: string | null; visitClassroomName?: string | null; intakeCompletedAt?: string | null; guardianFirstName?: string | null; guardianLastName?: string | null; guardianMobile?: string | null; guardianMobileVerifiedAt?: string | null; studentBirthDate?: string | null; studentNationalIdentificationNumber?: string | null;
 };
@@ -65,7 +65,7 @@ export default function EnrollmentRequestsPage() {
     {error && <div role="alert" className="rounded-2xl border border-status-danger/30 bg-status-danger-bg p-4 text-sm text-status-danger">{error}</div>}
     {loading ? <div className="flex min-h-48 items-center justify-center"><LoaderCircle className="animate-spin text-elf" size={28}/></div> : items.length === 0 ? <div className="rounded-3xl border border-dashed border-border-default bg-surface-raised p-12 text-center"><p className="font-bold">درخواستی ثبت نشده است</p><p className="mt-2 text-sm text-content-muted">درخواست‌های جدید در این بخش نمایش داده می‌شوند.</p></div> :
       <div className="space-y-4">{items.map(item => <article key={item.id} className="rounded-2xl border border-border-default bg-surface-raised p-5 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold">{item.studentName}</h2><p className="mt-1 text-xs text-content-muted">شماره هنرجویی: {item.studentCode} · {ShamsiDateOnly(item.createdAt)}</p></div><span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold">{labels[item.status] || "نامشخص"}</span></div>
+        <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold">{item.studentName}</h2><p className="mt-1 text-xs text-content-muted">شماره هنرجویی: {item.studentCode || "هنوز صادر نشده"} · {ShamsiDateOnly(item.createdAt)}</p></div><span className="rounded-full bg-surface-subtle px-3 py-1.5 text-xs font-semibold">{labels[item.status] || "نامشخص"}</span></div>
         <div className="mt-5 grid gap-3 rounded-xl bg-surface-subtle p-4 text-sm sm:grid-cols-2"><p>ساز: <strong>{item.instrumentName}</strong></p><p>مدرس: <strong>توسط مسئول آموزش تعیین می‌شود</strong></p><p>سطح تجربه: <strong>{item.experienceLevel || "ثبت نشده"}</strong></p><p>زمان ترجیحی: <strong>{item.preferredSchedule || "ثبت نشده"}</strong></p>{item.notes && <p className="sm:col-span-2">توضیحات هنرجو: {item.notes}</p>}{item.guardianMobile && <p className="sm:col-span-2">والد/سرپرست: <strong>{item.guardianFirstName} {item.guardianLastName} · {item.guardianMobile}</strong> · {item.guardianMobileVerifiedAt ? "تأیید پیامکی انجام شده" : "تأیید پیامکی ثبت نشده"}</p>}</div>
         {item.reviewNotes && <p className="mt-3 text-sm text-content-secondary">آخرین توضیح آموزشگاه: {item.reviewNotes}</p>}
         <EnrollmentIntakeActions item={item} onChanged={() => void load()} />
