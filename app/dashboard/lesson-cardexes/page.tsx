@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { AlertCircle, BookOpen, CheckCircle2, Clock3, FileSearch, RefreshCw, RotateCcw, Search, ShieldCheck } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
@@ -200,7 +200,7 @@ export default function LessonCardexManagementPage() {
   </main>;
 }
 
-function Stat({icon,label,value}:{icon:React.ReactNode;label:string;value:number}) {
+function Stat({icon,label,value}:{icon:ReactNode;label:string;value:number}) {
   return <div className="flex items-center gap-3 rounded-2xl border border-border-default bg-surface-raised p-4"><span className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf">{icon}</span><div><p className="text-xs text-content-muted">{label}</p><p className="mt-1 text-xl font-extrabold tabular-nums text-content-primary">{value.toLocaleString("fa-IR")}</p></div></div>;
 }
 function Info({label,value}:{label:string;value:string}) {
