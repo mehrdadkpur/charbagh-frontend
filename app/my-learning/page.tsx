@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Award, BookOpen, CalendarDays, Clock3, GraduationCap, ListChecks, Music2, RefreshCw, UserRound } from "lucide-react";
-import { apiFetch } from "@/lib/apiFetch";
+import { ArrowRight, Award, BookOpen, CalendarDays, Clock3, Download, GraduationCap, ListChecks, Music2, RefreshCw, UserRound } from "lucide-react";
+import { apiFetch, apiFetchBlob } from "@/lib/apiFetch";
 import Loading from "@/app/loading";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
@@ -16,7 +16,7 @@ type LearningSession = {
   status: number;
   attendanceStatus: number | null;
   practiceAssignments?: { id: string; title: string; instruction: string | null; dueDate: string | null; priority: number; fromReference: string | null; toReference: string | null; submissionStatus?: number; submittedAt?: string | null; teacherFeedback?: string | null; reviewedAt?: string | null }[];
-  lessonContents?: { id: string; title: string; type: number; fromReference: string | null; toReference: string | null; teacherNote: string | null }[];
+  lessonContents?: { id: string; title: string; type: number; fromReference: string | null; toReference: string | null; teacherNote: string | null; attachments?: { id:string; originalFileName:string; contentType:string; sizeBytes:number }[] }[];
   evaluation?: { practiceStatus: number; score: number | null; strengths: string | null; weaknesses: string | null; teacherComment: string | null; evaluatedAt: string } | null;
 };
 
@@ -118,6 +118,22 @@ export default function MyLearningPage() {
       new Date(a.sessionDate).getTime() - new Date(b.sessionDate).getTime());
     return { sessions, practices, evaluations, nextSessions };
   }, [assignments]);
+
+  async function downloadLessonAttachment(contentId:string,attachment:{id:string;originalFileName:string}) {
+    try {
+      const blob = await apiFetchBlob("/api/LessonContents/"+contentId+"/attachments/"+attachment.id+"/file");
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = attachment.originalFileName;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "دریافت فایل آموزشی ناموفق بود.");
+    }
+  }
 
   const nextSessionByAssignment = useMemo(() => {
     const now = Date.now();
@@ -263,6 +279,7 @@ export default function MyLearningPage() {
                     <div key={session.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-default p-4">
                       <div><p className="font-semibold text-content-primary">{sessionDateTime(session)}</p><p className="mt-1 text-xs text-content-muted">{session.durationMinutes ? session.durationMinutes + " دقیقه" : "مدت نامشخص"}</p></div>
                       <span className={"rounded-full px-3 py-1.5 text-xs font-semibold " + sessionTone(session.status)}>{sessionLabels[session.status] ?? "نامشخص"}</span>
+                      {(session.lessonContents ?? []).length > 0 && <div className="w-full border-t border-border-default pt-3"><p className="mb-2 text-xs font-bold text-content-secondary">محتوای آموزشی و فایل‌های جلسه</p><div className="space-y-2">{session.lessonContents!.map(content=><div key={content.id} className="rounded-lg bg-surface-subtle p-3"><p className="text-sm font-semibold text-content-primary">{content.title}</p>{(content.fromReference||content.toReference||content.teacherNote)&&<p className="mt-1 text-xs leading-6 text-content-muted">{content.fromReference||"—"} تا {content.toReference||"—"} {content.teacherNote||""}</p>}{(content.attachments??[]).length>0&&<div className="mt-2 flex flex-wrap gap-2">{content.attachments!.map(file=><button key={file.id} type="button" onClick={()=>void downloadLessonAttachment(content.id,file)} className="inline-flex items-center gap-2 rounded-lg border border-border-default bg-surface-raised px-3 py-2 text-xs font-semibold text-elf hover:bg-surface-muted"><Download size={14}/>{file.originalFileName} · {(file.sizeBytes/1024/1024).toFixed(1)} مگابایت</button>)}</div>}</div>)}</div></div>}
                     </div>
                   ))}
                 </div>
