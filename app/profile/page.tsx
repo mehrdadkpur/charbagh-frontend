@@ -166,7 +166,7 @@ export default function PersonalPortalPage() {
       </section>
 
       {profile.student && (
-        <EnrollmentJourney requests={requests} hasAssignment={assignments.length > 0} />
+        <EnrollmentJourney requests={requests} hasAssignment={assignments.some(item => requests.some(request => request.lessonAssignmentId === item.id))} />
       )}
 
       {profile.parent && (
