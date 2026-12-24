@@ -20,6 +20,7 @@ type MonthlyFinancial = {
 type ServiceRevenue = { serviceName: string; amount: number; quantity: number };
 type PaymentMethodSummary = { paymentMethodName: string; amount: number; count: number };
 type PendingReceipt = { id: string; paymentId: string; transactionDate: string; amount: number; paymentMethodName: string; referenceNumber?: string | null };
+type RejectedReceipt = { id: string; invoiceId: string; studentName: string; transactionDate: string; amount: number; paymentMethodName: string; referenceNumber?: string | null; rejectionReason?: string | null };
 type ExpenseCategorySummary = { category: number; categoryName: string; amount: number; count: number };
 type ExpenseRow = { id: string; title: string; category: number; categoryName: string; amount: number; expenseDate: string; status: number; statusName: string; paidAt?: string | null; receiptOriginalName?: string | null };
 type StudentBalance = { studentId: string; studentName: string; invoiceCount: number; remainingAmount: number };
@@ -66,6 +67,9 @@ type ReportData = {
   outstandingInvoiceCount: number;
   pendingReceiptAmount: number;
   pendingReceiptCount: number;
+  rejectedReceiptAmount: number;
+  rejectedReceiptCount: number;
+  rejectedReceipts: RejectedReceipt[];
   approvedExpenseAmount: number;
   approvedExpenseCount: number;
   paidExpenseAmount: number;
@@ -188,13 +192,14 @@ export default function FinancialReportsPage() {
       {error && <div role="alert" className="flex items-start gap-2 rounded-xl bg-status-danger-bg p-4 text-sm text-status-danger dark:bg-status-danger-bg dark:text-status-danger"><AlertCircle size={18} className="mt-0.5 shrink-0" />{error}</div>}
 
       {loading && !report ? <div className="rounded-2xl border border-border-default bg-surface-raised p-12 text-center text-sm text-content-muted  ">در حال دریافت گزارش...</div> : report && <>
-        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
+        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-7">
           <SummaryCard title="مبلغ فاکتورهای قطعی" value={report.invoicedAmount} icon={ReceiptText} hint={`${money(report.invoiceCount)} فاکتور`} />
           <SummaryCard title="وصول خالص" value={report.collectedAmount} icon={CircleDollarSign} hint="پس از کسر بازپرداخت‌ها" />
           <SummaryCard title="بازپرداخت‌ها" value={report.refundAmount} icon={RefreshCw} hint={`${money(report.refundCount)} بازپرداخت موفق`} />
           <SummaryCard title="مانده مطالبات" value={report.outstandingAmount} icon={Wallet} hint={`${money(report.outstandingInvoiceCount)} فاکتور باز`} />
           <SummaryCard title="مجموع تخفیف‌ها" value={report.discountAmount} icon={ReceiptText} hint="روی فاکتورهای قطعی بازه" />
           <SummaryCard title="دریافت در انتظار تأیید" value={report.pendingReceiptAmount} icon={CircleDollarSign} hint={`${money(report.pendingReceiptCount)} تراکنش در انتظار`} />
+          <SummaryCard title="رسیدهای ردشده" value={report.rejectedReceiptAmount} icon={AlertCircle} hint={`${money(report.rejectedReceiptCount)} رسید ردشده در بازه`} />
         </section>
 
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -291,6 +296,28 @@ export default function FinancialReportsPage() {
           </div>
         </section>
 
+        <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised">
+          <div className="border-b border-border-default p-4">
+            <h2 className="font-bold text-content-primary">رسیدهای ردشده در بازه انتخابی</h2>
+            <p className="mt-1 text-xs text-content-muted">این مبالغ وصول نشده‌اند و در مانده فاکتور باقی می‌مانند؛ دلیل رد برای پیگیری نمایش داده می‌شود.</p>
+          </div>
+          {report.rejectedReceipts.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">رسید ردشده‌ای در این بازه وجود ندارد.</p> :
+            <div role="region" aria-label="جدول رسیدهای ردشده" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30">
+              <table className="w-full min-w-[760px] text-right text-sm">
+                <thead className="bg-surface-subtle text-xs text-content-muted"><tr><th className="px-4 py-3">تاریخ</th><th className="px-4 py-3">هنرجو</th><th className="px-4 py-3">فاکتور</th><th className="px-4 py-3">مبلغ</th><th className="px-4 py-3">روش پرداخت</th><th className="px-4 py-3">شماره پیگیری</th><th className="px-4 py-3">دلیل رد</th></tr></thead>
+                <tbody className="divide-y divide-border-default">{report.rejectedReceipts.map(row => <tr key={row.id}>
+                  <td className="px-4 py-3 whitespace-nowrap">{dateText(row.transactionDate)}</td>
+                  <td className="px-4 py-3">{row.studentName}</td>
+                  <td className="px-4 py-3 font-mono text-xs">{row.invoiceId}</td>
+                  <td className="px-4 py-3 font-semibold text-status-danger">{money(row.amount)}</td>
+                  <td className="px-4 py-3">{row.paymentMethodName}</td>
+                  <td className="px-4 py-3">{row.referenceNumber || "—"}</td>
+                  <td className="px-4 py-3 whitespace-normal">{row.rejectionReason || "دلیلی ثبت نشده است"}</td>
+                </tr>)}</tbody>
+              </table>
+            </div>}
+        </section>
+
         <section className="grid gap-5 xl:grid-cols-2">
           <div className="rounded-2xl border border-border-default bg-surface-raised p-5  ">
             <h2 className="font-bold text-content-primary dark:text-content-primary">روند وصول روزانه</h2>
@@ -333,7 +360,7 @@ export default function FinancialReportsPage() {
           <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">بازپرداخت‌های موفق</h2><p className="mt-1 text-xs text-content-muted">این مبالغ از وصول خالص و روند جریان نقدی کسر شده‌اند</p></div>
           {report.refunds.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">بازپرداخت موفقی در این بازه ثبت نشده است.</p> : <div role="region" aria-label="جدول بازپرداخت‌های موفق" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[560px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">تاریخ بازپرداخت</th><th className="px-4 py-3">شناسه پرداخت</th><th className="px-4 py-3">مبلغ</th><th className="px-4 py-3">شماره پیگیری</th><th className="px-4 py-3">شرح</th></tr></thead><tbody className="divide-y divide-border-default">{report.refunds.map(row => <tr key={row.id}><td className="px-4 py-3">{dateText(row.transactionDate)}</td><td className="px-4 py-3 font-mono text-xs">{row.paymentId}</td><td className="px-4 py-3 font-semibold text-status-danger">{money(row.amount)}</td><td className="px-4 py-3">{row.referenceNumber || "—"}</td><td className="px-4 py-3">{row.description || "—"}</td></tr>)}</tbody></table></div>}
         </section>
-        <p className="text-xs leading-6 text-content-muted">مبالغ بر اساس واحد پولی ذخیره‌شده در سامانه نمایش داده می‌شوند. فاکتورهای پیش‌نویس و لغوشده از مبلغ فاکتورهای قطعی و خدمات حذف شده‌اند. بازپرداخت‌های موفق از وصول خالص کسر می‌شوند. دریافت‌های در انتظار تأیید در وصول خالص محاسبه نمی‌شوند. گزارش به شعبه فعال محدود است. مازاد فاکتورهای قطعی پس از هزینه‌های تأییدشده یک شاخص عملیاتی است و سود حسابداری محسوب نمی‌شود؛ جریان نقدی خالص نیز فقط دریافت‌های موفق پس از کسر بازپرداخت‌ها و هزینه‌های واقعاً پرداخت‌شده را نشان می‌دهد. مانده مطالبات و بدهی هنرجویان، وضعیت فعلی تمام فاکتورهای باز را نشان می‌دهد و به بازه تاریخ محدود نیست.</p>
+        <p className="text-xs leading-6 text-content-muted">مبالغ بر اساس واحد پولی ذخیره‌شده در سامانه نمایش داده می‌شوند. فاکتورهای پیش‌نویس و لغوشده از مبلغ فاکتورهای قطعی و خدمات حذف شده‌اند. بازپرداخت‌های موفق از وصول خالص کسر می‌شوند. دریافت‌های در انتظار تأیید و رسیدهای ردشده در وصول خالص محاسبه نمی‌شوند و مانده فاکتور را کاهش نمی‌دهند. گزارش به شعبه فعال محدود است. مازاد فاکتورهای قطعی پس از هزینه‌های تأییدشده یک شاخص عملیاتی است و سود حسابداری محسوب نمی‌شود؛ جریان نقدی خالص نیز فقط دریافت‌های موفق پس از کسر بازپرداخت‌ها و هزینه‌های واقعاً پرداخت‌شده را نشان می‌دهد. مانده مطالبات و بدهی هنرجویان، وضعیت فعلی تمام فاکتورهای باز را نشان می‌دهد و به بازه تاریخ محدود نیست.</p>
       </>}
     </main>
   );
