@@ -46,6 +46,10 @@ type PlacementCalendarItem = {
   id:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string;
   instrumentName:string; classroomName:string; assessedLevel:number|null;
 };
+type TeacherAvailabilityCalendarItem = {
+  id:string; startAtUtc:string; endAtUtc:string; isActive:boolean; isBooked:boolean;
+  name:string; classroomId:string; teacherId:string; teacherName:string;
+};
 function tehranDateKey(value:string) {
   const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(value));
   const get=(type:string)=>parts.find(x=>x.type===type)?.value??"";
@@ -57,16 +61,18 @@ function tehranTime(value:string) {
 export function TeacherSchedulePage() {
   const [sessions,setSessions]=useState<Session[]>([]);
   const [placements,setPlacements]=useState<PlacementCalendarItem[]>([]);
+  const [availability,setAvailability]=useState<TeacherAvailabilityCalendarItem[]>([]);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
   const load=useCallback(async()=>{
     setLoading(true);setError("");
     try{
-      const [lessonItems,placementItems]=await Promise.all([
+      const [lessonItems,placementItems,availabilityItems]=await Promise.all([
         apiFetch<Session[]>("/api/LessonSessions/teacher-mine"),
-        apiFetch<PlacementCalendarItem[]>("/api/PlacementSessions/teacher-mine")
+        apiFetch<PlacementCalendarItem[]>("/api/PlacementSessions/teacher-mine"),
+        apiFetch<TeacherAvailabilityCalendarItem[]>("/api/TeacherAvailability/mine")
       ]);
-      setSessions(lessonItems);setPlacements(placementItems);
+      setSessions(lessonItems);setPlacements(placementItems);setAvailability(availabilityItems);
     }catch(e){setError(e instanceof Error?e.message:"دریافت تقویم مدرس ناموفق بود.");}
     finally{setLoading(false);}
   },[]);
@@ -81,8 +87,13 @@ export function TeacherSchedulePage() {
       id:"placement-"+p.id,dateKey:tehranDateKey(p.startAtUtc),startLabel:tehranTime(p.startAtUtc),endLabel:tehranTime(p.endAtUtc),
       title:p.studentName,subtitle:p.instrumentName+" · تعیین سطح رایگان",kind:"placement" as const,status:({1:"برنامه‌ریزی‌شده",2:"در انتظار بررسی",3:"تأییدشده",4:"نیازمند اصلاح",5:"لغوشده",6:"عدم حضور"} as Record<number,string>)[p.status]??"نامشخص",
       teacherId:"self",teacherName:"برنامه مدرس",instrumentId:p.instrumentName,instrumentName:p.instrumentName,classroomName:p.classroomName
+    })),
+    ...availability.map(slot=>({
+      id:"availability-"+slot.id,dateKey:tehranDateKey(slot.startAtUtc),startLabel:tehranTime(slot.startAtUtc),endLabel:tehranTime(slot.endAtUtc),
+      title:"بازه قابل ارائه",subtitle:slot.name,kind:"availability" as const,status:!slot.isActive?"مسدود":slot.isBooked?"رزروشده":"آزاد",
+      teacherId:"self",teacherName:"برنامه مدرس",classroomName:slot.name
     }))
-  ],[sessions,placements]);
+  ],[sessions,placements,availability]);
   return <main dir="rtl" className="mx-auto w-full max-w-7xl space-y-4 px-4 py-7 sm:px-6">
     <header className="flex flex-wrap items-start justify-between gap-3">
       <div><p className="text-sm font-semibold text-elf">برنامه آموزشی</p><h2 className="mt-2 text-2xl font-extrabold">تقویم مدرس</h2><p className="mt-2 text-sm text-content-muted">کلاس‌های آموزشی و جلسات تعیین سطح رایگان؛ فقط برای مشاهده و پیگیری برنامه شخصی شما.</p></div>
