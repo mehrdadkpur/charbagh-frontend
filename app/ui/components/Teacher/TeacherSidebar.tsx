@@ -7,6 +7,7 @@ import { BookOpen, CalendarDays, ChevronLeft, ClipboardCheck, GraduationCap, Lay
 const items = [
   { href: "/teacher", title: "نمای کلی", description: "خلاصه فعالیت‌های آموزشی", icon: LayoutDashboard, exact: true },
   { href: "/teacher/assignments", title: "تخصیص‌های من", description: "پذیرش تخصیص‌های جدید", icon: ClipboardCheck },
+  { href: "/teacher/placement-sessions", title: "جلسات تعیین سطح", description: "ثبت ارزیابی پذیرش هنرجو", icon: GraduationCap },
   { href: "/teacher/students", title: "هنرجویان من", description: "فهرست هنرجویان تخصیص‌یافته", icon: Users },
   { href: "/teacher/schedule", title: "تقویم جلسات", description: "برنامه پیش‌رو", icon: CalendarDays },
   { href: "/teacher/sessions", title: "جلسات آموزشی", description: "حضور و غیاب و تکمیل جلسه", icon: ClipboardCheck },
