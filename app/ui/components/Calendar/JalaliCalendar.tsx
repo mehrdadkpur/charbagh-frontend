@@ -1,0 +1,129 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight, CalendarDays, List, Clock3, CalendarRange } from "lucide-react";
+import { jalaaliMonthLength, toGregorian, toJalaali } from "jalaali-js";
+
+export type JalaliCalendarEvent = {
+  id: string;
+  dateKey: string;
+  startLabel: string;
+  endLabel?: string;
+  title: string;
+  subtitle: string;
+  kind: "lesson" | "placement" | "availability";
+  status: string;
+  teacherId?: string;
+  teacherName?: string;
+  instrumentId?: string;
+  instrumentName?: string;
+  classroomName?: string | null;
+  detail?: string;
+};
+
+type ViewMode = "month" | "week" | "day" | "agenda";
+type Props = { events: JalaliCalendarEvent[]; loading?: boolean; title?: string; emptyText?: string };
+
+const weekdays = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
+const todayParts = () => {
+  const p = new Intl.DateTimeFormat("en-US-u-ca-persian", { timeZone: "Asia/Tehran", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date());
+  const get = (k: string) => Number(p.find(x => x.type === k)?.value);
+  return { year: get("year"), month: get("month"), day: get("day") };
+};
+const isoDay = (y: number, m: number, d: number) => {
+  const g = toGregorian(y, m, d);
+  return g.gy + "-" + String(g.gm).padStart(2, "0") + "-" + String(g.gd).padStart(2, "0");
+};
+const dateFromKey = (key: string) => new Date(key + "T12:00:00+03:30");
+const keyFromDate = (date: Date) => {
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+  const get = (k: string) => p.find(x => x.type === k)?.value ?? "";
+  return get("year") + "-" + get("month") + "-" + get("day");
+};
+const plusDays = (key: string, count: number) => {
+  const d = dateFromKey(key); d.setDate(d.getDate() + count); return keyFromDate(d);
+};
+const jalaliNumber = (n: number) => n.toLocaleString("fa-IR");
+const eventColor = (kind: JalaliCalendarEvent["kind"]) => kind === "lesson" ? "border-elf/30 bg-elf/10 text-elf" : kind === "placement" ? "border-sky-600/30 bg-sky-600/10 text-sky-700" : "border-amber-600/30 bg-amber-600/10 text-amber-700";
+const eventKindLabel = (kind: JalaliCalendarEvent["kind"]) => kind === "lesson" ? "کلاس آموزشی" : kind === "placement" ? "تعیین سطح" : "بازه آزاد";
+
+export function JalaliCalendar({ events, loading = false, title = "تقویم برنامه‌ها", emptyText = "برای این بازه رویدادی ثبت نشده است." }: Props) {
+  const initial = todayParts();
+  const [month, setMonth] = useState({ year: initial.year, month: initial.month });
+  const [selectedDate, setSelectedDate] = useState(isoDay(initial.year, initial.month, initial.day));
+  const [view, setView] = useState<ViewMode>("month");
+  const [teacher, setTeacher] = useState("all");
+  const [instrument, setInstrument] = useState("all");
+  const [kind, setKind] = useState("all");
+  const [status, setStatus] = useState("all");
+
+  const monthDays = useMemo(() => {
+    const first = toGregorian(month.year, month.month, 1);
+    const offset = (new Date(first.gy, first.gm - 1, first.gd).getDay() + 1) % 7;
+    const count = jalaaliMonthLength(month.year, month.month);
+    return [...Array(offset).fill(null), ...Array.from({ length: count }, (_, i) => ({ key: isoDay(month.year, month.month, i + 1), day: i + 1 }))];
+  }, [month]);
+  const teacherOptions = useMemo(() => Array.from(new Map(events.filter(e => e.teacherId && e.teacherName).map(e => [e.teacherId!, e.teacherName!])).entries()), [events]);
+  const instrumentOptions = useMemo(() => Array.from(new Map(events.filter(e => e.instrumentId && e.instrumentName).map(e => [e.instrumentId!, e.instrumentName!])).entries()), [events]);
+  const visibleEvents = useMemo(() => events.filter(e =>
+    (teacher === "all" || e.teacherId === teacher) &&
+    (instrument === "all" || e.instrumentId === instrument) &&
+    (kind === "all" || e.kind === kind) &&
+    (status === "all" || e.status === status)
+  ), [events, teacher, instrument, kind, status]);
+  const monthLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran", year: "numeric", month: "long" }).format(dateFromKey(isoDay(month.year, month.month, 15)));
+  const selectedLabel = new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(selectedDate));
+  const moveMonth = (delta: number) => setMonth(v => {
+    const total = v.year * 12 + v.month - 1 + delta;
+    return { year: Math.floor(total / 12), month: ((total % 12) + 12) % 12 + 1 };
+  });
+  const jumpToday = () => { const t = todayParts(); setMonth({ year: t.year, month: t.month }); setSelectedDate(isoDay(t.year, t.month, t.day)); };
+  const eventsForDay = (key: string) => visibleEvents.filter(e => e.dateKey === key).sort((a, b) => a.startLabel.localeCompare(b.startLabel));
+  const rangeKeys = view === "day" ? [selectedDate] : view === "week" ? (() => {
+    const d = dateFromKey(selectedDate); const offset = (d.getDay() + 1) % 7; const start = plusDays(selectedDate, -offset);
+    return Array.from({ length: 7 }, (_, i) => plusDays(start, i));
+  })() : view === "agenda" ? Array.from({ length: 30 }, (_, i) => plusDays(selectedDate, i)) : [];
+  const agendaEvents = rangeKeys.flatMap(key => eventsForDay(key).map(event => ({ key, event })));
+  const goToDate = (key: string) => {
+    setSelectedDate(key);
+    const g = dateFromKey(key);
+    const j = toJalaali(g.getFullYear(), g.getMonth() + 1, g.getDate());
+    setMonth({ year: j.jy, month: j.jm });
+  };
+  const renderEvent = (event: JalaliCalendarEvent, compact = false) => (
+    <div key={event.id} className={`rounded-lg border px-2 py-1.5 ${eventColor(event.kind)} ${compact ? "text-[10px]" : "text-xs"}`}>
+      <div className="flex items-center justify-between gap-1 font-bold"><span className="truncate">{event.startLabel}{event.endLabel ? "–" + event.endLabel : ""} · {event.title}</span></div>
+      {!compact && <><p className="mt-1 truncate opacity-90">{event.subtitle}</p><p className="mt-1 opacity-75">{eventKindLabel(event.kind)} · {event.status}{event.classroomName ? " · " + event.classroomName : ""}</p>{event.detail && <p className="mt-1 opacity-75">{event.detail}</p>}</>}
+    </div>
+  );
+
+  return <section dir="rtl" className="space-y-4 rounded-2xl border border-border-default bg-surface-raised p-4 sm:p-5">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div><h2 className="font-extrabold">{title}</h2><p className="mt-1 text-xs text-content-muted">تقویم شمسی · هفته از شنبه تا جمعه · منطقه زمانی تهران</p></div>
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" onClick={jumpToday} className="rounded-lg border border-border-default px-3 py-2 text-xs font-semibold">امروز</button>
+        <button type="button" onClick={() => moveMonth(-1)} aria-label="ماه قبل" className="rounded-lg border border-border-default p-2"><ChevronRight size={16}/></button>
+        <strong className="min-w-32 text-center text-sm">{monthLabel}</strong>
+        <button type="button" onClick={() => moveMonth(1)} aria-label="ماه بعد" className="rounded-lg border border-border-default p-2"><ChevronLeft size={16}/></button>
+      </div>
+    </div>
+    <div className="grid gap-2 sm:grid-cols-4">
+      <select aria-label="فیلتر مدرس" value={teacher} onChange={e => setTeacher(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه مدرس‌ها</option>{teacherOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
+      <select aria-label="فیلتر ساز" value={instrument} onChange={e => setInstrument(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه سازها</option>{instrumentOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
+      <select aria-label="نوع رویداد" value={kind} onChange={e => setKind(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه رویدادها</option><option value="lesson">کلاس آموزشی</option><option value="placement">تعیین سطح</option><option value="availability">بازه آزاد</option></select>
+      <select aria-label="وضعیت رویداد" value={status} onChange={e => setStatus(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه وضعیت‌ها</option>{Array.from(new Set(events.map(e => e.status))).map(s => <option key={s} value={s}>{s}</option>)}</select>
+    </div>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap gap-1">
+        {([{ id: "month", label: "ماه", icon: CalendarDays }, { id: "week", label: "هفته", icon: CalendarRange }, { id: "day", label: "روز", icon: Clock3 }, { id: "agenda", label: "فهرست", icon: List }] as const).map(item => <button key={item.id} type="button" onClick={() => setView(item.id)} className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold ${view === item.id ? "bg-elf text-white" : "border border-border-default text-content-secondary"}`}><item.icon size={14}/>{item.label}</button>)}
+      </div>
+      <span className="text-xs text-content-muted">{visibleEvents.length.toLocaleString("fa-IR")} رویداد</span>
+    </div>
+    {loading ? <div className="py-16 text-center text-sm text-content-muted">در حال دریافت رویدادهای تقویم...</div> : view === "month" ? <>
+      <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-content-muted">{weekdays.map(d => <div key={d} className="py-2">{d}</div>)}</div>
+      <div className="grid grid-cols-7 gap-1">{monthDays.map((day, i) => day === null ? <div key={"blank-" + i} className="min-h-24 rounded-lg bg-surface-subtle/40 sm:min-h-28"/> : <button key={day.key} type="button" onClick={() => setSelectedDate(day.key)} className={`min-h-24 rounded-lg border p-1 text-right sm:min-h-28 sm:p-2 ${selectedDate === day.key ? "border-elf bg-elf/10 ring-1 ring-elf" : "border-border-default bg-surface-page hover:bg-surface-subtle"}`}><span className="text-xs font-bold">{jalaliNumber(day.day)}</span><div className="mt-1 space-y-1">{eventsForDay(day.key).slice(0, 3).map(e => renderEvent(e, true))}{eventsForDay(day.key).length > 3 && <p className="text-[9px] text-content-muted">+{jalaliNumber(eventsForDay(day.key).length - 3)} مورد دیگر</p>}</div></button>)}</div>
+      <div className="space-y-3 border-t border-border-default pt-4"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">{selectedLabel}</h3><span className="text-xs text-content-muted">{eventsForDay(selectedDate).length.toLocaleString("fa-IR")} رویداد</span></div>{eventsForDay(selectedDate).length ? <div className="grid gap-2 lg:grid-cols-2">{eventsForDay(selectedDate).map(e => renderEvent(e))}</div> : <p className="rounded-xl border border-dashed border-border-default p-5 text-center text-sm text-content-muted">{emptyText}</p>}</div>
+    </> : <div className="space-y-2">{agendaEvents.length ? agendaEvents.map(({ key, event }) => <button key={event.id} type="button" onClick={() => goToDate(key)} className="block w-full rounded-xl border border-border-default bg-surface-page p-3 text-right hover:bg-surface-subtle"><p className="mb-2 text-xs font-bold text-content-muted">{new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(key))}</p>{renderEvent(event)}</button>) : <p className="rounded-xl border border-dashed border-border-default p-8 text-center text-sm text-content-muted">{emptyText}</p>}</div>}
+    <div className="flex flex-wrap gap-4 border-t border-border-default pt-3 text-[11px] text-content-muted"><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-elf"/>کلاس آموزشی</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-sky-600"/>تعیین سطح رایگان</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-amber-600"/>بازه آزاد مدرس</span></div>
+  </section>;
+}
