@@ -86,7 +86,7 @@ export default function MyLearningPage() {
     setLoading(true);
     setError("");
     try {
-      const assignmentResult = await apiFetch<LearningAssignment[]>("/api/LessonAssignments/mine", { includeBranch: false });
+      const assignmentResult = await apiFetch<LearningAssignment[]>("/api/LessonAssignments/mine");
       setAssignments(Array.isArray(assignmentResult) ? assignmentResult : []);
     } catch (e) {
       setError(e instanceof Error ? e.message : "دریافت مسیر آموزشی ناموفق بود.");
