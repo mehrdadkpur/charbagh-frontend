@@ -141,7 +141,7 @@ export default function StudentsPage() {
       const searchableFields = [
         student.firstName,
         student.lastName,
-        student.studentCode,
+        student.studentCode ?? "",
       ];
 
       const matchesQuery =
