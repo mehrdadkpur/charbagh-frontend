@@ -51,7 +51,6 @@ export default function EnrollmentStartPage() {
         const [instrumentResponse, requestsResponse] = await Promise.all([
           fetch(`${api}/api/Instruments/${instrumentId}`, { headers }),
           fetch(`${api}/api/EnrollmentRequests/mine`, { headers }),
-          fetch(`${api}/api/Teachers/public/instrument/${instrumentId}`),
         ]);
 
         if (!instrumentResponse.ok) throw new Error("اطلاعات ساز دریافت نشد.");
