@@ -44,7 +44,14 @@ const plusDays = (key: string, count: number) => {
   const d = dateFromKey(key); d.setDate(d.getDate() + count); return keyFromDate(d);
 };
 const jalaliNumber = (n: number) => n.toLocaleString("fa-IR");
-const eventColor = (kind: JalaliCalendarEvent["kind"]) => kind === "lesson" ? "border-elf/30 bg-elf/10 text-elf" : kind === "placement" ? "border-sky-600/30 bg-sky-600/10 text-sky-700" : "border-amber-600/30 bg-amber-600/10 text-amber-700";
+const eventColor = (event: JalaliCalendarEvent) => {
+  if (["لغوشده", "عدم حضور", "غیبت هنرجو", "غیبت مدرس", "برگزارنشده", "نیازمند اصلاح"].includes(event.status))
+    return "border-status-danger/30 bg-status-danger-bg text-status-danger";
+  if (["برگزارشده", "تأییدشده"].includes(event.status))
+    return "border-status-success/30 bg-status-success-bg text-status-success";
+  if (event.kind === "availability") return event.status === "آزاد" ? "border-amber-600/30 bg-amber-600/10 text-amber-700" : "border-border-strong bg-surface-subtle text-content-secondary";
+  return event.kind === "lesson" ? "border-elf/30 bg-elf/10 text-elf" : "border-sky-600/30 bg-sky-600/10 text-sky-700";
+};
 const eventKindLabel = (kind: JalaliCalendarEvent["kind"]) => kind === "lesson" ? "کلاس آموزشی" : kind === "placement" ? "تعیین سطح" : "بازه آزاد";
 
 export function JalaliCalendar({ events, loading = false, title = "تقویم برنامه‌ها", emptyText = "برای این بازه رویدادی ثبت نشده است." }: Props) {
@@ -56,6 +63,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   const [instrument, setInstrument] = useState("all");
   const [kind, setKind] = useState("all");
   const [status, setStatus] = useState("all");
+  const [selectedEventId, setSelectedEventId] = useState("");
 
   const monthDays = useMemo(() => {
     const first = toGregorian(month.year, month.month, 1);
@@ -73,6 +81,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   ), [events, teacher, instrument, kind, status]);
   const monthLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran", year: "numeric", month: "long" }).format(dateFromKey(isoDay(month.year, month.month, 15)));
   const selectedLabel = new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(selectedDate));
+  const selectedEvent = visibleEvents.find(e => e.id === selectedEventId) ?? null;
   const moveMonth = (delta: number) => {
     if (view === "month") {
       const total = month.year * 12 + month.month - 1 + delta;
@@ -103,7 +112,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
     setMonth({ year: j.jy, month: j.jm });
   };
   const renderEvent = (event: JalaliCalendarEvent, compact = false) => (
-    <div key={event.id} className={`rounded-lg border px-2 py-1.5 ${eventColor(event.kind)} ${compact ? "text-[10px]" : "text-xs"}`}>
+    <div key={event.id} role="button" tabIndex={0} aria-pressed={selectedEventId === event.id} onClick={(e) => { e.stopPropagation(); setSelectedEventId(event.id); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); setSelectedEventId(event.id); } }} className={`cursor-pointer rounded-lg border px-2 py-1.5 text-right ${eventColor(event)} ${selectedEventId === event.id ? "ring-2 ring-offset-1 ring-elf" : ""} ${compact ? "text-[10px]" : "text-xs"}`}>
       <div className="flex items-center justify-between gap-1 font-bold"><span className="truncate">{event.startLabel}{event.endLabel ? "–" + event.endLabel : ""} · {event.title}</span></div>
       {!compact && <><p className="mt-1 truncate opacity-90">{event.subtitle}</p><p className="mt-1 opacity-75">{eventKindLabel(event.kind)} · {event.status}{event.classroomName ? " · " + event.classroomName : ""}</p>{event.detail && <p className="mt-1 opacity-75">{event.detail}</p>}</>}
     </div>
@@ -147,6 +156,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
       </div>
       <div className="space-y-3 border-t border-border-default pt-4"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">{selectedLabel}</h3><span className="text-xs text-content-muted">{eventsForDay(selectedDate).length.toLocaleString("fa-IR")} رویداد</span></div>{eventsForDay(selectedDate).length ? <div className="grid gap-2 lg:grid-cols-2">{eventsForDay(selectedDate).map(e => renderEvent(e))}</div> : <p className="rounded-xl border border-dashed border-border-default p-5 text-center text-sm text-content-muted">{emptyText}</p>}</div>
     </> : view === "agenda" ? <div className="space-y-2">{agendaEvents.length ? agendaEvents.map(({ key, event }) => <button key={event.id} type="button" onClick={() => goToDate(key)} className="block w-full rounded-xl border border-border-default bg-surface-page p-3 text-right hover:bg-surface-subtle"><p className="mb-2 text-xs font-bold text-content-muted">{new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(key))}</p>{renderEvent(event)}</button>) : <p className="rounded-xl border border-dashed border-border-default p-8 text-center text-sm text-content-muted">{emptyText}</p>}</div> : <div className={`grid gap-2 ${view === "week" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-7" : "grid-cols-1"}`}>{rangeKeys.map(key => <section key={key} className="min-h-36 rounded-xl border border-border-default bg-surface-page p-3"><button type="button" onClick={() => setSelectedDate(key)} className={`mb-3 text-xs font-extrabold ${selectedDate === key ? "text-elf" : "text-content-muted"}`}>{new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(key))}</button><div className="space-y-2">{eventsForDay(key).length ? eventsForDay(key).map(e => renderEvent(e)) : <p className="py-4 text-center text-[11px] text-content-muted">بدون برنامه</p>}</div></section>)}</div>}
+    {selectedEvent && <section className="rounded-xl border border-elf/25 bg-surface-page p-4"><div className="flex items-start justify-between gap-3"><div><p className="text-[11px] font-bold text-elf">جزئیات رویداد · {eventKindLabel(selectedEvent.kind)}</p><h3 className="mt-1 font-extrabold">{selectedEvent.title}</h3><p className="mt-1 text-sm text-content-secondary">{selectedEvent.subtitle}</p></div><button type="button" onClick={() => setSelectedEventId("")} className="rounded-lg border border-border-default px-3 py-1.5 text-xs">بستن</button></div><div className="mt-3 grid gap-2 text-xs text-content-muted sm:grid-cols-3"><p>تاریخ: {new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(selectedEvent.dateKey))}</p><p>ساعت: {selectedEvent.startLabel}{selectedEvent.endLabel ? " تا " + selectedEvent.endLabel : ""}</p><p>وضعیت: {selectedEvent.status}</p>{selectedEvent.teacherName && <p>مدرس: {selectedEvent.teacherName}</p>}{selectedEvent.instrumentName && <p>ساز: {selectedEvent.instrumentName}</p>}{selectedEvent.classroomName && <p>اتاق: {selectedEvent.classroomName}</p>}{selectedEvent.detail && <p className="sm:col-span-3">{selectedEvent.detail}</p>}</div></section>}
     <div className="flex flex-wrap gap-4 border-t border-border-default pt-3 text-[11px] text-content-muted"><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-elf"/>کلاس آموزشی</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-sky-600"/>تعیین سطح رایگان</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-amber-600"/>بازه آزاد مدرس</span></div>
   </section>;
 }
