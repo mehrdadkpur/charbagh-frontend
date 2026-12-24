@@ -180,7 +180,7 @@ export interface IStudent {
   birthDate: string | null;
   email: string | null;
   profileImageUrl: string | null;
-  studentCode: string;
+  studentCode: string | null;
   registrationDate: string;
   status: number;
   biography: string | null;
