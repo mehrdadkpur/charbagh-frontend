@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CalendarClock, RefreshCw, UserRound, Music2, DoorOpen } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
+import { JalaliCalendar, type JalaliCalendarEvent } from "@/app/ui/components/Calendar/JalaliCalendar";
 
 type QueueItem = {
   id: string;
@@ -38,6 +39,7 @@ const dateTime = (value: string) => new Intl.DateTimeFormat("fa-IR", {
 export default function LessonSchedulingPage() {
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [slots, setSlots] = useState<Slot[]>([]);
+  const [calendarEvents, setCalendarEvents] = useState<JalaliCalendarEvent[]>([]);
   const [assignmentId, setAssignmentId] = useState("");
   const [slotId, setSlotId] = useState("");
   const [loading, setLoading] = useState(true);
@@ -49,12 +51,29 @@ export default function LessonSchedulingPage() {
     setLoading(true);
     setError("");
     try {
-      const [items, available] = await Promise.all([
+      const [items, available, calendar] = await Promise.all([
         apiFetch<QueueItem[]>("/api/LessonScheduling/queue"),
-        apiFetch<Slot[]>("/api/TeacherAvailability/mine")
+        apiFetch<Slot[]>("/api/TeacherAvailability/mine"),
+        apiFetch<any>("/api/LessonScheduling/calendar")
       ]);
       setQueue(items);
       setSlots(available);
+      const dateKey = (value: string) => {
+        if (value.length <= 10) return value.slice(0, 10);
+        const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(value));
+        const get = (k: string) => parts.find(x => x.type === k)?.value ?? "";
+        return get("year") + "-" + get("month") + "-" + get("day");
+      };
+      const time = (value: string | null) => value ? value.slice(0, 5) : "—";
+      const utcTime = (value: string) => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tehran", hour: "2-digit", minute: "2-digit" }).format(new Date(value));
+      const lessonStatus = (value: number) => ({ 1: "برنامه‌ریزی‌شده", 2: "برگزارشده", 3: "لغوشده", 4: "غیبت هنرجو", 5: "غیبت مدرس" } as Record<number, string>)[value] ?? "نامشخص";
+      const placementStatus = (value: number) => ({ 1: "برنامه‌ریزی‌شده", 2: "در انتظار بررسی", 3: "تأییدشده", 4: "نیازمند اصلاح", 5: "لغوشده", 6: "عدم حضور" } as Record<number, string>)[value] ?? "نامشخص";
+      const mapped: JalaliCalendarEvent[] = [
+        ...calendar.lessons.map((x: any) => ({ id: "lesson-" + x.id, dateKey: dateKey(x.sessionDate), startLabel: time(x.startTime), endLabel: time(x.endTime), title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "lesson" as const, status: lessonStatus(x.status), teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomName: x.classroomName })),
+        ...calendar.placements.map((x: any) => ({ id: "placement-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "placement" as const, status: placementStatus(x.status), teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomName: x.classroomName })),
+        ...calendar.availability.map((x: any) => ({ id: "availability-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.teacherName, subtitle: "ظرفیت اتاق: " + x.classroomCapacity, kind: "availability" as const, status: x.isBooked ? "رزروشده" : "آزاد", teacherId: x.teacherId, teacherName: x.teacherName, classroomName: x.classroomName }))
+      ];
+      setCalendarEvents(mapped);
       setAssignmentId(current => items.some(x => x.id === current && x.canSchedule)
         ? current : (items.find(x => x.canSchedule)?.id ?? ""));
     } catch (e) {
@@ -112,6 +131,8 @@ export default function LessonSchedulingPage() {
       <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">در انتظار پرداخت یا تکمیل پیش‌نیاز</p><p className="mt-2 text-2xl font-extrabold">{queue.filter(x=>!x.canSchedule).length.toLocaleString("fa-IR")}</p></div>
       <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">بازه‌های آزاد ثبت‌شده</p><p className="mt-2 text-2xl font-extrabold">{slots.filter(x=>!x.isBooked).length.toLocaleString("fa-IR")}</p></div>
     </section>
+
+    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." />
 
     <section className="rounded-2xl border border-border-default bg-surface-raised p-5 sm:p-6">
       <div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf"><CalendarClock size={20}/></span><div><h2 className="font-extrabold">ایجاد برنامه کلاس</h2><p className="mt-1 text-xs text-content-muted">ابتدا تخصیص آموزشی و سپس یکی از زمان‌های آزاد همان مدرس را انتخاب کنید.</p></div></div>
