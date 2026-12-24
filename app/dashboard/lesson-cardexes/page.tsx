@@ -27,6 +27,7 @@ type CardexRow = {
   invoiceTotal?: number | null;
 };
 type CardexDetail = Row & {
+  invoiceId?: string | null;
   audits?: Row[];
   scheduled?: Row;
   actual?: Row;
@@ -193,7 +194,8 @@ export default function LessonCardexManagementPage() {
           <textarea value={reason} onChange={e => setReason(e.target.value)} rows={3} maxLength={1000} placeholder="دلیل دقیق بازگشایی کارتکس را بنویسید..." className="mt-3 w-full rounded-xl border border-border-default bg-surface-page p-3 text-sm text-content-primary outline-none focus:border-elf"/>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><span className="text-xs text-content-muted">{reason.length}/1000 کاراکتر</span><button disabled={busy || !reason.trim()} onClick={() => void reopen()} className="rounded-xl bg-elf px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{busy ? "در حال انجام..." : "تأیید بازگشایی کارتکس"}</button></div>
         </div>}
-        {Number(detail.status) === 2 && !canReopen && <p className="text-xs text-content-muted">حساب شما مجوز بازگشایی کارتکس را ندارد.</p>}
+        {Number(detail.status) === 2 && detail.invoiceId && <p className="rounded-xl bg-status-warning-bg p-3 text-xs leading-6 text-status-warning">برای این کارتکس فاکتور صادر شده است؛ بازگشایی از مسیر کارتکس مجاز نیست تا سابقه مالی بدون تغییر باقی بماند. ابتدا واحد مالی باید فاکتور را تعیین تکلیف کند.</p>}
+        {Number(detail.status) === 2 && !detail.invoiceId && !canReopen && <p className="text-xs text-content-muted">حساب شما مجوز بازگشایی کارتکس را ندارد.</p>}
       </>}
     </section>}
     <div className="text-xs text-content-muted"><Link href="/dashboard/lesson-sessions" className="font-semibold text-elf">رفتن به مدیریت جلسات آموزشی</Link></div>
