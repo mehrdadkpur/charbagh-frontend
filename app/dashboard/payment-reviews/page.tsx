@@ -42,7 +42,7 @@ const asArray = (value: unknown): Receipt[] => {
 
 const money = (value: number) => Number(value ?? 0).toLocaleString("fa-IR") + " تومان";
 const cleanInvoiceTitle = (value: string | null) =>
-  value?.replace(/\\s*\\|\\s*CB-(?:INITIAL-ASSIGNMENT|SESSION):[0-9a-f-]+/gi, "").trim() || "فاکتور آموزشی";
+  value?.replace(/\s*\|\s*CB-(?:INITIAL-ASSIGNMENT|SESSION):[0-9a-f-]+/gi, "").trim() || "فاکتور آموزشی";
 
 export default function PaymentReviewsPage() {
   const [items, setItems] = useState<Receipt[]>([]);
