@@ -10,7 +10,7 @@ import EnrollmentIntakeActions from "@/app/ui/components/Education/EnrollmentInt
 type RequestItem = {
   id: string; studentId: string; studentName: string; studentCode: string | null; instrumentId: string; instrumentName: string; teacherId?: string | null;
   teacherName?: string | null; experienceLevel?: string | null; preferredSchedule?: string | null;
-  notes?: string | null; status: number; lessonAssignmentId?: string | null; reviewNotes?: string | null; createdAt: string; visitStartAtUtc?: string | null; visitEndAtUtc?: string | null; visitClassroomName?: string | null; intakeCompletedAt?: string | null; guardianFirstName?: string | null; guardianLastName?: string | null; guardianMobile?: string | null; guardianMobileVerifiedAt?: string | null; studentBirthDate?: string | null; studentNationalIdentificationNumber?: string | null;
+  notes?: string | null; status: number; lessonAssignmentId?: string | null; reviewNotes?: string | null; createdAt: string; visitStartAtUtc?: string | null; visitEndAtUtc?: string | null; visitClassroomName?: string | null; intakeCompletedAt?: string | null; guardianFirstName?: string | null; guardianLastName?: string | null; guardianMobile?: string | null; guardianMobileVerifiedAt?: string | null; studentBirthDate?: string | null; studentNationalIdentificationNumber?: string | null; placementSession?: { id: string; startAtUtc: string; endAtUtc: string; status: number; assessedLevel?: number | null; assessmentNotes?: string | null; reviewNotes?: string | null; classroomName: string; teacherName: string } | null;
 };
 const labels: Record<number, string> = { 1: "در انتظار بررسی", 2: "در حال بررسی", 3: "تأیید شده", 4: "رد شده", 5: "نیازمند اصلاح", 6: "تبدیل‌شده به تخصیص" };
 
