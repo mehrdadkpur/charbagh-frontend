@@ -200,6 +200,13 @@ const MENU_GROUPS: MenuGroup[] = [
         actions: ["View", "Manage"],
       },
       {
+        title: "بررسی رسیدهای پرداخت",
+        href: "/dashboard/payment-reviews",
+        icon: ClipboardCheck,
+        module: "Transactions",
+        actions: ["View", "Update"],
+      },
+      {
         title: "تراکنش‌ها",
         href: "/dashboard/transactions",
         icon: RefreshCw,
