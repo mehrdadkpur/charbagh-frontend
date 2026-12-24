@@ -289,7 +289,7 @@ export interface IUserBranchDetails {
 
 export interface IUserProfileDetails {
   id: string;
-  code: string;
+  code: string | null;
   status: number;
   secondaryCode?: string | null;
 }
