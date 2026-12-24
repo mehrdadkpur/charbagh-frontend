@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { apiFetch, apiFetchBlob } from "@/lib/apiFetch";
 import { CalendarDays, Download, GraduationCap, Music2, Users } from "lucide-react";
+import { jalaaliMonthLength, toGregorian } from "jalaali-js";
 
 type Assignment = { id:string; studentId:string; studentName:string; studentCode:string; instrumentName:string; bookTitle:string; status:number; startDate:string; endDate:string|null; sessionCount:number; scheduledSessionCount:number };
 type Session = { id:string; lessonAssignmentId:string; sessionDate:string; startTime:string; endTime:string; durationMinutes:number; studentId:string; studentName:string; studentCode:string; instrumentName:string; bookTitle:string; status:number; attendanceStatus:number|null; checkInAt:string|null; checkOutAt:string|null; practiceCount:number; lessonContentCount:number; evaluationId:string|null; evaluationScore:number|null; evaluationPracticeStatus:number|null; evaluationStrengths:string|null; evaluationWeaknesses:string|null; evaluationTeacherComment:string|null };
@@ -52,19 +53,23 @@ function tehranDateKey(value:string) {
 function tehranTime(value:string) {
   return new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit"}).format(new Date(value));
 }
-function isoDay(value:Date) {
-  return value.getFullYear()+"-"+String(value.getMonth()+1).padStart(2,"0")+"-"+String(value.getDate()).padStart(2,"0");
+function currentJalaliParts() {
+  const parts=new Intl.DateTimeFormat("en-US-u-ca-persian",{timeZone:"Asia/Tehran",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date());
+  const get=(type:string)=>Number(parts.find(x=>x.type===type)?.value);
+  return {year:get("year"),month:get("month"),day:get("day")};
+}
+function jalaliIsoDay(year:number,month:number,day:number) {
+  const g=toGregorian(year,month,day);
+  return g.gy+"-"+String(g.gm).padStart(2,"0")+"-"+String(g.gd).padStart(2,"0");
 }
 export function TeacherSchedulePage() {
   const [sessions,setSessions]=useState<Session[]>([]);
   const [placements,setPlacements]=useState<PlacementCalendarItem[]>([]);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
-  const nowParts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tehran",year:"numeric",month:"numeric"}).formatToParts(new Date());
-  const currentYear=Number(nowParts.find(x=>x.type==="year")?.value);
-  const currentMonth=Number(nowParts.find(x=>x.type==="month")?.value)-1;
-  const [month,setMonth]=useState(()=>new Date(currentYear,currentMonth,1));
-  const [selectedDate,setSelectedDate]=useState(()=>tehranDateKey(new Date().toISOString()));
+  const initialJalali=currentJalaliParts();
+  const [month,setMonth]=useState(()=>({year:initialJalali.year,month:initialJalali.month}));
+  const [selectedDate,setSelectedDate]=useState(()=>jalaliIsoDay(initialJalali.year,initialJalali.month,initialJalali.day));
   const load=useCallback(async()=>{
     setLoading(true);setError("");
     try{
@@ -78,17 +83,20 @@ export function TeacherSchedulePage() {
   },[]);
   useEffect(()=>{void load();},[load]);
   const days=useMemo(()=>{
-    const first=new Date(month.getFullYear(),month.getMonth(),1);
-    const count=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
-    const offset=(first.getDay()+1)%7;
-    return [...Array(offset).fill(null),...Array.from({length:count},(_,i)=>isoDay(new Date(month.getFullYear(),month.getMonth(),i+1)))];
+    const first=toGregorian(month.year,month.month,1);
+    const offset=(new Date(first.gy,first.gm-1,first.gd).getDay()+1)%7;
+    const count=jalaaliMonthLength(month.year,month.month);
+    return [...Array(offset).fill(null),...Array.from({length:count},(_,i)=>({key:jalaliIsoDay(month.year,month.month,i+1),day:i+1}))];
   },[month]);
   const selectedLesson=sessions.filter(x=>x.sessionDate.slice(0,10)===selectedDate);
   const selectedPlacement=placements.filter(x=>tehranDateKey(x.startAtUtc)===selectedDate);
   const lessonCountByDay=(day:string)=>sessions.filter(x=>x.sessionDate.slice(0,10)===day).length;
   const placementCountByDay=(day:string)=>placements.filter(x=>tehranDateKey(x.startAtUtc)===day).length;
-  const monthLabel=new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",year:"numeric",month:"long"}).format(new Date(month.getFullYear(),month.getMonth(),15));
-  const changeMonth=(delta:number)=>setMonth(value=>new Date(value.getFullYear(),value.getMonth()+delta,1));
+  const monthLabel=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",year:"numeric",month:"long"}).format(new Date(jalaliIsoDay(month.year,month.month,15)+"T12:00:00+03:30"));
+  const changeMonth=(delta:number)=>setMonth(value=>{
+    const total=value.year*12+(value.month-1)+delta;
+    return {year:Math.floor(total/12),month:((total%12)+12)%12+1};
+  });
   const placementLabel=(status:number)=>({1:"تعیین سطح · برنامه‌ریزی‌شده",2:"تعیین سطح · در انتظار بررسی",3:"تعیین سطح · تأییدشده",4:"تعیین سطح · نیازمند اصلاح",5:"تعیین سطح · لغوشده",6:"تعیین سطح · عدم حضور"} as Record<number,string>)[status]??"تعیین سطح";
   return <main dir="rtl" className="mx-auto w-full max-w-7xl space-y-6 px-4 py-7 sm:px-6">
     <header><p className="text-sm font-semibold text-elf">برنامه آموزشی</p><h2 className="mt-2 text-2xl font-extrabold">تقویم مدرس</h2><p className="mt-2 text-sm text-content-muted">جلسات آموزشی و تعیین سطح رایگان در یک تقویم یکپارچه نمایش داده می‌شوند.</p></header>
@@ -97,7 +105,7 @@ export function TeacherSchedulePage() {
       <Surface>
         <div className="mb-4 flex items-center justify-between gap-3"><button type="button" onClick={()=>changeMonth(-1)} className="rounded-lg border border-border-default px-3 py-2 text-sm">ماه قبل</button><h3 className="font-extrabold">{monthLabel}</h3><button type="button" onClick={()=>changeMonth(1)} className="rounded-lg border border-border-default px-3 py-2 text-sm">ماه بعد</button></div>
         <div className="grid grid-cols-7 gap-1 text-center text-xs font-bold text-content-muted">{["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"].map(x=><div key={x} className="py-2">{x}</div>)}</div>
-        <div className="grid grid-cols-7 gap-1">{days.map((day,index)=>day===null?<div key={"blank-"+index} className="min-h-16 rounded-lg bg-surface-subtle/40 sm:min-h-24"/>:<button key={day} type="button" onClick={()=>setSelectedDate(day)} className={`min-h-16 rounded-lg border p-1 text-right transition sm:min-h-24 sm:p-2 ${selectedDate===day?"border-elf bg-elf/10 ring-1 ring-elf":"border-border-default bg-surface-page hover:bg-surface-subtle"}`}><span className="text-xs font-bold">{Number(day.slice(-2)).toLocaleString("fa-IR")}</span><div className="mt-2 flex flex-wrap gap-1">{lessonCountByDay(day)>0&&<span className="rounded-full bg-elf px-1.5 py-0.5 text-[9px] text-white">{lessonCountByDay(day).toLocaleString("fa-IR")} آموزشی</span>}{placementCountByDay(day)>0&&<span className="rounded-full bg-sky-600 px-1.5 py-0.5 text-[9px] text-white">{placementCountByDay(day).toLocaleString("fa-IR")} تعیین سطح</span>}</div></button>)}</div>
+        <div className="grid grid-cols-7 gap-1">{days.map((day,index)=>day===null?<div key={"blank-"+index} className="min-h-16 rounded-lg bg-surface-subtle/40 sm:min-h-24"/>:<button key={day.key} type="button" onClick={()=>setSelectedDate(day.key)} className={`min-h-16 rounded-lg border p-1 text-right transition sm:min-h-24 sm:p-2 ${selectedDate===day.key?"border-elf bg-elf/10 ring-1 ring-elf":"border-border-default bg-surface-page hover:bg-surface-subtle"}`}><span className="text-xs font-bold">{day.day.toLocaleString("fa-IR")}</span><div className="mt-2 flex flex-wrap gap-1">{lessonCountByDay(day.key)>0&&<span className="rounded-full bg-elf px-1.5 py-0.5 text-[9px] text-white">{lessonCountByDay(day.key).toLocaleString("fa-IR")} آموزشی</span>}{placementCountByDay(day.key)>0&&<span className="rounded-full bg-sky-600 px-1.5 py-0.5 text-[9px] text-white">{placementCountByDay(day.key).toLocaleString("fa-IR")} تعیین سطح</span>}</div></button>)}</div>
         <div className="mt-4 flex flex-wrap gap-4 text-xs text-content-muted"><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-elf"/>جلسه آموزشی</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-sky-600"/>جلسه تعیین سطح رایگان</span></div>
       </Surface>
       <section className="space-y-3"><div className="flex items-center justify-between"><h3 className="font-extrabold">برنامه روز انتخاب‌شده</h3><span className="text-xs text-content-muted">{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",dateStyle:"full"}).format(new Date(selectedDate+"T12:00:00+03:30"))}</span></div>
