@@ -173,7 +173,7 @@ function ChildCard({ child }: { child: IParentStudentDetails }) {
               {child.firstName} {child.lastName}
             </h3>
             <p className="mt-1 text-xs text-content-muted dark:text-content-muted">
-              کد هنرآموزی: {child.studentCode}
+              کد هنرآموزی: {child.studentCode || "پس از تکمیل پذیرش صادر می‌شود"}
             </p>
           </div>
         </div>
