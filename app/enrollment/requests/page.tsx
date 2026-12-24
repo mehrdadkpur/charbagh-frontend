@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock3, LoaderCircle, Music2 } from "lucide-react";
-import { API_BASE_URL } from "@/lib/config";
+import { apiFetch } from "@/lib/apiFetch";
 import { ShamsiDateOnly } from "@/lib/shamsiDate";
 
 function asUtc(value:string){return new Date(/(Z|[+-]\d{2}:\d{2})$/.test(value)?value:value+"Z");}
@@ -17,12 +17,8 @@ export default function MyEnrollmentRequestsPage() {
     let active = true;
     async function load() {
       try {
-        const token = localStorage.getItem("accessToken");
-        if (!token) { window.location.replace("/login?returnUrl=" + encodeURIComponent("/profile/requests")); return; }
-        const response = await fetch(API_BASE_URL.replace(/\/+$/,"") + "/api/EnrollmentRequests/mine", { headers:{ Authorization:"Bearer " + token, Accept:"application/json" }, cache:"no-store" });
-        if (!response.ok) throw new Error("دریافت وضعیت درخواست‌ها ناموفق بود.");
-        const data = await response.json();
-        if (active) setItems(data);
+        const data = await apiFetch<Item[]>("/api/EnrollmentRequests/mine");
+        if (active) setItems(Array.isArray(data) ? data : []);
       } catch(e) { if(active) setError(e instanceof Error ? e.message : "خطای غیرمنتظره."); }
       finally { if(active) setLoading(false); }
     }
