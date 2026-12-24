@@ -192,7 +192,7 @@ const Notifications = () => {
     }
   };
 
-  if (!permissionsLoaded || (!canViewGuidances && !canViewBlogs && systemNotifications.length === 0)) return null;
+  if ((!permissionsLoaded && !systemNotificationsLoaded) || (!canViewGuidances && !canViewBlogs && systemNotifications.length === 0)) return null;
 
   return (
     <div className="relative font-Dana" ref={notificationRef}>
