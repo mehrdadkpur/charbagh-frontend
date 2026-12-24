@@ -8,7 +8,8 @@ import { ArrowRight, CheckCircle2, LoaderCircle, Music2 } from "lucide-react";
 import { API_BASE_URL } from "@/lib/config";
 
 type Instrument = { id: string; name: string };
-type ExistingRequest = { id: string; instrumentId: string; instrumentName: string; status: number; reviewNotes?: string | null; experienceLevel?: string | null; preferredSchedule?: string | null; notes?: string | null; studentCode: string; createdAt: string };
+type TeacherOption = { id: string; firstName: string; lastName: string; experienceYears?: number | null; biography?: string | null };
+type ExistingRequest = { id: string; instrumentId: string; instrumentName: string; teacherId?: string | null; status: number; reviewNotes?: string | null; experienceLevel?: string | null; preferredSchedule?: string | null; notes?: string | null; studentCode: string; createdAt: string };
 
 const api = API_BASE_URL.replace(/\/+$/, "");
 const statusLabels: Record<number, string> = {
@@ -24,6 +25,8 @@ export default function EnrollmentStartPage() {
   const router = useRouter();
   const [instrument, setInstrument] = useState<Instrument | null>(null);
   const [existing, setExisting] = useState<ExistingRequest | null>(null);
+  const [teachers, setTeachers] = useState<TeacherOption[]>([]);
+  const [preferredTeacherId, setPreferredTeacherId] = useState("");
   const [experienceLevel, setExperienceLevel] = useState("بدون تجربه");
   const [preferredSchedule, setPreferredSchedule] = useState("");
   const [notes, setNotes] = useState("");
@@ -48,6 +51,7 @@ export default function EnrollmentStartPage() {
         const [instrumentResponse, requestsResponse] = await Promise.all([
           fetch(`${api}/api/Instruments/${instrumentId}`, { headers }),
           fetch(`${api}/api/EnrollmentRequests/mine`, { headers }),
+          fetch(`${api}/api/Teachers/public/instrument/${instrumentId}`),
         ]);
 
         if (!instrumentResponse.ok) throw new Error("اطلاعات ساز دریافت نشد.");
@@ -58,7 +62,7 @@ export default function EnrollmentStartPage() {
           const requests: ExistingRequest[] = await requestsResponse.json();
           const current = requests.find((request) => request.instrumentId === instrumentId && [1, 2, 3, 5].includes(request.status));
           if (active && current) {
-            setExisting(current);
+            setExisting(current);\n            setPreferredTeacherId(current.teacherId || "");
             if (current.status === 5) {
               setExperienceLevel(current.experienceLevel || "بدون تجربه");
               setPreferredSchedule(current.preferredSchedule || "");
@@ -148,8 +152,13 @@ export default function EnrollmentStartPage() {
       <form onSubmit={handleSubmit} className="space-y-7 rounded-3xl border border-border-default bg-surface-raised p-5 shadow-sm sm:p-8">
         {existing?.status === 5 && <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm leading-7 text-amber-800 dark:text-amber-200">این درخواست نیازمند اصلاح است. توضیح آموزشگاه: {existing.reviewNotes || "لطفاً اطلاعات درخواست را بازبینی و دوباره ارسال کنید."}</div>}
         <section className="rounded-2xl border border-elf/15 bg-elf/5 p-4 text-sm leading-7 text-content-secondary">
-          <div className="mb-1 font-bold text-content-primary">تعیین مدرس توسط مسئول آموزش</div>
-          انتخاب مدرس در اختیار آموزشگاه است تا سازگاری تخصص مدرس، ظرفیت واقعی و برنامه شعبه بررسی شود. پس از بررسی درخواست، نتیجه و اطلاعات مرحله بعد در همین بخش نمایش داده می‌شود.
+          <div className="mb-2 font-bold text-content-primary">مدرس پیشنهادی شما <span className="font-normal text-content-muted">(اختیاری)</span></div>
+          <p className="mb-3">می‌توانید مدرس مورد علاقه‌تان را پیشنهاد دهید. انتخاب نهایی مدرس و زمان جلسه تعیین سطح با مسئول آموزش است.</p>
+          <select value={preferredTeacherId} onChange={(event) => setPreferredTeacherId(event.target.value)} disabled={existing?.status === 5} className="w-full rounded-xl border border-border-default bg-surface-raised px-4 py-3 text-sm text-content-primary outline-none focus:border-elf">
+            <option value="">انتخاب مدرس را به مسئول آموزش می‌سپارم</option>
+            {teachers.map(teacher => <option key={teacher.id} value={teacher.id}>{teacher.firstName} {teacher.lastName}{teacher.experienceYears != null ? ` · ${teacher.experienceYears.toLocaleString("fa-IR")} سال تجربه` : ""}</option>)}
+          </select>
+          {teachers.length === 0 && <p className="mt-2 text-xs text-content-muted">در حال حاضر مدرس فعالی برای این ساز در فهرست عمومی نمایش داده نشده است؛ مسئول آموزش مدرس مناسب را تعیین می‌کند.</p>}
         </section>
 
         <div className="h-px bg-border-default" />
