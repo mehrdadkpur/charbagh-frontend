@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { apiFetch, apiFetchBlob } from "@/lib/apiFetch";
 import { CalendarDays, Download, GraduationCap, Music2, Users } from "lucide-react";
 import { jalaaliMonthLength, toGregorian } from "jalaali-js";
+import { JalaliCalendar, type JalaliCalendarEvent } from "@/app/ui/components/Calendar/JalaliCalendar";
 
 type Assignment = { id:string; studentId:string; studentName:string; studentCode:string; instrumentName:string; bookTitle:string; status:number; startDate:string; endDate:string|null; sessionCount:number; scheduledSessionCount:number };
 type Session = { id:string; lessonAssignmentId:string; sessionDate:string; startTime:string; endTime:string; durationMinutes:number; studentId:string; studentName:string; studentCode:string; instrumentName:string; bookTitle:string; status:number; attendanceStatus:number|null; checkInAt:string|null; checkOutAt:string|null; practiceCount:number; lessonContentCount:number; evaluationId:string|null; evaluationScore:number|null; evaluationPracticeStatus:number|null; evaluationStrengths:string|null; evaluationWeaknesses:string|null; evaluationTeacherComment:string|null };
@@ -68,9 +69,6 @@ export function TeacherSchedulePage() {
   const [placements,setPlacements]=useState<PlacementCalendarItem[]>([]);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
-  const initialJalali=currentJalaliParts();
-  const [month,setMonth]=useState(()=>({year:initialJalali.year,month:initialJalali.month}));
-  const [selectedDate,setSelectedDate]=useState(()=>jalaliIsoDay(initialJalali.year,initialJalali.month,initialJalali.day));
   const load=useCallback(async()=>{
     setLoading(true);setError("");
     try{
@@ -83,39 +81,25 @@ export function TeacherSchedulePage() {
     finally{setLoading(false);}
   },[]);
   useEffect(()=>{void load();},[load]);
-  const days=useMemo(()=>{
-    const first=toGregorian(month.year,month.month,1);
-    const offset=(new Date(first.gy,first.gm-1,first.gd).getDay()+1)%7;
-    const count=jalaaliMonthLength(month.year,month.month);
-    return [...Array(offset).fill(null),...Array.from({length:count},(_,i)=>({key:jalaliIsoDay(month.year,month.month,i+1),day:i+1}))];
-  },[month]);
-  const selectedLesson=sessions.filter(x=>x.sessionDate.slice(0,10)===selectedDate);
-  const selectedPlacement=placements.filter(x=>tehranDateKey(x.startAtUtc)===selectedDate);
-  const lessonCountByDay=(day:string)=>sessions.filter(x=>x.sessionDate.slice(0,10)===day).length;
-  const placementCountByDay=(day:string)=>placements.filter(x=>tehranDateKey(x.startAtUtc)===day).length;
-  const monthLabel=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",year:"numeric",month:"long"}).format(new Date(jalaliIsoDay(month.year,month.month,15)+"T12:00:00+03:30"));
-  const changeMonth=(delta:number)=>setMonth(value=>{
-    const total=value.year*12+(value.month-1)+delta;
-    return {year:Math.floor(total/12),month:((total%12)+12)%12+1};
-  });
-  const placementLabel=(status:number)=>({1:"تعیین سطح · برنامه‌ریزی‌شده",2:"تعیین سطح · در انتظار بررسی",3:"تعیین سطح · تأییدشده",4:"تعیین سطح · نیازمند اصلاح",5:"تعیین سطح · لغوشده",6:"تعیین سطح · عدم حضور"} as Record<number,string>)[status]??"تعیین سطح";
-  return <main dir="rtl" className="mx-auto w-full max-w-7xl space-y-6 px-4 py-7 sm:px-6">
-    <header><p className="text-sm font-semibold text-elf">برنامه آموزشی</p><h2 className="mt-2 text-2xl font-extrabold">تقویم مدرس</h2><p className="mt-2 text-sm text-content-muted">جلسات آموزشی و تعیین سطح رایگان در یک تقویم یکپارچه نمایش داده می‌شوند.</p></header>
+  const events=useMemo<JalaliCalendarEvent[]>(()=>[
+    ...sessions.map(s=>({
+      id:"lesson-"+s.id,dateKey:s.sessionDate.slice(0,10),startLabel:s.startTime?.slice(0,5)??"—",endLabel:s.endTime?.slice(0,5),
+      title:s.studentName,subtitle:s.instrumentName+" · "+s.bookTitle,kind:"lesson" as const,status:statusLabel(s.status),
+      teacherId:"self",teacherName:"برنامه مدرس",instrumentId:s.instrumentName,instrumentName:s.instrumentName
+    })),
+    ...placements.map(p=>({
+      id:"placement-"+p.id,dateKey:tehranDateKey(p.startAtUtc),startLabel:tehranTime(p.startAtUtc),endLabel:tehranTime(p.endAtUtc),
+      title:p.studentName,subtitle:p.instrumentName+" · تعیین سطح رایگان",kind:"placement" as const,status:({1:"برنامه‌ریزی‌شده",2:"در انتظار بررسی",3:"تأییدشده",4:"نیازمند اصلاح",5:"لغوشده",6:"عدم حضور"} as Record<number,string>)[p.status]??"نامشخص",
+      teacherId:"self",teacherName:"برنامه مدرس",instrumentId:p.instrumentName,instrumentName:p.instrumentName,classroomName:p.classroomName
+    }))
+  ],[sessions,placements]);
+  return <main dir="rtl" className="mx-auto w-full max-w-7xl space-y-4 px-4 py-7 sm:px-6">
+    <header className="flex flex-wrap items-start justify-between gap-3">
+      <div><p className="text-sm font-semibold text-elf">برنامه آموزشی</p><h2 className="mt-2 text-2xl font-extrabold">تقویم مدرس</h2><p className="mt-2 text-sm text-content-muted">کلاس‌های آموزشی و جلسات تعیین سطح رایگان؛ فقط برای مشاهده و پیگیری برنامه شخصی شما.</p></div>
+      <button type="button" onClick={()=>void load()} disabled={loading} className="rounded-xl border border-border-default px-4 py-2 text-sm font-semibold disabled:opacity-50">بروزرسانی تقویم</button>
+    </header>
     {error&&<Message danger>{error}</Message>}
-    {loading?<p className="py-10 text-center text-sm text-content-muted">در حال دریافت تقویم...</p>:<>
-      <Surface>
-        <div className="mb-4 flex items-center justify-between gap-3"><button type="button" onClick={()=>changeMonth(-1)} className="rounded-lg border border-border-default px-3 py-2 text-sm">ماه قبل</button><h3 className="font-extrabold">{monthLabel}</h3><button type="button" onClick={()=>changeMonth(1)} className="rounded-lg border border-border-default px-3 py-2 text-sm">ماه بعد</button></div>
-        <div className="grid grid-cols-7 gap-1 text-center text-xs font-bold text-content-muted">{["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"].map(x=><div key={x} className="py-2">{x}</div>)}</div>
-        <div className="grid grid-cols-7 gap-1">{days.map((day,index)=>day===null?<div key={"blank-"+index} className="min-h-16 rounded-lg bg-surface-subtle/40 sm:min-h-24"/>:<button key={day.key} type="button" onClick={()=>setSelectedDate(day.key)} className={`min-h-16 rounded-lg border p-1 text-right transition sm:min-h-24 sm:p-2 ${selectedDate===day.key?"border-elf bg-elf/10 ring-1 ring-elf":"border-border-default bg-surface-page hover:bg-surface-subtle"}`}><span className="text-xs font-bold">{day.day.toLocaleString("fa-IR")}</span><div className="mt-2 flex flex-wrap gap-1">{lessonCountByDay(day.key)>0&&<span className="rounded-full bg-elf px-1.5 py-0.5 text-[9px] text-white">{lessonCountByDay(day.key).toLocaleString("fa-IR")} آموزشی</span>}{placementCountByDay(day.key)>0&&<span className="rounded-full bg-sky-600 px-1.5 py-0.5 text-[9px] text-white">{placementCountByDay(day.key).toLocaleString("fa-IR")} تعیین سطح</span>}</div></button>)}</div>
-        <div className="mt-4 flex flex-wrap gap-4 text-xs text-content-muted"><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-elf"/>جلسه آموزشی</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-sky-600"/>جلسه تعیین سطح رایگان</span></div>
-      </Surface>
-      <section className="space-y-3"><div className="flex items-center justify-between"><h3 className="font-extrabold">برنامه روز انتخاب‌شده</h3><span className="text-xs text-content-muted">{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",dateStyle:"full"}).format(new Date(selectedDate+"T12:00:00+03:30"))}</span></div>
-        {selectedLesson.length===0&&selectedPlacement.length===0?<Message>برای این روز جلسه‌ای برنامه‌ریزی نشده است.</Message>:<div className="space-y-3">
-          {selectedLesson.map(s=><article key={"lesson-"+s.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-elf/20 bg-surface-raised p-4"><div><span className="text-[11px] font-bold text-elf">جلسه آموزشی</span><h4 className="mt-1 font-bold">{s.studentName}</h4><p className="mt-1 text-sm text-content-secondary">{dateTimeLabel(s.sessionDate,s.startTime)} تا {s.endTime.slice(0,5)}</p><p className="mt-1 text-xs text-content-muted">{s.instrumentName} · {s.bookTitle} · {s.durationMinutes} دقیقه</p></div><span className="rounded-full bg-elf/10 px-3 py-1.5 text-xs font-semibold text-elf">{statusLabel(s.status)}</span></article>)}
-          {selectedPlacement.map(p=><article key={"placement-"+p.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-600/20 bg-surface-raised p-4"><div><span className="text-[11px] font-bold text-sky-700">جلسه تعیین سطح رایگان</span><h4 className="mt-1 font-bold">{p.studentName}</h4><p className="mt-1 text-sm text-content-secondary">{tehranTime(p.startAtUtc)} تا {tehranTime(p.endAtUtc)}</p><p className="mt-1 text-xs text-content-muted">{p.instrumentName} · اتاق {p.classroomName}</p></div><span className="rounded-full bg-sky-600/10 px-3 py-1.5 text-xs font-semibold text-sky-700">{placementLabel(p.status)}</span></article>)}
-        </div>}
-      </section>
-    </>}
+    <JalaliCalendar events={events} loading={loading} title="برنامه من" emptyText="برای این بازه برنامه‌ای ثبت نشده است."/>
   </main>;
 }
 
