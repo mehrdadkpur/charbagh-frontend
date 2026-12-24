@@ -15,6 +15,7 @@ type JourneyRequest = {
   intakeCompletedAt?: string | null;
   studentCode?: string | null;
   lessonAssignmentId?: string | null;
+  placementSession?: { id: string; startAtUtc: string; endAtUtc: string; status: number; assessedLevel?: number | null; classroomName: string; teacherName: string; reviewNotes?: string | null } | null;
 };
 
 type Props = {
@@ -60,22 +61,23 @@ export default function EnrollmentJourney({ requests, hasAssignment }: Props) {
   const rejected = status === 4;
   const needsRevision = status === 5;
   const approved = status === 3 || status === 6;
-  const scheduled = Boolean(latest.visitStartAtUtc);
+  const placement = latest.placementSession ?? null;
+  const scheduled = Boolean(placement && placement.status !== 5 && placement.status !== 6);
   const intakeDone = Boolean(latest.intakeCompletedAt);
   const assignmentDone = hasAssignment || Boolean(latest.lessonAssignmentId) || status === 6;
 
-  const reviewDone = approved || scheduled || intakeDone;
+  const reviewDone = approved || (placement?.status === 3) || intakeDone;
   const reviewCurrent = !reviewDone && (status === 1 || status === 2 || needsRevision);
   const reviewState: StepState = rejected || needsRevision ? "attention" : reviewDone ? "done" : reviewCurrent ? "current" : "upcoming";
-  const appointmentState: StepState = intakeDone ? "done" : scheduled ? "current" : approved ? "current" : "upcoming";
-  const intakeState: StepState = intakeDone ? "done" : scheduled || approved ? "current" : "upcoming";
+  const appointmentState: StepState = placement?.status === 3 ? "done" : scheduled ? (placement?.status === 4 ? "attention" : "current") : "upcoming";
+  const intakeState: StepState = intakeDone ? "done" : placement?.status === 3 ? "current" : "upcoming";
   const assignmentState: StepState = assignmentDone ? "done" : intakeDone ? "current" : "upcoming";
 
   const steps: { title: string; detail: string; state: StepState; icon: typeof Check; meta?: string }[] = [
     { title: "ساخت حساب کاربری", detail: "حساب چهارباغ شما ایجاد شده و آماده پیگیری مسیر آموزشی است.", state: "done", icon: Check },
     { title: "ثبت درخواست ساز", detail: `درخواست یادگیری ${latest.instrumentName} ثبت شده است.`, state: "done", icon: Music2, meta: `ثبت درخواست: ${ShamsiDateOnly(latest.createdAt)}` },
     { title: "بررسی توسط مسئول آموزش", detail: rejected ? "این درخواست تأیید نشده است. برای راهنمایی با آموزشگاه در ارتباط باشید." : needsRevision ? "برای ادامه مسیر، اطلاعات یا توضیحات درخواست باید تکمیل شود." : approved ? "درخواست شما بررسی و تأیید شده است." : status === 2 ? "مسئول آموزش در حال بررسی درخواست شماست." : "درخواست شما در صف بررسی مسئول آموزش قرار دارد.", state: reviewState, icon: ClipboardCheck },
-    { title: "جلسه تعیین سطح رایگان", detail: intakeDone ? "مرحله پذیرش و اطلاعات حضوری تکمیل شده است." : scheduled ? "جلسه رایگان شما برنامه‌ریزی شده است." : "مسئول آموزش پس از هماهنگی با مدرس، زمان جلسه را در اینجا اعلام می‌کند.", state: appointmentState, icon: CalendarClock, meta: scheduled ? `${ShamsiDateOnly(latest.visitStartAtUtc!)}${latest.visitClassroomName ? ` · ${latest.visitClassroomName}` : ""}` : undefined },
+    { title: "جلسه تعیین سطح رایگان", detail: placement?.status === 3 ? "مدرس ارزیابی را ثبت کرده و مسئول آموزش نتیجه را تأیید کرده است." : placement?.status === 2 ? "جلسه برگزار شده و ارزیابی مدرس در انتظار تأیید مسئول آموزش است." : placement?.status === 4 ? "نتیجه ارزیابی نیازمند اصلاح است؛ آموزشگاه زمان‌بندی مجدد را انجام می‌دهد." : scheduled ? "جلسه رایگان شما برنامه‌ریزی شده است." : "مسئول آموزش پس از هماهنگی با مدرس، زمان جلسه را در اینجا اعلام می‌کند.", state: appointmentState, icon: CalendarClock, meta: placement ? `${ShamsiDateOnly(placement.startAtUtc)} · ${placement.classroomName}` : undefined },
     { title: "تکمیل پرونده هنرجویی", detail: intakeDone ? "اطلاعات تکمیلی پرونده ثبت شده است." : "پس از تعیین سطح و تأیید نهایی، اطلاعات تکمیلی شما ثبت خواهد شد.", state: intakeState, icon: FileText, meta: latest.studentCode ? `شماره هنرجویی: ${latest.studentCode}` : undefined },
     { title: "شروع مسیر آموزشی", detail: assignmentDone ? `تخصیص آموزشی شما ثبت شده است${latest.teacherName ? ` · مدرس: ${latest.teacherName}` : ""}.` : "پس از تکمیل پرونده، تخصیص مدرس و برنامه کلاس‌ها انجام می‌شود.", state: assignmentState, icon: GraduationCap },
   ];
