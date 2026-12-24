@@ -237,7 +237,7 @@ export interface IParentStudentDetails {
   studentId: string;
   firstName: string;
   lastName: string;
-  studentCode: string;
+  studentCode: string | null;
   birthDate: string | null;
   profileImageUrl: string | null;
   status: number;
