@@ -27,6 +27,7 @@ type Slot = {
   startAtUtc: string;
   endAtUtc: string;
   isBooked: boolean;
+  isActive: boolean;
   name: string;
   classroomId: string;
   teacherName: string;
@@ -34,7 +35,7 @@ type Slot = {
 type CalendarPayload = {
   lessons: Array<{ id:string; sessionDate:string; startTime:string|null; endTime:string|null; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomName:string|null }>;
   placements: Array<{ id:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomName:string }>;
-  availability: Array<{ id:string; teacherId:string; teacherName:string; startAtUtc:string; endAtUtc:string; isBooked:boolean; classroomName:string; classroomCapacity:number }>;
+  availability: Array<{ id:string; teacherId:string; teacherName:string; startAtUtc:string; endAtUtc:string; isBooked:boolean; isActive:boolean; classroomName:string; classroomCapacity:number }>;
 };
 const money = (value: number) => new Intl.NumberFormat("fa-IR").format(value) + " تومان";
 const dateTime = (value: string) => new Intl.DateTimeFormat("fa-IR", {
@@ -92,7 +93,7 @@ export default function LessonSchedulingPage() {
 
   const selected = queue.find(x => x.id === assignmentId) ?? null;
   const eligibleSlots = useMemo(() => selected
-    ? slots.filter(x => x.teacherId === selected.teacherId && !x.isBooked)
+    ? slots.filter(x => x.teacherId === selected.teacherId && x.isActive && !x.isBooked)
     : [], [slots, selected]);
   useEffect(() => {
     setSlotId(current => eligibleSlots.some(x => x.id === current) ? current : "");
@@ -134,7 +135,7 @@ export default function LessonSchedulingPage() {
     <section className="grid gap-4 sm:grid-cols-3">
       <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">تخصیص‌های قابل زمان‌بندی</p><p className="mt-2 text-2xl font-extrabold">{queue.filter(x=>x.canSchedule).length.toLocaleString("fa-IR")}</p></div>
       <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">در انتظار پرداخت یا تکمیل پیش‌نیاز</p><p className="mt-2 text-2xl font-extrabold">{queue.filter(x=>!x.canSchedule).length.toLocaleString("fa-IR")}</p></div>
-      <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">بازه‌های آزاد ثبت‌شده</p><p className="mt-2 text-2xl font-extrabold">{slots.filter(x=>!x.isBooked).length.toLocaleString("fa-IR")}</p></div>
+      <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">بازه‌های آزاد ثبت‌شده</p><p className="mt-2 text-2xl font-extrabold">{slots.filter(x=>x.isActive&&!x.isBooked).length.toLocaleString("fa-IR")}</p></div>
     </section>
 
     <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." />
