@@ -9,7 +9,7 @@ import { API_BASE_URL } from "@/lib/config";
 
 type Instrument = { id: string; name: string };
 type TeacherOption = { id: string; firstName: string; lastName: string; experienceYears?: number | null; biography?: string | null };
-type ExistingRequest = { id: string; instrumentId: string; instrumentName: string; teacherId?: string | null; status: number; reviewNotes?: string | null; experienceLevel?: string | null; preferredSchedule?: string | null; notes?: string | null; studentCode: string; createdAt: string };
+type ExistingRequest = { id: string; instrumentId: string; instrumentName: string; teacherId?: string | null; status: number; reviewNotes?: string | null; experienceLevel?: string | null; preferredSchedule?: string | null; notes?: string | null; studentCode: string | null; createdAt: string };
 
 const api = API_BASE_URL.replace(/\/+$/, "");
 const statusLabels: Record<number, string> = {
@@ -130,7 +130,7 @@ export default function EnrollmentStartPage() {
         <h1 className="text-2xl font-bold">درخواست ثبت‌نام شما قبلاً ثبت شده است</h1>
         <p className="mt-3 leading-8 text-content-secondary">برای ساز {existing.instrumentName} یک درخواست با وضعیت «{statusLabels[existing.status] || "در حال بررسی"}» دارید. پس از بررسی آموزشگاه، نتیجه از همین بخش قابل پیگیری است.</p>
         <div className="mt-6 rounded-2xl bg-surface-subtle p-5 text-sm leading-8">
-          <p>شماره هنرجویی: <strong>{existing.studentCode}</strong></p>
+          <p>{existing.studentCode ? <>شماره هنرجویی: <strong>{existing.studentCode}</strong></> : "شماره هنرجویی پس از تأیید تعیین سطح و تکمیل پرونده صادر می‌شود."}</p>
           
           {existing.reviewNotes && <p>توضیح آموزشگاه: {existing.reviewNotes}</p>}
         </div>
