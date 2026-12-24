@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { apiFetch } from "@/lib/apiFetch";
 import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 import { ShamsiDateOnly, ShamsiMonth } from "@/lib/shamsiDate";
-import { RefreshCw, Wallet, ReceiptText, CircleDollarSign, AlertCircle, TrendingUp, Activity } from "lucide-react";
+import { RefreshCw, Wallet, ReceiptText, CircleDollarSign, AlertCircle, TrendingUp, Activity, FileSpreadsheet } from "lucide-react";
 
 type DailyPayment = { date: string; amount: number; count: number };
 type MonthlyPayment = { month: string; amount: number; count: number };
@@ -146,6 +147,31 @@ export default function FinancialReportsPage() {
 
   useEffect(() => { void load(); }, [load]);
 
+  const exportCsv = () => {
+    if (!report) return;
+    const rows: (string | number | null | undefined)[][] = [
+      ["نوع رکورد", "تاریخ", "شناسه فاکتور", "هنرجو", "مبلغ", "روش پرداخت", "شماره پیگیری", "وضعیت", "توضیحات"],
+      ...report.payments.map(row => ["دریافت موفق", dateText(row.paymentDate), row.invoiceId, "", row.amount, row.paymentMethodName, row.referenceNumber, "تأییدشده", row.note]),
+      ...report.pendingReceipts.map(row => ["رسید در انتظار", dateText(row.transactionDate), "", "", row.amount, row.paymentMethodName, row.referenceNumber, "در انتظار بررسی", `شناسه پرداخت: ${row.paymentId}`]),
+      ...report.rejectedReceipts.map(row => ["رسید ردشده", dateText(row.transactionDate), row.invoiceId, row.studentName, row.amount, row.paymentMethodName, row.referenceNumber, "ردشده", row.rejectionReason]),
+      ...report.outstandingInvoices.map(row => ["فاکتور تسویه‌نشده", dateText(row.invoiceDate), row.invoiceId, row.studentName, row.remainingAmount, "", "", "دارای مانده", `مبلغ کل: ${row.totalAmount}؛ پرداخت‌شده: ${row.paidAmount}`]),
+      ...report.refunds.map(row => ["بازپرداخت موفق", dateText(row.transactionDate), "", "", row.amount, "", row.referenceNumber, "موفق", `شناسه پرداخت: ${row.paymentId}؛ ${row.description ?? ""}`]),
+      ...report.expenses.map(row => ["هزینه", dateText(row.expenseDate), "", "", row.amount, "", "", expenseStatusLabel(row.status), `${row.title}؛ ${expenseCategoryLabel(row.category)}`]),
+    ];
+    const escapeCell = (value: string | number | null | undefined) =>
+      `"${String(value ?? "").replace(/"/g, '""')}"`;
+    const csv = "\uFEFF" + rows.map(row => row.map(escapeCell).join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `charbagh-financial-report-${fromDate}-${toDate}.csv`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  };
+
   const maxDaily = useMemo(
     () => Math.max(1, ...(report?.dailyPayments.map(item => item.amount) ?? [])),
     [report],
@@ -172,9 +198,14 @@ export default function FinancialReportsPage() {
           <h1 className="text-2xl font-bold text-content-primary dark:text-content-primary">گزارش‌های مالی</h1>
           <p className="mt-1 text-sm text-content-muted">نمای کلی درآمد، وصول مطالبات و وضعیت بدهی هنرجویان</p>
         </div>
-        <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf disabled:cursor-not-allowed disabled:opacity-50">
-          <RefreshCw size={16} className={loading ? "animate-spin" : ""} /> بروزرسانی گزارش
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={exportCsv} disabled={!report || loading} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf disabled:cursor-not-allowed disabled:opacity-50">
+            <FileSpreadsheet size={16} /> خروجی CSV
+          </button>
+          <button type="button" onClick={() => void load()} disabled={loading} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border-default px-4 py-2.5 text-sm transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf disabled:cursor-not-allowed disabled:opacity-50">
+            <RefreshCw size={16} className={loading ? "animate-spin" : ""} /> بروزرسانی گزارش
+          </button>
+        </div>
       </header>
 
       <section className="flex flex-col gap-3 rounded-2xl border border-border-default bg-surface-raised p-4 sm:flex-row sm:items-end sm:p-5">
@@ -308,7 +339,7 @@ export default function FinancialReportsPage() {
                 <tbody className="divide-y divide-border-default">{report.rejectedReceipts.map(row => <tr key={row.id}>
                   <td className="px-4 py-3 whitespace-nowrap">{dateText(row.transactionDate)}</td>
                   <td className="px-4 py-3">{row.studentName}</td>
-                  <td className="px-4 py-3 font-mono text-xs">{row.invoiceId}</td>
+                  <td className="px-4 py-3 font-mono text-xs"><Link href={`/dashboard/invoices/${row.invoiceId}`} className="text-elf hover:underline" title="مشاهده جزئیات فاکتور">{row.invoiceId}</Link></td>
                   <td className="px-4 py-3 font-semibold text-status-danger">{money(row.amount)}</td>
                   <td className="px-4 py-3">{row.paymentMethodName}</td>
                   <td className="px-4 py-3">{row.referenceNumber || "—"}</td>
@@ -348,13 +379,13 @@ export default function FinancialReportsPage() {
           </div>
           <div className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised  ">
             <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">فاکتورهای تسویه‌نشده</h2><p className="mt-1 text-xs text-content-muted">فاکتورهای پرداخت‌نشده یا دارای پرداخت ناقص</p></div>
-            {report.outstandingInvoices.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">فاکتور تسویه‌نشده‌ای وجود ندارد.</p> : <div role="region" aria-label="جدول فاکتورهای تسویه‌نشده" tabIndex={0} className="max-h-[420px] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[500px] text-right text-sm"><thead className="sticky top-0 bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">هنرجو</th><th className="px-4 py-3">تاریخ</th><th className="px-4 py-3">مانده</th></tr></thead><tbody className="divide-y divide-border-default">{report.outstandingInvoices.map(row => <tr key={row.invoiceId}><td className="px-4 py-3 text-content-primary ">{row.studentName}</td><td className="px-4 py-3 text-content-muted">{dateText(row.invoiceDate)}</td><td className="px-4 py-3 font-semibold text-status-danger">{money(row.remainingAmount)}</td></tr>)}</tbody></table></div>}
+            {report.outstandingInvoices.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">فاکتور تسویه‌نشده‌ای وجود ندارد.</p> : <div role="region" aria-label="جدول فاکتورهای تسویه‌نشده" tabIndex={0} className="max-h-[420px] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[500px] text-right text-sm"><thead className="sticky top-0 bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">هنرجو</th><th className="px-4 py-3">تاریخ</th><th className="px-4 py-3">مانده</th><th className="px-4 py-3">جزئیات</th></tr></thead><tbody className="divide-y divide-border-default">{report.outstandingInvoices.map(row => <tr key={row.invoiceId}><td className="px-4 py-3 text-content-primary ">{row.studentName}</td><td className="px-4 py-3 text-content-muted">{dateText(row.invoiceDate)}</td><td className="px-4 py-3 font-semibold text-status-danger">{money(row.remainingAmount)}</td><td className="px-4 py-3"><Link href={`/dashboard/invoices/${row.invoiceId}`} className="font-semibold text-elf hover:underline">جزئیات فاکتور</Link></td></tr>)}</tbody></table></div>}
           </div>
         </section>
 
         <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised  ">
           <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">پرداخت‌های بازه انتخابی</h2><p className="mt-1 text-xs text-content-muted">مبنای محاسبه مبلغ وصول‌شده در این گزارش</p></div>
-          {report.payments.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">پرداختی در این بازه ثبت نشده است.</p> : <div role="region" aria-label="جدول پرداخت‌های بازه انتخابی" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[620px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">تاریخ پرداخت</th><th className="px-4 py-3">شناسه فاکتور</th><th className="px-4 py-3">مبلغ</th><th className="px-4 py-3">روش پرداخت</th><th className="px-4 py-3">شماره پیگیری</th><th className="px-4 py-3">توضیحات</th></tr></thead><tbody className="divide-y divide-border-default">{report.payments.map(row => <tr key={row.id}><td className="px-4 py-3">{dateText(row.paymentDate)}</td><td className="px-4 py-3 font-mono text-xs">{row.invoiceId}</td><td className="px-4 py-3 font-semibold">{money(row.amount)}</td><td className="px-4 py-3">{row.paymentMethodName}</td><td className="px-4 py-3">{row.referenceNumber || "—"}</td><td className="px-4 py-3">{row.note || "—"}</td></tr>)}</tbody></table></div>}
+          {report.payments.length === 0 ? <p className="p-8 text-center text-sm text-content-muted">پرداختی در این بازه ثبت نشده است.</p> : <div role="region" aria-label="جدول پرداخت‌های بازه انتخابی" tabIndex={0} className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf/30"><table className="w-full min-w-[620px] text-right text-sm"><thead className="bg-surface-subtle text-xs text-content-muted "><tr><th className="px-4 py-3">تاریخ پرداخت</th><th className="px-4 py-3">شناسه فاکتور</th><th className="px-4 py-3">مبلغ</th><th className="px-4 py-3">روش پرداخت</th><th className="px-4 py-3">شماره پیگیری</th><th className="px-4 py-3">توضیحات</th></tr></thead><tbody className="divide-y divide-border-default">{report.payments.map(row => <tr key={row.id}><td className="px-4 py-3">{dateText(row.paymentDate)}</td><td className="px-4 py-3 font-mono text-xs"><Link href={`/dashboard/invoices/${row.invoiceId}`} className="text-elf hover:underline" title="مشاهده جزئیات فاکتور">{row.invoiceId}</Link></td><td className="px-4 py-3 font-semibold">{money(row.amount)}</td><td className="px-4 py-3">{row.paymentMethodName}</td><td className="px-4 py-3">{row.referenceNumber || "—"}</td><td className="px-4 py-3">{row.note || "—"}</td></tr>)}</tbody></table></div>}
         </section>
         <section className="overflow-hidden rounded-2xl border border-border-default bg-surface-raised  ">
           <div className="border-b border-border-default p-4 "><h2 className="font-bold text-content-primary dark:text-content-primary">بازپرداخت‌های موفق</h2><p className="mt-1 text-xs text-content-muted">این مبالغ از وصول خالص و روند جریان نقدی کسر شده‌اند</p></div>
