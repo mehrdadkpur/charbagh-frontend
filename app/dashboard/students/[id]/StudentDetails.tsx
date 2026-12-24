@@ -344,7 +344,7 @@ export default function StudentDetails({ studentId }: { studentId: string }) {
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-4"><StudentAvatar student={student} /><div className="min-w-0">
                 <h1 className="text-lg font-bold text-content-primary dark:text-content-primary sm:text-2xl">{student.firstName} {student.lastName}</h1>
-                <p className="mt-1 text-sm text-content-muted dark:text-content-muted">کد هنرآموزی: {student.studentCode}</p>
+                <p className="mt-1 text-sm text-content-muted dark:text-content-muted">کد هنرآموزی: {student.studentCode || "پس از تکمیل پذیرش صادر می‌شود"}</p>
                 <div className="mt-3"><AdminStatusBadge status={student.status} /></div>
               </div></div>
               <div className="flex flex-wrap items-center gap-2">
