@@ -61,7 +61,8 @@ export default function EnrollmentStartPage() {
           const requests: ExistingRequest[] = await requestsResponse.json();
           const current = requests.find((request) => request.instrumentId === instrumentId && [1, 2, 3, 5].includes(request.status));
           if (active && current) {
-            setExisting(current);\n            setPreferredTeacherId(current.teacherId || "");
+            setExisting(current);
+            setPreferredTeacherId(current.teacherId || "");
             if (current.status === 5) {
               setExperienceLevel(current.experienceLevel || "بدون تجربه");
               setPreferredSchedule(current.preferredSchedule || "");
