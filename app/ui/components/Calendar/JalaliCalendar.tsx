@@ -45,7 +45,7 @@ const plusDays = (key: string, count: number) => {
 };
 const jalaliNumber = (n: number) => n.toLocaleString("fa-IR");
 const eventColor = (event: JalaliCalendarEvent) => {
-  if (["لغوشده", "عدم حضور", "غیبت هنرجو", "غیبت مدرس", "برگزارنشده", "نیازمند اصلاح"].includes(event.status))
+  if (["لغوشده", "عدم حضور", "غیبت هنرجو", "غیبت مدرس", "برگزارنشده", "نیازمند اصلاح", "مسدود"].includes(event.status))
     return "border-status-danger/30 bg-status-danger-bg text-status-danger";
   if (["برگزارشده", "تأییدشده"].includes(event.status))
     return "border-status-success/30 bg-status-success-bg text-status-success";
@@ -100,6 +100,13 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   };
   const jumpToday = () => { const t = todayParts(); setMonth({ year: t.year, month: t.month }); setSelectedDate(isoDay(t.year, t.month, t.day)); };
   const eventsForDay = (key: string) => visibleEvents.filter(e => e.dateKey === key).sort((a, b) => a.startLabel.localeCompare(b.startLabel));
+  const dayCapacityLabel = (key: string) => {
+    const slots = visibleEvents.filter(e => e.dateKey === key && e.kind === "availability");
+    if (!slots.length) return "بدون برنامه";
+    if (slots.every(e => e.status === "مسدود")) return "تعطیل/مسدود";
+    if (slots.every(e => e.status !== "آزاد")) return "تکمیل ظرفیت";
+    return "دارای ظرفیت";
+  };
   const rangeKeys = view === "day" ? [selectedDate] : view === "week" ? (() => {
     const d = dateFromKey(selectedDate); const offset = (d.getDay() + 1) % 7; const start = plusDays(selectedDate, -offset);
     return Array.from({ length: 7 }, (_, i) => plusDays(start, i));
@@ -144,7 +151,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_220px]">
         <div>
           <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-content-muted">{weekdays.map(d => <div key={d} className="py-2">{d}</div>)}</div>
-          <div className="grid grid-cols-7 gap-1">{monthDays.map((day, i) => day === null ? <div key={"blank-" + i} className="min-h-24 rounded-lg bg-surface-subtle/40 sm:min-h-28"/> : <button key={day.key} type="button" onClick={() => setSelectedDate(day.key)} className={`min-h-24 rounded-lg border p-1 text-right sm:min-h-28 sm:p-2 ${selectedDate === day.key ? "border-elf bg-elf/10 ring-1 ring-elf" : "border-border-default bg-surface-page hover:bg-surface-subtle"}`}><span className="text-xs font-bold">{jalaliNumber(day.day)}</span><div className="mt-1 space-y-1">{eventsForDay(day.key).slice(0, 3).map(e => renderEvent(e, true))}{eventsForDay(day.key).length > 3 && <p className="text-[9px] text-content-muted">+{jalaliNumber(eventsForDay(day.key).length - 3)} مورد دیگر</p>}</div></button>)}</div>
+          <div className="grid grid-cols-7 gap-1">{monthDays.map((day, i) => day === null ? <div key={"blank-" + i} className="min-h-24 rounded-lg bg-surface-subtle/40 sm:min-h-28"/> : <button key={day.key} type="button" onClick={() => setSelectedDate(day.key)} className={`min-h-24 rounded-lg border p-1 text-right sm:min-h-28 sm:p-2 ${selectedDate === day.key ? "border-elf bg-elf/10 ring-1 ring-elf" : "border-border-default bg-surface-page hover:bg-surface-subtle"}`}><span className="text-xs font-bold">{jalaliNumber(day.day)}</span><p className="mt-1 text-[9px] text-content-muted">{dayCapacityLabel(day.key)}</p><div className="mt-1 space-y-1">{eventsForDay(day.key).slice(0, 3).map(e => renderEvent(e, true))}{eventsForDay(day.key).length > 3 && <p className="text-[9px] text-content-muted">+{jalaliNumber(eventsForDay(day.key).length - 3)} مورد دیگر</p>}</div></button>)}</div>
         </div>
         <aside className="rounded-xl border border-border-default bg-surface-page p-3">
           <h3 className="text-sm font-bold">انتخاب سریع روز</h3>
