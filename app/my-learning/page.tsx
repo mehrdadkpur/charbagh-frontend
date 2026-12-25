@@ -230,7 +230,7 @@ export default function MyLearningPage() {
                 <div>
                   <span className="inline-flex items-center gap-2 text-sm font-semibold text-elf"><Music2 size={16}/>{assignment.instrumentName}</span>
                   <h2 className="mt-2 text-xl font-extrabold text-content-primary">{assignment.bookTitle}</h2>
-                  <p className="mt-1 text-sm text-content-muted">مدرس: {assignment.teacherName || "در انتظار تعیین مدرس"}</p>
+                  <p className="mt-1 text-sm text-content-muted">هنرجو: {assignment.studentName || "—"} · مدرس: {assignment.teacherName || "در انتظار تعیین مدرس"}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-elf/10 px-3 py-1.5 text-xs font-bold text-elf">{assignmentLabels[assignment.status] ?? "وضعیت نامشخص"}</span>{assignment.status === 8 && <span className="rounded-xl border border-border-default px-4 py-2 text-xs font-semibold text-content-muted">در انتظار زمان‌بندی مسئول آموزش</span>}{assignment.status === 7 && <Link href="/profile/invoices" className="rounded-xl border border-elf/30 px-4 py-2 text-xs font-bold text-elf">پرداخت شهریه جلسه اول</Link>}</div>
               </div>
