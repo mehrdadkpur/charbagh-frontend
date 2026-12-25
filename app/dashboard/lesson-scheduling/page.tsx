@@ -62,6 +62,9 @@ export default function LessonSchedulingPage() {
   const [rescheduleSlotId, setRescheduleSlotId] = useState("");
   const [rescheduleReason, setRescheduleReason] = useState("");
   const [rescheduleSaving, setRescheduleSaving] = useState(false);
+  const [cancelSessionId, setCancelSessionId] = useState("");
+  const [cancelReason, setCancelReason] = useState("");
+  const [cancelSaving, setCancelSaving] = useState(false);
 
   const load = useCallback(async (anchorDate?: string) => {
     setLoading(true);
@@ -125,23 +128,19 @@ export default function LessonSchedulingPage() {
     finally { setClosureSaving(false); }
   }
 
-  async function cancelLesson(id: string) {
-    const reason = window.prompt("دلیل لغو این کلاس را وارد کنید:");
-    if (reason === null) return;
-    if (!reason.trim()) {
-      setError("برای ثبت لغو کلاس، وارد کردن دلیل الزامی است.");
-      return;
-    }
-    if (!window.confirm("کلاس با این دلیل لغو شود؟\n" + reason.trim())) return;
-    setError(""); setSuccess("");
+  async function cancelLesson() {
+    if (!cancelSessionId || !cancelReason.trim() || cancelSaving) return;
+    setCancelSaving(true); setError(""); setSuccess("");
     try {
-      await apiFetch("/api/LessonSessions/" + id + "/cancel", {
+      await apiFetch("/api/LessonSessions/" + cancelSessionId + "/cancel", {
         method: "PATCH",
-        body: JSON.stringify({ reason: reason.trim() })
+        body: JSON.stringify({ reason: cancelReason.trim() })
       });
       setSuccess("کلاس لغو شد؛ دلیل در تاریخچه کارتکس ثبت و بازه زمانی آزاد شد. اعلان لغو برای هنرجو و مدرس ارسال شد.");
+      setCancelSessionId(""); setCancelReason("");
       await load(calendarAnchorDate || undefined);
     } catch (e) { setError(e instanceof Error ? e.message : "لغو کلاس ناموفق بود."); }
+    finally { setCancelSaving(false); }
   }
 
   const rescheduleEvent = calendarEvents.find(x => x.id === "lesson-" + rescheduleSessionId) ?? null;
@@ -227,7 +226,15 @@ export default function LessonSchedulingPage() {
       </div>
     </section>
 
-    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." onNavigate={(dateKey) => { setCalendarAnchorDate(dateKey); void load(dateKey); }} onRemoveClosure={(id) => void removeClosure(id)} onCancelLesson={(id) => void cancelLesson(id)} onRescheduleLesson={(id) => { setRescheduleSessionId(id); setRescheduleSlotId(""); setRescheduleReason(""); }} />
+    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." onNavigate={(dateKey) => { setCalendarAnchorDate(dateKey); void load(dateKey); }} onRemoveClosure={(id) => void removeClosure(id)} onCancelLesson={(id) => { setCancelSessionId(id); setCancelReason(""); }} onRescheduleLesson={(id) => { setRescheduleSessionId(id); setRescheduleSlotId(""); setRescheduleReason(""); }} />
+
+    {cancelSessionId && <section role="dialog" aria-modal="true" aria-labelledby="cancel-lesson-title" className="rounded-2xl border border-status-danger/30 bg-surface-raised p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 id="cancel-lesson-title" className="font-extrabold text-status-danger">لغو کلاس برنامه‌ریزی‌شده</h2><p className="mt-1 text-xs leading-6 text-content-muted">با لغو کلاس، بازه مدرس آزاد می‌شود و هنرجو، والدین فعال و مدرس اعلان دریافت می‌کنند. دلیل لغو در تاریخچه کارتکس باقی می‌ماند.</p></div><button type="button" onClick={()=>{setCancelSessionId("");setCancelReason("");}} className="rounded-lg border border-border-default px-3 py-2 text-xs" disabled={cancelSaving}>انصراف</button></div>
+      <label className="mt-4 block text-sm font-semibold">دلیل لغو
+        <textarea value={cancelReason} onChange={e=>setCancelReason(e.target.value)} rows={3} maxLength={500} placeholder="علت لغو را برای ثبت در سوابق وارد کنید..." className="mt-2 w-full rounded-xl border border-border-default bg-surface-page p-3 text-sm font-normal"/>
+      </label>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3"><span className="text-xs text-content-muted">{cancelReason.length}/500</span><button type="button" onClick={()=>void cancelLesson()} disabled={cancelSaving||!cancelReason.trim()} className="rounded-xl bg-status-danger px-5 py-2.5 text-sm font-bold text-white disabled:opacity-40">{cancelSaving?"در حال لغو...":"تأیید لغو کلاس"}</button></div>
+    </section>}
 
     {rescheduleSessionId && <section className="rounded-2xl border border-elf/30 bg-surface-raised p-5">
       <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="font-extrabold">تغییر زمان کلاس برنامه‌ریزی‌شده</h2><p className="mt-1 text-xs leading-6 text-content-muted">فقط زمان‌های آزاد همان مدرس نمایش داده می‌شوند. پس از ثبت، بازه قبلی آزاد و تاریخچه تغییر در سوابق کارتکس ثبت خواهد شد.</p></div><button type="button" onClick={() => { setRescheduleSessionId(""); setRescheduleSlotId(""); setRescheduleReason(""); }} className="rounded-lg border border-border-default px-3 py-2 text-xs">انصراف</button></div>
