@@ -88,7 +88,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
     (status === "all" || e.status === status)
   ), [events, teacher, instrument, classroom, kind, status]);
   const conflictReasons = useMemo(() => {
-    const sessions = events.filter(e => e.kind === "lesson" || e.kind === "placement");
+    const sessions = events.filter(e => e.kind === "lesson" || e.kind === "placement" || e.kind === "visit");
     const result = new Map<string, string>();
     const minutes = (value: string | undefined) => {
       if (!value) return null;
@@ -148,7 +148,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   const dayCapacityLabel = (key: string) => {
     if (closuresForDay(key).length) return "تعطیل/مسدود";
     const slots = events.filter(e => e.dateKey === key && e.kind === "availability");
-    if (!slots.length) return events.some(e => e.dateKey === key && (e.kind === "lesson" || e.kind === "placement")) ? "دارای برنامه" : "بدون برنامه";
+    if (!slots.length) return events.some(e => e.dateKey === key && (e.kind === "lesson" || e.kind === "placement" || e.kind === "visit")) ? "دارای برنامه" : "بدون برنامه";
     const futureSlots = slots.filter(e => e.status !== "گذشته" && e.status !== "مسدود");
     if (futureSlots.length === 0) return slots.every(e => e.status === "گذشته") ? "زمان‌گذشته" : "تعطیل/مسدود";
     if (futureSlots.every(e => e.status !== "آزاد")) return "تکمیل ظرفیت";
@@ -211,7 +211,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_220px]">
         <div>
           <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-content-muted">{weekdays.map(d => <div key={d} className="py-2">{d}</div>)}</div>
-          <div className="grid grid-cols-7 gap-1">{monthDays.map((day, i) => day === null ? <div key={"blank-" + i} className="min-h-16 rounded-lg bg-surface-subtle/40 sm:min-h-28"/> : <div key={day.key} className={`min-h-16 rounded-lg border p-1 text-right sm:min-h-28 sm:p-2 ${selectedDate === day.key ? "border-elf bg-elf/10 ring-1 ring-elf" : "border-border-default bg-surface-page"}`}><button type="button" onClick={() => setSelectedDate(day.key)} aria-pressed={selectedDate === day.key} className="flex w-full items-center justify-between gap-1 text-xs font-bold"><span>{jalaliNumber(day.day)}</span><span className="text-[9px] font-normal text-content-muted sm:hidden">{eventsForDay(day.key).length ? jalaliNumber(eventsForDay(day.key).length) + " رویداد" : ""}</span></button><p className="mt-1 hidden text-[9px] text-content-muted sm:block">{dayCapacityLabel(day.key)}</p><div className="mt-1 hidden space-y-1 sm:block">{eventsForDay(day.key).slice(0, 3).map(e => renderEvent(e, true))}{eventsForDay(day.key).length > 3 && <p className="text-[9px] text-content-muted">+{jalaliNumber(eventsForDay(day.key).length - 3)} مورد دیگر</p>}</div><div className="mt-1 flex justify-end gap-0.5 sm:hidden">{eventsForDay(day.key).slice(0, 4).map(e => <i key={e.id} className={`size-1 rounded-full ${e.kind === "lesson" ? "bg-elf" : e.kind === "placement" ? "bg-sky-600" : e.kind === "closure" ? "bg-status-danger" : "bg-amber-600"}`}/>)}</div></div>)}</div>
+          <div className="grid grid-cols-7 gap-1">{monthDays.map((day, i) => day === null ? <div key={"blank-" + i} className="min-h-16 rounded-lg bg-surface-subtle/40 sm:min-h-28"/> : <div key={day.key} className={`min-h-16 rounded-lg border p-1 text-right sm:min-h-28 sm:p-2 ${selectedDate === day.key ? "border-elf bg-elf/10 ring-1 ring-elf" : "border-border-default bg-surface-page"}`}><button type="button" onClick={() => setSelectedDate(day.key)} aria-pressed={selectedDate === day.key} className="flex w-full items-center justify-between gap-1 text-xs font-bold"><span>{jalaliNumber(day.day)}</span><span className="text-[9px] font-normal text-content-muted sm:hidden">{eventsForDay(day.key).length ? jalaliNumber(eventsForDay(day.key).length) + " رویداد" : ""}</span></button><p className="mt-1 hidden text-[9px] text-content-muted sm:block">{dayCapacityLabel(day.key)}</p><div className="mt-1 hidden space-y-1 sm:block">{eventsForDay(day.key).slice(0, 3).map(e => renderEvent(e, true))}{eventsForDay(day.key).length > 3 && <p className="text-[9px] text-content-muted">+{jalaliNumber(eventsForDay(day.key).length - 3)} مورد دیگر</p>}</div><div className="mt-1 flex justify-end gap-0.5 sm:hidden">{eventsForDay(day.key).slice(0, 4).map(e => <i key={e.id} className={`size-1 rounded-full ${e.kind === "lesson" ? "bg-elf" : e.kind === "placement" ? "bg-sky-600" : e.kind === "visit" ? "bg-violet-600" : e.kind === "closure" ? "bg-status-danger" : "bg-amber-600"}`}/>)}</div></div>)}</div>
         </div>
         <aside className="hidden rounded-xl border border-border-default bg-surface-page p-3 lg:block">
           <h3 className="text-sm font-bold">انتخاب سریع روز</h3>
