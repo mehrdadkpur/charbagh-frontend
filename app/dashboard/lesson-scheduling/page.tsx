@@ -101,7 +101,7 @@ export default function LessonSchedulingPage() {
           detail: [
             "حضور و غیاب: " + attendanceLabel(x.attendanceStatus),
             x.cardexStatus === null ? "کارتکس: ایجاد نشده" : "کارتکس: " + (x.cardexStatus === 2 ? "تکمیل‌شده" : "باز"),
-            ...x.auditHistory.slice(0, 3).map(a => auditLabel(a.action) + " · " + new Date(a.occurredAtUtc).toLocaleString("fa-IR") + " · " + a.performedBy + (a.reason ? " · " + a.reason : ""))
+            ...x.auditHistory.slice(0, 3).map(a => auditLabel(a.action) + " · " + new Date(a.occurredAtUtc).toLocaleString("fa-IR",{timeZone:"Asia/Tehran"}) + " · " + a.performedBy + (a.reason ? " · " + a.reason : ""))
           ].join(" | ")
         })),
         ...calendar.placements.map(x => ({ id: "placement-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "placement" as const, status: placementStatus(x.status), teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomId: x.classroomId, classroomName: x.classroomName })),
