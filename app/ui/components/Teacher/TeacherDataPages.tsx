@@ -62,7 +62,8 @@ function tehranTime(value:string) {
 export function TeacherSchedulePage() {
   const [sessions,setSessions]=useState<Session[]>([]);
   const [placements,setPlacements]=useState<PlacementCalendarItem[]>([]);
-  const [availability,setAvailability]=useState<TeacherAvailabilityCalendarItem[]>([]);\n  const [closures,setClosures]=useState<BranchClosureCalendarItem[]>([]);
+  const [availability,setAvailability]=useState<TeacherAvailabilityCalendarItem[]>([]);
+  const [closures,setClosures]=useState<BranchClosureCalendarItem[]>([]);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState("");
   const load=useCallback(async()=>{
