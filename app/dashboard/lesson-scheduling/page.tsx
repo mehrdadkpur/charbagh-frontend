@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CalendarClock, RefreshCw, UserRound, Music2, DoorOpen } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
-import { JalaliCalendar, type JalaliCalendarEvent } from "@/app/ui/components/Calendar/JalaliCalendar";
+import { JalaliCalendar, type JalaliCalendarEvent } from "@/app/ui/components/Calendar/JalaliCalendar";\nimport ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 
 type QueueItem = {
   id: string;
@@ -35,7 +35,7 @@ type Slot = {
 type CalendarPayload = {
   lessons: Array<{ id:string; sessionDate:string; startTime:string|null; endTime:string|null; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomName:string|null }>;
   placements: Array<{ id:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomName:string }>;
-  availability: Array<{ id:string; teacherId:string; teacherName:string; startAtUtc:string; endAtUtc:string; isBooked:boolean; isActive:boolean; classroomName:string; classroomCapacity:number }>;
+  availability: Array<{ id:string; teacherId:string; teacherName:string; startAtUtc:string; endAtUtc:string; isBooked:boolean; isActive:boolean; classroomName:string; classroomCapacity:number }>;\n  closures: Array<{ id:string; date:string; reason:string }>;
 };
 const money = (value: number) => new Intl.NumberFormat("fa-IR").format(value) + " تومان";
 const dateTime = (value: string) => new Intl.DateTimeFormat("fa-IR", {
@@ -51,7 +51,7 @@ export default function LessonSchedulingPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [success, setSuccess] = useState("");\n  const [closureDate, setClosureDate] = useState("");\n  const [closureReason, setClosureReason] = useState("");\n  const [closureSaving, setClosureSaving] = useState(false);
 
   const load = useCallback(async (anchorDate?: string) => {
     setLoading(true);
@@ -81,7 +81,7 @@ export default function LessonSchedulingPage() {
       const mapped: JalaliCalendarEvent[] = [
         ...calendar.lessons.map(x => ({ id: "lesson-" + x.id, dateKey: dateKey(x.sessionDate), startLabel: time(x.startTime), endLabel: time(x.endTime), title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "lesson" as const, status: lessonStatus(x.status), teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomName: x.classroomName })),
         ...calendar.placements.map(x => ({ id: "placement-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "placement" as const, status: placementStatus(x.status), teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomName: x.classroomName })),
-        ...calendar.availability.map(x => ({ id: "availability-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.teacherName, subtitle: "ظرفیت اتاق: " + x.classroomCapacity, kind: "availability" as const, status: x.isBooked ? "رزروشده" : "آزاد", teacherId: x.teacherId, teacherName: x.teacherName, classroomName: x.classroomName }))
+        ...calendar.availability.map(x => ({ id: "availability-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.teacherName, subtitle: "ظرفیت اتاق: " + x.classroomCapacity, kind: "availability" as const, status: x.isBooked ? "رزروشده" : "آزاد", teacherId: x.teacherId, teacherName: x.teacherName, classroomName: x.classroomName })),\n        ...calendar.closures.map(x => ({ id: "closure-" + x.id, dateKey: dateKey(x.date), startLabel: "تمام روز", title: "تعطیلی شعبه", subtitle: x.reason, detail: x.reason, kind: "closure" as const, status: "مسدود" }))
       ];
       setCalendarEvents(mapped);
       setAssignmentId(current => items.some(x => x.id === current && x.canSchedule)
@@ -102,6 +102,24 @@ export default function LessonSchedulingPage() {
   useEffect(() => {
     setSlotId(current => eligibleSlots.some(x => x.id === current) ? current : "");
   }, [eligibleSlots]);
+
+  async function createClosure() {
+    if (!closureDate || !closureReason.trim() || closureSaving) return;
+    setClosureSaving(true); setError(""); setSuccess("");
+    try {
+      await apiFetch("/api/LessonScheduling/closures", { method: "POST", body: JSON.stringify({ date: closureDate, reason: closureReason.trim() }) });
+      setSuccess("تعطیلی روز در تقویم شعبه ثبت شد و بازه‌های آزاد آن روز مسدود شدند.");
+      setClosureReason(""); await load(closureDate);
+    } catch (e) { setError(e instanceof Error ? e.message : "ثبت تعطیلی روز ناموفق بود."); }
+    finally { setClosureSaving(false); }
+  }
+
+  async function removeClosure(id: string) {
+    try {
+      await apiFetch("/api/LessonScheduling/closures/" + id, { method: "DELETE" });
+      setSuccess("تعطیلی روز لغو شد."); await load(closureDate || undefined);
+    } catch (e) { setError(e instanceof Error ? e.message : "لغو تعطیلی ناموفق بود."); }
+  }
 
   async function schedule() {
     if (!assignmentId || !slotId || saving) return;
@@ -142,7 +160,16 @@ export default function LessonSchedulingPage() {
       <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">بازه‌های آزاد ثبت‌شده</p><p className="mt-2 text-2xl font-extrabold">{slots.filter(x=>x.isActive&&!x.isBooked).length.toLocaleString("fa-IR")}</p></div>
     </section>
 
-    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." onNavigate={(dateKey) => void load(dateKey)} />
+    <section className="rounded-2xl border border-status-danger/20 bg-surface-raised p-4 sm:p-5">
+      <div className="flex items-start gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-status-danger-bg text-status-danger"><CalendarClock size={19}/></span><div><h2 className="font-bold">تعطیلی یا مسدودسازی یک روز کامل</h2><p className="mt-1 text-xs leading-6 text-content-muted">برای تعطیلی شعبه، ابتدا تاریخ و علت را ثبت کنید. روزی که کلاس، تعیین سطح یا مراجعه حضوری قطعی دارد قابل مسدودسازی نیست.</p></div></div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_2fr_auto] sm:items-end">
+        <label className="text-sm font-semibold">تاریخ شمسی<div className="mt-2"><ShamsiDatePicker initialDate={closureDate || null} onChange={setClosureDate}/></div></label>
+        <label className="text-sm font-semibold">علت تعطیلی<input value={closureReason} onChange={e=>setClosureReason(e.target.value)} maxLength={300} placeholder="مثلاً تعطیلی رسمی یا تعمیرات آموزشگاه" className="mt-2 min-h-11 w-full rounded-xl border border-border-default bg-surface-page px-3 text-sm font-normal"/></label>
+        <button type="button" onClick={()=>void createClosure()} disabled={closureSaving||!closureDate||!closureReason.trim()} className="min-h-11 rounded-xl bg-status-danger px-4 py-2 text-sm font-bold text-white disabled:opacity-40">{closureSaving?"در حال ثبت...":"ثبت تعطیلی روز"}</button>
+      </div>
+    </section>
+
+    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." onNavigate={(dateKey) => void load(dateKey)} onRemoveClosure={(id) => void removeClosure(id)} />
 
     <section className="rounded-2xl border border-border-default bg-surface-raised p-5 sm:p-6">
       <div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf"><CalendarClock size={20}/></span><div><h2 className="font-extrabold">ایجاد برنامه کلاس</h2><p className="mt-1 text-xs text-content-muted">ابتدا تخصیص آموزشی و سپس یکی از زمان‌های آزاد همان مدرس را انتخاب کنید.</p></div></div>
