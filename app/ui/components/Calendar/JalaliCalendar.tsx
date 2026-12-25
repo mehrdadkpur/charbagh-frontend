@@ -15,6 +15,7 @@ export type JalaliCalendarEvent = {
   status: string;
   teacherId?: string;
   teacherName?: string;
+  studentId?: string;
   instrumentId?: string;
   instrumentName?: string;
   classroomName?: string | null;
@@ -85,6 +86,39 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
     (kind === "all" || e.kind === kind) &&
     (status === "all" || e.status === status)
   ), [events, teacher, instrument, classroom, kind, status]);
+  const conflictReasons = useMemo(() => {
+    const sessions = events.filter(e => e.kind === "lesson" || e.kind === "placement");
+    const result = new Map<string, string>();
+    const minutes = (value: string | undefined) => {
+      if (!value) return null;
+      const match = latinDigits(value).match(/^(\\d{1,2}):(\\d{2})$/);
+      return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+    };
+    for (let i = 0; i < sessions.length; i++) {
+      const current = sessions[i];
+      const start = minutes(current.startLabel);
+      const end = minutes(current.endLabel);
+      if (start === null || end === null || end <= start) continue;
+      for (let j = i + 1; j < sessions.length; j++) {
+        const other = sessions[j];
+        if (current.dateKey !== other.dateKey) continue;
+        const otherStart = minutes(other.startLabel);
+        const otherEnd = minutes(other.endLabel);
+        if (otherStart === null || otherEnd === null || otherEnd <= otherStart || start >= otherEnd || end <= otherStart) continue;
+        const reasons = [
+          current.teacherId && current.teacherId === other.teacherId ? "مدرس" : null,
+          current.studentId && current.studentId === other.studentId ? "هنرجو" : null,
+          current.classroomId && current.classroomId === other.classroomId ? "اتاق" : null
+        ].filter(Boolean);
+        if (reasons.length) {
+          const label = "تداخل " + reasons.join("، ");
+          result.set(current.id, [result.get(current.id), label].filter(Boolean).join("؛ "));
+          result.set(other.id, [result.get(other.id), label].filter(Boolean).join("؛ "));
+        }
+      }
+    }
+    return result;
+  }, [events]);
   const monthLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran", year: "numeric", month: "long" }).format(dateFromKey(isoDay(month.year, month.month, 15)));
   const selectedLabel = new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(selectedDate));
   const selectedEvent = visibleEvents.find(e => e.id === selectedEventId) ?? null;
@@ -144,8 +178,8 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   };
   const renderEvent = (event: JalaliCalendarEvent, compact = false) => (
     <div key={event.id} role="button" tabIndex={0} aria-pressed={selectedEventId === event.id} onClick={(e) => { e.stopPropagation(); setSelectedEventId(event.id); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); setSelectedEventId(event.id); } }} className={`cursor-pointer rounded-lg border px-2 py-1.5 text-right ${eventColor(event)} ${selectedEventId === event.id ? "ring-2 ring-offset-1 ring-elf" : ""} ${compact ? "text-[10px]" : "text-xs"}`}>
-      <div className="flex items-center justify-between gap-1 font-bold"><span className="truncate">{event.startLabel}{event.endLabel ? "–" + event.endLabel : ""} · {event.title}</span></div>
-      {!compact && <><p className="mt-1 truncate opacity-90">{event.subtitle}</p><p className="mt-1 opacity-75">{eventKindLabel(event.kind)} · {event.status}{event.classroomName ? " · " + event.classroomName : ""}</p>{event.detail && <p className="mt-1 opacity-75">{event.detail}</p>}</>}
+      <div className="flex items-center justify-between gap-1 font-bold"><span className="truncate">{event.startLabel}{event.endLabel ? "–" + event.endLabel : ""} · {event.title}</span>{conflictReasons.has(event.id) && <span className="shrink-0 text-[9px] text-status-danger">⚠</span>}</div>
+      {!compact && <><p className="mt-1 truncate opacity-90">{event.subtitle}</p><p className="mt-1 opacity-75">{eventKindLabel(event.kind)} · {event.status}{event.classroomName ? " · " + event.classroomName : ""}</p>{conflictReasons.has(event.id) && <p className="mt-1 font-bold text-status-danger">{conflictReasons.get(event.id)}</p>}{event.detail && <p className="mt-1 opacity-75">{event.detail}</p>}</>}
     </div>
   );
 
@@ -199,7 +233,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
         </Fragment>)}
       </div>
     </div></div>}
-    {selectedEvent && <section className="rounded-xl border border-elf/25 bg-surface-page p-4"><div className="flex items-start justify-between gap-3"><div><p className="text-[11px] font-bold text-elf">جزئیات رویداد · {eventKindLabel(selectedEvent.kind)}</p><h3 className="mt-1 font-extrabold">{selectedEvent.title}</h3><p className="mt-1 text-sm text-content-secondary">{selectedEvent.subtitle}</p></div><button type="button" onClick={() => setSelectedEventId("")} className="rounded-lg border border-border-default px-3 py-1.5 text-xs">بستن</button></div><div className="mt-3 grid gap-2 text-xs text-content-muted sm:grid-cols-3"><p>تاریخ: {new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(selectedEvent.dateKey))}</p><p>ساعت: {selectedEvent.startLabel}{selectedEvent.endLabel ? " تا " + selectedEvent.endLabel : ""}</p><p>وضعیت: {selectedEvent.status}</p>{selectedEvent.teacherName && <p>مدرس: {selectedEvent.teacherName}</p>}{selectedEvent.instrumentName && <p>ساز: {selectedEvent.instrumentName}</p>}{selectedEvent.classroomName && <p>اتاق: {selectedEvent.classroomName}</p>}{selectedEvent.detail && <p className="sm:col-span-3">{selectedEvent.detail}</p>}</div>{selectedEvent.kind === "closure" && onRemoveClosure && <button type="button" onClick={() => onRemoveClosure(selectedEvent.id.replace("closure-", ""))} className="mt-3 rounded-lg border border-status-danger/30 px-3 py-2 text-xs font-semibold text-status-danger">لغو تعطیلی روز</button>}{selectedEvent.kind === "lesson" && selectedEvent.status === "برنامه‌ریزی‌شده" && onRescheduleLesson && <button type="button" onClick={() => onRescheduleLesson(selectedEvent.id.replace("lesson-", ""))} className="mt-3 rounded-lg bg-elf px-3 py-2 text-xs font-semibold text-white">تغییر زمان کلاس</button>}{selectedEvent.kind === "lesson" && selectedEvent.status === "برنامه‌ریزی‌شده" && onCancelLesson && <button type="button" onClick={() => onCancelLesson(selectedEvent.id.replace("lesson-", ""))} className="mt-3 mr-2 rounded-lg border border-status-danger/30 px-3 py-2 text-xs font-semibold text-status-danger">لغو کلاس</button>}</section>}
+    {selectedEvent && <section className="rounded-xl border border-elf/25 bg-surface-page p-4"><div className="flex items-start justify-between gap-3"><div><p className="text-[11px] font-bold text-elf">جزئیات رویداد · {eventKindLabel(selectedEvent.kind)}</p><h3 className="mt-1 font-extrabold">{selectedEvent.title}</h3><p className="mt-1 text-sm text-content-secondary">{selectedEvent.subtitle}</p></div><button type="button" onClick={() => setSelectedEventId("")} className="rounded-lg border border-border-default px-3 py-1.5 text-xs">بستن</button></div><div className="mt-3 grid gap-2 text-xs text-content-muted sm:grid-cols-3"><p>تاریخ: {new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(selectedEvent.dateKey))}</p><p>ساعت: {selectedEvent.startLabel}{selectedEvent.endLabel ? " تا " + selectedEvent.endLabel : ""}</p><p>وضعیت: {selectedEvent.status}</p>{selectedEvent.teacherName && <p>مدرس: {selectedEvent.teacherName}</p>}{selectedEvent.instrumentName && <p>ساز: {selectedEvent.instrumentName}</p>}{selectedEvent.classroomName && <p>اتاق: {selectedEvent.classroomName}</p>}{conflictReasons.has(selectedEvent.id) && <p className="font-bold text-status-danger sm:col-span-3">⚠ {conflictReasons.get(selectedEvent.id)}</p>}{selectedEvent.detail && <p className="sm:col-span-3">{selectedEvent.detail}</p>}</div>{selectedEvent.kind === "closure" && onRemoveClosure && <button type="button" onClick={() => onRemoveClosure(selectedEvent.id.replace("closure-", ""))} className="mt-3 rounded-lg border border-status-danger/30 px-3 py-2 text-xs font-semibold text-status-danger">لغو تعطیلی روز</button>}{selectedEvent.kind === "lesson" && selectedEvent.status === "برنامه‌ریزی‌شده" && onRescheduleLesson && <button type="button" onClick={() => onRescheduleLesson(selectedEvent.id.replace("lesson-", ""))} className="mt-3 rounded-lg bg-elf px-3 py-2 text-xs font-semibold text-white">تغییر زمان کلاس</button>}{selectedEvent.kind === "lesson" && selectedEvent.status === "برنامه‌ریزی‌شده" && onCancelLesson && <button type="button" onClick={() => onCancelLesson(selectedEvent.id.replace("lesson-", ""))} className="mt-3 mr-2 rounded-lg border border-status-danger/30 px-3 py-2 text-xs font-semibold text-status-danger">لغو کلاس</button>}</section>}
     <div className="flex flex-wrap gap-3 text-[10px] text-content-muted"><span>وضعیت روزها:</span><span>دارای ظرفیت</span><span>تکمیل ظرفیت</span><span>تعطیل/مسدود</span><span>بدون برنامه</span><span>زمان‌گذشته</span></div>
     <div className="flex flex-wrap gap-4 border-t border-border-default pt-3 text-[11px] text-content-muted"><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-elf"/>کلاس آموزشی</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-sky-600"/>تعیین سطح رایگان</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-amber-600"/>بازه آزاد مدرس</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-status-danger"/>تعطیلی شعبه</span></div>
   </section>;
