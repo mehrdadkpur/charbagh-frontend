@@ -103,7 +103,7 @@ export default function LessonSchedulingPage() {
 
   const selected = queue.find(x => x.id === assignmentId) ?? null;
   const eligibleSlots = useMemo(() => selected
-    ? slots.filter(x => x.teacherId === selected.teacherId && x.isActive && !x.isBooked)
+    ? slots.filter(x => x.teacherId === selected.teacherId && x.isActive && !x.isBooked && new Date(x.startAtUtc).getTime() > Date.now())
     : [], [slots, selected]);
   useEffect(() => {
     setSlotId(current => eligibleSlots.some(x => x.id === current) ? current : "");
@@ -163,7 +163,7 @@ export default function LessonSchedulingPage() {
     <section className="grid gap-4 sm:grid-cols-3">
       <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">تخصیص‌های قابل زمان‌بندی</p><p className="mt-2 text-2xl font-extrabold">{queue.filter(x=>x.canSchedule).length.toLocaleString("fa-IR")}</p></div>
       <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">در انتظار پرداخت یا تکمیل پیش‌نیاز</p><p className="mt-2 text-2xl font-extrabold">{queue.filter(x=>!x.canSchedule).length.toLocaleString("fa-IR")}</p></div>
-      <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">بازه‌های آزاد ثبت‌شده</p><p className="mt-2 text-2xl font-extrabold">{slots.filter(x=>x.isActive&&!x.isBooked).length.toLocaleString("fa-IR")}</p></div>
+      <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">بازه‌های آزاد ثبت‌شده</p><p className="mt-2 text-2xl font-extrabold">{slots.filter(x=>x.isActive&&!x.isBooked&&new Date(x.startAtUtc).getTime()>Date.now()).length.toLocaleString("fa-IR")}</p></div>
     </section>
 
     <section className="rounded-2xl border border-status-danger/20 bg-surface-raised p-4 sm:p-5">
