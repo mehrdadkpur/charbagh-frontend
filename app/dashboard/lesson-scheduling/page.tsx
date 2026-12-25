@@ -149,8 +149,11 @@ export default function LessonSchedulingPage() {
         body: JSON.stringify({ assignmentId, availabilitySlotId: slotId })
       });
       setSuccess("جلسه با موفقیت برنامه‌ریزی شد و اعلان آن برای هنرجو و مدرس ارسال شد.");
+      const scheduledSlot = slots.find(x => x.id === slotId);
+      const anchor = scheduledSlot ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(scheduledSlot.startAtUtc)) : calendarAnchorDate;
+      setCalendarAnchorDate(anchor);
       setSlotId("");
-      await load();
+      await load(anchor || undefined);
     } catch (e) {
       setError(e instanceof Error ? e.message : "ثبت زمان جلسه ناموفق بود.");
     } finally {
