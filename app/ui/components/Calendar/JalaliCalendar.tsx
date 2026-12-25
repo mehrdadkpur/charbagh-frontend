@@ -22,7 +22,7 @@ export type JalaliCalendarEvent = {
 };
 
 type ViewMode = "month" | "week" | "day" | "agenda";
-type Props = { events: JalaliCalendarEvent[]; loading?: boolean; title?: string; emptyText?: string };
+type Props = { events: JalaliCalendarEvent[]; loading?: boolean; title?: string; emptyText?: string; onNavigate?: (dateKey: string, view: ViewMode) => void };
 
 const weekdays = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
 const todayParts = () => {
@@ -54,7 +54,7 @@ const eventColor = (event: JalaliCalendarEvent) => {
 };
 const eventKindLabel = (kind: JalaliCalendarEvent["kind"]) => kind === "lesson" ? "کلاس آموزشی" : kind === "placement" ? "تعیین سطح" : "بازه آزاد";
 
-export function JalaliCalendar({ events, loading = false, title = "تقویم برنامه‌ها", emptyText = "برای این بازه رویدادی ثبت نشده است." }: Props) {
+export function JalaliCalendar({ events, loading = false, title = "تقویم برنامه‌ها", emptyText = "برای این بازه رویدادی ثبت نشده است.", onNavigate }: Props) {
   const initial = todayParts();
   const [month, setMonth] = useState({ year: initial.year, month: initial.month });
   const [selectedDate, setSelectedDate] = useState(isoDay(initial.year, initial.month, initial.day));
@@ -88,17 +88,17 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
       const next = { year: Math.floor(total / 12), month: ((total % 12) + 12) % 12 + 1 };
       const day = Math.min(toJalaali(dateFromKey(selectedDate).getFullYear(), dateFromKey(selectedDate).getMonth() + 1, dateFromKey(selectedDate).getDate()).jd, jalaaliMonthLength(next.year, next.month));
       setMonth(next);
-      setSelectedDate(isoDay(next.year, next.month, day));
+      const nextDate = isoDay(next.year, next.month, day);\n      setSelectedDate(nextDate);\n      onNavigate?.(nextDate, view);
     } else {
       const amount = view === "week" ? 7 : view === "agenda" ? 30 : 1;
       const nextKey = plusDays(selectedDate, delta * amount);
-      setSelectedDate(nextKey);
+      setSelectedDate(nextKey);\n      onNavigate?.(nextKey, view);
       const d = dateFromKey(nextKey);
       const j = toJalaali(d.getFullYear(), d.getMonth() + 1, d.getDate());
       setMonth({ year: j.jy, month: j.jm });
     }
   };
-  const jumpToday = () => { const t = todayParts(); setMonth({ year: t.year, month: t.month }); setSelectedDate(isoDay(t.year, t.month, t.day)); };
+  const jumpToday = () => { const t = todayParts(); const key = isoDay(t.year, t.month, t.day); setMonth({ year: t.year, month: t.month }); setSelectedDate(key); onNavigate?.(key, view); };
   const eventsForDay = (key: string) => visibleEvents.filter(e => e.dateKey === key).sort((a, b) => a.startLabel.localeCompare(b.startLabel));
   const dayCapacityLabel = (key: string) => {
     const slots = visibleEvents.filter(e => e.dateKey === key && e.kind === "availability");
@@ -155,7 +155,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
     </div>
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap gap-1">
-        {([{ id: "month", label: "ماه", icon: CalendarDays }, { id: "week", label: "هفته", icon: CalendarRange }, { id: "day", label: "روز", icon: Clock3 }, { id: "agenda", label: "فهرست", icon: List }] as const).map(item => <button key={item.id} type="button" onClick={() => setView(item.id)} className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold ${view === item.id ? "bg-elf text-white" : "border border-border-default text-content-secondary"}`}><item.icon size={14}/>{item.label}</button>)}
+        {([{ id: "month", label: "ماه", icon: CalendarDays }, { id: "week", label: "هفته", icon: CalendarRange }, { id: "day", label: "روز", icon: Clock3 }, { id: "agenda", label: "فهرست", icon: List }] as const).map(item => <button key={item.id} type="button" onClick={() => { setView(item.id); onNavigate?.(selectedDate, item.id); }} className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold ${view === item.id ? "bg-elf text-white" : "border border-border-default text-content-secondary"}`}><item.icon size={14}/>{item.label}</button>)}
       </div>
       <span className="text-xs text-content-muted">{visibleEvents.length.toLocaleString("fa-IR")} رویداد</span>
     </div>
