@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, CalendarDays, List, Clock3, CalendarRange } from "lucide-react";
 import { jalaaliMonthLength, toGregorian, toJalaali } from "jalaali-js";
 
@@ -178,12 +178,12 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
       <div className={`min-w-[760px] ${view === "week" ? "grid grid-cols-[64px_repeat(7,minmax(0,1fr))]" : "grid grid-cols-[64px_minmax(0,1fr)]"}`}>
         <div className="sticky right-0 z-10 border-b border-l border-border-default bg-surface-subtle p-2 text-center text-[10px] font-bold text-content-muted">ساعت</div>
         {rangeKeys.map(key=><button key={key} type="button" onClick={()=>setSelectedDate(key)} className={`border-b border-l border-border-default bg-surface-subtle p-2 text-center text-xs font-bold ${selectedDate===key?"text-elf":"text-content-secondary"}`}>{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",weekday:"short",day:"numeric",month:"short"}).format(dateFromKey(key))}<span className="mt-1 block text-[9px] font-normal text-content-muted">{dayCapacityLabel(key)}</span></button>)}
-        {timelineHours.map(hour=><>
+        {timelineHours.map(hour=><Fragment key={"timeline-row-"+hour}>
           <div key={"hour-"+hour} className="h-20 border-b border-l border-border-default bg-surface-subtle/60 px-2 pt-1 text-center text-[10px] text-content-muted">{jalaliNumber(hour.toString().padStart(2,"0")+":00")}</div>
           {rangeKeys.map(key=><div key={key+"-"+hour} className="min-w-0 border-b border-l border-border-default p-1">
             {eventsAtHour(key,hour).length ? <div className="space-y-1">{eventsAtHour(key,hour).map(event=><div key={event.id} className="space-y-0.5">{renderEvent(event,true)}<p className="px-1 text-[9px] text-content-muted">{eventDuration(event)}</p></div>)}</div> : <div className="h-full min-h-16"/>}
           </div>)}
-        </>)}
+        </Fragment>)}
       </div>
     </div>}
     {selectedEvent && <section className="rounded-xl border border-elf/25 bg-surface-page p-4"><div className="flex items-start justify-between gap-3"><div><p className="text-[11px] font-bold text-elf">جزئیات رویداد · {eventKindLabel(selectedEvent.kind)}</p><h3 className="mt-1 font-extrabold">{selectedEvent.title}</h3><p className="mt-1 text-sm text-content-secondary">{selectedEvent.subtitle}</p></div><button type="button" onClick={() => setSelectedEventId("")} className="rounded-lg border border-border-default px-3 py-1.5 text-xs">بستن</button></div><div className="mt-3 grid gap-2 text-xs text-content-muted sm:grid-cols-3"><p>تاریخ: {new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(selectedEvent.dateKey))}</p><p>ساعت: {selectedEvent.startLabel}{selectedEvent.endLabel ? " تا " + selectedEvent.endLabel : ""}</p><p>وضعیت: {selectedEvent.status}</p>{selectedEvent.teacherName && <p>مدرس: {selectedEvent.teacherName}</p>}{selectedEvent.instrumentName && <p>ساز: {selectedEvent.instrumentName}</p>}{selectedEvent.classroomName && <p>اتاق: {selectedEvent.classroomName}</p>}{selectedEvent.detail && <p className="sm:col-span-3">{selectedEvent.detail}</p>}</div></section>}
