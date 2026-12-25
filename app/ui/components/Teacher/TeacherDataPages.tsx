@@ -43,7 +43,7 @@ export function TeacherStudentsPage() {
 }
 
 type PlacementCalendarItem = {
-  id:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string; classroomId:string;
+  id:string; studentId:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string; classroomId:string;
   instrumentName:string; classroomName:string; assessedLevel:number|null;
 };
 type BranchClosureCalendarItem = { id:string; date:string; reason:string };
@@ -83,7 +83,7 @@ export function TeacherSchedulePage() {
   const events=useMemo<JalaliCalendarEvent[]>(()=>[
     ...sessions.map(s=>({
       id:"lesson-"+s.id,dateKey:s.sessionDate.slice(0,10),startLabel:s.startTime?.slice(0,5)??"—",endLabel:s.endTime?.slice(0,5),
-      title:s.studentName,subtitle:s.instrumentName+" · "+s.bookTitle,kind:"lesson" as const,status:statusLabel(s.status),
+      title:s.studentName,subtitle:s.instrumentName+" · "+s.bookTitle,kind:"lesson" as const,status:statusLabel(s.status),studentId:s.studentId,
       teacherId:"self",teacherName:"برنامه مدرس",instrumentId:s.instrumentName,instrumentName:s.instrumentName,classroomId:s.classroomId??undefined,classroomName:s.classroomName,
       detail:[
         s.attendanceStatus===null?"وضعیت حضور ثبت نشده":"وضعیت حضور: "+({1:"حاضر",2:"غایب",3:"با تأخیر",4:"موجه"} as Record<number,string>)[s.attendanceStatus],
@@ -96,7 +96,7 @@ export function TeacherSchedulePage() {
     ...placements.map(p=>({
       id:"placement-"+p.id,dateKey:tehranDateKey(p.startAtUtc),startLabel:tehranTime(p.startAtUtc),endLabel:tehranTime(p.endAtUtc),
       title:p.studentName,subtitle:p.instrumentName+" · تعیین سطح رایگان",kind:"placement" as const,status:({1:"برنامه‌ریزی‌شده",2:"در انتظار بررسی",3:"تأییدشده",4:"نیازمند اصلاح",5:"لغوشده",6:"عدم حضور"} as Record<number,string>)[p.status]??"نامشخص",
-      teacherId:"self",teacherName:"برنامه مدرس",instrumentId:p.instrumentName,instrumentName:p.instrumentName,classroomId:p.classroomId,classroomName:p.classroomName
+      studentId:p.studentId,teacherId:"self",teacherName:"برنامه مدرس",instrumentId:p.instrumentName,instrumentName:p.instrumentName,classroomId:p.classroomId,classroomName:p.classroomName
     })),
     ...closures.map(closure=>({
       id:"closure-"+closure.id,dateKey:closure.date.slice(0,10),startLabel:"تمام روز",
