@@ -91,7 +91,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
     const result = new Map<string, string>();
     const minutes = (value: string | undefined) => {
       if (!value) return null;
-      const match = latinDigits(value).match(/^(\\d{1,2}):(\\d{2})$/);
+      const match = latinDigits(value).match(/^(\d{1,2}):(\d{2})$/);
       return match ? Number(match[1]) * 60 + Number(match[2]) : null;
     };
     for (let i = 0; i < sessions.length; i++) {
