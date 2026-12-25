@@ -44,7 +44,8 @@ const plusDays = (key: string, count: number) => {
   const d = dateFromKey(key); d.setDate(d.getDate() + count); return keyFromDate(d);
 };
 const jalaliNumber = (n: number) => n.toLocaleString("fa-IR");
-const eventColor = (event: JalaliCalendarEvent) => {\n  if (event.kind === "closure") return "border-status-danger/30 bg-status-danger-bg text-status-danger";
+const eventColor = (event: JalaliCalendarEvent) => {
+  if (event.kind === "closure") return "border-status-danger/30 bg-status-danger-bg text-status-danger";
   if (["لغوشده", "عدم حضور", "غیبت هنرجو", "غیبت مدرس", "برگزارنشده", "نیازمند اصلاح", "مسدود"].includes(event.status))
     return "border-status-danger/30 bg-status-danger-bg text-status-danger";
   if (["برگزارشده", "تأییدشده"].includes(event.status))
