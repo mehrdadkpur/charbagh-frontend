@@ -90,7 +90,7 @@ export function TeacherSchedulePage() {
         s.checkInAt?"ورود: "+new Date(s.checkInAt).toLocaleTimeString("fa-IR",{timeZone:"Asia/Tehran"}):null,
         s.checkOutAt?"خروج: "+new Date(s.checkOutAt).toLocaleTimeString("fa-IR",{timeZone:"Asia/Tehran"}):null,
         s.cardexStatus===null?"کارتکس: ایجاد نشده":"کارتکس: "+(s.cardexStatus===2?"تکمیل‌شده":"باز"),
-        ...s.auditHistory.slice(0,3).map(a=>({Rescheduled:"تغییر زمان",Cancelled:"لغو جلسه",Completed:"تکمیل کارتکس",Reopened:"بازگشایی کارتکس",LessonEnded:"پایان جلسه"} as Record<string,string>)[a.action]??a.action+" · "+new Date(a.occurredAtUtc).toLocaleString("fa-IR")+" · "+a.performedBy+(a.reason?" · "+a.reason:""))
+        ...s.auditHistory.slice(0,3).map(a=>(({Rescheduled:"تغییر زمان",Cancelled:"لغو جلسه",Completed:"تکمیل کارتکس",Reopened:"بازگشایی کارتکس",LessonEnded:"پایان جلسه"} as Record<string,string>)[a.action]??a.action)+" · "+new Date(a.occurredAtUtc).toLocaleString("fa-IR")+" · "+a.performedBy+(a.reason?" · "+a.reason:""))
       ].filter(Boolean).join(" | ")
     })),
     ...placements.map(p=>({
