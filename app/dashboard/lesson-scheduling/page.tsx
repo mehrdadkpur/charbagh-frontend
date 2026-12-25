@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CalendarClock, RefreshCw, UserRound, Music2, DoorOpen } from "lucide-react";
 import { apiFetch } from "@/lib/apiFetch";
-import { JalaliCalendar, type JalaliCalendarEvent } from "@/app/ui/components/Calendar/JalaliCalendar";\nimport ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
+import { JalaliCalendar, type JalaliCalendarEvent } from "@/app/ui/components/Calendar/JalaliCalendar";
+import ShamsiDatePicker from "@/app/ui/components/ShamsiDatePicker";
 
 type QueueItem = {
   id: string;
@@ -35,7 +36,8 @@ type Slot = {
 type CalendarPayload = {
   lessons: Array<{ id:string; sessionDate:string; startTime:string|null; endTime:string|null; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomName:string|null }>;
   placements: Array<{ id:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomName:string }>;
-  availability: Array<{ id:string; teacherId:string; teacherName:string; startAtUtc:string; endAtUtc:string; isBooked:boolean; isActive:boolean; classroomName:string; classroomCapacity:number }>;\n  closures: Array<{ id:string; date:string; reason:string }>;
+  availability: Array<{ id:string; teacherId:string; teacherName:string; startAtUtc:string; endAtUtc:string; isBooked:boolean; isActive:boolean; classroomName:string; classroomCapacity:number }>;
+  closures: Array<{ id:string; date:string; reason:string }>;
 };
 const money = (value: number) => new Intl.NumberFormat("fa-IR").format(value) + " تومان";
 const dateTime = (value: string) => new Intl.DateTimeFormat("fa-IR", {
@@ -51,7 +53,10 @@ export default function LessonSchedulingPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");\n  const [closureDate, setClosureDate] = useState("");\n  const [closureReason, setClosureReason] = useState("");\n  const [closureSaving, setClosureSaving] = useState(false);
+  const [success, setSuccess] = useState("");
+  const [closureDate, setClosureDate] = useState("");
+  const [closureReason, setClosureReason] = useState("");
+  const [closureSaving, setClosureSaving] = useState(false);
 
   const load = useCallback(async (anchorDate?: string) => {
     setLoading(true);
@@ -81,7 +86,8 @@ export default function LessonSchedulingPage() {
       const mapped: JalaliCalendarEvent[] = [
         ...calendar.lessons.map(x => ({ id: "lesson-" + x.id, dateKey: dateKey(x.sessionDate), startLabel: time(x.startTime), endLabel: time(x.endTime), title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "lesson" as const, status: lessonStatus(x.status), teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomName: x.classroomName })),
         ...calendar.placements.map(x => ({ id: "placement-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "placement" as const, status: placementStatus(x.status), teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomName: x.classroomName })),
-        ...calendar.availability.map(x => ({ id: "availability-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.teacherName, subtitle: "ظرفیت اتاق: " + x.classroomCapacity, kind: "availability" as const, status: x.isBooked ? "رزروشده" : "آزاد", teacherId: x.teacherId, teacherName: x.teacherName, classroomName: x.classroomName })),\n        ...calendar.closures.map(x => ({ id: "closure-" + x.id, dateKey: dateKey(x.date), startLabel: "تمام روز", title: "تعطیلی شعبه", subtitle: x.reason, detail: x.reason, kind: "closure" as const, status: "مسدود" }))
+        ...calendar.availability.map(x => ({ id: "availability-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.teacherName, subtitle: "ظرفیت اتاق: " + x.classroomCapacity, kind: "availability" as const, status: x.isBooked ? "رزروشده" : "آزاد", teacherId: x.teacherId, teacherName: x.teacherName, classroomName: x.classroomName })),
+        ...calendar.closures.map(x => ({ id: "closure-" + x.id, dateKey: dateKey(x.date), startLabel: "تمام روز", title: "تعطیلی شعبه", subtitle: x.reason, detail: x.reason, kind: "closure" as const, status: "مسدود" }))
       ];
       setCalendarEvents(mapped);
       setAssignmentId(current => items.some(x => x.id === current && x.canSchedule)
