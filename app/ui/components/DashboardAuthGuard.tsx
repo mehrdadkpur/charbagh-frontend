@@ -58,6 +58,16 @@ export default function DashboardAuthGuard({ children }: Props) {
 
           if (contextsResponse.ok) {
             const contexts = readContexts(await contextsResponse.json());
+
+            // A user account may be valid even before it receives a branch role.
+            // Keep the user in the personal workspace instead of treating this as
+            // an authentication failure or leaving them in the staff dashboard.
+            if (contexts.length === 0) {
+              localStorage.setItem("user", JSON.stringify(user));
+              router.replace("/profile");
+              return;
+            }
+
             const activeRoleId = localStorage.getItem("activeRoleId");
             const activeContext = contexts.find(
               context => context.userBranchRoleId === activeRoleId,
