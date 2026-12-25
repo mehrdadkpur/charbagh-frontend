@@ -11,7 +11,7 @@ export type JalaliCalendarEvent = {
   endLabel?: string;
   title: string;
   subtitle: string;
-  kind: "lesson" | "placement" | "availability" | "closure";
+  kind: "lesson" | "placement" | "visit" | "availability" | "closure";
   status: string;
   teacherId?: string;
   teacherName?: string;
@@ -49,6 +49,7 @@ const jalaliNumber = (n: number) => n.toLocaleString("fa-IR");
 const latinDigits = (value: string) => value.replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 const eventColor = (event: JalaliCalendarEvent) => {
   if (event.kind === "closure") return "border-status-danger/30 bg-status-danger-bg text-status-danger";
+  if (event.kind === "visit") return "border-violet-600/30 bg-violet-600/10 text-violet-700";
   if (["لغوشده", "عدم حضور", "غیبت هنرجو", "غیبت مدرس", "برگزارنشده", "نیازمند اصلاح", "مسدود"].includes(event.status))
     return "border-status-danger/30 bg-status-danger-bg text-status-danger";
   if (["برگزارشده", "تأییدشده"].includes(event.status))
@@ -56,7 +57,7 @@ const eventColor = (event: JalaliCalendarEvent) => {
   if (event.kind === "availability") return event.status === "آزاد" ? "border-amber-600/30 bg-amber-600/10 text-amber-700" : "border-border-default bg-surface-subtle text-content-secondary";
   return event.kind === "lesson" ? "border-elf/30 bg-elf/10 text-elf" : "border-sky-600/30 bg-sky-600/10 text-sky-700";
 };
-const eventKindLabel = (kind: JalaliCalendarEvent["kind"]) => kind === "lesson" ? "کلاس آموزشی" : kind === "placement" ? "تعیین سطح" : kind === "closure" ? "تعطیلی شعبه" : "بازه آزاد";
+const eventKindLabel = (kind: JalaliCalendarEvent["kind"]) => kind === "lesson" ? "کلاس آموزشی" : kind === "placement" ? "تعیین سطح" : kind === "visit" ? "مراجعه حضوری" : kind === "closure" ? "تعطیلی شعبه" : "بازه آزاد";
 
 export function JalaliCalendar({ events, loading = false, title = "تقویم برنامه‌ها", emptyText = "برای این بازه رویدادی ثبت نشده است.", onNavigate, onRemoveClosure, onCancelLesson, onRescheduleLesson }: Props) {
   const initial = todayParts();
@@ -197,7 +198,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
       <select aria-label="فیلتر مدرس" value={teacher} onChange={e => setTeacher(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه مدرس‌ها</option>{teacherOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
       <select aria-label="فیلتر ساز" value={instrument} onChange={e => setInstrument(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه سازها</option>{instrumentOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
       <select aria-label="فیلتر اتاق" value={classroom} onChange={e => setClassroom(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه اتاق‌ها</option>{classroomOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
-      <select aria-label="نوع رویداد" value={kind} onChange={e => setKind(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه رویدادها</option><option value="lesson">کلاس آموزشی</option><option value="placement">تعیین سطح</option><option value="availability">بازه آزاد</option><option value="closure">تعطیلی شعبه</option></select>
+      <select aria-label="نوع رویداد" value={kind} onChange={e => setKind(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه رویدادها</option><option value="lesson">کلاس آموزشی</option><option value="placement">تعیین سطح</option><option value="visit">مراجعه حضوری</option><option value="availability">بازه آزاد</option><option value="closure">تعطیلی شعبه</option></select>
       <select aria-label="وضعیت رویداد" value={status} onChange={e => setStatus(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه وضعیت‌ها</option>{Array.from(new Set(events.map(e => e.status))).map(s => <option key={s} value={s}>{s}</option>)}</select>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -235,6 +236,6 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
     </div></div>}
     {selectedEvent && <section className="rounded-xl border border-elf/25 bg-surface-page p-4"><div className="flex items-start justify-between gap-3"><div><p className="text-[11px] font-bold text-elf">جزئیات رویداد · {eventKindLabel(selectedEvent.kind)}</p><h3 className="mt-1 font-extrabold">{selectedEvent.title}</h3><p className="mt-1 text-sm text-content-secondary">{selectedEvent.subtitle}</p></div><button type="button" onClick={() => setSelectedEventId("")} className="rounded-lg border border-border-default px-3 py-1.5 text-xs">بستن</button></div><div className="mt-3 grid gap-2 text-xs text-content-muted sm:grid-cols-3"><p>تاریخ: {new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(selectedEvent.dateKey))}</p><p>ساعت: {selectedEvent.startLabel}{selectedEvent.endLabel ? " تا " + selectedEvent.endLabel : ""}</p><p>وضعیت: {selectedEvent.status}</p>{selectedEvent.teacherName && <p>مدرس: {selectedEvent.teacherName}</p>}{selectedEvent.instrumentName && <p>ساز: {selectedEvent.instrumentName}</p>}{selectedEvent.classroomName && <p>اتاق: {selectedEvent.classroomName}</p>}{conflictReasons.has(selectedEvent.id) && <p className="font-bold text-status-danger sm:col-span-3">⚠ {conflictReasons.get(selectedEvent.id)}</p>}{selectedEvent.detail && <p className="sm:col-span-3">{selectedEvent.detail}</p>}</div>{selectedEvent.kind === "closure" && onRemoveClosure && <button type="button" onClick={() => onRemoveClosure(selectedEvent.id.replace("closure-", ""))} className="mt-3 rounded-lg border border-status-danger/30 px-3 py-2 text-xs font-semibold text-status-danger">لغو تعطیلی روز</button>}{selectedEvent.kind === "lesson" && selectedEvent.status === "برنامه‌ریزی‌شده" && onRescheduleLesson && <button type="button" onClick={() => onRescheduleLesson(selectedEvent.id.replace("lesson-", ""))} className="mt-3 rounded-lg bg-elf px-3 py-2 text-xs font-semibold text-white">تغییر زمان کلاس</button>}{selectedEvent.kind === "lesson" && selectedEvent.status === "برنامه‌ریزی‌شده" && onCancelLesson && <button type="button" onClick={() => onCancelLesson(selectedEvent.id.replace("lesson-", ""))} className="mt-3 mr-2 rounded-lg border border-status-danger/30 px-3 py-2 text-xs font-semibold text-status-danger">لغو کلاس</button>}</section>}
     <div className="flex flex-wrap gap-3 text-[10px] text-content-muted"><span>وضعیت روزها:</span><span>دارای ظرفیت</span><span>تکمیل ظرفیت</span><span>تعطیل/مسدود</span><span>بدون برنامه</span><span>زمان‌گذشته</span></div>
-    <div className="flex flex-wrap gap-4 border-t border-border-default pt-3 text-[11px] text-content-muted"><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-elf"/>کلاس آموزشی</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-sky-600"/>تعیین سطح رایگان</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-amber-600"/>بازه آزاد مدرس</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-status-danger"/>تعطیلی شعبه</span></div>
+    <div className="flex flex-wrap gap-4 border-t border-border-default pt-3 text-[11px] text-content-muted"><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-elf"/>کلاس آموزشی</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-sky-600"/>تعیین سطح رایگان</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-violet-600"/>مراجعه حضوری</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-amber-600"/>بازه آزاد مدرس</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-status-danger"/>تعطیلی شعبه</span></div>
   </section>;
 }
