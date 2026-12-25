@@ -53,14 +53,18 @@ export default function LessonSchedulingPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (anchorDate?: string) => {
     setLoading(true);
     setError("");
     try {
+      const center = anchorDate ? new Date(anchorDate + "T00:00:00+03:30") : new Date();
+      const from = new Date(center.getTime() - 60 * 86400000).toISOString();
+      const to = new Date(center.getTime() + 60 * 86400000).toISOString();
+      const calendarUrl = "/api/LessonScheduling/calendar?fromUtc=" + encodeURIComponent(from) + "&toUtc=" + encodeURIComponent(to);
       const [items, available, calendar] = await Promise.all([
         apiFetch<QueueItem[]>("/api/LessonScheduling/queue"),
         apiFetch<Slot[]>("/api/TeacherAvailability/mine"),
-        apiFetch<CalendarPayload>("/api/LessonScheduling/calendar")
+        apiFetch<CalendarPayload>(calendarUrl)
       ]);
       setQueue(items);
       setSlots(available);
@@ -138,7 +142,7 @@ export default function LessonSchedulingPage() {
       <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">بازه‌های آزاد ثبت‌شده</p><p className="mt-2 text-2xl font-extrabold">{slots.filter(x=>x.isActive&&!x.isBooked).length.toLocaleString("fa-IR")}</p></div>
     </section>
 
-    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." />
+    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." onNavigate={(dateKey) => void load(dateKey)} />
 
     <section className="rounded-2xl border border-border-default bg-surface-raised p-5 sm:p-6">
       <div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf"><CalendarClock size={20}/></span><div><h2 className="font-extrabold">ایجاد برنامه کلاس</h2><p className="mt-1 text-xs text-content-muted">ابتدا تخصیص آموزشی و سپس یکی از زمان‌های آزاد همان مدرس را انتخاب کنید.</p></div></div>
