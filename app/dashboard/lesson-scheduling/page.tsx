@@ -57,6 +57,7 @@ export default function LessonSchedulingPage() {
   const [closureDate, setClosureDate] = useState("");
   const [closureReason, setClosureReason] = useState("");
   const [closureSaving, setClosureSaving] = useState(false);
+  const [calendarAnchorDate, setCalendarAnchorDate] = useState("");
 
   const load = useCallback(async (anchorDate?: string) => {
     setLoading(true);
@@ -120,6 +121,16 @@ export default function LessonSchedulingPage() {
     finally { setClosureSaving(false); }
   }
 
+  async function cancelLesson(id: string) {
+    if (!window.confirm("این کلاس لغو شود؟ هنرجو و مدرس اعلان لغو دریافت می‌کنند.")) return;
+    setError(""); setSuccess("");
+    try {
+      await apiFetch("/api/LessonSessions/" + id + "/cancel", { method: "PATCH" });
+      setSuccess("کلاس لغو شد؛ بازه زمانی آن آزاد و اعلان لغو برای هنرجو و مدرس ارسال شد.");
+      await load(calendarAnchorDate || undefined);
+    } catch (e) { setError(e instanceof Error ? e.message : "لغو کلاس ناموفق بود."); }
+  }
+
   async function removeClosure(id: string) {
     try {
       await apiFetch("/api/LessonScheduling/closures/" + id, { method: "DELETE" });
@@ -175,7 +186,7 @@ export default function LessonSchedulingPage() {
       </div>
     </section>
 
-    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." onNavigate={(dateKey) => void load(dateKey)} onRemoveClosure={(id) => void removeClosure(id)} />
+    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." onNavigate={(dateKey) => { setCalendarAnchorDate(dateKey); void load(dateKey); }} onRemoveClosure={(id) => void removeClosure(id)} onCancelLesson={(id) => void cancelLesson(id)} />
 
     <section className="rounded-2xl border border-border-default bg-surface-raised p-5 sm:p-6">
       <div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf"><CalendarClock size={20}/></span><div><h2 className="font-extrabold">ایجاد برنامه کلاس</h2><p className="mt-1 text-xs text-content-muted">ابتدا تخصیص آموزشی و سپس یکی از زمان‌های آزاد همان مدرس را انتخاب کنید.</p></div></div>
