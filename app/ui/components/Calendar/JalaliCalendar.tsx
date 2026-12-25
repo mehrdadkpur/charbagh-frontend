@@ -126,8 +126,8 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   });
   const eventDuration = (event: JalaliCalendarEvent) => {
     if (!event.endLabel) return "";
-    const [sh, sm] = event.startLabel.split(":").map(Number);
-    const [eh, em] = event.endLabel.split(":").map(Number);
+    const [sh, sm] = latinDigits(event.startLabel).split(":").map(Number);
+    const [eh, em] = latinDigits(event.endLabel).split(":").map(Number);
     const minutes = (eh * 60 + em) - (sh * 60 + sm);
     return minutes > 0 ? minutes + " دقیقه" : "";
   };
