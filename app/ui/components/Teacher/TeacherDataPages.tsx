@@ -48,7 +48,7 @@ type PlacementCalendarItem = {
 };
 type BranchClosureCalendarItem = { id:string; date:string; reason:string };
 type TeacherAvailabilityCalendarItem = {
-  id:string; startAtUtc:string; endAtUtc:string; isActive:boolean; isBooked:boolean;
+  id:string; startAtUtc:string; endAtUtc:string; isActive:boolean; isBooked:boolean; hasIntakeVisitConflict?:boolean;
   name:string; classroomId:string; teacherId:string; teacherName:string;
 };
 function tehranDateKey(value:string) {
@@ -104,7 +104,7 @@ export function TeacherSchedulePage() {
     })),
     ...availability.map(slot=>({
       id:"availability-"+slot.id,dateKey:tehranDateKey(slot.startAtUtc),startLabel:tehranTime(slot.startAtUtc),endLabel:tehranTime(slot.endAtUtc),
-      title:"بازه قابل ارائه",subtitle:slot.name,kind:"availability" as const,status:!slot.isActive?"مسدود":new Date(slot.startAtUtc).getTime()<=Date.now()?"گذشته":slot.isBooked?"رزروشده":"آزاد",
+      title:"بازه قابل ارائه",subtitle:slot.name,kind:"availability" as const,status:!slot.isActive?"مسدود":new Date(slot.startAtUtc).getTime()<=Date.now()?"گذشته":slot.hasIntakeVisitConflict?"تداخل مراجعه":slot.isBooked?"رزروشده":"آزاد",detail:slot.hasIntakeVisitConflict?"این بازه با مراجعه حضوری پرونده پذیرش تداخل دارد.":undefined,
       teacherId:"self",teacherName:"برنامه مدرس",classroomId:slot.classroomId,classroomName:slot.name
     }))
   ],[sessions,placements,availability,closures]);
