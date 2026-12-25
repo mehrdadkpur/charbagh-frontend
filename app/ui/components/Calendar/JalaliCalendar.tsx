@@ -44,6 +44,7 @@ const plusDays = (key: string, count: number) => {
   const d = dateFromKey(key); d.setDate(d.getDate() + count); return keyFromDate(d);
 };
 const jalaliNumber = (n: number) => n.toLocaleString("fa-IR");
+const latinDigits = (value: string) => value.replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 const eventColor = (event: JalaliCalendarEvent) => {
   if (event.kind === "closure") return "border-status-danger/30 bg-status-danger-bg text-status-danger";
   if (["لغوشده", "عدم حضور", "غیبت هنرجو", "غیبت مدرس", "برگزارنشده", "نیازمند اصلاح", "مسدود"].includes(event.status))
@@ -120,7 +121,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   const agendaEvents = rangeKeys.flatMap(key => eventsForDay(key).map(event => ({ key, event })));
   const timelineHours = Array.from({ length: 15 }, (_, i) => i + 7);
   const eventsAtHour = (key: string, hour: number) => eventsForDay(key).filter(event => {
-    const start = Number(event.startLabel.slice(0, 2));
+    const start = Number(latinDigits(event.startLabel).slice(0, 2));
     return Number.isFinite(start) && start === hour;
   });
   const eventDuration = (event: JalaliCalendarEvent) => {
@@ -185,7 +186,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
         <div className="sticky right-0 z-10 border-b border-l border-border-default bg-surface-subtle p-2 text-center text-[10px] font-bold text-content-muted">ساعت</div>
         {rangeKeys.map(key=><button key={key} type="button" onClick={()=>setSelectedDate(key)} className={`border-b border-l border-border-default bg-surface-subtle p-2 text-center text-xs font-bold ${selectedDate===key?"text-elf":"text-content-secondary"}`}>{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",weekday:"short",day:"numeric",month:"short"}).format(dateFromKey(key))}<span className="mt-1 block text-[9px] font-normal text-content-muted">{dayCapacityLabel(key)}</span>{closuresForDay(key).map(event=><span key={event.id} className="mt-1 block truncate rounded bg-status-danger-bg px-1 py-0.5 text-[9px] text-status-danger">{event.title}</span>)}</button>)}
         {timelineHours.map(hour=><Fragment key={"timeline-row-"+hour}>
-          <div key={"hour-"+hour} className="h-20 border-b border-l border-border-default bg-surface-subtle/60 px-2 pt-1 text-center text-[10px] text-content-muted">{jalaliNumber(hour.toString().padStart(2,"0")+":00")}</div>
+          <div key={"hour-"+hour} className="h-20 border-b border-l border-border-default bg-surface-subtle/60 px-2 pt-1 text-center text-[10px] text-content-muted">{jalaliNumber(hour)}:00</div>
           {rangeKeys.map(key=><div key={key+"-"+hour} className="min-w-0 border-b border-l border-border-default p-1">
             {eventsAtHour(key,hour).length ? <div className="space-y-1">{eventsAtHour(key,hour).map(event=><div key={event.id} className="space-y-0.5">{renderEvent(event,true)}<p className="px-1 text-[9px] text-content-muted">{eventDuration(event)}</p></div>)}</div> : <div className="h-full min-h-16"/>}
           </div>)}
