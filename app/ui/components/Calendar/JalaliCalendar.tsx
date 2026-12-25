@@ -18,7 +18,7 @@ export type JalaliCalendarEvent = {
   instrumentId?: string;
   instrumentName?: string;
   classroomName?: string | null;
-  classroomId?: string;
+  classroomId?: string | null;
   detail?: string;
 };
 
