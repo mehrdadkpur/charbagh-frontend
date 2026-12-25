@@ -40,7 +40,7 @@ const money = (v: unknown) => v == null ? "—" : new Intl.NumberFormat("fa-IR")
 const cardexStatus = (v: number) => v === 1 ? "باز" : v === 2 ? "تکمیل‌شده" : String(v);
 const sessionStatus = (v: number) => ({1:"برنامه‌ریزی‌شده",2:"برگزارشده",3:"لغوشده",4:"غیبت هنرجو",5:"غیبت مدرس"}[v] ?? String(v));
 const invoiceStatus = (v: unknown) => ({1:"پیش‌نویس",2:"پرداخت‌نشده",3:"پرداخت ناقص",4:"تسویه‌شده",5:"لغوشده"}[Number(v)] ?? "بدون فاکتور");
-const auditAction = (v: unknown) => ({Completed:"تکمیل کارتکس",Reopened:"بازگشایی کارتکس",LessonEnded:"پایان جلسه",Rescheduled:"تغییر زمان جلسه"}[String(v)] ?? String(v ?? "رویداد"));
+const auditAction = (v: unknown) => ({Completed:"تکمیل کارتکس",Reopened:"بازگشایی کارتکس",LessonEnded:"پایان جلسه",Rescheduled:"تغییر زمان جلسه",Cancelled:"لغو جلسه"}[String(v)] ?? String(v ?? "رویداد"));
 
 export default function LessonCardexManagementPage() {
   const [items, setItems] = useState<CardexRow[]>([]);
