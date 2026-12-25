@@ -54,7 +54,7 @@ const eventColor = (event: JalaliCalendarEvent) => {
     return "border-status-danger/30 bg-status-danger-bg text-status-danger";
   if (["برگزارشده", "تأییدشده"].includes(event.status))
     return "border-status-success/30 bg-status-success-bg text-status-success";
-  if (event.status === "تداخل مراجعه") return "border-amber-600/30 bg-amber-600/10 text-amber-700";
+  if (event.status === "تداخل مراجعه" || event.status === "تداخل تعیین سطح") return "border-amber-600/30 bg-amber-600/10 text-amber-700";
   if (event.kind === "availability") return event.status === "آزاد" ? "border-amber-600/30 bg-amber-600/10 text-amber-700" : "border-border-default bg-surface-subtle text-content-secondary";
   return event.kind === "lesson" ? "border-elf/30 bg-elf/10 text-elf" : "border-sky-600/30 bg-sky-600/10 text-sky-700";
 };
