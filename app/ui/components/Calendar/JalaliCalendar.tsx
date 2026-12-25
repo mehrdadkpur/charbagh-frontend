@@ -23,7 +23,7 @@ export type JalaliCalendarEvent = {
 };
 
 type ViewMode = "month" | "week" | "day" | "agenda";
-type Props = { events: JalaliCalendarEvent[]; loading?: boolean; title?: string; emptyText?: string; onNavigate?: (dateKey: string, view: ViewMode) => void; onRemoveClosure?: (id: string) => void; onCancelLesson?: (id: string) => void };
+type Props = { events: JalaliCalendarEvent[]; loading?: boolean; title?: string; emptyText?: string; onNavigate?: (dateKey: string, view: ViewMode) => void; onRemoveClosure?: (id: string) => void; onCancelLesson?: (id: string) => void; onRescheduleLesson?: (id: string) => void };
 
 const weekdays = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
 const todayParts = () => {
@@ -57,7 +57,7 @@ const eventColor = (event: JalaliCalendarEvent) => {
 };
 const eventKindLabel = (kind: JalaliCalendarEvent["kind"]) => kind === "lesson" ? "کلاس آموزشی" : kind === "placement" ? "تعیین سطح" : kind === "closure" ? "تعطیلی شعبه" : "بازه آزاد";
 
-export function JalaliCalendar({ events, loading = false, title = "تقویم برنامه‌ها", emptyText = "برای این بازه رویدادی ثبت نشده است.", onNavigate, onRemoveClosure, onCancelLesson }: Props) {
+export function JalaliCalendar({ events, loading = false, title = "تقویم برنامه‌ها", emptyText = "برای این بازه رویدادی ثبت نشده است.", onNavigate, onRemoveClosure, onCancelLesson, onRescheduleLesson }: Props) {
   const initial = todayParts();
   const [month, setMonth] = useState({ year: initial.year, month: initial.month });
   const [selectedDate, setSelectedDate] = useState(isoDay(initial.year, initial.month, initial.day));
