@@ -43,7 +43,7 @@ export function TeacherStudentsPage() {
 }
 
 type PlacementCalendarItem = {
-  id:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string;
+  id:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string; classroomId:string;
   instrumentName:string; classroomName:string; assessedLevel:number|null;
 };
 type BranchClosureCalendarItem = { id:string; date:string; reason:string };
@@ -84,7 +84,7 @@ export function TeacherSchedulePage() {
     ...sessions.map(s=>({
       id:"lesson-"+s.id,dateKey:s.sessionDate.slice(0,10),startLabel:s.startTime?.slice(0,5)??"—",endLabel:s.endTime?.slice(0,5),
       title:s.studentName,subtitle:s.instrumentName+" · "+s.bookTitle,kind:"lesson" as const,status:statusLabel(s.status),
-      teacherId:"self",teacherName:"برنامه مدرس",instrumentId:s.instrumentName,instrumentName:s.instrumentName
+      teacherId:"self",teacherName:"برنامه مدرس",instrumentId:s.instrumentName,instrumentName:s.instrumentName,classroomId:s.classroomId??undefined,classroomName:s.classroomName
     })),
     ...placements.map(p=>({
       id:"placement-"+p.id,dateKey:tehranDateKey(p.startAtUtc),startLabel:tehranTime(p.startAtUtc),endLabel:tehranTime(p.endAtUtc),
