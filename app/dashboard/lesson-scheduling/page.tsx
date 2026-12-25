@@ -160,7 +160,7 @@ export default function LessonSchedulingPage() {
 
   const rescheduleEvent = calendarEvents.find(x => x.id === "lesson-" + rescheduleSessionId) ?? null;
   const rescheduleSlots = useMemo(() => rescheduleEvent?.teacherId
-    ? slots.filter(x => x.teacherId === rescheduleEvent.teacherId && x.isActive && !x.isBooked && !x.hasIntakeVisitConflict &&
+    ? slots.filter(x => x.teacherId === rescheduleEvent.teacherId && x.isActive && !x.isBooked && !x.hasIntakeVisitConflict && !x.hasPlacementConflict &&
         new Date(x.startAtUtc).getTime() > Date.now())
     : [], [slots, rescheduleEvent]);
 
