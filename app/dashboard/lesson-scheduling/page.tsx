@@ -96,7 +96,7 @@ export default function LessonSchedulingPage() {
       const mapped: JalaliCalendarEvent[] = [
         ...calendar.lessons.map(x => ({
           id: "lesson-" + x.id, dateKey: dateKey(x.sessionDate), startLabel: time(x.startTime), endLabel: time(x.endTime),
-          title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "lesson" as const, status: lessonStatus(x.status),
+          title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "lesson" as const, status: lessonStatus(x.status), studentId:x.studentId,
           teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomId: x.classroomId, classroomName: x.classroomName,
           detail: [
             "حضور و غیاب: " + attendanceLabel(x.attendanceStatus),
