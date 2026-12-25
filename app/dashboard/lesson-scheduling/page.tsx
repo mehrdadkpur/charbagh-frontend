@@ -116,7 +116,7 @@ export default function LessonSchedulingPage() {
     try {
       await apiFetch("/api/LessonScheduling/closures", { method: "POST", body: JSON.stringify({ date: closureDate, reason: closureReason.trim() }) });
       setSuccess("تعطیلی روز در تقویم شعبه ثبت شد و بازه‌های آزاد آن روز مسدود شدند.");
-      setClosureReason(""); await load(closureDate);
+      setCalendarAnchorDate(closureDate); setClosureReason(""); await load(closureDate);
     } catch (e) { setError(e instanceof Error ? e.message : "ثبت تعطیلی روز ناموفق بود."); }
     finally { setClosureSaving(false); }
   }
@@ -134,7 +134,7 @@ export default function LessonSchedulingPage() {
   async function removeClosure(id: string) {
     try {
       await apiFetch("/api/LessonScheduling/closures/" + id, { method: "DELETE" });
-      setSuccess("تعطیلی روز لغو شد."); await load(closureDate || undefined);
+      setSuccess("تعطیلی روز لغو شد."); await load(calendarAnchorDate || closureDate || undefined);
     } catch (e) { setError(e instanceof Error ? e.message : "لغو تعطیلی ناموفق بود."); }
   }
 
