@@ -109,11 +109,11 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   };
   const jumpToday = () => { const t = todayParts(); const key = isoDay(t.year, t.month, t.day); setMonth({ year: t.year, month: t.month }); setSelectedDate(key); onNavigate?.(key, view); };
   const eventsForDay = (key: string) => visibleEvents.filter(e => e.dateKey === key).sort((a, b) => a.startLabel.localeCompare(b.startLabel));
-  const closuresForDay = (key: string) => visibleEvents.filter(e => e.dateKey === key && e.kind === "closure");
+  const closuresForDay = (key: string) => events.filter(e => e.dateKey === key && e.kind === "closure");
   const dayCapacityLabel = (key: string) => {
     if (closuresForDay(key).length) return "تعطیل/مسدود";
-    const slots = visibleEvents.filter(e => e.dateKey === key && e.kind === "availability");
-    if (!slots.length) return eventsForDay(key).some(e => e.kind === "lesson" || e.kind === "placement") ? "دارای برنامه" : "بدون برنامه";
+    const slots = events.filter(e => e.dateKey === key && e.kind === "availability");
+    if (!slots.length) return events.some(e => e.dateKey === key && (e.kind === "lesson" || e.kind === "placement")) ? "دارای برنامه" : "بدون برنامه";
     const futureSlots = slots.filter(e => e.status !== "گذشته" && e.status !== "مسدود");
     if (futureSlots.length === 0) return slots.every(e => e.status === "گذشته") ? "زمان‌گذشته" : "تعطیل/مسدود";
     if (futureSlots.every(e => e.status !== "آزاد")) return "تکمیل ظرفیت";
