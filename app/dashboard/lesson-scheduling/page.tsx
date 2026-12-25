@@ -29,6 +29,7 @@ type Slot = {
   endAtUtc: string;
   isBooked: boolean;
   hasIntakeVisitConflict?: boolean;
+  hasPlacementConflict?: boolean;
   isActive: boolean;
   name: string;
   classroomId: string;
@@ -38,7 +39,7 @@ type CalendarPayload = {
   lessons: Array<{ id:string; studentId:string; sessionDate:string; startTime:string|null; endTime:string|null; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomId:string|null; classroomName:string|null; attendanceStatus:number|null; cardexStatus:number|null; auditHistory:Array<{action:string;reason:string|null;occurredAtUtc:string;performedBy:string}> }>;
   placements: Array<{ id:string; studentId:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomId:string; classroomName:string }>;
   visits?: Array<{id:string;studentId:string;studentName:string;teacherId:string|null;teacherName:string|null;instrumentId:string;instrumentName:string;startAtUtc:string;endAtUtc:string;classroomId:string|null;classroomName:string|null}>;
-  availability: Array<{ id:string; teacherId:string; teacherName:string; startAtUtc:string; endAtUtc:string; isBooked:boolean; hasIntakeVisitConflict?:boolean; isActive:boolean; classroomId:string; classroomName:string; classroomCapacity:number }>;
+  availability: Array<{ id:string; teacherId:string; teacherName:string; startAtUtc:string; endAtUtc:string; isBooked:boolean; hasIntakeVisitConflict?:boolean; hasPlacementConflict?:boolean; isActive:boolean; classroomId:string; classroomName:string; classroomCapacity:number }>;
   closures: Array<{ id:string; date:string; reason:string }>;
 };
 const money = (value: number) => new Intl.NumberFormat("fa-IR").format(value) + " تومان";
@@ -108,7 +109,7 @@ export default function LessonSchedulingPage() {
         })),
         ...calendar.placements.map(x => ({ id: "placement-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "placement" as const, status: placementStatus(x.status), studentId:x.studentId, teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomId: x.classroomId, classroomName: x.classroomName })),
         ...(calendar.visits ?? []).map(x => ({ id: "visit-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.studentName, subtitle: "مراجعه حضوری پرونده پذیرش · " + x.instrumentName, detail: "این مراجعه برای تکمیل اطلاعات پذیرش برنامه‌ریزی شده است.", kind: "visit" as const, status: "تأییدشده", studentId:x.studentId, teacherId:x.teacherId ?? undefined, teacherName:x.teacherName ?? undefined, instrumentId:x.instrumentId, instrumentName:x.instrumentName, classroomId:x.classroomId ?? undefined, classroomName:x.classroomName ?? undefined })),
-        ...calendar.availability.map(x => ({ id: "availability-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.teacherName, subtitle: "ظرفیت اتاق: " + x.classroomCapacity, kind: "availability" as const, status: !x.isActive ? "مسدود" : new Date(x.startAtUtc).getTime() <= Date.now() ? "گذشته" : x.hasIntakeVisitConflict ? "تداخل مراجعه" : x.isBooked ? "رزروشده" : "آزاد", detail:x.hasIntakeVisitConflict?"این بازه با مراجعه حضوری پرونده پذیرش تداخل دارد.":undefined, teacherId: x.teacherId, teacherName: x.teacherName, classroomId: x.classroomId, classroomName: x.classroomName })),
+        ...calendar.availability.map(x => ({ id: "availability-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.teacherName, subtitle: "ظرفیت اتاق: " + x.classroomCapacity, kind: "availability" as const, status: !x.isActive ? "مسدود" : new Date(x.startAtUtc).getTime() <= Date.now() ? "گذشته" : x.hasIntakeVisitConflict ? "تداخل مراجعه" : x.hasPlacementConflict ? "تداخل تعیین سطح" : x.isBooked ? "رزروشده" : "آزاد", detail:x.hasIntakeVisitConflict?"این بازه با مراجعه حضوری پرونده پذیرش تداخل دارد.":x.hasPlacementConflict?"این بازه با جلسه تعیین سطح تداخل دارد.":undefined, teacherId: x.teacherId, teacherName: x.teacherName, classroomId: x.classroomId, classroomName: x.classroomName })),
         ...calendar.closures.map(x => ({ id: "closure-" + x.id, dateKey: dateKey(x.date), startLabel: "تمام روز", title: "تعطیلی شعبه", subtitle: x.reason, detail: x.reason, kind: "closure" as const, status: "مسدود" }))
       ];
       setCalendarEvents(mapped);
@@ -125,7 +126,7 @@ export default function LessonSchedulingPage() {
 
   const selected = queue.find(x => x.id === assignmentId) ?? null;
   const eligibleSlots = useMemo(() => selected
-    ? slots.filter(x => x.teacherId === selected.teacherId && x.isActive && !x.isBooked && !x.hasIntakeVisitConflict && new Date(x.startAtUtc).getTime() > Date.now())
+    ? slots.filter(x => x.teacherId === selected.teacherId && x.isActive && !x.isBooked && !x.hasIntakeVisitConflict && !x.hasPlacementConflict && new Date(x.startAtUtc).getTime() > Date.now())
     : [], [slots, selected]);
   useEffect(() => {
     setSlotId(current => eligibleSlots.some(x => x.id === current) ? current : "");
@@ -228,7 +229,7 @@ export default function LessonSchedulingPage() {
     <section className="grid gap-4 sm:grid-cols-3">
       <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">تخصیص‌های قابل زمان‌بندی</p><p className="mt-2 text-2xl font-extrabold">{queue.filter(x=>x.canSchedule).length.toLocaleString("fa-IR")}</p></div>
       <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">در انتظار پرداخت یا تکمیل پیش‌نیاز</p><p className="mt-2 text-2xl font-extrabold">{queue.filter(x=>!x.canSchedule).length.toLocaleString("fa-IR")}</p></div>
-      <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">بازه‌های آزاد ثبت‌شده</p><p className="mt-2 text-2xl font-extrabold">{slots.filter(x=>x.isActive&&!x.isBooked&&!x.hasIntakeVisitConflict&&new Date(x.startAtUtc).getTime()>Date.now()).length.toLocaleString("fa-IR")}</p></div>
+      <div className="rounded-2xl border border-border-default bg-surface-raised p-4"><p className="text-xs text-content-muted">بازه‌های آزاد ثبت‌شده</p><p className="mt-2 text-2xl font-extrabold">{slots.filter(x=>x.isActive&&!x.isBooked&&!x.hasIntakeVisitConflict&&!x.hasPlacementConflict&&new Date(x.startAtUtc).getTime()>Date.now()).length.toLocaleString("fa-IR")}</p></div>
     </section>
 
     <section className="rounded-2xl border border-status-danger/20 bg-surface-raised p-4 sm:p-5">
