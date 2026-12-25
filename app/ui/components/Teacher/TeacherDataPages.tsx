@@ -98,7 +98,7 @@ export function TeacherSchedulePage() {
     })),
     ...availability.map(slot=>({
       id:"availability-"+slot.id,dateKey:tehranDateKey(slot.startAtUtc),startLabel:tehranTime(slot.startAtUtc),endLabel:tehranTime(slot.endAtUtc),
-      title:"بازه قابل ارائه",subtitle:slot.name,kind:"availability" as const,status:!slot.isActive?"مسدود":slot.isBooked?"رزروشده":"آزاد",
+      title:"بازه قابل ارائه",subtitle:slot.name,kind:"availability" as const,status:!slot.isActive?"مسدود":new Date(slot.startAtUtc).getTime()<=Date.now()?"گذشته":slot.isBooked?"رزروشده":"آزاد",
       teacherId:"self",teacherName:"برنامه مدرس",classroomId:slot.classroomId,classroomName:slot.name
     }))
   ],[sessions,placements,availability,closures]);
