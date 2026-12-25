@@ -88,11 +88,14 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
       const next = { year: Math.floor(total / 12), month: ((total % 12) + 12) % 12 + 1 };
       const day = Math.min(toJalaali(dateFromKey(selectedDate).getFullYear(), dateFromKey(selectedDate).getMonth() + 1, dateFromKey(selectedDate).getDate()).jd, jalaaliMonthLength(next.year, next.month));
       setMonth(next);
-      const nextDate = isoDay(next.year, next.month, day);\n      setSelectedDate(nextDate);\n      onNavigate?.(nextDate, view);
+      const nextDate = isoDay(next.year, next.month, day);
+      setSelectedDate(nextDate);
+      onNavigate?.(nextDate, view);
     } else {
       const amount = view === "week" ? 7 : view === "agenda" ? 30 : 1;
       const nextKey = plusDays(selectedDate, delta * amount);
-      setSelectedDate(nextKey);\n      onNavigate?.(nextKey, view);
+      setSelectedDate(nextKey);
+      onNavigate?.(nextKey, view);
       const d = dateFromKey(nextKey);
       const j = toJalaali(d.getFullYear(), d.getMonth() + 1, d.getDate());
       setMonth({ year: j.jy, month: j.jm });
