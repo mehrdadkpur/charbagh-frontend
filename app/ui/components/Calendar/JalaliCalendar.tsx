@@ -18,6 +18,7 @@ export type JalaliCalendarEvent = {
   instrumentId?: string;
   instrumentName?: string;
   classroomName?: string | null;
+  classroomId?: string;
   detail?: string;
 };
 
@@ -63,6 +64,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   const [view, setView] = useState<ViewMode>("month");
   const [teacher, setTeacher] = useState("all");
   const [instrument, setInstrument] = useState("all");
+  const [classroom, setClassroom] = useState("all");
   const [kind, setKind] = useState("all");
   const [status, setStatus] = useState("all");
   const [selectedEventId, setSelectedEventId] = useState("");
@@ -75,12 +77,14 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   }, [month]);
   const teacherOptions = useMemo(() => Array.from(new Map(events.filter(e => e.teacherId && e.teacherName).map(e => [e.teacherId!, e.teacherName!])).entries()), [events]);
   const instrumentOptions = useMemo(() => Array.from(new Map(events.filter(e => e.instrumentId && e.instrumentName).map(e => [e.instrumentId!, e.instrumentName!])).entries()), [events]);
+  const classroomOptions = useMemo(() => Array.from(new Map(events.filter(e => e.classroomId && e.classroomName).map(e => [e.classroomId!, e.classroomName!])).entries()), [events]);
   const visibleEvents = useMemo(() => events.filter(e =>
     (teacher === "all" || e.teacherId === teacher) &&
     (instrument === "all" || e.instrumentId === instrument) &&
+    (classroom === "all" || e.classroomId === classroom) &&
     (kind === "all" || e.kind === kind) &&
     (status === "all" || e.status === status)
-  ), [events, teacher, instrument, kind, status]);
+  ), [events, teacher, instrument, classroom, kind, status]);
   const monthLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran", year: "numeric", month: "long" }).format(dateFromKey(isoDay(month.year, month.month, 15)));
   const selectedLabel = new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(selectedDate));
   const selectedEvent = visibleEvents.find(e => e.id === selectedEventId) ?? null;
@@ -154,9 +158,10 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
         <button type="button" onClick={() => moveMonth(1)} aria-label="ماه بعد" className="rounded-lg border border-border-default p-2"><ChevronLeft size={16}/></button>
       </div>
     </div>
-    <div className="grid gap-2 sm:grid-cols-4">
+    <div className="grid gap-2 sm:grid-cols-5">
       <select aria-label="فیلتر مدرس" value={teacher} onChange={e => setTeacher(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه مدرس‌ها</option>{teacherOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
       <select aria-label="فیلتر ساز" value={instrument} onChange={e => setInstrument(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه سازها</option>{instrumentOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
+      <select aria-label="فیلتر اتاق" value={classroom} onChange={e => setClassroom(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه اتاق‌ها</option>{classroomOptions.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
       <select aria-label="نوع رویداد" value={kind} onChange={e => setKind(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه رویدادها</option><option value="lesson">کلاس آموزشی</option><option value="placement">تعیین سطح</option><option value="availability">بازه آزاد</option><option value="closure">تعطیلی شعبه</option></select>
       <select aria-label="وضعیت رویداد" value={status} onChange={e => setStatus(e.target.value)} className="min-h-10 rounded-lg border border-border-default bg-surface-page px-2 text-xs"><option value="all">همه وضعیت‌ها</option>{Array.from(new Set(events.map(e => e.status))).map(s => <option key={s} value={s}>{s}</option>)}</select>
     </div>
