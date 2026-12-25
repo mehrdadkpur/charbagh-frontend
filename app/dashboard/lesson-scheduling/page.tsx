@@ -126,11 +126,20 @@ export default function LessonSchedulingPage() {
   }
 
   async function cancelLesson(id: string) {
-    if (!window.confirm("این کلاس لغو شود؟ هنرجو و مدرس اعلان لغو دریافت می‌کنند.")) return;
+    const reason = window.prompt("دلیل لغو این کلاس را وارد کنید:");
+    if (reason === null) return;
+    if (!reason.trim()) {
+      setError("برای ثبت لغو کلاس، وارد کردن دلیل الزامی است.");
+      return;
+    }
+    if (!window.confirm("کلاس با این دلیل لغو شود؟\n" + reason.trim())) return;
     setError(""); setSuccess("");
     try {
-      await apiFetch("/api/LessonSessions/" + id + "/cancel", { method: "PATCH" });
-      setSuccess("کلاس لغو شد؛ بازه زمانی آن آزاد و اعلان لغو برای هنرجو و مدرس ارسال شد.");
+      await apiFetch("/api/LessonSessions/" + id + "/cancel", {
+        method: "PATCH",
+        body: JSON.stringify({ reason: reason.trim() })
+      });
+      setSuccess("کلاس لغو شد؛ دلیل در تاریخچه کارتکس ثبت و بازه زمانی آزاد شد. اعلان لغو برای هنرجو و مدرس ارسال شد.");
       await load(calendarAnchorDate || undefined);
     } catch (e) { setError(e instanceof Error ? e.message : "لغو کلاس ناموفق بود."); }
   }
