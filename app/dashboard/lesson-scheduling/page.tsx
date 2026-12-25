@@ -58,6 +58,10 @@ export default function LessonSchedulingPage() {
   const [closureReason, setClosureReason] = useState("");
   const [closureSaving, setClosureSaving] = useState(false);
   const [calendarAnchorDate, setCalendarAnchorDate] = useState("");
+  const [rescheduleSessionId, setRescheduleSessionId] = useState("");
+  const [rescheduleSlotId, setRescheduleSlotId] = useState("");
+  const [rescheduleReason, setRescheduleReason] = useState("");
+  const [rescheduleSaving, setRescheduleSaving] = useState(false);
 
   const load = useCallback(async (anchorDate?: string) => {
     setLoading(true);
@@ -131,6 +135,31 @@ export default function LessonSchedulingPage() {
     } catch (e) { setError(e instanceof Error ? e.message : "لغو کلاس ناموفق بود."); }
   }
 
+  const rescheduleEvent = calendarEvents.find(x => x.id === "lesson-" + rescheduleSessionId) ?? null;
+  const rescheduleSlots = useMemo(() => rescheduleEvent?.teacherId
+    ? slots.filter(x => x.teacherId === rescheduleEvent.teacherId && x.isActive && !x.isBooked &&
+        new Date(x.startAtUtc).getTime() > Date.now())
+    : [], [slots, rescheduleEvent]);
+
+  async function rescheduleLesson() {
+    if (!rescheduleSessionId || !rescheduleSlotId || !rescheduleReason.trim() || rescheduleSaving) return;
+    setRescheduleSaving(true); setError(""); setSuccess("");
+    try {
+      const target = slots.find(x => x.id === rescheduleSlotId);
+      await apiFetch("/api/LessonScheduling/" + rescheduleSessionId + "/reschedule", {
+        method: "POST",
+        body: JSON.stringify({ availabilitySlotId: rescheduleSlotId, reason: rescheduleReason.trim() })
+      });
+      setSuccess("زمان کلاس تغییر کرد؛ بازه قبلی آزاد شد، برنامه جدید رزرو و اعلان آن برای هنرجو و مدرس ارسال شد.");
+      const anchor = target ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(target.startAtUtc)) : calendarAnchorDate;
+      setCalendarAnchorDate(anchor);
+      setRescheduleSessionId(""); setRescheduleSlotId(""); setRescheduleReason("");
+      await load(anchor || undefined);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "تغییر زمان کلاس ناموفق بود.");
+    } finally { setRescheduleSaving(false); }
+  }
+
   async function removeClosure(id: string) {
     try {
       await apiFetch("/api/LessonScheduling/closures/" + id, { method: "DELETE" });
@@ -189,7 +218,24 @@ export default function LessonSchedulingPage() {
       </div>
     </section>
 
-    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." onNavigate={(dateKey) => { setCalendarAnchorDate(dateKey); void load(dateKey); }} onRemoveClosure={(id) => void removeClosure(id)} onCancelLesson={(id) => void cancelLesson(id)} />
+    <JalaliCalendar events={calendarEvents} loading={loading} title="تقویم یکپارچه آموزشگاه" emptyText="در این روز برنامه‌ای ثبت نشده است." onNavigate={(dateKey) => { setCalendarAnchorDate(dateKey); void load(dateKey); }} onRemoveClosure={(id) => void removeClosure(id)} onCancelLesson={(id) => void cancelLesson(id)} onRescheduleLesson={(id) => { setRescheduleSessionId(id); setRescheduleSlotId(""); setRescheduleReason(""); }} />
+
+    {rescheduleSessionId && <section className="rounded-2xl border border-elf/30 bg-surface-raised p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="font-extrabold">تغییر زمان کلاس برنامه‌ریزی‌شده</h2><p className="mt-1 text-xs leading-6 text-content-muted">فقط زمان‌های آزاد همان مدرس نمایش داده می‌شوند. پس از ثبت، بازه قبلی آزاد و تاریخچه تغییر در سوابق کارتکس ثبت خواهد شد.</p></div><button type="button" onClick={() => { setRescheduleSessionId(""); setRescheduleSlotId(""); setRescheduleReason(""); }} className="rounded-lg border border-border-default px-3 py-2 text-xs">انصراف</button></div>
+      {!rescheduleEvent ? <p className="mt-4 text-sm text-content-muted">اطلاعات کلاس در تقویم پیدا نشد؛ تقویم را بروزرسانی کنید.</p> : <div className="mt-4 grid gap-3 lg:grid-cols-2">
+        <label className="text-sm font-semibold">زمان جایگزین
+          <select value={rescheduleSlotId} onChange={e=>setRescheduleSlotId(e.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-border-default bg-surface-page px-3 font-normal">
+            <option value="">انتخاب تاریخ، ساعت و اتاق</option>
+            {rescheduleSlots.map(slot=><option key={slot.id} value={slot.id}>{dateTime(slot.startAtUtc)} تا {new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",timeStyle:"short"}).format(new Date(slot.endAtUtc))} · {slot.name}</option>)}
+          </select>
+        </label>
+        <label className="text-sm font-semibold">دلیل تغییر زمان
+          <input value={rescheduleReason} onChange={e=>setRescheduleReason(e.target.value)} maxLength={500} placeholder="مثلاً درخواست تغییر از سوی مدرس یا هنرجو" className="mt-2 min-h-12 w-full rounded-xl border border-border-default bg-surface-page px-3 text-sm font-normal"/>
+        </label>
+      </div>}
+      {rescheduleEvent && rescheduleSlots.length===0 && <p className="mt-3 text-xs text-content-muted">برای این مدرس در حال حاضر بازه آزاد آینده‌ای وجود ندارد.</p>}
+      <button type="button" onClick={()=>void rescheduleLesson()} disabled={rescheduleSaving||!rescheduleEvent||!rescheduleSlotId||!rescheduleReason.trim()} className="mt-4 rounded-xl bg-elf px-5 py-3 text-sm font-bold text-white disabled:opacity-40">{rescheduleSaving?"در حال تغییر برنامه...":"ثبت زمان جایگزین و اطلاع‌رسانی"}</button>
+    </section>}
 
     <section className="rounded-2xl border border-border-default bg-surface-raised p-5 sm:p-6">
       <div className="flex items-center gap-3"><span className="flex size-10 items-center justify-center rounded-xl bg-elf/10 text-elf"><CalendarClock size={20}/></span><div><h2 className="font-extrabold">ایجاد برنامه کلاس</h2><p className="mt-1 text-xs text-content-muted">ابتدا تخصیص آموزشی و سپس یکی از زمان‌های آزاد همان مدرس را انتخاب کنید.</p></div></div>
