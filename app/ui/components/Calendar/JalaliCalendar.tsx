@@ -113,7 +113,7 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
   const dayCapacityLabel = (key: string) => {
     if (closuresForDay(key).length) return "تعطیل/مسدود";
     const slots = visibleEvents.filter(e => e.dateKey === key && e.kind === "availability");
-    if (!slots.length) return "بدون برنامه";
+    if (!slots.length) return eventsForDay(key).some(e => e.kind === "lesson" || e.kind === "placement") ? "دارای برنامه" : "بدون برنامه";
     if (slots.every(e => e.status === "مسدود")) return "تعطیل/مسدود";
     if (slots.every(e => e.status !== "آزاد")) return "تکمیل ظرفیت";
     return "دارای ظرفیت";
