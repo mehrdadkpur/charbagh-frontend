@@ -7,7 +7,7 @@ import { CalendarDays, Download, GraduationCap, Music2, Users } from "lucide-rea
 import { JalaliCalendar, type JalaliCalendarEvent } from "@/app/ui/components/Calendar/JalaliCalendar";
 
 type Assignment = { id:string; studentId:string; studentName:string; studentCode:string; instrumentName:string; bookTitle:string; status:number; startDate:string; endDate:string|null; sessionCount:number; scheduledSessionCount:number };
-type Session = { id:string; lessonAssignmentId:string; sessionDate:string; startTime:string; endTime:string; durationMinutes:number; studentId:string; studentName:string; studentCode:string; instrumentName:string; bookTitle:string; status:number; attendanceStatus:number|null; checkInAt:string|null; checkOutAt:string|null; practiceCount:number; lessonContentCount:number; evaluationId:string|null; evaluationScore:number|null; evaluationPracticeStatus:number|null; evaluationStrengths:string|null; evaluationWeaknesses:string|null; evaluationTeacherComment:string|null };
+type Session = { id:string; lessonAssignmentId:string; sessionDate:string; startTime:string; endTime:string; durationMinutes:number; studentId:string; studentName:string; studentCode:string; classroomId:string|null; classroomName:string|null; instrumentName:string; bookTitle:string; status:number; attendanceStatus:number|null; checkInAt:string|null; checkOutAt:string|null; practiceCount:number; lessonContentCount:number; evaluationId:string|null; evaluationScore:number|null; evaluationPracticeStatus:number|null; evaluationStrengths:string|null; evaluationWeaknesses:string|null; evaluationTeacherComment:string|null };
 type CardexDetails = { id:string; status:number; completedAtUtc:string|null; sessionFee:number|null; actual:{checkInAt:string|null;checkOutAt:string|null;attendanceStatus:number|null}; evaluation:{score:number|null;strengths:string|null;weaknesses:string|null;teacherComment:string|null}|null; lessonContents:Array<{id:string;bookItemTitle:string;fromReference:string|null;toReference:string|null;teacherNote:string|null;attachments:Array<{id:string;originalFileName:string;contentType:string;sizeBytes:number;uploadedAtUtc:string}>}>; practiceAssignments:Array<{id:string;bookItemTitle:string;instruction:string|null;submissionStatus:number}>; invoice:{totalAmount:number;paidAmount:number;remainingAmount:number}|null; };
 type Practice = { id:string; lessonSessionId:string; studentId:string; studentName:string; instrumentName:string; sessionDate:string; title:string; instruction:string; dueDate:string; priority:number; submissionStatus:number; submittedAt:string|null; teacherFeedback:string|null; reviewedAt:string|null; attachmentOriginalName:string|null; attachmentSizeBytes:number|null };
 type TeacherProfile = { id:string; personnelCode:string; employmentDate:string; education:number|null; experienceYears:number|null; biography:string|null; status:number; firstName:string; lastName:string; instruments:Array<{instrumentId:string;instrumentName:string;teachingLevel:number;startTeachingDate:string|null}> };
@@ -89,7 +89,7 @@ export function TeacherSchedulePage() {
     ...placements.map(p=>({
       id:"placement-"+p.id,dateKey:tehranDateKey(p.startAtUtc),startLabel:tehranTime(p.startAtUtc),endLabel:tehranTime(p.endAtUtc),
       title:p.studentName,subtitle:p.instrumentName+" · تعیین سطح رایگان",kind:"placement" as const,status:({1:"برنامه‌ریزی‌شده",2:"در انتظار بررسی",3:"تأییدشده",4:"نیازمند اصلاح",5:"لغوشده",6:"عدم حضور"} as Record<number,string>)[p.status]??"نامشخص",
-      teacherId:"self",teacherName:"برنامه مدرس",instrumentId:p.instrumentName,instrumentName:p.instrumentName,classroomName:p.classroomName
+      teacherId:"self",teacherName:"برنامه مدرس",instrumentId:p.instrumentName,instrumentName:p.instrumentName,classroomId:p.classroomId,classroomName:p.classroomName
     })),
     ...closures.map(closure=>({
       id:"closure-"+closure.id,dateKey:closure.date.slice(0,10),startLabel:"تمام روز",
@@ -98,7 +98,7 @@ export function TeacherSchedulePage() {
     ...availability.map(slot=>({
       id:"availability-"+slot.id,dateKey:tehranDateKey(slot.startAtUtc),startLabel:tehranTime(slot.startAtUtc),endLabel:tehranTime(slot.endAtUtc),
       title:"بازه قابل ارائه",subtitle:slot.name,kind:"availability" as const,status:!slot.isActive?"مسدود":slot.isBooked?"رزروشده":"آزاد",
-      teacherId:"self",teacherName:"برنامه مدرس",classroomName:slot.name
+      teacherId:"self",teacherName:"برنامه مدرس",classroomId:slot.classroomId,classroomName:slot.name
     }))
   ],[sessions,placements,availability,closures]);
   return <main dir="rtl" className="mx-auto w-full max-w-7xl space-y-4 px-4 py-7 sm:px-6">
