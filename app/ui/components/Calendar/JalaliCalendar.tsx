@@ -112,6 +112,18 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
     return Array.from({ length: 7 }, (_, i) => plusDays(start, i));
   })() : view === "agenda" ? Array.from({ length: 30 }, (_, i) => plusDays(selectedDate, i)) : [];
   const agendaEvents = rangeKeys.flatMap(key => eventsForDay(key).map(event => ({ key, event })));
+  const timelineHours = Array.from({ length: 15 }, (_, i) => i + 7);
+  const eventsAtHour = (key: string, hour: number) => eventsForDay(key).filter(event => {
+    const start = Number(event.startLabel.slice(0, 2));
+    return Number.isFinite(start) && start === hour;
+  });
+  const eventDuration = (event: JalaliCalendarEvent) => {
+    if (!event.endLabel) return "";
+    const [sh, sm] = event.startLabel.split(":").map(Number);
+    const [eh, em] = event.endLabel.split(":").map(Number);
+    const minutes = (eh * 60 + em) - (sh * 60 + sm);
+    return minutes > 0 ? minutes + " دقیقه" : "";
+  };
   const goToDate = (key: string) => {
     setSelectedDate(key);
     const g = dateFromKey(key);
@@ -162,7 +174,18 @@ export function JalaliCalendar({ events, loading = false, title = "تقویم ب
         </aside>
       </div>
       <div className="space-y-3 border-t border-border-default pt-4"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">{selectedLabel}</h3><span className="text-xs text-content-muted">{eventsForDay(selectedDate).length.toLocaleString("fa-IR")} رویداد</span></div>{eventsForDay(selectedDate).length ? <div className="grid gap-2 lg:grid-cols-2">{eventsForDay(selectedDate).map(e => renderEvent(e))}</div> : <p className="rounded-xl border border-dashed border-border-default p-5 text-center text-sm text-content-muted">{emptyText}</p>}</div>
-    </> : view === "agenda" ? <div className="space-y-2">{agendaEvents.length ? agendaEvents.map(({ key, event }) => <button key={event.id} type="button" onClick={() => goToDate(key)} className="block w-full rounded-xl border border-border-default bg-surface-page p-3 text-right hover:bg-surface-subtle"><p className="mb-2 text-xs font-bold text-content-muted">{new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(key))}</p>{renderEvent(event)}</button>) : <p className="rounded-xl border border-dashed border-border-default p-8 text-center text-sm text-content-muted">{emptyText}</p>}</div> : <div className={`grid gap-2 ${view === "week" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-7" : "grid-cols-1"}`}>{rangeKeys.map(key => <section key={key} className="min-h-36 rounded-xl border border-border-default bg-surface-page p-3"><button type="button" onClick={() => setSelectedDate(key)} className={`mb-3 text-xs font-extrabold ${selectedDate === key ? "text-elf" : "text-content-muted"}`}>{new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(key))}</button><div className="space-y-2">{eventsForDay(key).length ? eventsForDay(key).map(e => renderEvent(e)) : <p className="py-4 text-center text-[11px] text-content-muted">بدون برنامه</p>}</div></section>)}</div>}
+    </> : view === "agenda" ? <div className="space-y-2">{agendaEvents.length ? agendaEvents.map(({ key, event }) => <button key={event.id} type="button" onClick={() => goToDate(key)} className="block w-full rounded-xl border border-border-default bg-surface-page p-3 text-right hover:bg-surface-subtle"><p className="mb-2 text-xs font-bold text-content-muted">{new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(key))}</p>{renderEvent(event)}</button>) : <p className="rounded-xl border border-dashed border-border-default p-8 text-center text-sm text-content-muted">{emptyText}</p>}</div> : <div className="overflow-x-auto rounded-xl border border-border-default">
+      <div className={`min-w-[760px] ${view === "week" ? "grid grid-cols-[64px_repeat(7,minmax(0,1fr))]" : "grid grid-cols-[64px_minmax(0,1fr)]"}`}>
+        <div className="sticky right-0 z-10 border-b border-l border-border-default bg-surface-subtle p-2 text-center text-[10px] font-bold text-content-muted">ساعت</div>
+        {rangeKeys.map(key=><button key={key} type="button" onClick={()=>setSelectedDate(key)} className={`border-b border-l border-border-default bg-surface-subtle p-2 text-center text-xs font-bold ${selectedDate===key?"text-elf":"text-content-secondary"}`}>{new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",weekday:"short",day:"numeric",month:"short"}).format(dateFromKey(key))}<span className="mt-1 block text-[9px] font-normal text-content-muted">{dayCapacityLabel(key)}</span></button>)}
+        {timelineHours.map(hour=><>
+          <div key={"hour-"+hour} className="h-20 border-b border-l border-border-default bg-surface-subtle/60 px-2 pt-1 text-center text-[10px] text-content-muted">{jalaliNumber(hour.toString().padStart(2,"0")+":00")}</div>
+          {rangeKeys.map(key=><div key={key+"-"+hour} className="min-w-0 border-b border-l border-border-default p-1">
+            {eventsAtHour(key,hour).length ? <div className="space-y-1">{eventsAtHour(key,hour).map(event=><div key={event.id} className="space-y-0.5">{renderEvent(event,true)}<p className="px-1 text-[9px] text-content-muted">{eventDuration(event)}</p></div>)}</div> : <div className="h-full min-h-16"/>}
+          </div>)}
+        </>)}
+      </div>
+    </div>}
     {selectedEvent && <section className="rounded-xl border border-elf/25 bg-surface-page p-4"><div className="flex items-start justify-between gap-3"><div><p className="text-[11px] font-bold text-elf">جزئیات رویداد · {eventKindLabel(selectedEvent.kind)}</p><h3 className="mt-1 font-extrabold">{selectedEvent.title}</h3><p className="mt-1 text-sm text-content-secondary">{selectedEvent.subtitle}</p></div><button type="button" onClick={() => setSelectedEventId("")} className="rounded-lg border border-border-default px-3 py-1.5 text-xs">بستن</button></div><div className="mt-3 grid gap-2 text-xs text-content-muted sm:grid-cols-3"><p>تاریخ: {new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" }).format(dateFromKey(selectedEvent.dateKey))}</p><p>ساعت: {selectedEvent.startLabel}{selectedEvent.endLabel ? " تا " + selectedEvent.endLabel : ""}</p><p>وضعیت: {selectedEvent.status}</p>{selectedEvent.teacherName && <p>مدرس: {selectedEvent.teacherName}</p>}{selectedEvent.instrumentName && <p>ساز: {selectedEvent.instrumentName}</p>}{selectedEvent.classroomName && <p>اتاق: {selectedEvent.classroomName}</p>}{selectedEvent.detail && <p className="sm:col-span-3">{selectedEvent.detail}</p>}</div></section>}
     <div className="flex flex-wrap gap-3 text-[10px] text-content-muted"><span>وضعیت روزها:</span><span>دارای ظرفیت</span><span>تکمیل ظرفیت</span><span>تعطیل/مسدود</span><span>بدون برنامه</span></div>
     <div className="flex flex-wrap gap-4 border-t border-border-default pt-3 text-[11px] text-content-muted"><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-elf"/>کلاس آموزشی</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-sky-600"/>تعیین سطح رایگان</span><span className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-amber-600"/>بازه آزاد مدرس</span></div>
