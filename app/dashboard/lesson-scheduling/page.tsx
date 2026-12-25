@@ -34,8 +34,8 @@ type Slot = {
   teacherName: string;
 };
 type CalendarPayload = {
-  lessons: Array<{ id:string; sessionDate:string; startTime:string|null; endTime:string|null; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomId:string|null; classroomName:string|null; attendanceStatus:number|null; cardexStatus:number|null; auditHistory:Array<{action:string;reason:string|null;occurredAtUtc:string;performedBy:string}> }>;
-  placements: Array<{ id:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomId:string; classroomName:string }>;
+  lessons: Array<{ id:string; studentId:string; sessionDate:string; startTime:string|null; endTime:string|null; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomId:string|null; classroomName:string|null; attendanceStatus:number|null; cardexStatus:number|null; auditHistory:Array<{action:string;reason:string|null;occurredAtUtc:string;performedBy:string}> }>;
+  placements: Array<{ id:string; studentId:string; startAtUtc:string; endAtUtc:string; status:number; studentName:string; teacherId:string; teacherName:string; instrumentId:string; instrumentName:string; classroomId:string; classroomName:string }>;
   availability: Array<{ id:string; teacherId:string; teacherName:string; startAtUtc:string; endAtUtc:string; isBooked:boolean; isActive:boolean; classroomId:string; classroomName:string; classroomCapacity:number }>;
   closures: Array<{ id:string; date:string; reason:string }>;
 };
@@ -104,7 +104,7 @@ export default function LessonSchedulingPage() {
             ...x.auditHistory.slice(0, 3).map(a => auditLabel(a.action) + " · " + new Date(a.occurredAtUtc).toLocaleString("fa-IR",{timeZone:"Asia/Tehran"}) + " · " + a.performedBy + (a.reason ? " · " + a.reason : ""))
           ].join(" | ")
         })),
-        ...calendar.placements.map(x => ({ id: "placement-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "placement" as const, status: placementStatus(x.status), teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomId: x.classroomId, classroomName: x.classroomName })),
+        ...calendar.placements.map(x => ({ id: "placement-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.studentName, subtitle: x.teacherName + " · " + x.instrumentName, kind: "placement" as const, status: placementStatus(x.status), studentId:x.studentId, teacherId: x.teacherId, teacherName: x.teacherName, instrumentId: x.instrumentId, instrumentName: x.instrumentName, classroomId: x.classroomId, classroomName: x.classroomName })),
         ...calendar.availability.map(x => ({ id: "availability-" + x.id, dateKey: dateKey(x.startAtUtc), startLabel: utcTime(x.startAtUtc), endLabel: utcTime(x.endAtUtc), title: x.teacherName, subtitle: "ظرفیت اتاق: " + x.classroomCapacity, kind: "availability" as const, status: !x.isActive ? "مسدود" : new Date(x.startAtUtc).getTime() <= Date.now() ? "گذشته" : x.isBooked ? "رزروشده" : "آزاد", teacherId: x.teacherId, teacherName: x.teacherName, classroomId: x.classroomId, classroomName: x.classroomName })),
         ...calendar.closures.map(x => ({ id: "closure-" + x.id, dateKey: dateKey(x.date), startLabel: "تمام روز", title: "تعطیلی شعبه", subtitle: x.reason, detail: x.reason, kind: "closure" as const, status: "مسدود" }))
       ];
