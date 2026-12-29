@@ -347,25 +347,3 @@
   .charbagh-home .home-instrument-item > a,
   .charbagh-home .home-teachers article { transition:none; }
 }
-
-
-/* Fixed Nastaliq poetry wallpaper — homepage background only */
-.charbagh-home {
-  background-color: #0b1915;
-  background-image: url("/images/nastaliq-wallpaper.svg");
-  background-position: center 7rem;
-  background-repeat: no-repeat;
-  background-size: min(100vw, 1000px) auto;
-  background-attachment: fixed;
-}
-.charbagh-home .cb-hero {
-  background-image:
-    url("/images/nastaliq-wallpaper.svg"),
-    radial-gradient(ellipse at 76% 48%, rgba(35,91,73,.42), transparent 36%),
-    radial-gradient(ellipse at 14% 12%, rgba(212,174,112,.09), transparent 28%),
-    linear-gradient(128deg,#091510 0%,#10251e 48%,#0a1713 100%);
-  background-position: center 5rem, 76% 48%, 14% 12%, center;
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
-  background-size: min(100vw, 1000px) auto, auto, auto, cover;
-  background-attachment: fixed, scroll, scroll, scroll;
-}
