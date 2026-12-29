@@ -258,3 +258,92 @@
 @keyframes cb-underline { from {transform:scaleX(0)} to {transform:scaleX(1)} }
 @keyframes cb-sound { from {transform:scaleY(.35);opacity:.6} to {transform:scaleY(1);opacity:1} }
 @media (prefers-reduced-motion:reduce) { .charbagh-home *, .charbagh-home *::before, .charbagh-home *::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important } }
+
+
+/* Homepage editorial instrument and faculty sections */
+.charbagh-home .home-instruments {
+  background:
+    radial-gradient(ellipse at 12% 35%, rgba(212,174,112,.055), transparent 34%),
+    linear-gradient(180deg, #0b1915 0%, #0e201a 100%);
+}
+.charbagh-home .home-instrument-item { min-width:0; }
+.charbagh-home .home-instrument-item > a {
+  min-height: 100%;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 1.15rem;
+  padding: 1rem;
+  border-color: rgba(212,174,112,.15);
+  border-radius: 1.4rem;
+  background: linear-gradient(145deg, rgba(25,51,42,.92), rgba(15,34,27,.96));
+  box-shadow: 0 16px 42px rgba(0,0,0,.12);
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), border-color .4s ease, box-shadow .4s ease;
+}
+.charbagh-home .home-instrument-item > a:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212,174,112,.55);
+  box-shadow: 0 24px 55px rgba(0,0,0,.24), 0 0 35px rgba(212,174,112,.055);
+}
+.charbagh-home .home-instrument-item > a > div:last-child {
+  width:100%;
+  height: clamp(11rem, 19vw, 15rem);
+  border:1px solid rgba(212,174,112,.1);
+  border-radius:1rem;
+  background:
+    radial-gradient(ellipse at 50% 65%, rgba(212,174,112,.12), transparent 60%),
+    linear-gradient(145deg, #1b382e, #10241d);
+}
+.charbagh-home .home-instrument-item > a > div:first-child { width:100%; padding:.35rem .25rem .25rem; }
+.charbagh-home .home-instrument-item h3 { font-size:1.55rem; }
+.charbagh-home .home-instrument-item a > div:first-child > span { color:#d4ae70; }
+.charbagh-home .home-instrument-item img { filter: drop-shadow(0 14px 18px rgba(0,0,0,.28)); }
+.charbagh-home .home-teachers > div:first-child {
+  background:
+    radial-gradient(ellipse at 82% 25%, rgba(212,174,112,.07), transparent 32%),
+    linear-gradient(145deg, #10231d 0%, #0d1d18 100%);
+}
+.charbagh-home .home-teachers article {
+  position:relative;
+  overflow:hidden;
+  border-color:rgba(212,174,112,.16);
+  border-radius:1.5rem;
+  background:linear-gradient(155deg, rgba(28,55,45,.96), rgba(16,35,28,.98));
+  box-shadow:0 18px 48px rgba(0,0,0,.15);
+  transition:transform .55s cubic-bezier(.2,.7,.2,1), border-color .4s ease, box-shadow .4s ease;
+}
+.charbagh-home .home-teachers article::before {
+  position:absolute;
+  inset:0 0 auto;
+  height:1px;
+  content:"";
+  background:linear-gradient(90deg, transparent, rgba(212,174,112,.55), transparent);
+  opacity:.65;
+}
+.charbagh-home .home-teachers article:hover {
+  transform:translateY(-8px);
+  border-color:rgba(212,174,112,.48);
+  box-shadow:0 28px 58px rgba(0,0,0,.27), 0 0 32px rgba(212,174,112,.05);
+}
+.charbagh-home .home-teachers article > div:first-child {
+  width:10rem;
+  height:10rem;
+  padding:.28rem;
+  background:linear-gradient(135deg, rgba(212,174,112,.75), rgba(212,174,112,.08));
+  box-shadow:0 12px 32px rgba(0,0,0,.22);
+}
+.charbagh-home .home-teachers article > div:first-child img { border:3px solid #173328; }
+.charbagh-home .home-teachers article > a {
+  background:#d4ae70;
+  color:#142a23;
+  font-weight:600;
+}
+.charbagh-home .home-teachers article > a:hover { background:#f0d7aa; }
+@media (max-width: 639px) {
+  .charbagh-home .home-instrument-item > a > div:last-child { height:13rem; }
+  .charbagh-home .home-teachers article { padding:1.25rem; }
+  .charbagh-home .home-teachers article > div:first-child { width:8.5rem; height:8.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .charbagh-home .home-instrument-item > a,
+  .charbagh-home .home-teachers article { transition:none; }
+}
