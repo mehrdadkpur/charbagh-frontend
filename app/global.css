@@ -444,3 +444,102 @@
 @keyframes cb-instrument-marquee { from { transform:translateX(0); } to { transform:translateX(50%); } }
 @media(max-width:639px) { .cb-parallax-orbit { width:125vw; top:20%; } .cb-parallax-note-one { right:5%; } .cb-parallax-note-two { left:5%; } .charbagh-home .home-instrument-item,.charbagh-home .home-instrument-item > a { transform:none; } }
 @media(prefers-reduced-motion:reduce) { .charbagh-home .home-instrument-ticker-track,.cb-parallax-note { animation:none!important; } }
+
+
+/* Scroll-stacked instrument showcase inspired by Odette */
+.charbagh-home .home-instrument-stack {
+  position:relative;
+  padding:0 0 2rem;
+}
+.charbagh-home .home-instrument-stack .home-instrument-item {
+  position:sticky;
+  top:clamp(5.5rem, 11vh, 7.5rem);
+  display:flex;
+  flex-direction:column;
+  gap:.8rem;
+  min-height:0;
+  margin-bottom:clamp(5rem, 12vh, 9rem);
+  padding:1rem;
+  border:1px solid rgba(212,174,112,.17);
+  border-radius:1.8rem;
+  background:linear-gradient(145deg, rgba(20,42,35,.98), rgba(10,25,20,.99));
+  box-shadow:0 24px 70px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.025);
+  transform:scale(calc(1 - (var(--stack-index, 0) * .012)));
+  transform-origin:top center;
+  transition:border-color .4s ease, box-shadow .4s ease;
+}
+.charbagh-home .home-instrument-stack .home-instrument-item:last-child { margin-bottom:0; }
+.charbagh-home .home-instrument-stack .home-instrument-item:hover {
+  border-color:rgba(212,174,112,.42);
+  box-shadow:0 28px 80px rgba(0,0,0,.4), 0 0 45px rgba(212,174,112,.045);
+}
+.charbagh-home .home-instrument-stack-label {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:.2rem .35rem;
+  color:rgba(212,174,112,.72);
+  font-size:.68rem;
+  letter-spacing:.16em;
+}
+.charbagh-home .home-instrument-stack-label span:first-child {
+  font-variant-numeric:tabular-nums;
+  font-size:.8rem;
+}
+.charbagh-home .home-instrument-stack .home-instrument-item > a {
+  min-height:clamp(17rem, 34vw, 25rem);
+  flex-direction:row;
+  align-items:center;
+  gap:clamp(1.25rem, 5vw, 4rem);
+  padding:clamp(1.2rem, 4vw, 3rem);
+  border:0;
+  border-radius:1.15rem;
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(212,174,112,.13), transparent 38%),
+    linear-gradient(125deg, rgba(25,51,42,.92), rgba(12,29,23,.96));
+  box-shadow:none;
+}
+.charbagh-home .home-instrument-stack .home-instrument-item > a > div:first-child {
+  flex:1;
+  width:auto;
+  padding:0;
+}
+.charbagh-home .home-instrument-stack .home-instrument-item h3 {
+  font-size:clamp(1.8rem, 4vw, 3.2rem);
+}
+.charbagh-home .home-instrument-stack .home-instrument-item > a > div:last-child {
+  width:clamp(10rem, 30vw, 21rem);
+  height:clamp(12rem, 29vw, 21rem);
+  flex-shrink:0;
+  border-radius:1.4rem;
+  background:
+    radial-gradient(circle, rgba(212,174,112,.15), transparent 68%),
+    linear-gradient(145deg, #1b382e, #10241d);
+}
+.charbagh-home .home-instrument-stack .home-instrument-item img {
+  max-height:100%;
+  object-fit:contain;
+}
+@media(max-width:639px) {
+  .charbagh-home .home-instrument-stack .home-instrument-item {
+    position:relative;
+    top:auto;
+    margin-bottom:1.2rem;
+    padding:.65rem;
+    border-radius:1.25rem;
+    transform:none;
+  }
+  .charbagh-home .home-instrument-stack .home-instrument-item > a {
+    min-height:14rem;
+    gap:.8rem;
+    padding:1rem;
+  }
+  .charbagh-home .home-instrument-stack .home-instrument-item > a > div:last-child {
+    width:38%;
+    height:10rem;
+  }
+  .charbagh-home .home-instrument-stack .home-instrument-item h3 { font-size:1.35rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .charbagh-home .home-instrument-stack .home-instrument-item { position:relative; top:auto; transform:none; }
+}
