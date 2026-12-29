@@ -53,19 +53,39 @@ export default async function Instruments() {
 
 
         {activeInstruments.some((instrument) => instrument.imageUrl) && (
-          <div className="home-instrument-ticker mt-16 border-y border-[#d4ae70]/15 py-5" aria-label="نگاهی به سازهای چهارباغ">
-            <div className="home-instrument-ticker-track">
-              {[...activeInstruments, ...activeInstruments].map((instrument, index) => {
-                const imageUrl = instrument.imageUrl
-                  ? (/^https?:\/\//i.test(instrument.imageUrl) ? instrument.imageUrl : `${API_BASE_URL}${instrument.imageUrl.startsWith("/") ? "" : "/"}${instrument.imageUrl}`)
-                  : null;
-                return (
-                  <div className="home-instrument-ticker-item" key={`${instrument.id}-ticker-${index}`}>
-                    {imageUrl && <Image src={imageUrl} alt="" width={54} height={54} unoptimized={imageUrl.startsWith("http")} />}
-                    <span>{instrument.name}</span>
-                  </div>
-                );
-              })}
+          <div className="home-instrument-gallery mt-24" aria-label="گالری تصویری سازهای چهارباغ">
+            <div className="mb-8 flex items-end justify-between gap-5">
+              <div>
+                <p className="text-[.68rem] tracking-[.2em] text-[#d4ae70]/75">A WORLD OF SOUND</p>
+                <h3 className="mt-3 text-2xl font-MorabbaBold text-content-primary sm:text-3xl">هر ساز، یک <span className="text-[#d4ae70]">داستان</span></h3>
+              </div>
+              <span className="hidden text-xs tracking-widest text-content-muted sm:block">CHARBAGH · INSTRUMENT GALLERY</span>
+            </div>
+            <div className="home-instrument-gallery-window">
+              <div className="home-instrument-gallery-track">
+                {[...activeInstruments.filter((instrument) => instrument.imageUrl), ...activeInstruments.filter((instrument) => instrument.imageUrl)].map((instrument, index) => {
+                  const imageUrl = instrument.imageUrl
+                    ? (/^https?:\\/\\//i.test(instrument.imageUrl) ? instrument.imageUrl : `${API_BASE_URL}${instrument.imageUrl.startsWith("/") ? "" : "/"}${instrument.imageUrl}`)
+                    : "";
+                  return (
+                    <div className="home-instrument-gallery-card" key={`${instrument.id}-gallery-${index}`} aria-hidden={index >= activeInstruments.filter((item) => item.imageUrl).length}>
+                      <Image
+                        src={imageUrl}
+                        alt={index >= activeInstruments.filter((item) => item.imageUrl).length ? "" : instrument.name}
+                        width={520}
+                        height={640}
+                        unoptimized={imageUrl.startsWith("http")}
+                      />
+                      <div className="home-instrument-gallery-shade" />
+                      <div className="home-instrument-gallery-caption">
+                        <span className="text-[.65rem] tracking-[.2em] text-[#e2c18c]">{instrument.englishName || "CHARBAGH INSTRUMENTS"}</span>
+                        <span className="mt-2 block text-2xl font-MorabbaBold text-white sm:text-3xl">{instrument.name}</span>
+                      </div>
+                      <span className="home-instrument-gallery-number">{String((index % activeInstruments.filter((item) => item.imageUrl).length) + 1).padStart(2, "0")}</span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         )}
