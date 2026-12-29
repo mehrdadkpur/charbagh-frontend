@@ -8,6 +8,7 @@ import type { Instrument } from "@/lib/types";
 export default async function Instruments() {
   const { instruments } = await fetchInstruments();
   const activeInstruments = (instruments as Instrument[]).filter((instrument) => instrument.isActive);
+  const galleryInstruments = activeInstruments.filter((instrument) => instrument.imageUrl);
 
   return (
     <section className="home-instruments relative isolate w-full overflow-hidden bg-surface-page py-20 sm:py-28">
@@ -52,7 +53,7 @@ export default async function Instruments() {
         )}
 
 
-        {activeInstruments.some((instrument) => instrument.imageUrl) && (
+        {galleryInstruments.length > 0 && (
           <div className="home-instrument-gallery mt-24" aria-label="گالری تصویری سازهای چهارباغ">
             <div className="mb-8 flex items-end justify-between gap-5">
               <div>
@@ -63,15 +64,17 @@ export default async function Instruments() {
             </div>
             <div className="home-instrument-gallery-window">
               <div className="home-instrument-gallery-track">
-                {[...activeInstruments.filter((instrument) => instrument.imageUrl), ...activeInstruments.filter((instrument) => instrument.imageUrl)].map((instrument, index) => {
-                  const imageUrl = instrument.imageUrl
-                    ? (/^https?:\\/\\//i.test(instrument.imageUrl) ? instrument.imageUrl : `${API_BASE_URL}${instrument.imageUrl.startsWith("/") ? "" : "/"}${instrument.imageUrl}`)
-                    : "";
+                {[...galleryInstruments, ...galleryInstruments].map((instrument, index) => {
+                  const imagePath = instrument.imageUrl ?? "";
+                  const isAbsoluteUrl = imagePath.startsWith("http://") || imagePath.startsWith("https://");
+                  const imageUrl = isAbsoluteUrl
+                    ? imagePath
+                    : `${API_BASE_URL}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;
                   return (
-                    <div className="home-instrument-gallery-card" key={`${instrument.id}-gallery-${index}`} aria-hidden={index >= activeInstruments.filter((item) => item.imageUrl).length}>
+                    <div className="home-instrument-gallery-card" key={`${instrument.id}-gallery-${index}`} aria-hidden={index >= galleryInstruments.length}>
                       <Image
                         src={imageUrl}
-                        alt={index >= activeInstruments.filter((item) => item.imageUrl).length ? "" : instrument.name}
+                        alt={index >= galleryInstruments.length ? "" : instrument.name}
                         width={520}
                         height={640}
                         unoptimized={imageUrl.startsWith("http")}
@@ -81,7 +84,7 @@ export default async function Instruments() {
                         <span className="text-[.65rem] tracking-[.2em] text-[#e2c18c]">{instrument.englishName || "CHARBAGH INSTRUMENTS"}</span>
                         <span className="mt-2 block text-2xl font-MorabbaBold text-white sm:text-3xl">{instrument.name}</span>
                       </div>
-                      <span className="home-instrument-gallery-number">{String((index % activeInstruments.filter((item) => item.imageUrl).length) + 1).padStart(2, "0")}</span>
+                      <span className="home-instrument-gallery-number">{String((index % galleryInstruments.length) + 1).padStart(2, "0")}</span>
                     </div>
                   );
                 })}
