@@ -30,9 +30,17 @@ export default async function Instruments() {
         </div>
 
         {activeInstruments.length > 0 ? (
-          <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div className="home-instrument-stack mx-auto w-full max-w-4xl">
             {activeInstruments.slice(0, 6).map((instrument, index) => (
-              <div className="home-instrument-item" style={{ ["--item-index" as string]: index }} key={instrument.id}>
+              <div
+                className="home-instrument-item"
+                style={{ ["--stack-index" as string]: index }}
+                key={instrument.id}
+              >
+                <div className="home-instrument-stack-label" aria-hidden="true">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span>{instrument.englishName || "CHARBAGH INSTRUMENTS"}</span>
+                </div>
                 <InstrumentCard instrument={instrument} />
               </div>
             ))}
