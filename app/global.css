@@ -628,3 +628,38 @@
   .charbagh-home .home-instrument-gallery-track { animation:none!important; }
   .charbagh-home .home-instrument-gallery-card img { transition:none; }
 }
+
+
+/* Cinematic teacher showcase */
+.charbagh-home .home-teacher-grid { perspective:1200px; }
+.charbagh-home .home-teacher-card {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  animation:cb-teacher-enter .85s cubic-bezier(.2,.75,.2,1) both;
+}
+.charbagh-home .home-teacher-card::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:0;
+  background:radial-gradient(circle at 50% 12%,rgba(212,174,112,.13),transparent 48%);
+  transition:opacity .55s ease;
+}
+.charbagh-home .home-teacher-card:hover::before { opacity:1; }
+.charbagh-home .home-teacher-card:nth-child(2) { animation-delay:100ms; }
+.charbagh-home .home-teacher-card:nth-child(3) { animation-delay:200ms; }
+.charbagh-home .home-teacher-card:nth-child(4) { animation-delay:300ms; }
+.charbagh-home .home-teacher-card h3 { transition:color .35s ease; }
+.charbagh-home .home-teacher-card:hover h3 { color:#e7c994; }
+.charbagh-home .home-teacher-card img { transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease; }
+.charbagh-home .home-teacher-card:hover img { transform:scale(1.055); filter:saturate(1.08); }
+@keyframes cb-teacher-enter {
+  from { opacity:0; transform:translate3d(0,28px,0) scale(.975); filter:blur(5px); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .charbagh-home .home-teacher-card { animation:none; }
+  .charbagh-home .home-teacher-card img { transition:none; }
+}
