@@ -8,22 +8,31 @@ export default async function Instruments() {
   const activeInstruments = (instruments as Instrument[]).filter((instrument) => instrument.isActive);
 
   return (
-    <section className="w-full bg-surface-page py-14 sm:py-20">
-      <div className="container mx-auto px-4">
-        <div className="mb-9 mx-auto max-w-3xl text-center lg:mb-12">
-          <p className="text-sm font-DanaMedium text-elf sm:text-base">آشنایی با سازهای موسیقی</p>
-          <h2 className="mt-3 text-2xl font-MorabbaBold leading-relaxed text-content-primary sm:text-4xl md:text-5xl">
-            کدام <span className="rounded-xl bg-mango/30 px-2 text-elf dark:text-mango">ساز</span> برای شروع من مناسب است؟
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-content-secondary sm:text-base">
-            اگر هنوز ساز مورد علاقه‌تان را انتخاب نکرده‌اید، با سازهای مختلف آشنا شوید و ویژگی‌های هرکدام را بررسی کنید.
+    <section className="home-instruments relative isolate w-full overflow-hidden bg-surface-page py-20 sm:py-28">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-16 size-[34rem] rounded-full bg-[#d4ae70]/[0.045] blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-px w-full bg-gradient-to-l from-transparent via-[#d4ae70]/35 to-transparent" />
+      <div className="container relative mx-auto px-4">
+        <div className="mb-12 flex flex-col gap-6 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="flex items-center gap-3 text-xs font-DanaMedium tracking-[.18em] text-[#d4ae70] sm:text-sm">
+              <span className="h-px w-9 bg-[#d4ae70]/70" />
+              دنیای سازها · انتخابی برای روح شما
+            </p>
+            <h2 className="mt-5 text-3xl font-MorabbaBold leading-[1.65] text-content-primary sm:text-5xl md:text-6xl">
+              صدای خودت را <span className="text-[#d4ae70]">پیدا کن</span>
+            </h2>
+          </div>
+          <p className="max-w-xl text-sm leading-8 text-content-secondary sm:text-base lg:pb-2">
+            هر ساز، جهان تازه‌ای از احساس و روایت است. با سازهای آموزشگاه چهارباغ آشنا شوید و اولین قدم را به سوی صدای دلخواهتان بردارید.
           </p>
         </div>
 
         {activeInstruments.length > 0 ? (
-          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {activeInstruments.slice(0, 6).map((instrument) => (
-              <InstrumentCard instrument={instrument} key={instrument.id} />
+          <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {activeInstruments.slice(0, 6).map((instrument, index) => (
+              <div className="home-instrument-item" style={{ ["--item-index" as string]: index }} key={instrument.id}>
+                <InstrumentCard instrument={instrument} />
+              </div>
             ))}
           </div>
         ) : (
@@ -32,9 +41,10 @@ export default async function Instruments() {
           </p>
         )}
 
-        <div className="mt-9 flex justify-center">
-          <Link href="/instruments" className="inline-flex items-center justify-center rounded-full bg-mango px-7 py-3 text-sm font-DanaMedium text-content-primary transition hover:-translate-y-0.5 hover:bg-elf hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-elf/20 dark:bg-elf dark:text-white dark:hover:bg-mango dark:hover:text-content-primary">
-            راهنمای انتخاب و مشاهده همه سازها
+        <div className="mt-12 flex flex-col items-center justify-between gap-5 border-t border-border-default/70 pt-7 sm:flex-row">
+          <p className="text-xs tracking-wide text-content-muted">مسیر یادگیری از یک انتخاب الهام‌بخش آغاز می‌شود.</p>
+          <Link href="/instruments" className="inline-flex items-center gap-3 rounded-full border border-[#d4ae70]/55 px-7 py-3 text-sm font-DanaMedium text-[#e2c18c] transition duration-300 hover:-translate-y-1 hover:bg-[#d4ae70] hover:text-[#142a23] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#d4ae70]/25">
+            راهنمای انتخاب و مشاهده همه سازها <span aria-hidden="true">←</span>
           </Link>
         </div>
       </div>
