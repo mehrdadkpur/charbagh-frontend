@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -26,6 +26,32 @@ export default function ProfileSecurityPage() {
   const [showCurrent, setShowCurrent] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [sessions, setSessions] = useState<Array<{
+    id: string; loginAt: string; logoutAt: string | null; ipAddress: string | null;
+    userAgent: string | null; deviceName: string | null; isActive: boolean; isCurrent: boolean;
+  }>>([]);
+  const [loadingSessions, setLoadingSessions] = useState(true);
+  const [revokingSessionId, setRevokingSessionId] = useState<string | null>(null);
+  const [revokingAll, setRevokingAll] = useState(false);
+
+  async function loadSessions() {
+    setLoadingSessions(true);
+    try {
+      const refreshToken = localStorage.getItem("refreshToken") ?? "";
+      const result = await apiFetch<typeof sessions>("/api/auth/sessions", {
+        includeBranch: false,
+        headers: refreshToken ? { "X-Refresh-Token": refreshToken } : {},
+      });
+      setSessions(result);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "دریافت نشست‌ها ناموفق بود.");
+    } finally {
+      setLoadingSessions(false);
+    }
+  }
+
+  useEffect(() => { void loadSessions(); }, []);
+
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -117,6 +143,88 @@ export default function ProfileSecurityPage() {
               <button type="submit" disabled={saving} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-elf px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-elf/90 disabled:cursor-not-allowed disabled:opacity-60"><KeyRound size={17} />{saving ? "در حال تغییر رمز..." : "تغییر رمز عبور"}</button>
             </div>
           </form>
+        </section>
+
+        <section className="rounded-2xl border border-border-default bg-white p-5 shadow-sm dark:bg-surface-page sm:p-6">
+          <div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-border-default pb-4">
+            <div>
+              <h2 className="font-semibold text-content-primary dark:text-white">دستگاه‌ها و نشست‌های فعال</h2>
+              <p className="mt-1 text-sm leading-6 text-content-muted">ورودهای اخیر حساب را بررسی کنید و در صورت نیاز دسترسی یک دستگاه یا همه دستگاه‌ها را قطع کنید.</p>
+            </div>
+            <button type="button" onClick={() => void loadSessions()} disabled={loadingSessions}
+              className="rounded-xl border border-border-default px-3 py-2 text-sm text-content-secondary hover:bg-surface-subtle disabled:opacity-50">
+              {loadingSessions ? "در حال دریافت..." : "به‌روزرسانی"}
+            </button>
+          </div>
+          <div className="space-y-3">
+            {loadingSessions && <p className="py-4 text-center text-sm text-content-muted">در حال بارگذاری نشست‌ها...</p>}
+            {!loadingSessions && sessions.length === 0 && <p className="py-4 text-center text-sm text-content-muted">سابقه ورود موفقی برای این حساب ثبت نشده است.</p>}
+            {!loadingSessions && sessions.map((session) => (
+              <div key={session.id} className="rounded-xl border border-border-default p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium text-content-primary dark:text-white">{session.deviceName || session.userAgent || "دستگاه ناشناس"}</span>
+                      {session.isCurrent && <span className="rounded-full bg-elf/10 px-2 py-1 text-xs font-medium text-elf">این دستگاه</span>}
+                      <span className={session.isActive ? "rounded-full bg-status-success-bg px-2 py-1 text-xs text-status-success" : "rounded-full bg-surface-subtle px-2 py-1 text-xs text-content-muted"}>
+                        {session.isActive ? "فعال" : "پایان‌یافته"}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs text-content-muted">ورود: {new Date(session.loginAt).toLocaleString("fa-IR")}</p>
+                    {session.logoutAt && <p className="mt-1 text-xs text-content-muted">خروج: {new Date(session.logoutAt).toLocaleString("fa-IR")}</p>}
+                    <p className="mt-1 text-xs text-content-muted">IP: {session.ipAddress || "نامشخص"}</p>
+                    {session.userAgent && session.deviceName && <p className="mt-1 break-all text-xs text-content-muted">{session.userAgent}</p>}
+                  </div>
+                  {session.isActive && <button type="button" disabled={revokingSessionId === session.id || revokingAll}
+                    onClick={async () => {
+                      setRevokingSessionId(session.id);
+                      try {
+                        const refreshToken = localStorage.getItem("refreshToken") ?? "";
+                        const result = await apiFetch<{ revoked: number; isCurrent: boolean }>(`/api/auth/sessions/${session.id}/revoke`, {
+                          method: "POST", includeBranch: false,
+                          headers: refreshToken ? { "X-Refresh-Token": refreshToken } : {},
+                        });
+                        if (result.isCurrent) {
+                          clearSession();
+                          toast.success("نشست این دستگاه پایان یافت.");
+                          router.replace("/login");
+                          router.refresh();
+                          return;
+                        }
+                        toast.success("دسترسی این دستگاه قطع شد.");
+                        await loadSessions();
+                      } catch (error) {
+                        toast.error(error instanceof Error ? error.message : "قطع دسترسی ناموفق بود.");
+                      } finally { setRevokingSessionId(null); }
+                    }}
+                    className="shrink-0 rounded-xl border border-status-danger/30 px-3 py-2 text-xs font-medium text-status-danger hover:bg-status-danger/5 disabled:opacity-50">
+                    {revokingSessionId === session.id ? "در حال قطع..." : "خروج از این دستگاه"}
+                  </button>}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-5 flex flex-col gap-3 border-t border-border-default pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs leading-6 text-content-muted">با خروج از همه دستگاه‌ها، نشست‌های ورود و توکن‌های دسترسی قبلی بی‌اعتبار می‌شوند.</p>
+            <button type="button" disabled={revokingAll || loadingSessions || !sessions.some(x => x.isActive)}
+              onClick={async () => {
+                if (!window.confirm("از تمام دستگاه‌ها خارج شوید؟")) return;
+                setRevokingAll(true);
+                try {
+                  await apiFetch("/api/auth/sessions/revoke-all", { method: "POST", includeBranch: false });
+                  clearSession();
+                  toast.success("از تمام دستگاه‌ها خارج شدید.");
+                  router.replace("/login");
+                  router.refresh();
+                } catch (error) {
+                  toast.error(error instanceof Error ? error.message : "خروج از همه دستگاه‌ها ناموفق بود.");
+                  setRevokingAll(false);
+                }
+              }}
+              className="rounded-xl bg-status-danger px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
+              {revokingAll ? "در حال خروج..." : "خروج از همه دستگاه‌ها"}
+            </button>
+          </div>
         </section>
       </div>
     </main>
