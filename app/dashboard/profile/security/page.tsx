@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -34,7 +34,7 @@ export default function ProfileSecurityPage() {
   const [revokingSessionId, setRevokingSessionId] = useState<string | null>(null);
   const [revokingAll, setRevokingAll] = useState(false);
 
-  async function loadSessions() {
+  const loadSessions = useCallback(async () => {
     setLoadingSessions(true);
     try {
       const refreshToken = localStorage.getItem("refreshToken") ?? "";
@@ -48,9 +48,9 @@ export default function ProfileSecurityPage() {
     } finally {
       setLoadingSessions(false);
     }
-  }
+  }, []);
 
-  useEffect(() => { void loadSessions(); }, []);
+  useEffect(() => { void loadSessions(); }, [loadSessions]);
 
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
