@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { API_BASE_URL } from "@/lib/config";
 import { fetchInstruments } from "@/lib/requests";
 import InstrumentCard from "@/app/ui/components/InstrumentCard";
 import type { Instrument } from "@/lib/types";
@@ -39,6 +41,25 @@ export default async function Instruments() {
           <p className="rounded-2xl border border-border-default bg-surface-raised px-4 py-10 text-center text-content-muted">
             ساز فعالی برای نمایش وجود ندارد.
           </p>
+        )}
+
+
+        {activeInstruments.some((instrument) => instrument.imageUrl) && (
+          <div className="home-instrument-ticker mt-16 border-y border-[#d4ae70]/15 py-5" aria-label="نگاهی به سازهای چهارباغ">
+            <div className="home-instrument-ticker-track">
+              {[...activeInstruments, ...activeInstruments].map((instrument, index) => {
+                const imageUrl = instrument.imageUrl
+                  ? (/^https?:\/\//i.test(instrument.imageUrl) ? instrument.imageUrl : `${API_BASE_URL}${instrument.imageUrl.startsWith("/") ? "" : "/"}${instrument.imageUrl}`)
+                  : null;
+                return (
+                  <div className="home-instrument-ticker-item" key={`${instrument.id}-ticker-${index}`}>
+                    {imageUrl && <Image src={imageUrl} alt="" width={54} height={54} unoptimized={imageUrl.startsWith("http")} />}
+                    <span>{instrument.name}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         )}
 
         <div className="mt-12 flex flex-col items-center justify-between gap-5 border-t border-border-default/70 pt-7 sm:flex-row">
