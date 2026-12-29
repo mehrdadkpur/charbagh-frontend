@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpLeft, Music2, Sparkles } from "lucide-react";
 import Navigation from "./Navigation";
+import HeroParallax from "./HeroParallax";
 
 const Header = () => (
   <section className="cb-hero relative isolate min-h-[760px] overflow-hidden text-white lg:min-h-[850px]">
     <div className="cb-hero-grain pointer-events-none absolute inset-0" aria-hidden="true" />
+    <HeroParallax />
     <div className="cb-orbit cb-orbit-one pointer-events-none absolute" aria-hidden="true" />
     <div className="cb-orbit cb-orbit-two pointer-events-none absolute" aria-hidden="true" />
     <div className="relative z-20">
