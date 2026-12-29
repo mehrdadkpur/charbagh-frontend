@@ -38,8 +38,8 @@ export default function MobileNav() {
   }, [open]);
   if (pathname.startsWith("/dashboard")) return null;
   return (
-    <div className="relative z-[60] flex h-20 items-center justify-between gap-2 bg-surface-raised px-3 lg:hidden sm:px-4">
-      <button type="button" onClick={() => setOpen(true)} aria-label="باز کردن منوی سایت" aria-expanded={open} aria-controls="mobile-site-navigation" className="flex size-11 shrink-0 items-center justify-center rounded-xl text-content-primary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf"><Menu size={24} /></button>
+    <div className={`relative z-[60] flex h-20 items-center justify-between gap-2 px-3 lg:hidden sm:px-4 ${pathname === "/" ? "border-b border-white/10 bg-[#0b1915] text-white" : "bg-surface-raised"}`}>
+      <button type="button" onClick={() => setOpen(true)} aria-label="باز کردن منوی سایت" aria-expanded={open} aria-controls="mobile-site-navigation" className={`flex size-11 shrink-0 items-center justify-center rounded-xl hover:bg-surface-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elf ${pathname === "/" ? "text-white" : "text-content-primary"}` }><Menu size={24} /></button>
       <Link href="/" aria-label="صفحه اصلی آموزشگاه موسیقی چهارباغ" className="shrink-0"><Image src="/images/logo.png" width={48} height={48} alt="لوگوی آموزشگاه موسیقی چهارباغ" priority /></Link>
       <div className="min-w-0 [&>div]:!gap-1 [&>div]:!border-0 [&>div]:!bg-transparent [&>div]:!p-0 [&>div]:!shadow-none">{isMobile && <ProfileNav />}</div>
       {open && <div className="fixed inset-0 z-[100]">
