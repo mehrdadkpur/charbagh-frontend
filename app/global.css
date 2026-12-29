@@ -222,6 +222,17 @@
   --border-strong: #3c5a4d;
   color: var(--content-primary);
   background: #0b1915;
+  --color-surface-page: #0b1915;
+  --color-surface-subtle: #10231d;
+  --color-surface-raised: #142a23;
+  --color-surface-muted: #1a342b;
+  --color-content-primary: #f1eee5;
+  --color-content-secondary: #bdc9c1;
+  --color-content-muted: #8fa198;
+  --color-border-default: #294239;
+  --color-border-strong: #3c5a4d;
+  --color-elf: #17443a;
+  --color-mango: #d4ae70;
 }
 .cb-hero {
   background: radial-gradient(ellipse at 76% 48%, rgba(35,91,73,.42), transparent 36%), radial-gradient(ellipse at 14% 12%, rgba(212,174,112,.09), transparent 28%), linear-gradient(128deg,#091510 0%,#10251e 48%,#0a1713 100%);
