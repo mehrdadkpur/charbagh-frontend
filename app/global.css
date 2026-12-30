@@ -725,3 +725,57 @@
     background-attachment: scroll;
   }
 }
+
+
+/* Cinematic editorial treatment for the homepage achievements section */
+.charbagh-home .home-achievements { isolation:isolate; }
+.charbagh-home .home-achievements-glow {
+  z-index:-1;
+  background:radial-gradient(circle,rgba(212,174,112,.12),rgba(30,83,63,.08) 38%,transparent 72%);
+  filter:blur(24px);
+}
+.charbagh-home .home-achievements-heading { animation:cb-achievement-heading .9s both cubic-bezier(.2,.7,.2,1); }
+.charbagh-home .home-achievement-card {
+  isolation:isolate;
+  animation:cb-achievement-card .9s both cubic-bezier(.2,.75,.2,1);
+  animation-delay:calc(var(--achievement-index,0) * 130ms);
+}
+.charbagh-home .home-achievement-card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle at 82% 18%,rgba(212,174,112,.15),transparent 42%);
+  transition:opacity .55s ease;
+}
+.charbagh-home .home-achievement-card:hover::before { opacity:1; }
+.charbagh-home .home-achievement-card::after {
+  content:"";
+  position:absolute;
+  right:0;
+  top:0;
+  width:1px;
+  height:0;
+  background:linear-gradient(to bottom,rgba(212,174,112,.75),transparent);
+  transition:height .7s cubic-bezier(.2,.7,.2,1);
+}
+.charbagh-home .home-achievement-card:hover::after { height:72%; }
+.charbagh-home .home-achievement-number { transform:translateY(0); }
+.charbagh-home .home-achievement-card:hover .home-achievement-number { transform:translateY(8px) scale(1.04); }
+@keyframes cb-achievement-heading {
+  from { opacity:0; transform:translate3d(0,24px,0); filter:blur(5px); }
+  to { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+}
+@keyframes cb-achievement-card {
+  from { opacity:0; transform:translate3d(0,34px,0) scale(.975); filter:blur(5px); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .charbagh-home .home-achievements-heading,
+  .charbagh-home .home-achievement-card { animation:none; }
+  .charbagh-home .home-achievement-card,
+  .charbagh-home .home-achievement-card::before,
+  .charbagh-home .home-achievement-card::after { transition:none; }
+}
