@@ -1028,3 +1028,39 @@
     background-size: 155vw auto;
   }
 }
+
+
+/* Remaining homepage sections: preserve the artwork layer without sacrificing contrast. */
+:root:not(.dark) .charbagh-home #charbagh-content section.bg-surface-page,
+:root:not(.dark) .charbagh-home #charbagh-content section[class*="bg-surface-page"] {
+  background-color: rgba(247,245,239,.76);
+}
+:root:not(.dark) .charbagh-home .home-teachers > div:first-child {
+  background: rgba(240,238,231,.72);
+}
+:root:not(.dark) .charbagh-home #contact {
+  color: #202b27;
+  background: linear-gradient(135deg,rgba(23,107,90,.92),rgba(18,82,66,.94));
+}
+:root:not(.dark) .charbagh-home #contact > div > div {
+  border-color: rgba(139,105,53,.25);
+  background: rgba(255,254,250,.94);
+  box-shadow: 0 22px 60px rgba(31,48,39,.14);
+}
+:root:not(.dark) .charbagh-home #contact h2 { color: #25352e; }
+:root:not(.dark) .charbagh-home #contact p { color: #53615b; }
+:root:not(.dark) .charbagh-home #contact label span { color: #53615b; }
+:root:not(.dark) .charbagh-home #contact input {
+  border-color: #d7d1c4;
+  background: #fffefa;
+  color: #202b27;
+}
+:root:not(.dark) .charbagh-home #contact input::placeholder { color: #8a918b; }
+:root:not(.dark) .charbagh-home #contact button[type="submit"] {
+  background: #176b5a;
+  color: #ffffff;
+}
+:root:not(.dark) .charbagh-home #contact > div > span { opacity: .07; }
+:root:not(.dark) .charbagh-home .home-instrument-gallery-window {
+  background: rgba(238,235,225,.5);
+}
