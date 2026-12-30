@@ -16,7 +16,7 @@ const navItems = [
 export default function Navigation() {
   const pathname = usePathname();
   return (
-    <header className="hidden w-full items-center justify-between gap-6 px-6 py-4 lg:flex xl:px-10">
+    <header className="home-desktop-navigation hidden w-full items-center justify-between gap-6 px-6 py-4 lg:flex xl:px-10">
       <Link href="/" aria-label="صفحه اصلی آموزشگاه موسیقی چهارباغ" className="flex shrink-0 items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mango/70">
         <Image width={68} height={68} src="/images/logo.png" alt="لوگوی آموزشگاه موسیقی چهارباغ" priority className="size-14 object-contain xl:size-16" />
         <span className="flex flex-col leading-tight"><span className="text-sm font-bold text-white xl:text-base">آموزشگاه موسیقی</span><span className="mt-1 text-base font-bold text-mango xl:text-lg">چهارباغ</span></span>
