@@ -663,3 +663,65 @@
   .charbagh-home .home-teacher-card { animation:none; }
   .charbagh-home .home-teacher-card img { transition:none; }
 }
+
+
+/* Fixed calligraphy frame across the complete homepage */
+.charbagh-home {
+  position: relative;
+  isolation: isolate;
+  background: #0b1915;
+}
+.charbagh-home .charbagh-calligraphy-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.charbagh-home .charbagh-calligraphy-frame::before,
+.charbagh-home .charbagh-calligraphy-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  mix-blend-mode: screen;
+}
+.charbagh-home .charbagh-calligraphy-frame::before {
+  background-image: url("/images/fontfa_img20261230.png");
+  background-size: min(78vw, 900px) auto;
+  opacity: .5;
+}
+.charbagh-home .charbagh-calligraphy-frame::after {
+  background-image: url("/images/02.png");
+  background-size: min(112vw, 1600px) auto;
+  opacity: .5;
+}
+.charbagh-home > header,
+.charbagh-home > section,
+.charbagh-home > #charbagh-content {
+  position: relative;
+  z-index: 2;
+}
+.charbagh-home #charbagh-content {
+  background-color: transparent !important;
+}
+.charbagh-home #charbagh-content > div,
+.charbagh-home #charbagh-content section {
+  background-color: transparent;
+}
+@media (max-width: 640px) {
+  .charbagh-home .charbagh-calligraphy-frame::before {
+    background-size: 112vw auto;
+  }
+  .charbagh-home .charbagh-calligraphy-frame::after {
+    background-size: 155vw auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .charbagh-home .charbagh-calligraphy-frame::before,
+  .charbagh-home .charbagh-calligraphy-frame::after {
+    background-attachment: scroll;
+  }
+}
