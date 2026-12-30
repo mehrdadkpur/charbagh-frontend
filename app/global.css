@@ -1227,3 +1227,12 @@
   .charbagh-home .scroll-reveal.is-visible .home-achievement-card,
   .charbagh-home .scroll-reveal.is-visible .grid > a { animation:none!important; }
 }
+
+:root:not(.dark) .charbagh-home .home-desktop-navigation > a:first-child span:first-child { color:#25352e; }
+:root:not(.dark) .charbagh-home .home-desktop-navigation nav a { color:#42534a; }
+:root:not(.dark) .charbagh-home .home-desktop-navigation nav a[aria-current="page"] { color:#80591f; background:rgba(169,121,50,.12); }
+:root:not(.dark) .charbagh-home .home-desktop-navigation nav a:hover { color:#80591f; background:rgba(169,121,50,.10); }
+:root:not(.dark) .charbagh-home .home-desktop-navigation > div:last-child { color:#25352e; }
+:root:not(.dark) .mobile-site-header { color:#25352e!important; background:rgba(247,245,239,.96)!important; border-color:rgba(139,105,53,.22)!important; }
+:root:not(.dark) .mobile-site-header .mobile-home-menu-trigger { color:#25352e!important; }
+:root:not(.dark) .mobile-site-header > a { filter:drop-shadow(0 1px 2px rgba(0,0,0,.08)); }
