@@ -13,8 +13,9 @@ const Contact = dynamic(() => import('@/app/ui/main-page/Contact'))
 export default function MainPage() {
     return (
         <main className="charbagh-home overflow-hidden">
+            <div className="charbagh-calligraphy-frame" aria-hidden="true" />
             <Header />
-            <div id="charbagh-content" className="relative bg-[#0b1915]">
+            <div id="charbagh-content" className="relative z-10 bg-transparent">
                 <ScrollReveal><AnnouncementBannerCarousel /></ScrollReveal>
                 <ScrollReveal><Instruments /></ScrollReveal>
                 <ScrollReveal><Teachers /></ScrollReveal>
