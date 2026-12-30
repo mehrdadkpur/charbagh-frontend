@@ -783,3 +783,96 @@
     radial-gradient(ellipse at 14% 12%, rgba(212,174,112,.07), transparent 28%),
     linear-gradient(128deg,rgba(9,21,16,.84) 0%,rgba(16,37,30,.82) 48%,rgba(10,23,19,.84) 100%);
 }
+
+
+/* Remove decorative curved/orbit elements from the homepage */
+.charbagh-home .cb-orbit,
+.charbagh-home .cb-parallax-orbit,
+.charbagh-home .home-achievements > svg {
+  display:none !important;
+}
+
+/* Restore a readable light appearance on the homepage when light palette is active. */
+:root:not(.dark) .charbagh-home {
+  --brand-primary:#176b5a;
+  --brand-primary-hover:#125747;
+  --brand-primary-active:#0e463a;
+  --brand-secondary:#a97932;
+  --brand-secondary-hover:#8e6429;
+  --surface-page:#f7f5ef;
+  --surface-subtle:#f0eee7;
+  --surface-raised:#ffffff;
+  --surface-muted:#e9e6dc;
+  --content-primary:#202b27;
+  --content-secondary:#53615b;
+  --content-muted:#68756f;
+  --border-default:#ded8ca;
+  --border-strong:#c9c0ad;
+  --color-surface-page:#f7f5ef;
+  --color-surface-subtle:#f0eee7;
+  --color-surface-raised:#ffffff;
+  --color-surface-muted:#e9e6dc;
+  --color-content-primary:#202b27;
+  --color-content-secondary:#53615b;
+  --color-content-muted:#68756f;
+  --color-border-default:#ded8ca;
+  --color-border-strong:#c9c0ad;
+  --color-elf:#176b5a;
+  --color-mango:#a97932;
+  color:#202b27;
+  background:#f7f5ef;
+}
+:root:not(.dark) .charbagh-home .cb-hero {
+  color:#202b27;
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(23,107,90,.10),transparent 38%),
+    linear-gradient(128deg,rgba(248,247,241,.96),rgba(239,237,228,.94));
+}
+:root:not(.dark) .charbagh-home .cb-hero h1 { color:#202b27; }
+:root:not(.dark) .charbagh-home .cb-hero p { color:#53615b; }
+:root:not(.dark) .charbagh-home .cb-hero a[href="/about"] { color:#28443a; border-color:rgba(23,107,90,.25); }
+:root:not(.dark) .charbagh-home .cb-hero .text-\[\#82968c\],
+:root:not(.dark) .charbagh-home .cb-hero .text-\[\#8fa49a\],
+:root:not(.dark) .charbagh-home .cb-hero .text-\[\#c9d2cc\] { color:#53615b; }
+:root:not(.dark) .charbagh-home .home-instruments {
+  background:linear-gradient(180deg,#f7f5ef,#efede5);
+}
+:root:not(.dark) .charbagh-home .home-instrument-stack .home-instrument-item {
+  border-color:rgba(139,105,53,.2);
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(242,239,229,.98));
+  box-shadow:0 20px 55px rgba(48,55,48,.10);
+}
+:root:not(.dark) .charbagh-home .home-instrument-stack .home-instrument-item > a {
+  background:linear-gradient(125deg,#fffdf8,#eeeadd);
+}
+:root:not(.dark) .charbagh-home .home-instrument-stack-label { color:#8b672f; }
+:root:not(.dark) .charbagh-home .home-instrument-item h3,
+:root:not(.dark) .charbagh-home .home-teachers h2,
+:root:not(.dark) .charbagh-home .home-teachers h3 { color:#25352e; }
+:root:not(.dark) .charbagh-home .home-teachers article,
+:root:not(.dark) .charbagh-home .home-teacher-card {
+  color:#25352e;
+  border-color:rgba(139,105,53,.2);
+  background:linear-gradient(155deg,#fff,#f0eee7);
+  box-shadow:0 18px 48px rgba(48,55,48,.09);
+}
+:root:not(.dark) .charbagh-home .home-achievements {
+  color:#202b27;
+  background:linear-gradient(180deg,#f1efe8,#f8f6f0);
+}
+:root:not(.dark) .charbagh-home .home-achievements h2,
+:root:not(.dark) .charbagh-home .home-achievement-card h3 { color:#202b27; }
+:root:not(.dark) .charbagh-home .home-achievements p { color:#53615b; }
+:root:not(.dark) .charbagh-home .home-achievement-card {
+  border-color:rgba(139,105,53,.2);
+  background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(239,236,226,.96));
+  box-shadow:0 22px 65px rgba(48,55,48,.09);
+}
+:root:not(.dark) .charbagh-home .home-achievement-number { color:rgba(139,105,53,.12); }
+:root:not(.dark) .charbagh-home .home-achievement-index { color:#8b672f; }
+:root:not(.dark) .charbagh-home .home-instrument-ticker-item {
+  color:#42534a;
+  border-color:rgba(139,105,53,.2);
+  background:rgba(255,255,255,.72);
+}
+:root:not(.dark) .charbagh-home .charbagh-calligraphy-frame::after { mix-blend-mode:multiply; opacity:.05; }
