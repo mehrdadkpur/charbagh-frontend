@@ -876,3 +876,155 @@
   background:rgba(255,255,255,.72);
 }
 :root:not(.dark) .charbagh-home .charbagh-calligraphy-frame::after { mix-blend-mode:multiply; opacity:.05; }
+
+
+/* Theme-consistent homepage surfaces and calligraphy visibility.
+   Keep the artwork behind every section; use translucent surfaces so it remains visible. */
+.charbagh-home {
+  background: var(--surface-page, #0b1915);
+  color: var(--content-primary);
+}
+.charbagh-home .charbagh-calligraphy-frame {
+  z-index: 0;
+}
+.charbagh-home > .cb-hero,
+.charbagh-home > #charbagh-content {
+  z-index: 1;
+}
+.charbagh-home .charbagh-calligraphy-frame::before {
+  background-image: none;
+}
+.charbagh-home .charbagh-calligraphy-frame::after {
+  background-image: url("/images/02.png");
+  background-position: center center;
+  background-size: min(112vw, 1600px) auto;
+  background-repeat: no-repeat;
+}
+.dark .charbagh-home .charbagh-calligraphy-frame::after {
+  opacity: .075;
+  mix-blend-mode: screen;
+}
+:root:not(.dark) .charbagh-home {
+  --brand-primary: #176b5a;
+  --brand-primary-hover: #125747;
+  --brand-primary-active: #0e463a;
+  --brand-primary-foreground: #ffffff;
+  --brand-secondary: #a97932;
+  --brand-secondary-hover: #8e6429;
+  --brand-secondary-foreground: #fffaf0;
+  --surface-page: #f7f5ef;
+  --surface-subtle: #f0eee7;
+  --surface-raised: #fffefa;
+  --surface-muted: #e9e6dc;
+  --content-primary: #202b27;
+  --content-secondary: #53615b;
+  --content-muted: #68756f;
+  --border-default: #ded8ca;
+  --border-strong: #c9c0ad;
+  color: #202b27;
+  background: #f7f5ef;
+}
+:root:not(.dark) .charbagh-home .charbagh-calligraphy-frame::after {
+  opacity: .105;
+  mix-blend-mode: multiply;
+  filter: saturate(.72) contrast(.92);
+}
+:root:not(.dark) .charbagh-home .cb-hero {
+  color: #202b27;
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(23,107,90,.08), transparent 38%),
+    linear-gradient(128deg, rgba(248,247,241,.80), rgba(239,237,228,.76));
+}
+:root:not(.dark) .charbagh-home .cb-hero h1 { color: #202b27; }
+:root:not(.dark) .charbagh-home .cb-hero h1 span { color: #8b642b; }
+:root:not(.dark) .charbagh-home .cb-hero p { color: #53615b; }
+:root:not(.dark) .charbagh-home .cb-hero .text-\\[\\#e7c994\\],
+:root:not(.dark) .charbagh-home .cb-hero .text-\\[\\#d9b477\\],
+:root:not(.dark) .charbagh-home .cb-hero .text-\\[\\#d4ae70\\] { color: #8b642b; }
+:root:not(.dark) .charbagh-home .cb-hero a[href="/about"] {
+  color: #28443a;
+  border-color: rgba(23,107,90,.32);
+  background: rgba(255,255,255,.42);
+}
+:root:not(.dark) .charbagh-home .cb-hero > div:last-child {
+  border-color: rgba(32,43,39,.12);
+  color: #68756f;
+}
+:root:not(.dark) .charbagh-home .home-instruments {
+  background: rgba(247,245,239,.76);
+}
+:root:not(.dark) .charbagh-home .home-instrument-item > a {
+  color: #25352e;
+  border-color: rgba(139,105,53,.24);
+  background: linear-gradient(125deg, rgba(255,254,250,.93), rgba(238,235,225,.91));
+  box-shadow: 0 20px 55px rgba(48,55,48,.10);
+}
+:root:not(.dark) .charbagh-home .home-instrument-item h3 { color: #25352e; }
+:root:not(.dark) .charbagh-home .home-instrument-item p,
+:root:not(.dark) .charbagh-home .home-instrument-item a > div:first-child > p { color: #53615b; }
+:root:not(.dark) .charbagh-home .home-instrument-item a > div:first-child > span,
+:root:not(.dark) .charbagh-home .home-instrument-stack-label,
+:root:not(.dark) .charbagh-home .home-instruments h2 span,
+:root:not(.dark) .charbagh-home .home-instrument-gallery h3 span { color: #8b642b; }
+:root:not(.dark) .charbagh-home .home-instrument-item > a > div:last-child {
+  border-color: rgba(139,105,53,.15);
+  background: radial-gradient(ellipse at 50% 65%, rgba(169,121,50,.10), transparent 60%), linear-gradient(145deg,#f1eee5,#e6e1d4);
+}
+:root:not(.dark) .charbagh-home .home-instrument-gallery-card { border-color: rgba(139,105,53,.2); }
+:root:not(.dark) .charbagh-home .home-teachers > div:first-child {
+  background: rgba(240,238,231,.74);
+}
+:root:not(.dark) .charbagh-home .home-teachers h2,
+:root:not(.dark) .charbagh-home .home-teachers h3 { color: #25352e; }
+:root:not(.dark) .charbagh-home .home-teachers p { color: #53615b; }
+:root:not(.dark) .charbagh-home .home-teachers article,
+:root:not(.dark) .charbagh-home .home-teacher-card {
+  color: #25352e;
+  border-color: rgba(139,105,53,.22);
+  background: linear-gradient(155deg,rgba(255,255,255,.95),rgba(240,238,231,.94));
+  box-shadow: 0 18px 48px rgba(48,55,48,.09);
+}
+:root:not(.dark) .charbagh-home .home-teacher-card h3 { color: #25352e; }
+:root:not(.dark) .charbagh-home .home-teacher-card p { color: #53615b; }
+:root:not(.dark) .charbagh-home .home-teacher-card > div:first-child img,
+:root:not(.dark) .charbagh-home .home-teachers article > div:first-child img { border-color: #f7f5ef; }
+:root:not(.dark) .charbagh-home .home-teacher-card > a,
+:root:not(.dark) .charbagh-home .home-teachers article > a {
+  color: #76521f;
+  border-color: rgba(139,105,53,.4);
+  background: rgba(169,121,50,.09);
+}
+:root:not(.dark) .charbagh-home .home-achievements {
+  color: #202b27;
+  background: rgba(247,245,239,.74);
+}
+:root:not(.dark) .charbagh-home .home-achievements h2,
+:root:not(.dark) .charbagh-home .home-achievement-card h3 { color: #202b27; }
+:root:not(.dark) .charbagh-home .home-achievements p { color: #53615b; }
+:root:not(.dark) .charbagh-home .home-achievements-heading > span,
+:root:not(.dark) .charbagh-home .home-achievements-heading > p { color: #8b642b; }
+:root:not(.dark) .charbagh-home .home-achievement-card {
+  color: #202b27;
+  border-color: rgba(139,105,53,.22);
+  background: linear-gradient(155deg,rgba(255,255,255,.93),rgba(239,236,226,.91));
+  box-shadow: 0 22px 65px rgba(48,55,48,.09);
+}
+:root:not(.dark) .charbagh-home .home-achievement-card h3 { color: #25352e; }
+:root:not(.dark) .charbagh-home .home-achievement-card p { color: #53615b; }
+:root:not(.dark) .charbagh-home .home-achievement-card [class*="text-\\[\\#d4ae70\\]"],
+:root:not(.dark) .charbagh-home .home-achievement-card [class*="text-\\[\\#e2c18c\\]"] { color: #8b642b; }
+:root:not(.dark) .charbagh-home .home-achievement-number { color: rgba(139,105,53,.12); }
+:root:not(.dark) .charbagh-home .home-achievement-index { color: #8b642b; }
+:root:not(.dark) .charbagh-home .home-instrument-ticker-item {
+  color: #42534a;
+  border-color: rgba(139,105,53,.2);
+  background: rgba(255,255,255,.72);
+}
+:root:not(.dark) .charbagh-home .home-achievements-glow {
+  background: radial-gradient(circle,rgba(169,121,50,.08),rgba(23,107,90,.04) 38%,transparent 72%);
+}
+@media (max-width: 640px) {
+  .charbagh-home .charbagh-calligraphy-frame::after {
+    background-size: 155vw auto;
+  }
+}
