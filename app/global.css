@@ -691,12 +691,12 @@
 .charbagh-home .charbagh-calligraphy-frame::before {
   background-image: url("/images/fontfa_img20261230.png");
   background-size: min(78vw, 900px) auto;
-  opacity: .5;
+  opacity: .2;
 }
 .charbagh-home .charbagh-calligraphy-frame::after {
   background-image: url("/images/02.png");
   background-size: min(112vw, 1600px) auto;
-  opacity: .5;
+  opacity: .2;
 }
 .charbagh-home > header,
 .charbagh-home > section,
